@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:latlong2/latlong.dart';
+import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/coverage_layer.dart';
 import 'package:meshcore_open/screens/antenna_coverage_screen.dart';
@@ -68,6 +68,7 @@ Future<void> _pumpScreen(
   await tester.pumpWidget(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: MeshCoreConnector()),
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(
           value: MapTileCacheService(appSettingsService: settings),
@@ -152,9 +153,7 @@ void main() {
     expect(layer.overlayImages, hasLength(1));
   });
 
-  testWidgets('tapping a node adds a named layer and saves it', (
-    tester,
-  ) async {
+  testWidgets('tapping a node adds a named layer and saves it', (tester) async {
     final store = _MemoryStore();
     await _pumpScreen(
       tester,

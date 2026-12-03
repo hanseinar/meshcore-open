@@ -98,7 +98,9 @@ class _AntennaCoverageSettingsPageState
                         for (final r in CoverageLayer.radiusOptions)
                           ButtonSegment(
                             value: r,
-                            label: MeshSegmentLabel(_radiusLabel(r, isImperial)),
+                            label: MeshSegmentLabel(
+                              _radiusLabel(r, isImperial),
+                            ),
                           ),
                       ],
                       selected: {_layer.radiusMeters},
@@ -217,7 +219,11 @@ class _ColorChoice extends StatelessWidget {
                 ),
               ),
               child: selected
-                  ? const Icon(Icons.check, color: MapPalette.textPrimary, size: 20)
+                  ? const Icon(
+                      Icons.check,
+                      color: MapPalette.textPrimary,
+                      size: 20,
+                    )
                   : null,
             ),
           ),

@@ -464,12 +464,14 @@ void main() {
           if (hasSelfLocation) _l10n.contacts_pathTrace,
           _l10n.manualTrace_menuItem,
           _l10n.map_lineOfSight,
+          _l10n.map_antennaCoverage,
           '---',
           connectionLabel,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.manualTrace_menuItem).enabled, connected);
         expect(_menuItemByLabel(_l10n.map_lineOfSight).enabled, isTrue);
+        expect(_menuItemByLabel(_l10n.map_antennaCoverage).enabled, isTrue);
         expect(_menuItemByLabel(connectionLabel).enabled, isTrue);
         expect(_menuItemByLabel(_l10n.settings_title).enabled, isTrue);
 

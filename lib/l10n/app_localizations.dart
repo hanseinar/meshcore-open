@@ -13821,6 +13821,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to load image'**
   String get messageUrlImageLoadFailed;
+
+  /// No description provided for @map_antennaCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenna Coverage'**
+  String get map_antennaCoverage;
+
+  /// No description provided for @coverage_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenna Coverage'**
+  String get coverage_title;
+
+  /// No description provided for @coverage_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No antenna sites yet'**
+  String get coverage_emptyTitle;
+
+  /// No description provided for @coverage_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press the map or tap a node to add a site'**
+  String get coverage_emptyHint;
+
+  /// No description provided for @coverage_siteName.
+  ///
+  /// In en, this message translates to:
+  /// **'Site {number}'**
+  String coverage_siteName(int number);
+
+  /// No description provided for @coverage_layersHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get coverage_layersHeader;
+
+  /// No description provided for @coverage_layerSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{radius} {radiusUnit} · site {siteHeight} {heightUnit} · receiver {receiverHeight} {heightUnit}'**
+  String coverage_layerSummary(
+    String radius,
+    String radiusUnit,
+    String siteHeight,
+    String receiverHeight,
+    String heightUnit,
+  );
+
+  /// No description provided for @coverage_inSight.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% in line of sight · ground {elevation} {unit}'**
+  String coverage_inSight(String percent, String elevation, String unit);
+
+  /// No description provided for @coverage_loadingTerrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading terrain {loaded} of {total}'**
+  String coverage_loadingTerrain(int loaded, int total);
+
+  /// No description provided for @coverage_calculating.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating line of sight'**
+  String get coverage_calculating;
+
+  /// No description provided for @coverage_notCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when the layer is visible'**
+  String get coverage_notCalculated;
+
+  /// No description provided for @coverage_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Terrain data unavailable. Check the connection and try again.'**
+  String get coverage_failed;
+
+  /// No description provided for @coverage_showLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show layer'**
+  String get coverage_showLayer;
+
+  /// No description provided for @coverage_hideLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide layer'**
+  String get coverage_hideLayer;
+
+  /// No description provided for @coverage_layerActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer actions'**
+  String get coverage_layerActions;
+
+  /// No description provided for @coverage_menuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get coverage_menuTooltip;
+
+  /// No description provided for @coverage_layerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer Settings'**
+  String get coverage_layerSettings;
+
+  /// No description provided for @coverage_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get coverage_rename;
+
+  /// No description provided for @coverage_renameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename site'**
+  String get coverage_renameTitle;
+
+  /// No description provided for @coverage_siteNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Site name'**
+  String get coverage_siteNameLabel;
+
+  /// No description provided for @coverage_goToSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to site'**
+  String get coverage_goToSite;
+
+  /// No description provided for @coverage_removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove layer?'**
+  String get coverage_removeTitle;
+
+  /// No description provided for @coverage_removeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is removed from the map.'**
+  String coverage_removeBody(String name);
+
+  /// No description provided for @coverage_removeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all layers'**
+  String get coverage_removeAll;
+
+  /// No description provided for @coverage_removeAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all layers?'**
+  String get coverage_removeAllTitle;
+
+  /// No description provided for @coverage_removeAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All antenna sites are removed from the map.'**
+  String get coverage_removeAllBody;
+
+  /// No description provided for @coverage_radius.
+  ///
+  /// In en, this message translates to:
+  /// **'Radius'**
+  String get coverage_radius;
+
+  /// No description provided for @coverage_radiusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {unit}'**
+  String coverage_radiusValue(String value, String unit);
+
+  /// No description provided for @coverage_siteHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenna height at site: {value} {unit}'**
+  String coverage_siteHeight(String value, String unit);
+
+  /// No description provided for @coverage_receiverHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving antenna height: {value} {unit}'**
+  String coverage_receiverHeight(String value, String unit);
+
+  /// No description provided for @coverage_heightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Height above ground'**
+  String get coverage_heightHint;
+
+  /// No description provided for @coverage_color.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get coverage_color;
+
+  /// No description provided for @coverage_colorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Color {number}'**
+  String coverage_colorOption(int number);
+
+  /// No description provided for @coverage_attribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.'**
+  String get coverage_attribution;
 }
 
 class _AppLocalizationsDelegate

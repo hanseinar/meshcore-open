@@ -80,7 +80,8 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
     return null;
   }
 
-  _LayerStatus _statusOf(String id) => _status.putIfAbsent(id, _LayerStatus.new);
+  _LayerStatus _statusOf(String id) =>
+      _status.putIfAbsent(id, _LayerStatus.new);
 
   int _overlayColor(CoverageLayer layer) {
     return (CoveragePalette.overlayAlpha << 24) | (layer.colorValue & 0xFFFFFF);
@@ -400,10 +401,7 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
         tileCache.buildTileLayer(context),
         OverlayImageLayer(overlayImages: overlays),
         MarkerLayer(markers: _buildMarkers()),
-        SimpleAttributionWidget(
-          source: Text(context.l10n.coverage_attribution),
-          alignment: Alignment.bottomLeft,
-        ),
+        _TerrainAttribution(text: context.l10n.coverage_attribution),
       ],
     );
   }
@@ -437,7 +435,9 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
               Icons.cell_tower,
               size: 32,
               color: Color(layer.colorValue),
-              shadows: const [Shadow(color: MapPalette.markerShadow, blurRadius: 4)],
+              shadows: const [
+                Shadow(color: MapPalette.markerShadow, blurRadius: 4),
+              ],
             ),
             onPressed: () => _showLayerActions(layer),
           ),
@@ -552,9 +552,7 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
             tooltip: layer.visible
                 ? l10n.coverage_hideLayer
                 : l10n.coverage_showLayer,
-            icon: Icon(
-              layer.visible ? Icons.visibility : Icons.visibility_off,
-            ),
+            icon: Icon(layer.visible ? Icons.visibility : Icons.visibility_off),
             onPressed: () => _toggleVisible(layer),
           ),
           IconButton(
@@ -582,6 +580,38 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
   String _formatHeight(double meters, bool isImperial) {
     final value = isImperial ? meters * _metersToFeet : meters;
     return math.max(0, value).round().toString();
+  }
+}
+
+/// Credits the terrain data in the corner of the map, wrapping on narrow
+/// screens.
+class _TerrainAttribution extends StatelessWidget {
+  final String text;
+
+  const _TerrainAttribution({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Align(
+      alignment: Alignment.bottomLeft,
+      child: Container(
+        margin: const EdgeInsets.all(6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerLow.withValues(alpha: 0.9),
+          borderRadius: BorderRadius.circular(MeshRadii.xs),
+          border: Border.all(color: scheme.outlineVariant),
+        ),
+        child: Text(
+          text,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+    );
   }
 }
 

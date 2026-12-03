@@ -8336,4 +8336,134 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get messageUrlImageLoadFailed => 'Unable to load image';
+
+  @override
+  String get map_antennaCoverage => 'Antenna Coverage';
+
+  @override
+  String get coverage_title => 'Antenna Coverage';
+
+  @override
+  String get coverage_emptyTitle => 'No antenna sites yet';
+
+  @override
+  String get coverage_emptyHint =>
+      'Long-press the map or tap a node to add a site';
+
+  @override
+  String coverage_siteName(int number) {
+    return 'Site $number';
+  }
+
+  @override
+  String get coverage_layersHeader => 'Layers';
+
+  @override
+  String coverage_layerSummary(
+    String radius,
+    String radiusUnit,
+    String siteHeight,
+    String receiverHeight,
+    String heightUnit,
+  ) {
+    return '$radius $radiusUnit · site $siteHeight $heightUnit · receiver $receiverHeight $heightUnit';
+  }
+
+  @override
+  String coverage_inSight(String percent, String elevation, String unit) {
+    return '$percent% in line of sight · ground $elevation $unit';
+  }
+
+  @override
+  String coverage_loadingTerrain(int loaded, int total) {
+    return 'Loading terrain $loaded of $total';
+  }
+
+  @override
+  String get coverage_calculating => 'Calculating line of sight';
+
+  @override
+  String get coverage_notCalculated => 'Shown when the layer is visible';
+
+  @override
+  String get coverage_failed =>
+      'Terrain data unavailable. Check the connection and try again.';
+
+  @override
+  String get coverage_showLayer => 'Show layer';
+
+  @override
+  String get coverage_hideLayer => 'Hide layer';
+
+  @override
+  String get coverage_layerActions => 'Layer actions';
+
+  @override
+  String get coverage_menuTooltip => 'More options';
+
+  @override
+  String get coverage_layerSettings => 'Layer Settings';
+
+  @override
+  String get coverage_rename => 'Rename';
+
+  @override
+  String get coverage_renameTitle => 'Rename site';
+
+  @override
+  String get coverage_siteNameLabel => 'Site name';
+
+  @override
+  String get coverage_goToSite => 'Go to site';
+
+  @override
+  String get coverage_removeTitle => 'Remove layer?';
+
+  @override
+  String coverage_removeBody(String name) {
+    return '$name is removed from the map.';
+  }
+
+  @override
+  String get coverage_removeAll => 'Remove all layers';
+
+  @override
+  String get coverage_removeAllTitle => 'Remove all layers?';
+
+  @override
+  String get coverage_removeAllBody =>
+      'All antenna sites are removed from the map.';
+
+  @override
+  String get coverage_radius => 'Radius';
+
+  @override
+  String coverage_radiusValue(String value, String unit) {
+    return '$value $unit';
+  }
+
+  @override
+  String coverage_siteHeight(String value, String unit) {
+    return 'Antenna height at site: $value $unit';
+  }
+
+  @override
+  String coverage_receiverHeight(String value, String unit) {
+    return 'Receiving antenna height: $value $unit';
+  }
+
+  @override
+  String get coverage_heightHint => 'Height above ground';
+
+  @override
+  String get coverage_color => 'Color';
+
+  @override
+  String coverage_colorOption(int number) {
+    return 'Color $number';
+  }
+
+  @override
+  String get coverage_attribution =>
+      'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.';
 }
