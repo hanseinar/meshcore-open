@@ -67,7 +67,7 @@ MeshCore Open connects to MeshCore LoRa mesh radios over BLE, USB, or TCP. Once 
 | Map display | Cached tiles work offline; uncached tiles need internet |
 | Online network map and opt-in uploads | Internet required |
 | Terrain LOS analysis | Elevation lookup needs internet unless the required data is already cached |
-| Antenna coverage | Terrain tiles need internet the first time; cached tiles work offline (not kept between sessions on web) |
+| Antenna coverage | Terrain tiles need internet the first time; cached tiles work offline (not available on web) |
 
 ## Keeping documentation current
 

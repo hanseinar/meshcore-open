@@ -72,8 +72,7 @@ class AntennaCoverageService {
   static const double defaultKFactor = 4.0 / 3.0;
   static const String cacheKey = 'terrain_tile_cache';
   static const String tileUrlTemplate =
-      'https://elevation-tiles-prod-eu.s3.eu-central-1.amazonaws.com'
-      '/terrarium/{z}/{x}/{y}.png';
+      'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 
   /// Tiles fetched at the same time.
   static const int _parallelDownloads = 6;

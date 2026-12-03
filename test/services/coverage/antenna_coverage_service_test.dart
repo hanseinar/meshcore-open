@@ -24,11 +24,10 @@ const _request = CoverageRequest(
 );
 
 void main() {
-  test('tile URL uses the EU terrain tile bucket', () {
+  test('tile URL uses the public terrain tile bucket', () {
     expect(
       AntennaCoverageService.tileUrl(const TileId(11, 1058, 597)),
-      'https://elevation-tiles-prod-eu.s3.eu-central-1.amazonaws.com'
-      '/terrarium/11/1058/597.png',
+      'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/11/1058/597.png',
     );
   });
 

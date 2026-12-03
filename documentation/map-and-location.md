@@ -209,9 +209,9 @@ From the main map, open the overflow menu (⋮) and choose **Antenna Coverage**.
 - Layers are saved on the device for the app as a whole, not per radio. Results are recalculated when the screen opens.
 
 ### How It Works
-- Terrain comes from the [AWS Open Data terrain tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen, Terrarium PNG format, EU bucket `elevation-tiles-prod-eu`). For Norway these tiles use Kartverket's 10 m terrain model at the zoom levels used here; elsewhere they use the best source Tilezen has (for example EU-DEM, SRTM or ArcticDEM). See the [data sources](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md).
+- Terrain comes from the [AWS Open Data terrain tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen, Terrarium PNG format, bucket `elevation-tiles-prod`; the EU replica refuses anonymous requests). For Norway these tiles use Kartverket's 10 m terrain model at the zoom levels used here; elsewhere they use the best source Tilezen has (for example EU-DEM, SRTM or ArcticDEM). See the [data sources](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md).
 - The tile zoom follows the radius so a layer needs about 25 to 36 tiles: zoom 13 for 5 km, 12 for 10 km, 11 for 20 km and 10 for 40 km (about 10, 19, 38 and 76 m per pixel at 60°N).
-- Tiles are decoded with a pure-Dart PNG decoder and cached on the device for a year, so a site can be recalculated without internet once its tiles are cached. The web build does not keep tiles between sessions.
+- Tiles are decoded with a pure-Dart PNG decoder and cached on the device for a year, so a site can be recalculated without internet once its tiles are cached. The tile bucket sends no CORS headers, so the web build cannot load terrain.
 - The viewshed casts a ray from the site to every pixel on the edge of the radius and walks it pixel by pixel. A pixel is in sight when the line from the site antenna to a receiving antenna above that pixel clears all terrain nearer the site. Earth curvature uses an effective radius of 4/3 × 6371 km.
 - Ground below sea level is treated as sea level, so paths over fjords and the sea run over the water surface.
 - The calculation runs in a background isolate on native platforms; the overlay is a PNG drawn with an `OverlayImageLayer`.
