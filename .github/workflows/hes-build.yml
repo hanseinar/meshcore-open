@@ -43,11 +43,17 @@ jobs:
       - name: Analyze code
         run: flutter analyze --no-fatal-infos --fatal-warnings
 
-      - name: Verify formatting
-        run: dart format --output=none --set-exit-if-changed .
-
       - name: Run tests
+        if: always()
         run: flutter test -r github
+
+      # Last, so a formatting slip does not hide test results. Prints the
+      # diff dart format wants.
+      - name: Verify formatting
+        if: always()
+        run: |
+          dart format .
+          git diff --exit-code
 
   # apk and web do not wait for test: upstream dev has failing tests we
   # have not touched (test/screens/export_test.dart). Test results are read
