@@ -87,7 +87,7 @@ class BackgroundService {
       }
     }
     final preferred = WidgetsBinding.instance.platformDispatcher.locales;
-    final match = basicLocaleListResolution(preferred, supported);
+    final match = resolveAppLocale(preferred, supported);
     return AppLocalizations.delegate.load(match);
   }
 
