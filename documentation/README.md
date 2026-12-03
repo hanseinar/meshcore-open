@@ -16,7 +16,7 @@ MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking
 3. [Contacts](contacts.md) - Contact management, groups, discovery, nearby-node scan, discovered-contact import/export, and sharing
 4. [Chat & Messaging](chat-and-messaging.md) - Direct messages, location sharing, message status, reactions, and retries
 5. [Channels](channels.md) - Broadcast channels, communities, channel chat, and auto-resend
-6. [Map & Location](map-and-location.md) - Node map, shared pins, path tracing, line-of-sight, and offline caching
+6. [Map & Location](map-and-location.md) - Node map, shared pins, path tracing, line-of-sight, antenna coverage layers, and offline caching
 7. [Settings](settings.md) - Device settings, app settings, radio configuration, backup/restore, and exports
 8. [Notifications](notifications.md) - System notifications, replies from watches and Android Auto, unread badges, and notification preferences
 9. [Repeater Management](repeater-management.md) - Repeater hub, status, CLI, telemetry, and neighbors
@@ -50,6 +50,7 @@ MeshCore Open connects to MeshCore LoRa mesh radios over BLE, USB, or TCP. Once 
 - **Configure radio settings** including frequency, power, bandwidth, and spreading factor
 - **Cache offline maps** for use without internet connectivity
 - **Analyze line-of-sight** between nodes with terrain elevation profiles
+- **Plan antenna coverage** with overlapping line-of-sight layers for several sites
 - **Play chess** on a channel, or watch other people's games
 - **Filter spam** in channels with your own rules and automatic on-device checks
 - **Use Android Auto** to hear new messages and reply by voice while driving (Android)
@@ -66,6 +67,7 @@ MeshCore Open connects to MeshCore LoRa mesh radios over BLE, USB, or TCP. Once 
 | Map display | Cached tiles work offline; uncached tiles need internet |
 | Online network map and opt-in uploads | Internet required |
 | Terrain LOS analysis | Elevation lookup needs internet unless the required data is already cached |
+| Antenna coverage | Terrain tiles need internet the first time; cached tiles work offline (not kept between sessions on web) |
 
 ## Keeping documentation current
 

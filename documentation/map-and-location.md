@@ -186,6 +186,43 @@ A full-screen map with a draggable bottom sheet containing:
 
 ---
 
+## Antenna Coverage
+
+Shows where an antenna site has line of sight over the terrain, for several sites at once. The layers are drawn on top of each other, so the areas where they overlap show where links between sites are possible. Use it to plan repeater sites and links.
+
+### How to Access
+From the main map, open the overflow menu (⋮) and choose **Antenna Coverage**.
+
+### What the User Sees
+- **Map** with one translucent colour layer per visible site. Colour shows ground that a receiving antenna at the set height could see the site antenna from. Overlapping layers mix their colours.
+- **Site markers** (tower icons in the layer colour) and the connected radio and contacts with a position as small markers.
+- **Layers panel** under the map: each site with its colour, radius, antenna heights, calculation progress (terrain tiles loaded), and the result: share of the area in line of sight and the ground elevation at the site.
+- **Attribution** of the terrain data in the map corner.
+
+### Key Interactions
+- **Long-press the map** (or right-click on desktop) to add a site there, named "Site 1", "Site 2", and so on.
+- **Tap a contact marker** to add a site at that node, named after it.
+- **Eye button** shows or hides a layer. A hidden layer keeps its result, so showing it again is instant. A layer that was hidden from the start is calculated when first shown.
+- **Tap a site** (marker or row) for its actions: **Layer Settings**, **Rename**, **Go to site** (fits the map to the layer), and **Remove** (asks first).
+- **Layer Settings**: radius (5, 10, 20 or 40 km), antenna height at the site, receiving antenna height (0 to 120 m, defaults 10 m and 2 m), and colour. Changes apply when you leave the page and recalculate the layer.
+- **Remove all layers** from the overflow menu (asks first).
+- Layers are saved on the device for the app as a whole, not per radio. Results are recalculated when the screen opens.
+
+### How It Works
+- Terrain comes from the [AWS Open Data terrain tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen, Terrarium PNG format, EU bucket `elevation-tiles-prod-eu`). For Norway these tiles use Kartverket's 10 m terrain model at the zoom levels used here; elsewhere they use the best source Tilezen has (for example EU-DEM, SRTM or ArcticDEM). See the [data sources](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md).
+- The tile zoom follows the radius so a layer needs about 25 to 36 tiles: zoom 13 for 5 km, 12 for 10 km, 11 for 20 km and 10 for 40 km (about 10, 19, 38 and 76 m per pixel at 60°N).
+- Tiles are decoded with a pure-Dart PNG decoder and cached on the device for a year, so a site can be recalculated without internet once its tiles are cached. The web build does not keep tiles between sessions.
+- The viewshed casts a ray from the site to every pixel on the edge of the radius and walks it pixel by pixel. A pixel is in sight when the line from the site antenna to a receiving antenna above that pixel clears all terrain nearer the site. Earth curvature uses an effective radius of 4/3 × 6371 km.
+- Ground below sea level is treated as sea level, so paths over fjords and the sea run over the water surface.
+- The calculation runs in a background isolate on native platforms; the overlay is a PNG drawn with an `OverlayImageLayer`.
+
+### Limitations
+- Bare terrain only: trees, buildings and other clutter are not included, so real coverage is usually smaller.
+- Line of sight only: no Fresnel zone, link budget, antenna gain or diffraction. A site can still be reached outside the coloured area, and a coloured area does not guarantee a link.
+- Distances use the scale at the site's latitude; the error is below about 1.5 % over 40 km.
+
+---
+
 ## Offline Map Cache
 
 Linux and Windows keep the tile index in SQLite, so opening a large offline map
