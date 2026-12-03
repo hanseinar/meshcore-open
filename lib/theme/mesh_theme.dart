@@ -112,6 +112,26 @@ class LosPalette {
   static const shadow = Color(0x99000000);
 }
 
+/// Layer colours for the antenna coverage map, chosen to stay apart when
+/// layers overlap on both light and satellite maps.
+class CoveragePalette {
+  CoveragePalette._();
+
+  static const layers = <Color>[
+    Color(0xFF2563EB),
+    Color(0xFFDC2626),
+    Color(0xFF16A34A),
+    Color(0xFF9333EA),
+    Color(0xFFF59E0B),
+    Color(0xFF0891B2),
+    Color(0xFFDB2777),
+    Color(0xFF65A30D),
+  ];
+
+  /// Overlay alpha, so the map shows through and overlaps mix.
+  static const int overlayAlpha = 0x73;
+}
+
 /// Named font stacks — Flutter falls back to system fonts when the named
 /// family isn't installed, keeping things working without bundled assets.
 class MeshFonts {

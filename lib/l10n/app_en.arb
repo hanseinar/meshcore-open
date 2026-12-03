@@ -4885,5 +4885,132 @@
   "messageUrlImageLoadFailed": "Unable to load image",
   "@messageUrlImageLoadFailed": {
     "description": "Shown in a message bubble when a linked image fails to load"
-  }
+  },
+  "map_antennaCoverage": "Antenna Coverage",
+  "coverage_title": "Antenna Coverage",
+  "coverage_emptyTitle": "No antenna sites yet",
+  "coverage_emptyHint": "Long-press the map or tap a node to add a site",
+  "coverage_siteName": "Site {number}",
+  "@coverage_siteName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "coverage_layersHeader": "Layers",
+  "coverage_layerSummary": "{radius} {radiusUnit} · site {siteHeight} {heightUnit} · receiver {receiverHeight} {heightUnit}",
+  "@coverage_layerSummary": {
+    "placeholders": {
+      "radius": {
+        "type": "String"
+      },
+      "radiusUnit": {
+        "type": "String"
+      },
+      "siteHeight": {
+        "type": "String"
+      },
+      "receiverHeight": {
+        "type": "String"
+      },
+      "heightUnit": {
+        "type": "String"
+      }
+    }
+  },
+  "coverage_inSight": "{percent}% in line of sight · ground {elevation} {unit}",
+  "@coverage_inSight": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "elevation": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "coverage_loadingTerrain": "Loading terrain {loaded} of {total}",
+  "@coverage_loadingTerrain": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coverage_calculating": "Calculating line of sight",
+  "coverage_notCalculated": "Shown when the layer is visible",
+  "coverage_failed": "Terrain data unavailable. Check the connection and try again.",
+  "coverage_showLayer": "Show layer",
+  "coverage_hideLayer": "Hide layer",
+  "coverage_layerActions": "Layer actions",
+  "coverage_menuTooltip": "More options",
+  "coverage_layerSettings": "Layer Settings",
+  "coverage_rename": "Rename",
+  "coverage_renameTitle": "Rename site",
+  "coverage_siteNameLabel": "Site name",
+  "coverage_goToSite": "Go to site",
+  "coverage_removeTitle": "Remove layer?",
+  "coverage_removeBody": "{name} is removed from the map.",
+  "@coverage_removeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "coverage_removeAll": "Remove all layers",
+  "coverage_removeAllTitle": "Remove all layers?",
+  "coverage_removeAllBody": "All antenna sites are removed from the map.",
+  "coverage_radius": "Radius",
+  "coverage_radiusValue": "{value} {unit}",
+  "@coverage_radiusValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "coverage_siteHeight": "Antenna height at site: {value} {unit}",
+  "@coverage_siteHeight": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "coverage_receiverHeight": "Receiving antenna height: {value} {unit}",
+  "@coverage_receiverHeight": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "coverage_heightHint": "Height above ground",
+  "coverage_color": "Color",
+  "coverage_colorOption": "Color {number}",
+  "@coverage_colorOption": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "coverage_attribution": "Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included."
 }

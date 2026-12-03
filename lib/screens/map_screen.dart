@@ -51,6 +51,7 @@ import '../helpers/guessed_location_estimator.dart';
 import '../helpers/marker_message.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../helpers/utf8_length_limiter.dart';
+import 'antenna_coverage_screen.dart';
 import 'line_of_sight_map_screen.dart';
 import '../theme/theme_icons.dart';
 
@@ -839,37 +840,37 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           label: menuContext.l10n.map_lineOfSight,
                         ),
                         onTap: () {
-                          final candidates = <LineOfSightEndpoint>[];
-                          if (connector.selfLatitude != null &&
-                              connector.selfLongitude != null) {
-                            candidates.add(
-                              LineOfSightEndpoint(
-                                label: context.l10n.pathTrace_you,
-                                point: LatLng(
-                                  connector.selfLatitude!,
-                                  connector.selfLongitude!,
-                                ),
-                                color: MeshMapTheme.of(context).accent,
-                                icon: Icons.person_pin_circle,
-                              ),
-                            );
-                          }
-                          for (final c in contactsWithLocation) {
-                            candidates.add(
-                              LineOfSightEndpoint(
-                                label: c.name,
-                                point: LatLng(c.latitude!, c.longitude!),
-                                color: mapNodeTypeColor(c.type),
-                                icon: mapNodeTypeIcon(c.type),
-                              ),
-                            );
-                          }
                           Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (_) => LineOfSightMapScreen(
                                 title: context.l10n.map_losScreenTitle,
-                                candidates: candidates,
+                                candidates: _mapToolCandidates(
+                                  context,
+                                  connector,
+                                  contactsWithLocation,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    if (!_isBuildingPathTrace)
+                      PopupMenuItem(
+                        child: MeshMenuItemRow(
+                          icon: Icons.cell_tower,
+                          label: menuContext.l10n.map_antennaCoverage,
+                        ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => AntennaCoverageScreen(
+                                candidates: _mapToolCandidates(
+                                  context,
+                                  connector,
+                                  contactsWithLocation,
+                                ),
                               ),
                             ),
                           );
@@ -4269,6 +4270,37 @@ int _mapContactSignature(Contact contact) {
     contact.lastMessageAt.millisecondsSinceEpoch,
     contact.isActive,
   );
+}
+
+/// Nodes the line-of-sight and antenna coverage tools offer as points: the
+/// connected radio, then every contact with a position.
+List<LineOfSightEndpoint> _mapToolCandidates(
+  BuildContext context,
+  MeshCoreConnector connector,
+  List<Contact> contactsWithLocation,
+) {
+  final candidates = <LineOfSightEndpoint>[];
+  if (connector.selfLatitude != null && connector.selfLongitude != null) {
+    candidates.add(
+      LineOfSightEndpoint(
+        label: context.l10n.pathTrace_you,
+        point: LatLng(connector.selfLatitude!, connector.selfLongitude!),
+        color: MeshMapTheme.of(context).accent,
+        icon: Icons.person_pin_circle,
+      ),
+    );
+  }
+  for (final c in contactsWithLocation) {
+    candidates.add(
+      LineOfSightEndpoint(
+        label: c.name,
+        point: LatLng(c.latitude!, c.longitude!),
+        color: mapNodeTypeColor(c.type),
+        icon: mapNodeTypeIcon(c.type),
+      ),
+    );
+  }
+  return candidates;
 }
 
 class _MapConnectorSnapshot {

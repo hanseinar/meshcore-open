@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,9 +22,12 @@ import 'package:meshcore_open/games/chess/ui/chess_games_sheet.dart';
 import 'package:meshcore_open/games/hash_chain.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/models/coverage_layer.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
 import 'package:meshcore_open/screens/about_screen.dart';
 import 'package:meshcore_open/screens/add_contact_screen.dart';
+import 'package:meshcore_open/screens/antenna_coverage_screen.dart';
+import 'package:meshcore_open/screens/antenna_coverage_settings_page.dart';
 import 'package:meshcore_open/screens/app_debug_log_screen.dart';
 import 'package:meshcore_open/screens/app_settings_screen.dart';
 import 'package:meshcore_open/screens/ble_debug_log_screen.dart';
@@ -60,6 +64,7 @@ import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/coverage/antenna_coverage_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
 import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/image_codec_service.dart';
@@ -72,6 +77,7 @@ import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/services/timeout_prediction_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
+import 'package:meshcore_open/storage/coverage_layer_store.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/routing_sheet.dart';
@@ -205,6 +211,43 @@ _Env? _shared;
 
 typedef _ScreenBuilder = Widget Function(MeshCoreConnector c);
 
+const _coverageLayer = CoverageLayer(
+  id: 'layer-1',
+  name: 'A rather long antenna site name on a mountain top',
+  latitude: 45.5,
+  longitude: -122.6,
+  colorValue: 0xFF2563EB,
+);
+
+const _hiddenCoverageLayer = CoverageLayer(
+  id: 'layer-2',
+  name: 'Hidden site',
+  latitude: 45.6,
+  longitude: -122.7,
+  colorValue: 0xFFDC2626,
+  visible: false,
+);
+
+/// Layers kept in memory, so the layout tests do not touch saved layers.
+class _CoverageStore extends CoverageLayerStore {
+  final List<CoverageLayer> layers;
+
+  _CoverageStore(this.layers);
+
+  @override
+  List<CoverageLayer> load() => [...layers];
+
+  @override
+  Future<void> save(List<CoverageLayer> layers) async {}
+}
+
+/// A coverage service whose terrain never arrives, so layers stay loading.
+AntennaCoverageService _pendingCoverageService() {
+  return AntennaCoverageService(
+    tileLoader: (_) => Completer<Uint8List>().future,
+  );
+}
+
 /// Screens that open a sheet after the first frame, keyed like [_screens].
 final Map<String, Future<void> Function(WidgetTester t, MeshCoreConnector c)>
 _interactions = {
@@ -317,6 +360,20 @@ final Map<String, _ScreenBuilder> _screens = {
       LineOfSightEndpoint(label: 'B', point: LatLng(45.6, -122.7)),
     ],
   ),
+  'AntennaCoverage': (_) => AntennaCoverageScreen(
+    candidates: const [
+      LineOfSightEndpoint(label: 'A', point: LatLng(45.5, -122.6)),
+    ],
+    store: _CoverageStore(const []),
+    service: _pendingCoverageService(),
+  ),
+  'AntennaCoverage layers': (_) => AntennaCoverageScreen(
+    candidates: const [],
+    store: _CoverageStore(const [_coverageLayer, _hiddenCoverageLayer]),
+    service: _pendingCoverageService(),
+  ),
+  'AntennaCoverageSettings': (_) =>
+      const AntennaCoverageSettingsPage(layer: _coverageLayer),
   'CoordinateMap': (_) => const CoordinateMapScreen(
     latitude: 45.515232,
     longitude: -122.678385,
