@@ -12,8 +12,8 @@ Locale _resolve(List<Locale>? preferred) {
 }
 
 Widget _app() {
-  return const WidgetsApp(
-    color: Color(0xFF000000),
+  return WidgetsApp(
+    color: const Color(0xFF000000),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: _supported,
     localeListResolutionCallback: resolveAppLocale,
