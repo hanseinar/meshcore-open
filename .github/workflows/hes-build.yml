@@ -38,8 +38,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      # Infos are not fatal here: pubspec.lock is not committed upstream, so a
+      # newer flutter_map can add deprecation infos in code we have not touched.
       - name: Analyze code
-        run: flutter analyze --fatal-infos --fatal-warnings
+        run: flutter analyze --no-fatal-infos --fatal-warnings
 
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
