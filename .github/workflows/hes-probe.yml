@@ -1,0 +1,28 @@
+name: HES map probe
+on:
+  push:
+    branches: [probe2]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          # z=11 tile over Ryfylke (x=1058,y=597)
+          for u in \
+            https://tile.openstreetmap.org/11/1058/597.png \
+            https://tile.opentopomap.org/11/1058/597.png \
+            https://a.tile.opentopomap.org/11/1058/597.png \
+            https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/11/597/1058.png \
+            https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/11/597/1058.png \
+            "https://cache.kartverket.no/v1/service?layer=topo&style=default&tilematrixset=webmercator&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/png&TileMatrix=11&TileCol=1058&TileRow=597" \
+            "https://tilecache.norgeibilder.no/wmts/webmercator?SERVICE=WMTS&REQUEST=GetCapabilities" \
+            https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/11/597/1058 \
+            https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/11/597/1058.jpg \
+            https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/11/597/1058.jpg ; do
+            echo "== $u"
+            curl -s -A "meshcore_open probe" -o /tmp/t -D /tmp/h -w "status=%{http_code} size=%{size_download} time=%{time_total}\n" "$u"
+            grep -iE "^(content-type|access-control-allow-origin|cache-control):" /tmp/h
+            file -b /tmp/t | cut -c1-80
+          done
+          echo "== Norge i bilder capabilities layers"
+          curl -s "https://tilecache.norgeibilder.no/wmts/webmercator?SERVICE=WMTS&REQUEST=GetCapabilities" | grep -oE "<ows:Identifier>[^<]+|ResourceURL[^>]+" | head -20
