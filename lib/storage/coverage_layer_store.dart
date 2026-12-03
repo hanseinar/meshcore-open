@@ -17,10 +17,7 @@ class CoverageLayerStore {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is! List) return [];
-      return [
-        for (final item in decoded)
-          if (CoverageLayer.fromJson(item) case final layer?) layer,
-      ];
+      return [for (final item in decoded) ?CoverageLayer.fromJson(item)];
     } catch (e) {
       appLogger.warn('Could not read coverage layers: $e');
       return [];
