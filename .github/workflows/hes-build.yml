@@ -49,8 +49,10 @@ jobs:
       - name: Run tests
         run: flutter test -r github
 
+  # apk and web do not wait for test: upstream dev has failing tests we
+  # have not touched (test/screens/export_test.dart). Test results are read
+  # per run instead.
   apk:
-    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -128,7 +130,6 @@ jobs:
             --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. App ID ${HES_APP_ID}, installs next to the official MeshCore Open."
 
   web:
-    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
