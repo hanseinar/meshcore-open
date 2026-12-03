@@ -1,0 +1,21 @@
+name: HES terrain probe
+on:
+  push:
+    branches: [probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            https://elevation-tiles-prod-eu.s3.eu-central-1.amazonaws.com/terrarium/11/1058/597.png \
+            https://elevation-tiles-prod-eu.s3.amazonaws.com/terrarium/11/1058/597.png \
+            https://s3.eu-central-1.amazonaws.com/elevation-tiles-prod-eu/terrarium/11/1058/597.png \
+            https://elevation-tiles-prod.s3.amazonaws.com/terrarium/11/1058/597.png \
+            https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/1058/597.png ; do
+            echo "== $u"
+            curl -s -o /tmp/t.png -D /tmp/h -w "status=%{http_code} size=%{size_download} time=%{time_total}\n" -H "Origin: https://hanseinar.github.io" "$u"
+            grep -iE "^(content-type|access-control|x-amz-bucket-region|server):" /tmp/h
+            head -c 300 /tmp/t.png | strings | head -3
+            file /tmp/t.png
+          done
