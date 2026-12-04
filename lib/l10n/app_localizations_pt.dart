@@ -8787,6 +8787,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String channelCheck_rulesInfo(String standard, String built) {
     return 'Rules: $standard, built $built';
   }
+
+  @override
   String get repeater_accessRegionsTitle => 'Access and regions';
 
   @override

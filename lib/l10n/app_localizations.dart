@@ -14535,6 +14535,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rules: {standard}, built {built}'**
   String channelCheck_rulesInfo(String standard, String built);
+
   /// No description provided for @repeater_accessRegionsTitle.
   ///
   /// In en, this message translates to:
