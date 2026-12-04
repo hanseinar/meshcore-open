@@ -5013,5 +5013,106 @@
     }
   },
   "coverage_attribution": "Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.",
-  "map_mapType": "Map type"
+  "map_mapType": "Map type",
+  "channelCheck_title": "Channel check",
+  "channelCheck_settingsSubtitle": "Channels and regions for your area, MeshNO standard",
+  "channelCheck_place": "Place",
+  "channelCheck_noPlace": "Choose a place to see the channels it should have",
+  "channelCheck_placeLabel": "{post} {name}",
+  "@channelCheck_placeLabel": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelCheck_nearest": "Nearest postcode point, {km} km away",
+  "@channelCheck_nearest": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "channelCheck_useNodePosition": "Node position",
+  "channelCheck_noNodePosition": "The node has no position",
+  "channelCheck_postcode": "Postcode",
+  "channelCheck_postcodeHint": "Four digits",
+  "channelCheck_postcodeUnknown": "No channels found for postcode {post}",
+  "@channelCheck_postcodeUnknown": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "channelCheck_pickOnMap": "Map",
+  "channelCheck_tooFar": "No postcode point within 50 km. The rules cover mainland Norway.",
+  "channelCheck_channelsForPlace": "Channels for this place",
+  "channelCheck_otherChannels": "Other channels on the radio",
+  "channelCheck_unchanged": "Not covered by the rules, left unchanged",
+  "channelCheck_stateOk": "OK",
+  "channelCheck_stateMissing": "Missing",
+  "channelCheck_stateWrongRegion": "Wrong region",
+  "channelCheck_stateWrongKey": "Wrong key",
+  "channelCheck_region": "Region: {region}",
+  "@channelCheck_region": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "channelCheck_regionNow": "Now: {region}",
+  "@channelCheck_regionNow": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "channelCheck_regionNone": "none",
+  "channelCheck_neighbour": "Neighbour area",
+  "channelCheck_regionNotFetched": "Not among the regions fetched from repeaters",
+  "channelCheck_fetchRegions": "Fetch regions from repeaters",
+  "channelCheck_fixSelected": "Fix selected ({count})",
+  "@channelCheck_fixSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelCheck_allGood": "Everything selected matches the rules",
+  "channelCheck_fixing": "Fixing channels",
+  "channelCheck_fixed": "Fixed {count} channels",
+  "@channelCheck_fixed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "channelCheck_failed": "Stopped: {error}",
+  "@channelCheck_failed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "channelCheck_rulesInfo": "Rules: {standard}, built {built}",
+  "@channelCheck_rulesInfo": {
+    "placeholders": {
+      "standard": {
+        "type": "String"
+      },
+      "built": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -8495,4 +8495,123 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get map_mapType => 'Map type';
+
+  @override
+  String get channelCheck_title => 'Channel check';
+
+  @override
+  String get channelCheck_settingsSubtitle =>
+      'Channels and regions for your area, MeshNO standard';
+
+  @override
+  String get channelCheck_place => 'Place';
+
+  @override
+  String get channelCheck_noPlace =>
+      'Choose a place to see the channels it should have';
+
+  @override
+  String channelCheck_placeLabel(String post, String name) {
+    return '$post $name';
+  }
+
+  @override
+  String channelCheck_nearest(String km) {
+    return 'Nearest postcode point, $km km away';
+  }
+
+  @override
+  String get channelCheck_useNodePosition => 'Node position';
+
+  @override
+  String get channelCheck_noNodePosition => 'The node has no position';
+
+  @override
+  String get channelCheck_postcode => 'Postcode';
+
+  @override
+  String get channelCheck_postcodeHint => 'Four digits';
+
+  @override
+  String channelCheck_postcodeUnknown(String post) {
+    return 'No channels found for postcode $post';
+  }
+
+  @override
+  String get channelCheck_pickOnMap => 'Map';
+
+  @override
+  String get channelCheck_tooFar =>
+      'No postcode point within 50 km. The rules cover mainland Norway.';
+
+  @override
+  String get channelCheck_channelsForPlace => 'Channels for this place';
+
+  @override
+  String get channelCheck_otherChannels => 'Other channels on the radio';
+
+  @override
+  String get channelCheck_unchanged =>
+      'Not covered by the rules, left unchanged';
+
+  @override
+  String get channelCheck_stateOk => 'OK';
+
+  @override
+  String get channelCheck_stateMissing => 'Missing';
+
+  @override
+  String get channelCheck_stateWrongRegion => 'Wrong region';
+
+  @override
+  String get channelCheck_stateWrongKey => 'Wrong key';
+
+  @override
+  String channelCheck_region(String region) {
+    return 'Region: $region';
+  }
+
+  @override
+  String channelCheck_regionNow(String region) {
+    return 'Now: $region';
+  }
+
+  @override
+  String get channelCheck_regionNone => 'none';
+
+  @override
+  String get channelCheck_neighbour => 'Neighbour area';
+
+  @override
+  String get channelCheck_regionNotFetched =>
+      'Not among the regions fetched from repeaters';
+
+  @override
+  String get channelCheck_fetchRegions => 'Fetch regions from repeaters';
+
+  @override
+  String channelCheck_fixSelected(int count) {
+    return 'Fix selected ($count)';
+  }
+
+  @override
+  String get channelCheck_allGood => 'Everything selected matches the rules';
+
+  @override
+  String get channelCheck_fixing => 'Fixing channels';
+
+  @override
+  String channelCheck_fixed(int count) {
+    return 'Fixed $count channels';
+  }
+
+  @override
+  String channelCheck_failed(String error) {
+    return 'Stopped: $error';
+  }
+
+  @override
+  String channelCheck_rulesInfo(String standard, String built) {
+    return 'Rules: $standard, built $built';
+  }
 }

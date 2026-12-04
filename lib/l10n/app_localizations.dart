@@ -14037,6 +14037,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map type'**
   String get map_mapType;
+
+  /// No description provided for @channelCheck_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel check'**
+  String get channelCheck_title;
+
+  /// No description provided for @channelCheck_settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels and regions for your area, MeshNO standard'**
+  String get channelCheck_settingsSubtitle;
+
+  /// No description provided for @channelCheck_place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get channelCheck_place;
+
+  /// No description provided for @channelCheck_noPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place to see the channels it should have'**
+  String get channelCheck_noPlace;
+
+  /// No description provided for @channelCheck_placeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{post} {name}'**
+  String channelCheck_placeLabel(String post, String name);
+
+  /// No description provided for @channelCheck_nearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest postcode point, {km} km away'**
+  String channelCheck_nearest(String km);
+
+  /// No description provided for @channelCheck_useNodePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Node position'**
+  String get channelCheck_useNodePosition;
+
+  /// No description provided for @channelCheck_noNodePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'The node has no position'**
+  String get channelCheck_noNodePosition;
+
+  /// No description provided for @channelCheck_postcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Postcode'**
+  String get channelCheck_postcode;
+
+  /// No description provided for @channelCheck_postcodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Four digits'**
+  String get channelCheck_postcodeHint;
+
+  /// No description provided for @channelCheck_postcodeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No channels found for postcode {post}'**
+  String channelCheck_postcodeUnknown(String post);
+
+  /// No description provided for @channelCheck_pickOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get channelCheck_pickOnMap;
+
+  /// No description provided for @channelCheck_tooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'No postcode point within 50 km. The rules cover mainland Norway.'**
+  String get channelCheck_tooFar;
+
+  /// No description provided for @channelCheck_channelsForPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels for this place'**
+  String get channelCheck_channelsForPlace;
+
+  /// No description provided for @channelCheck_otherChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Other channels on the radio'**
+  String get channelCheck_otherChannels;
+
+  /// No description provided for @channelCheck_unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not covered by the rules, left unchanged'**
+  String get channelCheck_unchanged;
+
+  /// No description provided for @channelCheck_stateOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get channelCheck_stateOk;
+
+  /// No description provided for @channelCheck_stateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get channelCheck_stateMissing;
+
+  /// No description provided for @channelCheck_stateWrongRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong region'**
+  String get channelCheck_stateWrongRegion;
+
+  /// No description provided for @channelCheck_stateWrongKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong key'**
+  String get channelCheck_stateWrongKey;
+
+  /// No description provided for @channelCheck_region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region: {region}'**
+  String channelCheck_region(String region);
+
+  /// No description provided for @channelCheck_regionNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {region}'**
+  String channelCheck_regionNow(String region);
+
+  /// No description provided for @channelCheck_regionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get channelCheck_regionNone;
+
+  /// No description provided for @channelCheck_neighbour.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbour area'**
+  String get channelCheck_neighbour;
+
+  /// No description provided for @channelCheck_regionNotFetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Not among the regions fetched from repeaters'**
+  String get channelCheck_regionNotFetched;
+
+  /// No description provided for @channelCheck_fetchRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch regions from repeaters'**
+  String get channelCheck_fetchRegions;
+
+  /// No description provided for @channelCheck_fixSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix selected ({count})'**
+  String channelCheck_fixSelected(int count);
+
+  /// No description provided for @channelCheck_allGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything selected matches the rules'**
+  String get channelCheck_allGood;
+
+  /// No description provided for @channelCheck_fixing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixing channels'**
+  String get channelCheck_fixing;
+
+  /// No description provided for @channelCheck_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed {count} channels'**
+  String channelCheck_fixed(int count);
+
+  /// No description provided for @channelCheck_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: {error}'**
+  String channelCheck_failed(String error);
+
+  /// No description provided for @channelCheck_rulesInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules: {standard}, built {built}'**
+  String channelCheck_rulesInfo(String standard, String built);
 }
 
 class _AppLocalizationsDelegate

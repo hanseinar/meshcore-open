@@ -27,6 +27,7 @@ import 'ble_debug_log_screen.dart';
 import '../widgets/radio_stats_entry.dart';
 import 'telemetry_screen.dart';
 import '../widgets/sync_progress_overlay.dart';
+import 'channel_wash_screen.dart';
 import 'region_management_screen.dart';
 import 'backup_restore_screen.dart';
 import 'export_screen.dart';
@@ -556,6 +557,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           title: l10n.settings_regionSettings,
           subtitle: l10n.settings_regionSettingsSubtitle,
           onTap: () => pushRegionManagementScreen(context),
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          icon: Icons.cleaning_services_outlined,
+          title: l10n.channelCheck_title,
+          subtitle: connected ? l10n.channelCheck_settingsSubtitle : offline,
+          onTap: connected ? () => pushChannelWashScreen(context) : null,
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(
