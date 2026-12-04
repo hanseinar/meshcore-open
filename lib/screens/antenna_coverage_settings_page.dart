@@ -82,37 +82,44 @@ class _AntennaCoverageSettingsPageState
             padding: const EdgeInsets.only(bottom: 24),
             children: [
               SectionHeader(_layer.name),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.coverage_radius,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    SegmentedButton<double>(
-                      showSelectedIcon: false,
-                      segments: [
-                        for (final r in CoverageLayer.radiusOptions)
-                          ButtonSegment(
-                            value: r,
-                            label: MeshSegmentLabel(
-                              _radiusLabel(r, isImperial),
-                            ),
+              // Same row shape as SettingsValueSlider: icon and title, with
+              // the dropdown under the title (six options do not fit a
+              // segmented button on small screens).
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                leading: const Icon(Icons.radar, size: 24),
+                title: Text(l10n.coverage_radius),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: DropdownButtonFormField<double>(
+                    key: const ValueKey('coverage_radius_dropdown'),
+                    initialValue:
+                        CoverageLayer.radiusOptions.contains(
+                          _layer.radiusMeters,
+                        )
+                        ? _layer.radiusMeters
+                        : CoverageLayer.defaultRadiusMeters,
+                    isExpanded: true,
+                    items: [
+                      for (final r in CoverageLayer.radiusOptions)
+                        DropdownMenuItem(
+                          value: r,
+                          child: Text(
+                            _radiusLabel(r, isImperial),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                      ],
-                      selected: {_layer.radiusMeters},
-                      onSelectionChanged: (selection) {
-                        setState(() {
-                          _layer = _layer.copyWith(
-                            radiusMeters: selection.first,
-                          );
-                        });
-                      },
-                    ),
-                  ],
+                        ),
+                    ],
+                    onChanged: (value) {
+                      if (value == null) return;
+                      setState(() {
+                        _layer = _layer.copyWith(radiusMeters: value);
+                      });
+                    },
+                  ),
                 ),
               ),
               const SizedBox(height: 8),

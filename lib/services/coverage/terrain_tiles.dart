@@ -19,12 +19,13 @@ class TerrainTiles {
 
   /// Zoom level used for a coverage radius, chosen so one layer needs about
   /// five tiles across: 5 km and below → 13, 10 km → 12, 20 km → 11,
-  /// larger → 10.
+  /// 40 km → 10, larger → 9.
   static int zoomForRadius(double radiusMeters) {
     if (radiusMeters <= 5000) return 13;
     if (radiusMeters <= 10000) return 12;
     if (radiusMeters <= 20000) return 11;
-    return 10;
+    if (radiusMeters <= 40000) return 10;
+    return 9;
   }
 
   /// Size of the world in pixels at [zoom].

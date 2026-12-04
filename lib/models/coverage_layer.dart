@@ -1,7 +1,14 @@
 /// One antenna site on the antenna coverage map.
 class CoverageLayer {
   /// Radii offered in the layer settings, in metres.
-  static const List<double> radiusOptions = [5000, 10000, 20000, 40000];
+  static const List<double> radiusOptions = [
+    5000,
+    10000,
+    20000,
+    40000,
+    70000,
+    100000,
+  ];
 
   static const double defaultRadiusMeters = 20000;
   static const double defaultTransmitterHeightMeters = 10;

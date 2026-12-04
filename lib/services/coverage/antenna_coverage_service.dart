@@ -8,6 +8,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../map_tile_cache_repository.dart';
 import '../timeout_file_service.dart';
+import 'coverage_smoothing.dart';
 import 'terrain_tiles.dart';
 import 'viewshed.dart';
 
@@ -146,14 +147,16 @@ class AntennaCoverageService {
     final result = await compute(runCoveragePngJob, job);
 
     final zoom = window.zoom;
-    final north = TerrainTiles.pixelYToLat(window.originY.toDouble(), zoom);
+    final x0 = window.originX + result.left;
+    final y0 = window.originY + result.top;
+    final north = TerrainTiles.pixelYToLat(y0.toDouble(), zoom);
     final south = TerrainTiles.pixelYToLat(
-      (window.originY + window.height).toDouble(),
+      (y0 + result.sourceHeight).toDouble(),
       zoom,
     );
-    final west = TerrainTiles.pixelXToLon(window.originX.toDouble(), zoom);
+    final west = TerrainTiles.pixelXToLon(x0.toDouble(), zoom);
     final east = TerrainTiles.pixelXToLon(
-      (window.originX + window.width).toDouble(),
+      (x0 + result.sourceWidth).toDouble(),
       zoom,
     );
     return CoverageOverlay(
@@ -185,10 +188,20 @@ class CoveragePngResult {
   final double visibleFraction;
   final double siteElevationMeters;
 
+  /// Part of the tile window the PNG covers, in terrain pixels.
+  final int left;
+  final int top;
+  final int sourceWidth;
+  final int sourceHeight;
+
   const CoveragePngResult({
     required this.png,
     required this.visibleFraction,
     required this.siteElevationMeters,
+    required this.left,
+    required this.top,
+    required this.sourceWidth,
+    required this.sourceHeight,
   });
 }
 
@@ -230,15 +243,24 @@ CoveragePngResult runCoveragePngJob(CoveragePngJob job) {
       colorArgb: request.colorArgb,
     ),
   );
+  final smooth = CoverageSmoothing.smooth(
+    raster.rgba,
+    raster.width,
+    raster.height,
+  );
   final overlay = img.Image.fromBytes(
-    width: raster.width,
-    height: raster.height,
-    bytes: raster.rgba.buffer,
+    width: smooth?.width ?? raster.width,
+    height: smooth?.height ?? raster.height,
+    bytes: (smooth?.rgba ?? raster.rgba).buffer,
     numChannels: 4,
   );
   return CoveragePngResult(
     png: img.encodePng(overlay, level: 1),
     visibleFraction: raster.visibleFraction,
     siteElevationMeters: raster.siteElevationMeters,
+    left: smooth?.left ?? 0,
+    top: smooth?.top ?? 0,
+    sourceWidth: smooth?.sourceWidth ?? raster.width,
+    sourceHeight: smooth?.sourceHeight ?? raster.height,
   );
 }

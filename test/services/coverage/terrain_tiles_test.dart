@@ -48,10 +48,19 @@ void main() {
     expect(TerrainTiles.zoomForRadius(10000), 12);
     expect(TerrainTiles.zoomForRadius(20000), 11);
     expect(TerrainTiles.zoomForRadius(40000), 10);
+    expect(TerrainTiles.zoomForRadius(70000), 9);
+    expect(TerrainTiles.zoomForRadius(100000), 9);
   });
 
   group('TileWindow', () {
-    for (final radius in [5000.0, 10000.0, 20000.0, 40000.0]) {
+    for (final radius in [
+      5000.0,
+      10000.0,
+      20000.0,
+      40000.0,
+      70000.0,
+      100000.0,
+    ]) {
       test('a ${radius ~/ 1000} km window needs at most 36 tiles', () {
         final window = TileWindow.around(
           latitude: 59.2,
