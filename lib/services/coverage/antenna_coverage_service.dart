@@ -7,6 +7,7 @@ import 'package:image/image.dart' as img;
 import 'package:latlong2/latlong.dart';
 
 import '../map_tile_cache_repository.dart';
+import '../timeout_file_service.dart';
 import 'terrain_tiles.dart';
 import 'viewshed.dart';
 
@@ -98,6 +99,7 @@ class AntennaCoverageService {
         stalePeriod: const Duration(days: 365),
         maxNrOfCacheObjects: 5000,
         repo: createMapTileCacheRepository(cacheKey),
+        fileService: TimeoutFileService(timeout: const Duration(seconds: 30)),
       ),
     );
   }

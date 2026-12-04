@@ -9,6 +9,7 @@ import '../models/app_settings.dart';
 import '../theme/mesh_theme.dart';
 import 'app_settings_service.dart';
 import 'map_tile_cache_repository.dart';
+import 'timeout_file_service.dart';
 
 enum MapRasterSourcePreset {
   osmAuto('osm_auto'),
@@ -391,6 +392,7 @@ class MapTileCacheService extends ChangeNotifier {
                stalePeriod: const Duration(days: 365),
                maxNrOfCacheObjects: 200000,
                repo: createMapTileCacheRepository(cacheKey),
+               fileService: TimeoutFileService(),
              ),
            ) {
     tileProvider = CachedNetworkTileProvider(cacheManager: this.cacheManager);
