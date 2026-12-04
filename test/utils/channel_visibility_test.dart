@@ -39,24 +39,25 @@ void main() {
   group('mergeManualOrder', () {
     test('hidden slots keep their positions', () {
       // Slots 1 and 3 are hidden; the user moves 4 to the top.
-      expect(
-        ChannelVisibility.mergeManualOrder([0, 1, 2, 3, 4], [4, 0, 2]),
-        [4, 1, 0, 3, 2],
-      );
+      expect(ChannelVisibility.mergeManualOrder([0, 1, 2, 3, 4], [4, 0, 2]), [
+        4,
+        1,
+        0,
+        3,
+        2,
+      ]);
     });
 
     test('without hidden slots the new order is used as is', () {
-      expect(
-        ChannelVisibility.mergeManualOrder([0, 1, 2], [2, 0, 1]),
-        [2, 0, 1],
-      );
+      expect(ChannelVisibility.mergeManualOrder([0, 1, 2], [2, 0, 1]), [
+        2,
+        0,
+        1,
+      ]);
     });
 
     test('unknown visible slots are appended', () {
-      expect(
-        ChannelVisibility.mergeManualOrder([0, 1], [5, 0]),
-        [0, 1, 5],
-      );
+      expect(ChannelVisibility.mergeManualOrder([0, 1], [5, 0]), [0, 1, 5]);
     });
   });
 }

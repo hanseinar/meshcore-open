@@ -18,7 +18,9 @@ void main() {
       {'ok': 5},
     );
     expect(
-      AppSettings.fromJson({'hidden_channels': ['a']}).hiddenChannels,
+      AppSettings.fromJson({
+        'hidden_channels': ['a'],
+      }).hiddenChannels,
       isEmpty,
     );
   });

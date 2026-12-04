@@ -11837,6 +11837,60 @@ abstract class AppLocalizations {
   /// **'CH {index}'**
   String channels_indexChip(int index);
 
+  /// No description provided for @channels_hideFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from channel list'**
+  String get channels_hideFromList;
+
+  /// No description provided for @channels_hideFromListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays active and notifies. Shows again when a message arrives.'**
+  String get channels_hideFromListHint;
+
+  /// No description provided for @channels_showInList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in channel list'**
+  String get channels_showInList;
+
+  /// No description provided for @channels_hiddenSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hidden. It shows again when a message arrives.'**
+  String channels_hiddenSnack(String name);
+
+  /// No description provided for @channels_hiddenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hidden channel} other{{count} hidden channels}}'**
+  String channels_hiddenCount(int count);
+
+  /// No description provided for @channels_showHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get channels_showHidden;
+
+  /// No description provided for @channels_hideHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get channels_hideHidden;
+
+  /// No description provided for @channels_hiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from channel list'**
+  String get channels_hiddenLabel;
+
+  /// No description provided for @channels_unhideAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all hidden channels'**
+  String get channels_unhideAll;
+
   /// No description provided for @reaction_unknownSender.
   ///
   /// In en, this message translates to:

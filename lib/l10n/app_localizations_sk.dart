@@ -7097,6 +7097,44 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String get channels_hideFromList => 'Hide from channel list';
+
+  @override
+  String get channels_hideFromListHint =>
+      'Stays active and notifies. Shows again when a message arrives.';
+
+  @override
+  String get channels_showInList => 'Show in channel list';
+
+  @override
+  String channels_hiddenSnack(String name) {
+    return '$name hidden. It shows again when a message arrives.';
+  }
+
+  @override
+  String channels_hiddenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hidden channels',
+      one: '1 hidden channel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channels_showHidden => 'Show';
+
+  @override
+  String get channels_hideHidden => 'Hide';
+
+  @override
+  String get channels_hiddenLabel => 'Hidden from channel list';
+
+  @override
+  String get channels_unhideAll => 'Show all hidden channels';
+
+  @override
   String get reaction_unknownSender => 'Neznámy';
 
   @override

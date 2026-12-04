@@ -512,165 +512,165 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         child: Opacity(
           opacity: hidden ? 0.6 : 1,
           child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Leading avatar with optional community badge
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                AvatarCircle(
-                  name: channelLabel,
-                  size: 42,
-                  color: iconColor,
-                  icon: icon,
-                ),
-                if (isCommunityChannel)
-                  Positioned(
-                    right: -2,
-                    bottom: -2,
-                    child: Container(
-                      width: 16,
-                      height: 16,
-                      decoration: BoxDecoration(
-                        color: MeshPalette.magenta,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.surfaceContainerLow,
-                          width: 2,
-                        ),
-                      ),
-                      child: const Icon(
-                        Icons.people,
-                        size: 8,
-                        color: MeshPalette.ink,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(width: 12),
-            // Title + subtitle + ch chip
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Leading avatar with optional community badge
+              Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      if (hidden) ...[
-                        Icon(
-                          Icons.visibility_off_outlined,
-                          size: 16,
-                          color: scheme.onSurfaceVariant,
-                          semanticLabel: context.l10n.channels_hiddenLabel,
-                        ),
-                        const SizedBox(width: 4),
-                      ],
-                      Expanded(
-                        child: Text(
-                          channelLabel,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(fontWeight: FontWeight.w500),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (showDragHandle) ...[
-                        const SizedBox(width: 6),
-                        Text(
-                          context.l10n.channels_indexChip(channel.index),
-                          style: MeshTheme.mono(
-                            fontSize: 12,
-                            color: scheme.onSurfaceVariant.withValues(
-                              alpha: 0.7,
-                            ),
+                  AvatarCircle(
+                    name: channelLabel,
+                    size: 42,
+                    color: iconColor,
+                    icon: icon,
+                  ),
+                  if (isCommunityChannel)
+                    Positioned(
+                      right: -2,
+                      bottom: -2,
+                      child: Container(
+                        width: 16,
+                        height: 16,
+                        decoration: BoxDecoration(
+                          color: MeshPalette.magenta,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerLow,
+                            width: 2,
                           ),
                         ),
-                      ],
-                    ],
-                  ),
-                  if (subtitle.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
+                        child: const Icon(
+                          Icons.people,
+                          size: 8,
+                          color: MeshPalette.ink,
+                        ),
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
+                ],
+              ),
+              const SizedBox(width: 12),
+              // Title + subtitle + ch chip
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        if (hidden) ...[
+                          Icon(
+                            Icons.visibility_off_outlined,
+                            size: 16,
+                            color: scheme.onSurfaceVariant,
+                            semanticLabel: context.l10n.channels_hiddenLabel,
+                          ),
+                          const SizedBox(width: 4),
+                        ],
+                        Expanded(
+                          child: Text(
+                            channelLabel,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w500),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (showDragHandle) ...[
+                          const SizedBox(width: 6),
+                          Text(
+                            context.l10n.channels_indexChip(channel.index),
+                            style: MeshTheme.mono(
+                              fontSize: 12,
+                              color: scheme.onSurfaceVariant.withValues(
+                                alpha: 0.7,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    if (subtitle.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                    if (lastPreview.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        lastPreview,
+                        style: MeshTheme.mono(
+                          fontSize: 12,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ],
-                  if (lastPreview.isNotEmpty) ...[
-                    const SizedBox(height: 2),
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Right side: time + unread badge + muted + drag handle
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (lastTime != null)
                     Text(
-                      lastPreview,
+                      _relativeTime(lastTime),
                       style: MeshTheme.mono(
                         fontSize: 12,
                         color: scheme.onSurfaceVariant,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
-                  ],
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (notificationMode != ChannelNotificationMode.all) ...[
+                        Icon(
+                          channelNotificationModeIcon(notificationMode),
+                          size: 18,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 4),
+                      ],
+                      if (unreadCount > 0) UnreadBadge(count: unreadCount),
+                    ],
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(width: 8),
-            // Right side: time + unread badge + muted + drag handle
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (lastTime != null)
-                  Text(
-                    _relativeTime(lastTime),
-                    style: MeshTheme.mono(
-                      fontSize: 12,
-                      color: scheme.onSurfaceVariant,
+              if (showDragHandle && dragIndex != null) ...[
+                ReorderableDragStartListener(
+                  index: dragIndex,
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.grab,
+                    child: Tooltip(
+                      message: context.l10n.channels_dragToReorder,
+                      child: SizedBox(
+                        width: 48,
+                        height: 48,
+                        child: Icon(
+                          Icons.drag_indicator,
+                          size: 28,
+                          color: scheme.onSurface,
+                        ),
+                      ),
                     ),
                   ),
-                const SizedBox(height: 4),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (notificationMode != ChannelNotificationMode.all) ...[
-                      Icon(
-                        channelNotificationModeIcon(notificationMode),
-                        size: 18,
-                        color: scheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(width: 4),
-                    ],
-                    if (unreadCount > 0) UnreadBadge(count: unreadCount),
-                  ],
                 ),
               ],
-            ),
-            if (showDragHandle && dragIndex != null) ...[
-              ReorderableDragStartListener(
-                index: dragIndex,
-                child: MouseRegion(
-                  cursor: SystemMouseCursors.grab,
-                  child: Tooltip(
-                    message: context.l10n.channels_dragToReorder,
-                    child: SizedBox(
-                      width: 48,
-                      height: 48,
-                      child: Icon(
-                        Icons.drag_indicator,
-                        size: 28,
-                        color: scheme.onSurface,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
             ],
-          ],
-        ),
+          ),
         ),
       ),
     );

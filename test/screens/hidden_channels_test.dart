@@ -247,7 +247,7 @@ void main() {
     await pumpChannels(tester, hidden: {'#quiet': _arrived(1)});
 
     await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text('#quiet'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
@@ -264,7 +264,7 @@ void main() {
     );
 
     await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text('#quiet'), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
@@ -274,6 +274,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'qui');
     await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
     expect(find.text('#quiet'), findsOneWidget);
     // The hidden-count row is not shown while searching.
     expect(find.text('1 hidden channel'), findsNothing);
