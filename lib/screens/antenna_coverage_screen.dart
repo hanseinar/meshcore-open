@@ -18,6 +18,7 @@ import '../theme/mesh_theme.dart';
 import '../utils/app_logger.dart';
 import '../widgets/app_bar.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/map_source_button.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/path_map_scaffold.dart';
 import 'antenna_coverage_settings_page.dart';
@@ -331,6 +332,7 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
         title: AppBarTitle(l10n.coverage_title),
         centerTitle: true,
         actions: [
+          const MapSourceButton(),
           PopupMenuButton<String>(
             tooltip: l10n.coverage_menuTooltip,
             onSelected: (value) {
@@ -401,7 +403,12 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
         tileCache.buildTileLayer(context),
         OverlayImageLayer(overlayImages: overlays),
         MarkerLayer(markers: _buildMarkers()),
-        _TerrainAttribution(text: context.l10n.coverage_attribution),
+        MapAttributionBox(
+          text: [
+            ?tileCache.source.attribution,
+            context.l10n.coverage_attribution,
+          ].join('\n'),
+        ),
       ],
     );
   }
@@ -580,38 +587,6 @@ class _AntennaCoverageScreenState extends State<AntennaCoverageScreen> {
   String _formatHeight(double meters, bool isImperial) {
     final value = isImperial ? meters * _metersToFeet : meters;
     return math.max(0, value).round().toString();
-  }
-}
-
-/// Credits the terrain data in the corner of the map, wrapping on narrow
-/// screens.
-class _TerrainAttribution extends StatelessWidget {
-  final String text;
-
-  const _TerrainAttribution({required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Align(
-      alignment: Alignment.bottomLeft,
-      child: Container(
-        margin: const EdgeInsets.all(6),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        decoration: BoxDecoration(
-          color: scheme.surfaceContainerLow.withValues(alpha: 0.9),
-          borderRadius: BorderRadius.circular(MeshRadii.xs),
-          border: Border.all(color: scheme.outlineVariant),
-        ),
-        child: Text(
-          text,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: scheme.onSurfaceVariant,
-          ),
-        ),
-      ),
-    );
   }
 }
 

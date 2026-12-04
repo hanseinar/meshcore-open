@@ -15,6 +15,8 @@ enum MapRasterSourcePreset {
   osmStandard('osm_standard'),
   osmDark('osm_dark'),
   osmDarkHC('osm_darkHC'),
+  openTopoMap('opentopomap'),
+  esriWorldImagery('esri_world_imagery'),
   stamenTerrain('stamen_terrain'),
   alidadeSmoothDark('alidade_smooth_dark'),
   outdoors('outdoors'),
@@ -62,6 +64,9 @@ class MapRasterSourceDefinition {
     required this.description,
     this.isStadia = false,
     this.allowsBulkDownload = false,
+    this.urlTemplate,
+    this.maxNativeZoom = 19,
+    this.attribution,
   });
 
   final String id;
@@ -69,6 +74,16 @@ class MapRasterSourceDefinition {
   final String description;
   final bool isStadia;
   final bool allowsBulkDownload;
+
+  /// Tile URL for a keyless source with its own server. Null for
+  /// OpenStreetMap and Stadia, whose URLs are built from the settings.
+  final String? urlTemplate;
+
+  /// Highest zoom the server has tiles for; the map scales up beyond it.
+  final int maxNativeZoom;
+
+  /// Credit the source requires on the map, when the app must show one.
+  final String? attribution;
 }
 
 @immutable
@@ -112,6 +127,29 @@ class MapRasterSourceCatalog {
     description:
         'Standard OpenStreetMap tiles with an inverted high contrast dark filter',
   );
+  static const MapRasterSourceDefinition openTopoMap =
+      MapRasterSourceDefinition(
+        id: 'opentopomap',
+        label: 'OpenTopoMap',
+        description:
+            'Topographic map with contour lines and hill shading, no key '
+            'needed (tiles to zoom 17)',
+        urlTemplate: 'https://tile.opentopomap.org/{z}/{x}/{y}.png',
+        maxNativeZoom: 17,
+        attribution:
+            'Map data © OpenStreetMap contributors, SRTM · '
+            'Map style © OpenTopoMap (CC-BY-SA)',
+      );
+  static const MapRasterSourceDefinition esriWorldImagery =
+      MapRasterSourceDefinition(
+        id: 'esri_world_imagery',
+        label: 'Satellite (Esri World Imagery)',
+        description: 'Satellite and aerial imagery, no key needed',
+        urlTemplate:
+            'https://server.arcgisonline.com/ArcGIS/rest/services/'
+            'World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      );
   static const MapRasterSourceDefinition stamenTerrain =
       MapRasterSourceDefinition(
         id: 'stamen_terrain',
@@ -185,6 +223,10 @@ class MapRasterSourceCatalog {
         return osmDark;
       case MapRasterSourcePreset.osmDarkHC:
         return osmDarkHC;
+      case MapRasterSourcePreset.openTopoMap:
+        return openTopoMap;
+      case MapRasterSourcePreset.esriWorldImagery:
+        return esriWorldImagery;
       case MapRasterSourcePreset.alidadeSmoothDark:
         return alidadeSmoothDark;
       case MapRasterSourcePreset.outdoors:
@@ -369,6 +411,9 @@ class MapTileCacheService extends ChangeNotifier {
       description: selectedSource.description,
       isStadia: selectedSource.isStadia,
       allowsBulkDownload: false, // Explicitly disable bulk download for demo.
+      urlTemplate: selectedSource.urlTemplate,
+      maxNativeZoom: selectedSource.maxNativeZoom,
+      attribution: selectedSource.attribution,
     );
   }
 
@@ -407,6 +452,8 @@ class MapTileCacheService extends ChangeNotifier {
       case MapRasterSourcePreset.osmAuto:
         return brightness == Brightness.dark;
       case MapRasterSourcePreset.osmStandard:
+      case MapRasterSourcePreset.openTopoMap:
+      case MapRasterSourcePreset.esriWorldImagery:
       case MapRasterSourcePreset.stamenTerrain:
       case MapRasterSourcePreset.alidadeSmoothDark:
       case MapRasterSourcePreset.outdoors:
@@ -424,6 +471,8 @@ class MapTileCacheService extends ChangeNotifier {
       case MapRasterSourcePreset.osmAuto:
       case MapRasterSourcePreset.osmStandard:
       case MapRasterSourcePreset.osmDark:
+      case MapRasterSourcePreset.openTopoMap:
+      case MapRasterSourcePreset.esriWorldImagery:
       case MapRasterSourcePreset.stamenTerrain:
       case MapRasterSourcePreset.alidadeSmoothDark:
       case MapRasterSourcePreset.outdoors:
@@ -492,6 +541,7 @@ class MapTileCacheService extends ChangeNotifier {
       tileBuilder: tileBuilder,
       userAgentPackageName: userAgentPackageName,
       maxZoom: 19,
+      maxNativeZoom: source.maxNativeZoom,
     );
 
     final shouldApplyDarkFilter = shouldApplyDarkFilterForSettings(
@@ -559,6 +609,9 @@ class MapTileCacheService extends ChangeNotifier {
     Iterable<CachedTileInfo> tiles,
   ) {
     final activeSource = source;
+    if (activeSource.urlTemplate != null) {
+      return tiles.where((tile) => tile.sourceId == activeSource.id).toList();
+    }
     if (!activeSource.isStadia) {
       return tiles
           .where(
@@ -774,6 +827,7 @@ class MapTileCacheService extends ChangeNotifier {
 
   String _buildUrlTemplate(AppSettings settings) {
     final source = MapRasterSourceCatalog.fromSettings(settings);
+    if (source.urlTemplate case final template?) return template;
     if (!source.isStadia) {
       return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
     }
@@ -786,7 +840,13 @@ class MapTileCacheService extends ChangeNotifier {
   }
 
   CachedTileInfo? _parseCachedTile(CacheObject object) {
-    final uri = Uri.tryParse(object.key);
+    return parseCachedTileKey(object.key, length: object.length ?? 0);
+  }
+
+  /// Reads source, zoom and tile position from a cached tile URL.
+  @visibleForTesting
+  static CachedTileInfo? parseCachedTileKey(String key, {int length = 0}) {
+    final uri = Uri.tryParse(key);
     if (uri == null) return null;
     final segments = uri.pathSegments;
 
@@ -794,28 +854,36 @@ class MapTileCacheService extends ChangeNotifier {
         segments[segments.length - 3].isNotEmpty &&
         segments[segments.length - 2].isNotEmpty) {
       final zoom = int.tryParse(segments[segments.length - 3]);
-      final x = int.tryParse(segments[segments.length - 2]);
+      var x = int.tryParse(segments[segments.length - 2]);
       final ySegment = segments.last;
       final yString = ySegment.split('.').first.replaceAll('@2x', '');
-      final y = int.tryParse(yString);
+      var y = int.tryParse(yString);
 
       if (zoom == null || x == null || y == null) {
         return null;
       }
 
       var sourceId = MapRasterSourceCatalog.osmStandard.id;
-      if (segments.length >= 5 && segments[0] == 'tiles') {
+      if (uri.host == 'tile.opentopomap.org') {
+        sourceId = MapRasterSourceCatalog.openTopoMap.id;
+      } else if (uri.host == 'server.arcgisonline.com') {
+        // Esri orders the path {z}/{y}/{x}.
+        sourceId = MapRasterSourceCatalog.esriWorldImagery.id;
+        final row = x;
+        x = y;
+        y = row;
+      } else if (segments.length >= 5 && segments[0] == 'tiles') {
         sourceId = segments[1];
       }
 
       return CachedTileInfo(
-        key: object.key,
+        key: key,
         host: uri.host,
         sourceId: sourceId,
         zoom: zoom,
         x: x,
         y: y,
-        length: object.length ?? 0,
+        length: length,
       );
     }
 

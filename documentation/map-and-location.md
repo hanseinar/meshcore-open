@@ -251,7 +251,14 @@ Settings → App Settings → Map Display → Offline Map Cache
 3. Adjust the zoom range slider
 4. Tap "Download Tiles" (confirmation dialog shows estimated count)
 5. Tiles are downloaded with up to 8 concurrent connections
-6. Once cached, tiles are served without internet where supported by the cache backend. Select a Stadia Maps source with a configured API key for bulk offline downloads; OpenStreetMap is for live viewing/already cached tiles. Check the provider’s current terms and quotas.
+6. Once cached, tiles are served without internet where supported by the cache backend. Select a Stadia Maps source with a configured API key for bulk offline downloads; OpenStreetMap, OpenTopoMap and the Esri satellite imagery are for live viewing/already cached tiles. Check the provider’s current terms and quotas.
+
+### Map type
+The **Map type** button (layers icon) in the app bar of the main map, Line of Sight and Antenna Coverage lists every tile source and switches all maps at once. It is the same setting as **App Settings → Raster Tile Source**. Besides OpenStreetMap and the Stadia styles (which need an API key), two keyless sources are offered:
+- **OpenTopoMap**: contour lines and hill shading, tiles to zoom 17 (scaled up beyond).
+- **Satellite (Esri World Imagery)**: satellite and aerial imagery.
+
+The dark map filter is never applied to these two. Their credit is shown in the map corner.
 
 ---
 

@@ -34,6 +34,7 @@ import '../utils/battery_utils.dart';
 import '../utils/route_transitions.dart';
 import '../widgets/connect_sheet.dart';
 import '../widgets/map_poi_cluster.dart';
+import '../widgets/map_source_button.dart';
 import '../widgets/marker_label_dialog.dart';
 import '../widgets/network_map_online_layer.dart';
 import '../widgets/quick_switch_bar.dart';
@@ -802,6 +803,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                   : null,
               bottom: const SyncProgressAppBarBottom(),
               actions: [
+                const MapSourceButton(),
                 PopupMenuButton(
                   tooltip: context.l10n.contacts_moreOptions,
                   // onTap handlers run after the menu route pops, so they must
@@ -968,6 +970,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                   ),
                   children: [
                     tileCache.buildTileLayer(context),
+                    const MapSourceAttribution(),
                     if (_polylines.isNotEmpty && _isBuildingPathTrace)
                       PolylineLayer(polylines: _polylines),
                     if (sharedMarkerPolylines.isNotEmpty)

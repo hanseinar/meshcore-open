@@ -57,7 +57,7 @@ const _site = CoverageLayer(
   radiusMeters: 5000,
 );
 
-Future<void> _pumpScreen(
+Future<AppSettingsService> _pumpScreen(
   WidgetTester tester, {
   required _MemoryStore store,
   List<LineOfSightEndpoint> candidates = const [],
@@ -95,6 +95,7 @@ Future<void> _pumpScreen(
     ),
   );
   await tester.pump();
+  return settings;
 }
 
 /// Lets the isolate calculation finish, pumping until [finder] shows.
@@ -225,5 +226,20 @@ void main() {
     await _settle(tester);
     expect(store.layers, isEmpty);
     expect(find.text(_l10n.coverage_emptyTitle), findsOneWidget);
+  });
+
+  testWidgets('the map type button switches to OpenTopoMap', (tester) async {
+    final settings = await _pumpScreen(
+      tester,
+      store: _MemoryStore(),
+    );
+
+    await tester.tap(find.byTooltip(_l10n.map_mapType));
+    await _settle(tester);
+    await tester.tap(find.text('OpenTopoMap'));
+    await _settle(tester);
+
+    expect(settings.settings.mapRasterSourceId, 'opentopomap');
+    expect(find.textContaining('© OpenTopoMap'), findsOneWidget);
   });
 }

@@ -5012,5 +5012,6 @@
       }
     }
   },
-  "coverage_attribution": "Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included."
+  "coverage_attribution": "Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.",
+  "map_mapType": "Map type"
 }

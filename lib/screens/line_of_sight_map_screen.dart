@@ -18,6 +18,7 @@ import '../services/map_tile_cache_service.dart';
 import '../utils/route_transitions.dart';
 import '../connector/meshcore_connector.dart';
 import '../widgets/app_bar.dart';
+import '../widgets/map_source_button.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/path_map_scaffold.dart';
 import '../widgets/quick_switch_bar.dart';
@@ -366,6 +367,7 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
         title: AppBarTitle(widget.title),
         centerTitle: true,
         actions: [
+          const MapSourceButton(),
           PopupMenuButton<String>(
             onSelected: (value) {
               if (value == 'clear') _clearAllPoints();
@@ -409,6 +411,7 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
                 context,
                 opacity: _showTerrainLayer ? 1 : 0.72,
               ),
+              const MapSourceAttribution(),
               if (_result != null && _result!.segments.isNotEmpty)
                 PolylineLayer(polylines: _buildSegmentPolylines(_result!)),
               MarkerLayer(
