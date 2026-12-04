@@ -18,8 +18,10 @@ import '../models/channel.dart';
 import '../models/community.dart';
 import '../storage/community_store.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/channel_visibility.dart';
 import '../utils/radio_guard.dart';
 import '../utils/route_transitions.dart';
+import '../widgets/channel_hide_action.dart';
 import '../widgets/channel_notification_mode_sheet.dart';
 import '../widgets/connect_sheet.dart';
 import '../widgets/list_filter_widget.dart';
@@ -56,6 +58,20 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   final CommunityPskIndex _communityIndex = CommunityPskIndex();
   List<Community> _communities = [];
   Timer? _searchDebounce;
+
+  /// Shows channels the user has hidden, dimmed, in their usual places.
+  bool _showHidden = false;
+
+  /// Whether [channel] is hidden from the list right now: the user hid it
+  /// and no message has arrived since.
+  bool _isHidden(
+    Channel channel,
+    MeshCoreConnector connector,
+    AppSettingsService settings,
+  ) => ChannelVisibility.isHidden(
+    settings.channelHiddenAt(channel.muteKey),
+    connector.latestVisibleChannelMessage(channel)?.receivedAt,
+  );
 
   @override
   void initState() {
@@ -102,6 +118,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   Widget build(BuildContext context) {
     final connector = context.watch<MeshCoreConnector>();
     final viewState = context.watch<UiViewStateService>();
+    final settings = context.watch<AppSettingsService>();
     // Previews and "latest" sorting depend on per-channel filter settings.
     try {
       context.watch<MessageFilterService>();
@@ -144,6 +161,20 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   ),
                   onTap: () => _showManageCommunitiesDialog(context),
                 ),
+                if (settings.settings.hiddenChannels.isNotEmpty)
+                  PopupMenuItem(
+                    key: const ValueKey('channels_unhide_all'),
+                    child: MeshMenuItemRow(
+                      icon: Icons.visibility_outlined,
+                      label: menuContext.l10n.channels_unhideAll,
+                    ),
+                    onTap: () {
+                      setState(() => _showHidden = false);
+                      unawaited(
+                        context.read<AppSettingsService>().unhideAllChannels(),
+                      );
+                    },
+                  ),
                 ...mainOverflowTrailingItems(context, menuContext),
               ],
               icon: const Icon(Icons.more_vert),
@@ -197,10 +228,19 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                     );
                   }
 
+                  final hiddenSlots = {
+                    for (final channel in channels)
+                      if (_isHidden(channel, connector, settings))
+                        channel.index,
+                  };
+                  final searching = viewState.channelsSearchText.isNotEmpty;
                   final filteredChannels = _filterAndSortChannels(
                     channels,
                     connector,
                     viewState,
+                    hiddenSlots: searching || _showHidden
+                        ? const {}
+                        : hiddenSlots,
                   );
 
                   return Column(
@@ -250,6 +290,8 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                           },
                         ),
                       ),
+                      if (hiddenSlots.isNotEmpty && !searching)
+                        _buildHiddenRow(context, hiddenSlots.length),
                       Expanded(
                         child: filteredChannels.isEmpty
                             ? LayoutBuilder(
@@ -289,9 +331,13 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                   );
                                   final item = reordered.removeAt(oldIndex);
                                   reordered.insert(newIndex, item);
+                                  // Hidden channels keep their places.
                                   unawaited(
                                     connector.setChannelOrder(
-                                      reordered.map((c) => c.index).toList(),
+                                      ChannelVisibility.mergeManualOrder(
+                                        channels.map((c) => c.index).toList(),
+                                        reordered.map((c) => c.index).toList(),
+                                      ),
                                     ),
                                   );
                                 },
@@ -304,6 +350,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                     showDragHandle: true,
                                     dragIndex: index,
                                     listIndex: index,
+                                    hidden: hiddenSlots.contains(channel.index),
                                   );
                                 },
                               )
@@ -322,6 +369,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                                     connector,
                                     channel,
                                     listIndex: index,
+                                    hidden: hiddenSlots.contains(channel.index),
                                   );
                                 },
                               ),
@@ -361,6 +409,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     bool showDragHandle = false,
     int? dragIndex,
     int listIndex = 0,
+    bool hidden = false,
   }) {
     final unreadCount = connector.getUnreadCountForChannel(channel);
     final notificationMode = context
@@ -460,7 +509,9 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         onSecondaryTap: PlatformInfo.isDesktop
             ? () => _showChannelActions(this.context, connector, channel)
             : null,
-        child: Row(
+        child: Opacity(
+          opacity: hidden ? 0.6 : 1,
+          child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Leading avatar with optional community badge
@@ -509,6 +560,15 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
+                      if (hidden) ...[
+                        Icon(
+                          Icons.visibility_off_outlined,
+                          size: 16,
+                          color: scheme.onSurfaceVariant,
+                          semanticLabel: context.l10n.channels_hiddenLabel,
+                        ),
+                        const SizedBox(width: 4),
+                      ],
                       Expanded(
                         child: Text(
                           channelLabel,
@@ -611,6 +671,41 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
             ],
           ],
         ),
+        ),
+      ),
+    );
+  }
+
+  /// "N hidden channels" with a button that shows or hides them.
+  Widget _buildHiddenRow(BuildContext context, int count) {
+    final scheme = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 8, 0),
+      child: Row(
+        children: [
+          Icon(
+            Icons.visibility_off_outlined,
+            size: 18,
+            color: scheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              l10n.channels_hiddenCount(count),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('channels_toggle_hidden'),
+            onPressed: () => setState(() => _showHidden = !_showHidden),
+            child: Text(
+              _showHidden ? l10n.channels_hideHidden : l10n.channels_showHidden,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -658,6 +753,35 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   }
                 },
               ),
+              if (_isHidden(
+                channel,
+                connector,
+                parentContext.read<AppSettingsService>(),
+              ))
+                ListTile(
+                  key: const ValueKey('channel_action_show'),
+                  leading: const Icon(Icons.visibility_outlined),
+                  title: Text(sheetContext.l10n.channels_showInList),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    unawaited(
+                      parentContext.read<AppSettingsService>().unhideChannel(
+                        channel.muteKey,
+                      ),
+                    );
+                  },
+                )
+              else
+                ListTile(
+                  key: const ValueKey('channel_action_hide'),
+                  leading: const Icon(Icons.visibility_off_outlined),
+                  title: Text(sheetContext.l10n.channels_hideFromList),
+                  subtitle: Text(sheetContext.l10n.channels_hideFromListHint),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    hideChannelFromList(parentContext, channel);
+                  },
+                ),
               ListTile(
                 enabled: !readOnly,
                 leading: Icon(
@@ -749,9 +873,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   List<Channel> _filterAndSortChannels(
     List<Channel> channels,
     MeshCoreConnector connector,
-    UiViewStateService viewState,
-  ) {
+    UiViewStateService viewState, {
+    Set<int> hiddenSlots = const {},
+  }) {
     var filtered = channels.where((channel) {
+      if (hiddenSlots.contains(channel.index)) return false;
       if (viewState.channelsSearchText.isEmpty) return true;
       final label = _normalizeChannelName(channel);
       return label.toLowerCase().contains(

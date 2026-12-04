@@ -31,7 +31,8 @@ QuickSwitchBar tab 1 (middle) from any main screen.
   - Unread badge (if messages are unread)
   - Drag handle (when manual sort is active)
 - **"+" FAB** to add a new channel
-- **Overflow menu**: Disconnect, Bookmarks, Manage Communities, Settings
+- **Overflow menu**: Disconnect, Bookmarks, Manage Communities, **Show all hidden channels** (only when some channel has been hidden), Settings
+- **Hidden channels row** under the search bar ("3 hidden channels", with **Show** / **Hide**) when channels are hidden from the list; see [Hiding Channels from the List](#hiding-channels-from-the-list)
 
 If no channels exist, an empty state with an "Add Public Channel" shortcut is shown. If a search produces no results, a separate "no results" empty state with a search-off icon is shown.
 
@@ -64,6 +65,19 @@ Name limits count the `#` and any community prefix, so the name stored on the ra
 | Edit | Change name, PSK (with a dice icon to generate a random PSK), or "Enable URL images" toggle (previews image links; requires internet). Compression is chosen inside the channel chat (see below) |
 | Mute / Unmute | Toggle push notification suppression for this channel |
 | Delete | Remove the channel from the device and delete its messages, settings, region and images (confirmation required) |
+| Hide from channel list / Show in channel list | Hide the channel from the list without leaving it; see below |
+
+### Hiding Channels from the List
+
+Hide channels you want to keep but rarely use (for example wide-area hashtag channels) so they do not crowd the list:
+
+- **Long-press** a channel (right-click on desktop) or open its **overflow menu (⋮)** and choose **Hide from channel list**. A snackbar confirms it, with **Undo**.
+- The channel stays **active**: it still receives and stores messages and notifies according to its notification setting. Hiding does not mute it.
+- It **shows again when a message arrives** after it was hidden, and stays in the list until you hide it again. Messages hidden by the message filter do not bring it back. Arrival time on this device decides, not the sender's clock.
+- **Show** in the hidden-channels row lists hidden channels dimmed, with a crossed-out eye, in their usual places. **Search** always includes hidden channels.
+- **Show in channel list** (in the sheet or the chat menu) unhides one channel; **Show all hidden channels** in the list's overflow menu unhides all.
+- In manual sort, hidden channels keep their places when you drag the others.
+- Hidden channels are stored with the app settings by channel name (like notification settings), for the app as a whole, not per radio.
 
 Channel history and settings belong to the channel's key, not its slot on the radio. A slot reused for another channel (here or in another app) starts empty, editing a channel's PSK starts a fresh history, and adding a channel again with its old PSK brings its history back.
 
@@ -78,6 +92,7 @@ Tap a channel card to open the channel chat screen.
 - Subtitle: channel type and effective region when set, with `(default)` when inherited
 - Tap the title or landscape icon to select a region; see [Regions](regions.md)
 - Overflow menu (⋮) → **Notifications**: choose all messages, mentions only or muted for this channel. The row shows the current mode
+- Overflow menu (⋮) → **Hide from channel list** / **Show in channel list**; see [Hiding Channels from the List](#hiding-channels-from-the-list)
 - Overflow menu (⋮) → **Edit channel** and **Delete channel**: the same sheet and confirmation as a long-press in the channel list
 - Overflow menu (⋮) → **Bookmarks**: opens the **Bookmarks** screen scoped to this channel, with a split pill at the top to switch between **All** and `#channel` (plus in-screen search, copy, and single or bulk removal with confirmation).
 - Overflow menu (⋮) → **Chat background**: a color or picture, with a fade slider, behind this channel only. See [Chat backgrounds](themes.md#chat-backgrounds). Holiday greetings in new messages play a short animation, as in [direct chat](chat-and-messaging.md#message-list)

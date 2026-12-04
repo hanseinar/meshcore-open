@@ -187,6 +187,11 @@ class AppSettings {
   final Map<String, String> batteryChemistryByRepeaterId;
   final UnitSystem unitSystem;
   final Map<String, ChannelNotificationMode> channelNotificationModes;
+
+  /// Channels hidden from the channel list, by [Channel.muteKey], with the
+  /// time they were hidden in milliseconds since the epoch. A channel shows
+  /// again once a message arrives after that time.
+  final Map<String, int> hiddenChannels;
   final bool mapShowDiscoveryContacts;
   final bool evictDiscoveredContactsEnabled;
   final String tcpServerAddress;
@@ -339,6 +344,7 @@ class AppSettings {
     Map<String, String>? batteryChemistryByRepeaterId,
     this.unitSystem = UnitSystem.metric,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
+    Map<String, int>? hiddenChannels,
     this.mapShowDiscoveryContacts = true,
     this.evictDiscoveredContactsEnabled = true,
     this.tcpServerAddress = '',
@@ -372,6 +378,7 @@ class AppSettings {
   }) : batteryChemistryByDeviceId = batteryChemistryByDeviceId ?? {},
        batteryChemistryByRepeaterId = batteryChemistryByRepeaterId ?? {},
        channelNotificationModes = channelNotificationModes ?? {},
+       hiddenChannels = hiddenChannels ?? {},
        imageCodecDownloadedModels = imageCodecDownloadedModels ?? const [],
        translationDownloadedModels = translationDownloadedModels ?? const [],
        cyr2latProfiles =
@@ -449,6 +456,7 @@ class AppSettings {
       'channel_notification_modes': channelNotificationModes.map(
         (key, value) => MapEntry(key, value.name),
       ),
+      'hidden_channels': hiddenChannels,
       'map_show_discovery_contacts': mapShowDiscoveryContacts,
       'evict_discovered_contacts_enabled': evictDiscoveredContactsEnabled,
       'tcp_server_address': tcpServerAddress,
@@ -617,6 +625,12 @@ class AppSettings {
           {},
       unitSystem: parseUnitSystem(json['unit_system']),
       channelNotificationModes: parseChannelNotificationModes(json),
+      hiddenChannels: {
+        if (json['hidden_channels'] case final Map<dynamic, dynamic> hidden)
+          for (final entry in hidden.entries)
+            if (entry.value case final int hiddenAt)
+              entry.key.toString(): hiddenAt,
+      },
       mapShowDiscoveryContacts:
           json['map_show_discovery_contacts'] as bool? ?? true,
       evictDiscoveredContactsEnabled:
@@ -764,6 +778,7 @@ class AppSettings {
     Map<String, String>? batteryChemistryByRepeaterId,
     UnitSystem? unitSystem,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
+    Map<String, int>? hiddenChannels,
     bool? mapShowDiscoveryContacts,
     bool? evictDiscoveredContactsEnabled,
     String? tcpServerAddress,
@@ -877,6 +892,7 @@ class AppSettings {
       unitSystem: unitSystem ?? this.unitSystem,
       channelNotificationModes:
           channelNotificationModes ?? this.channelNotificationModes,
+      hiddenChannels: hiddenChannels ?? this.hiddenChannels,
       mapShowDiscoveryContacts:
           mapShowDiscoveryContacts ?? this.mapShowDiscoveryContacts,
       evictDiscoveredContactsEnabled:

@@ -45,9 +45,11 @@ import '../services/received_image_store.dart';
 import '../services/translation_service.dart';
 import '../utils/image_save.dart';
 import '../utils/lora_airtime.dart';
+import '../utils/channel_visibility.dart';
 import '../utils/radio_guard.dart';
 import '../widgets/marker_label_dialog.dart';
 import '../widgets/received_image_message.dart';
+import '../widgets/channel_hide_action.dart';
 import '../widgets/channel_notification_mode_sheet.dart';
 import '../widgets/chat_day_separator.dart';
 import '../widgets/empty_state.dart';
@@ -599,6 +601,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             _toggleChannelFiltering();
           case 'notifications':
             showChannelNotificationModeSheet(context, muteKey);
+          case 'hideFromList':
+            hideChannelFromList(context, widget.channel);
+          case 'showInList':
+            context.read<AppSettingsService>().unhideChannel(muteKey);
           case 'compression':
             _openCompressionScreen();
           case 'region':
@@ -655,6 +661,13 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             .read<AppSettingsService>()
             .getChannelNotificationMode(muteKey);
         final readOnly = isRadioReadOnly(context.read<MeshCoreConnector>());
+        final hiddenFromList = ChannelVisibility.isHidden(
+          context.read<AppSettingsService>().channelHiddenAt(muteKey),
+          context
+              .read<MeshCoreConnector>()
+              .latestVisibleChannelMessage(widget.channel)
+              ?.receivedAt,
+        );
         return [
           if (_messageFilter case final filter? when filter.settings.enabled)
             PopupMenuItem(
@@ -673,6 +686,17 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               context.l10n.channels_notificationModeTooltip(
                 channelNotificationModeLabel(context, notificationMode),
               ),
+            ),
+          ),
+          PopupMenuItem(
+            value: hiddenFromList ? 'showInList' : 'hideFromList',
+            child: _menuRow(
+              hiddenFromList
+                  ? Icons.visibility_outlined
+                  : Icons.visibility_off_outlined,
+              hiddenFromList
+                  ? context.l10n.channels_showInList
+                  : context.l10n.channels_hideFromList,
             ),
           ),
           PopupMenuItem(

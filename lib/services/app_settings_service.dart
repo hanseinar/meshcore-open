@@ -551,6 +551,33 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(channelNotificationModes: updated));
   }
 
+  /// When [channelKey] (a [Channel.muteKey]) was hidden from the channel
+  /// list, or null when it is not hidden.
+  DateTime? channelHiddenAt(String channelKey) {
+    final ms = _settings.hiddenChannels[channelKey];
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  /// Hides [channelKey] from the channel list until a message arrives after
+  /// [at] (default now). The channel stays active and keeps notifying.
+  Future<void> hideChannel(String channelKey, {DateTime? at}) async {
+    final updated = Map<String, int>.from(_settings.hiddenChannels)
+      ..[channelKey] = (at ?? DateTime.now()).millisecondsSinceEpoch;
+    await updateSettings(_settings.copyWith(hiddenChannels: updated));
+  }
+
+  Future<void> unhideChannel(String channelKey) async {
+    if (!_settings.hiddenChannels.containsKey(channelKey)) return;
+    final updated = Map<String, int>.from(_settings.hiddenChannels)
+      ..remove(channelKey);
+    await updateSettings(_settings.copyWith(hiddenChannels: updated));
+  }
+
+  Future<void> unhideAllChannels() async {
+    if (_settings.hiddenChannels.isEmpty) return;
+    await updateSettings(_settings.copyWith(hiddenChannels: const {}));
+  }
+
   Future<void> setTcpServerAddress(String value) async {
     await updateSettings(_settings.copyWith(tcpServerAddress: value));
   }
