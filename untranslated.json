@@ -75,6 +75,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "cs": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -151,6 +152,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "de": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -227,6 +229,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "es": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -303,6 +306,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "fr": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -379,6 +383,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "hu": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -455,6 +460,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "it": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -531,6 +537,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "ja": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -607,6 +614,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "ko": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -683,6 +691,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "nl": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -759,6 +768,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "pl": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -835,6 +845,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "pt": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -911,6 +922,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "pt_PT": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -987,6 +999,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "ru": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -1063,6 +1076,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "sk": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -1139,6 +1153,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "sl": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -1215,6 +1230,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "sv": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -1291,6 +1307,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "uk": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
@@ -1367,6 +1384,7 @@
     "channelCheck_failed",
     "channelCheck_rulesInfo"
   ],
+
   "zh": [
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",

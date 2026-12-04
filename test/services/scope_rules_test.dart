@@ -78,7 +78,11 @@ void main() {
       Channel.fromHex(0, 'Public', Channel.publicChannelPsk),
       _hashtag(1, '#norge'),
       _hashtag(2, '#rogaland'),
-      Channel(index: 3, name: '#hjelmeland', psk: Channel.derivePskFromHashtag('x')),
+      Channel(
+        index: 3,
+        name: '#hjelmeland',
+        psk: Channel.derivePskFromHashtag('x'),
+      ),
       _hashtag(4, '#oslo'),
       _hashtag(5, '#la5l'),
       Channel.empty(6),

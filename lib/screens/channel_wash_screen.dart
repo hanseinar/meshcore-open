@@ -124,7 +124,9 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
             autofocus: true,
             keyboardType: TextInputType.number,
             maxLength: 4,
-            decoration: InputDecoration(hintText: l10n.channelCheck_postcodeHint),
+            decoration: InputDecoration(
+              hintText: l10n.channelCheck_postcodeHint,
+            ),
             onSubmitted: (value) => Navigator.pop(dialogContext, value.trim()),
           ),
           actions: [
@@ -403,7 +405,10 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
         title: Text(
           place == null
               ? l10n.channelCheck_noPlace
-              : l10n.channelCheck_placeLabel(place.post, _titleCase(place.name)),
+              : l10n.channelCheck_placeLabel(
+                  place.post,
+                  _titleCase(place.name),
+                ),
         ),
         subtitle: place == null || km == null
             ? null
@@ -440,32 +445,36 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final rule = item.channel;
-    final (String stateLabel, Color stateColor, IconData stateIcon) =
-        switch (item.state) {
-          WashState.ok => (
-            l10n.channelCheck_stateOk,
-            scheme.primary,
-            Icons.check_circle_outline,
-          ),
-          WashState.missing => (
-            l10n.channelCheck_stateMissing,
-            scheme.tertiary,
-            Icons.add_circle_outline,
-          ),
-          WashState.wrongRegion => (
-            l10n.channelCheck_stateWrongRegion,
-            scheme.tertiary,
-            Icons.landscape_outlined,
-          ),
-          WashState.wrongKey => (
-            l10n.channelCheck_stateWrongKey,
-            scheme.error,
-            Icons.key_outlined,
-          ),
-        };
+    final (
+      String stateLabel,
+      Color stateColor,
+      IconData stateIcon,
+    ) = switch (item.state) {
+      WashState.ok => (
+        l10n.channelCheck_stateOk,
+        scheme.primary,
+        Icons.check_circle_outline,
+      ),
+      WashState.missing => (
+        l10n.channelCheck_stateMissing,
+        scheme.tertiary,
+        Icons.add_circle_outline,
+      ),
+      WashState.wrongRegion => (
+        l10n.channelCheck_stateWrongRegion,
+        scheme.tertiary,
+        Icons.landscape_outlined,
+      ),
+      WashState.wrongKey => (
+        l10n.channelCheck_stateWrongKey,
+        scheme.error,
+        Icons.key_outlined,
+      ),
+    };
     final lines = <String>[
       l10n.channelCheck_region(rule.scope),
-      if (item.state == WashState.wrongRegion || item.state == WashState.wrongKey)
+      if (item.state == WashState.wrongRegion ||
+          item.state == WashState.wrongKey)
         l10n.channelCheck_regionNow(
           item.currentRegion.isEmpty
               ? l10n.channelCheck_regionNone
