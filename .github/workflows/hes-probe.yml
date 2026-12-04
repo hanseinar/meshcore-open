@@ -1,0 +1,19 @@
+name: HES map probe
+on:
+  push:
+    branches: [probe3]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for ua in "flutter_map (com.meshcore.open)" "Dart/3.9 (dart:io)" "" "MeshCore Open/1.0 (+https://github.com/zjs81/meshcore-open)"; do
+            for u in \
+              https://tile.opentopomap.org/11/1058/597.png \
+              https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/11/597/1058 \
+              https://tile.openstreetmap.org/11/1058/597.png ; do
+              if [ -n "$ua" ]; then a=(-A "$ua"); else a=(-H "User-Agent:"); fi
+              printf "%-45s %s " "UA=[$ua]" "$(echo $u | cut -d/ -f3)"
+              curl -s "${a[@]}" -o /tmp/t -w "status=%{http_code} size=%{size_download}\n" "$u"
+            done
+          done
