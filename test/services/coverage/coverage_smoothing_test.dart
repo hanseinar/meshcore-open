@@ -20,8 +20,10 @@ int _alphaAt(SmoothedCoverage s, int x, int y) =>
 
 void main() {
   test('an empty raster gives no image', () {
-    expect(CoverageSmoothing.smooth(_raster(10, 10, (_, _) => false), 10, 10),
-        isNull);
+    expect(
+      CoverageSmoothing.smooth(_raster(10, 10, (_, _) => false), 10, 10),
+      isNull,
+    );
   });
 
   test('crops to the coloured area with one pixel of margin', () {
