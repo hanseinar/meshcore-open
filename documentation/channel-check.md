@@ -1,4 +1,4 @@
-# Channel check (HES fork)
+# Channel check (LA8DKA fork)
 
 Settings → Channel check compares the radio's hashtag channels and the app's channel regions with the rules for a place in Norway, and fixes what you select. It exists to stop local channels from flooding a larger area than they should.
 

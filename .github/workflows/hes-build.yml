@@ -1,13 +1,13 @@
 # Fork-only build for hanseinar/meshcore-open (branch "hes").
 # Not meant for upstream: it renames the Android app so it can sit next to
 # the official MeshCore Open, signs it with the fork's own key, publishes the
-# APK as the "hes-latest" pre-release and the web build to GitHub Pages.
+# APK as the "la8dka-latest" pre-release and the web build to GitHub Pages.
 #
 # Required repository secrets:
 #   HES_KEYSTORE_BASE64   base64 of the PKCS12 keystore (alias "hes")
 #   HES_KEYSTORE_PASSWORD store and key password
 
-name: HES fork build
+name: LA8DKA fork build
 
 on:
   push:
@@ -20,9 +20,11 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  # The app ID keeps its first name ("hes"): changing it would make Android
+  # treat the build as another app, without the user's data.
   HES_APP_ID: com.meshcore.meshcore_open.hes
-  HES_APP_LABEL: MeshCore Open HES
-  HES_RELEASE_TAG: hes-latest
+  HES_APP_LABEL: MeshCore Open LA8DKA
+  HES_RELEASE_TAG: la8dka-latest
 
 jobs:
   test:
@@ -114,14 +116,14 @@ jobs:
           flutter pub get
           base_version=$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)
           flutter build apk --release --no-pub \
-            --build-name "${base_version}-hes.${{ github.run_number }}" \
+            --build-name "${base_version}-la8dka.${{ github.run_number }}" \
             --build-number "$((1000 + ${{ github.run_number }}))"
-          cp build/app/outputs/flutter-apk/app-release.apk MeshCore-Open-HES.apk
+          cp build/app/outputs/flutter-apk/app-release.apk MeshCore-Open-LA8DKA.apk
 
       - name: Verify signature
         run: |
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$apksigner" verify --print-certs MeshCore-Open-HES.apk | tee signature.txt
+          "$apksigner" verify --print-certs MeshCore-Open-LA8DKA.apk | tee signature.txt
           grep -q "CN=Hans Einar Steinsland" signature.txt
 
       - name: Publish pre-release
@@ -129,10 +131,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete "$HES_RELEASE_TAG" --yes --cleanup-tag || true
-          gh release create "$HES_RELEASE_TAG" MeshCore-Open-HES.apk \
+          gh release create "$HES_RELEASE_TAG" MeshCore-Open-LA8DKA.apk \
             --prerelease \
             --target "$GITHUB_SHA" \
-            --title "MeshCore Open HES, build ${{ github.run_number }}" \
+            --title "MeshCore Open LA8DKA, build ${{ github.run_number }}" \
             --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. App ID ${HES_APP_ID}, installs next to the official MeshCore Open."
 
   web:
