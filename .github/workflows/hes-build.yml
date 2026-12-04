@@ -13,10 +13,13 @@ on:
   push:
     branches:
       - hes
+      # Work branches (for example hes-merge-dev) run the tests only; apk
+      # and web publish from hes alone.
+      - "hes-*"
   workflow_dispatch:
 
 concurrency:
-  group: hes-build
+  group: hes-build-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -61,6 +64,7 @@ jobs:
   # have not touched (test/screens/export_test.dart). Test results are read
   # per run instead.
   apk:
+    if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -138,6 +142,7 @@ jobs:
             --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. App ID ${HES_APP_ID}, installs next to the official MeshCore Open."
 
   web:
+    if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
     permissions:
       contents: read
