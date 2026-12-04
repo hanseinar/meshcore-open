@@ -14031,6 +14031,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.'**
   String get coverage_attribution;
+
+  /// No description provided for @map_mapType.
+  ///
+  /// In en, this message translates to:
+  /// **'Map type'**
+  String get map_mapType;
 }
 
 class _AppLocalizationsDelegate

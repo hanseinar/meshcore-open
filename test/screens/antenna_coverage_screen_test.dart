@@ -229,10 +229,7 @@ void main() {
   });
 
   testWidgets('the map type button switches to OpenTopoMap', (tester) async {
-    final settings = await _pumpScreen(
-      tester,
-      store: _MemoryStore(),
-    );
+    final settings = await _pumpScreen(tester, store: _MemoryStore());
 
     await tester.tap(find.byTooltip(_l10n.map_mapType));
     await _settle(tester);

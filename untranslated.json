@@ -40,7 +40,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "cs": [
@@ -84,7 +85,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "de": [
@@ -128,7 +130,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "es": [
@@ -172,7 +175,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "fr": [
@@ -216,7 +220,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "hu": [
@@ -260,7 +265,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "it": [
@@ -304,7 +310,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "ja": [
@@ -348,7 +355,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "ko": [
@@ -392,7 +400,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "nl": [
@@ -436,7 +445,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "pl": [
@@ -480,7 +490,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "pt": [
@@ -524,7 +535,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "pt_PT": [
@@ -568,7 +580,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "ru": [
@@ -612,7 +625,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "sk": [
@@ -656,7 +670,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "sl": [
@@ -700,7 +715,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "sv": [
@@ -744,7 +760,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "uk": [
@@ -788,7 +805,8 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ],
 
   "zh": [
@@ -832,6 +850,7 @@
     "coverage_heightHint",
     "coverage_color",
     "coverage_colorOption",
-    "coverage_attribution"
+    "coverage_attribution",
+    "map_mapType"
   ]
 }

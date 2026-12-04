@@ -8422,4 +8422,7 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get coverage_attribution =>
       'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.';
+
+  @override
+  String get map_mapType => 'Map type';
 }
