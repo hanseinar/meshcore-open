@@ -11,7 +11,6 @@ import 'l10n/locale_tag.dart';
 import 'package:provider/provider.dart';
 
 import 'review_mode/review_mode_storage.dart';
-import 'screens/channels_screen.dart';
 import 'utils/platform_info.dart';
 
 import 'connector/meshcore_connector.dart';
@@ -19,13 +18,14 @@ import 'games/chess/chess_link.dart';
 import 'games/chess/chess_service.dart';
 import 'helpers/message_url_image_helper.dart';
 import 'models/image_codec_support.dart';
-import 'screens/connect_screen.dart';
+import 'screens/main_home.dart';
 import 'services/image_chunk_transport.dart';
 import 'services/image_codec_service.dart';
 import 'services/image_codec_settings_store.dart';
 import 'services/received_image_blob_store_factory.dart';
 import 'services/received_image_store.dart';
 import 'services/scroll_capture_service.dart';
+import 'services/simple_mode_service.dart';
 import 'services/storage_service.dart';
 import 'services/message_filter/message_filter_service.dart';
 import 'services/message_retry_service.dart';
@@ -218,6 +218,19 @@ void main() async {
 
   await connector.restoreLastRadio();
 
+  // Simple Mode: installs that already knew a radio stay in Advanced Mode.
+  final simpleModeService = SimpleModeService()
+    ..load(
+      existingInstall: connector.lastRadio != null || connector.hasRadioData,
+    )
+    ..attachConnector(connector);
+  notificationService.contactNotificationFilter = (key) =>
+      simpleModeService.allowsContactNotification(connector, key);
+  notificationService.channelNotificationFilter = (index) =>
+      simpleModeService.allowsChannelNotification(connector, index);
+  notificationService.advertNotificationFilter = () =>
+      !simpleModeService.isSimple;
+
   runApp(
     MeshCoreApp(
       connector: connector,
@@ -239,6 +252,7 @@ void main() async {
       chessService: chessService,
       chatBackgroundService: chatBackgroundService,
       messageFilterService: messageFilterService,
+      simpleModeService: simpleModeService,
     ),
   );
 }
@@ -387,6 +401,7 @@ class MeshCoreApp extends StatefulWidget {
   final ChessService chessService;
   final ChatBackgroundService chatBackgroundService;
   final MessageFilterService messageFilterService;
+  final SimpleModeService simpleModeService;
 
   const MeshCoreApp({
     super.key,
@@ -409,6 +424,7 @@ class MeshCoreApp extends StatefulWidget {
     required this.chessService,
     required this.chatBackgroundService,
     required this.messageFilterService,
+    required this.simpleModeService,
   });
 
   @override
@@ -431,13 +447,13 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         navigatorKey: _navigatorKey,
         connector: widget.connector,
         notifications: NotificationService(),
+        simpleMode: widget.simpleModeService,
       );
 
   // Chosen once: the settings Consumer below rebuilds MaterialApp, and a new
-  // home there would replace the route the user is on.
-  late final Widget _home = widget.connector.hasRadioData
-      ? const ChannelsScreen()
-      : const ConnectScreen();
+  // home there would replace the route the user is on. MainHome picks the
+  // Simple Mode screens or the main screens itself.
+  final Widget _home = const MainHome();
 
   @override
   void initState() {
@@ -522,6 +538,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.chessService),
         ChangeNotifierProvider.value(value: widget.chatBackgroundService),
         ChangeNotifierProvider.value(value: widget.messageFilterService),
+        ChangeNotifierProvider.value(value: widget.simpleModeService),
       ],
       child: Consumer<AppSettingsService>(
         builder: (context, settingsService, child) {

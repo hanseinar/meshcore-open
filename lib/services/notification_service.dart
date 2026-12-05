@@ -111,6 +111,16 @@ class NotificationService {
   /// queued can be older than one already posted by another conversation.
   int Function()? unreadTotalProvider;
 
+  /// Simple Mode: whether a direct message from this contact may notify.
+  /// Null lets everything through.
+  bool Function(String contactKeyHex)? contactNotificationFilter;
+
+  /// Simple Mode: whether a message in this channel slot may notify.
+  bool Function(int channelIndex)? channelNotificationFilter;
+
+  /// Simple Mode: whether new-node (advert) notifications may show.
+  bool Function()? advertNotificationFilter;
+
   /// Newest badge count seen on any queued message, when no provider is set.
   int? _latestQueuedBadgeCount;
 
@@ -1077,6 +1087,12 @@ class NotificationService {
     int? badgeCount,
   }) async {
     if (_suppressNotifications) return;
+    final contactFilter = contactNotificationFilter;
+    if (contactId != null &&
+        contactFilter != null &&
+        !contactFilter(contactId)) {
+      return;
+    }
 
     _queueNotification(
       _PendingNotification(
@@ -1096,6 +1112,7 @@ class NotificationService {
     String? contactId,
   }) async {
     if (_suppressNotifications) return;
+    if (advertNotificationFilter?.call() == false) return;
 
     _queueNotification(
       _PendingNotification(
@@ -1116,6 +1133,12 @@ class NotificationService {
     int? badgeCount,
   }) async {
     if (_suppressNotifications) return;
+    final channelFilter = channelNotificationFilter;
+    if (channelIndex != null &&
+        channelFilter != null &&
+        !channelFilter(channelIndex)) {
+      return;
+    }
 
     _queueNotification(
       _PendingNotification(

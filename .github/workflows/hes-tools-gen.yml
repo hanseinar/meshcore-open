@@ -1,0 +1,38 @@
+# Temporary helper on a work branch, removed before merging into hes:
+# generates the l10n files and formats the code, then commits the result
+# back to the branch. Pushes made with GITHUB_TOKEN start no other runs.
+name: LA8DKA work branch tools
+
+on:
+  push:
+    branches:
+      - hes-enkel-modus
+
+permissions:
+  contents: write
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Generate and format
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          dart format .
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A lib test integration_test untranslated.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "l10n: generated strings, dart format"
+            git push
+          fi

@@ -20,6 +20,7 @@ import 'privacy_settings_screen.dart';
 import 'radio_settings_screen.dart';
 import 'app_debug_log_screen.dart';
 import 'message_filter_settings_screen.dart';
+import 'simple_mode_setup_screen.dart';
 import 'ble_debug_log_screen.dart';
 import '../widgets/radio_stats_entry.dart';
 import 'telemetry_screen.dart';
@@ -139,6 +140,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: l10n.messageFilter_settingsSubtitle,
                     onTap: () =>
                         _push(context, const MessageFilterSettingsScreen()),
+                  ),
+                  const Divider(height: 1, indent: 16),
+                  MeshNavTile(
+                    icon: Icons.child_care_outlined,
+                    title: l10n.simpleMode_title,
+                    subtitle: l10n.simpleMode_settingsRowSubtitle,
+                    onTap: () => _push(context, const SimpleModeSetupScreen()),
                   ),
                 ],
               ),

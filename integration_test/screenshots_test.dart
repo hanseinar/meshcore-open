@@ -27,6 +27,12 @@ import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/screens/map_screen.dart';
 import 'package:meshcore_open/screens/quick_messages_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_inbox_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_pick_recipient_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_pin_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_settings_screen.dart';
+import 'package:meshcore_open/screens/simple_mode_setup_screen.dart';
+import 'package:meshcore_open/services/simple_mode_service.dart';
 import 'package:meshcore_open/utils/main_navigation.dart';
 import 'package:provider/provider.dart';
 
@@ -90,6 +96,14 @@ void main() {
         await _settle(tester, const Duration(seconds: 1));
       }
 
+      // A fresh install starts in first-time setup for Simple Mode.
+      await shot('00-simple-mode-welcome');
+      final simple = Provider.of<SimpleModeService>(
+        navigator().context,
+        listen: false,
+      );
+      await simple.completeSetup(simple: false);
+      await _settle(tester, const Duration(seconds: 2));
       await shot('01-connect');
 
       final connector = Provider.of<MeshCoreConnector>(
@@ -137,6 +151,26 @@ void main() {
         const AntennaCoverageScreen(candidates: []),
         wait: const Duration(seconds: 12),
       );
+
+      // Simple Mode with every review contact and channel allowed.
+      await open('12-simple-mode-setup', const SimpleModeSetupScreen());
+      current = 'simple mode';
+      await simple.setContactsAllowed([
+        for (final contact in connector.contacts)
+          if (SimpleModeService.isPerson(contact)) contact.publicKeyHex,
+      ], true);
+      await simple.setChannelsAllowed([
+        for (final channel in connector.channels)
+          if (SimpleModeService.isPickableChannel(channel)) channel.storageId!,
+      ], true);
+      await simple.setSimple(true);
+      showMainHome(navigator().context);
+      await _settle(tester, const Duration(seconds: 3));
+      await shot('13-simple-home');
+      await open('14-simple-inbox', const SimpleInboxScreen());
+      await open('15-simple-write', const SimplePickRecipientScreen());
+      await open('16-simple-settings', const SimpleSettingsScreen());
+      await open('17-simple-pin', const SimplePinScreen());
     } finally {
       FlutterError.onError = originalOnError;
     }

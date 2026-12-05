@@ -4,7 +4,10 @@ import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../screens/channel_chat_screen.dart';
 import '../screens/chat_screen.dart';
+import '../screens/main_home.dart';
+import '../screens/simple_mode/simple_inbox_screen.dart';
 import 'notification_service.dart';
+import 'simple_mode_service.dart';
 
 /// Opens the conversation behind a tapped message notification instead of
 /// leaving the user on whatever screen they last had open.
@@ -16,10 +19,14 @@ class NotificationNavigator {
   final MeshCoreConnector connector;
   final NotificationService notifications;
 
+  /// In Simple Mode a tap opens the Simple Mode inbox instead of a chat.
+  final SimpleModeService? simpleMode;
+
   NotificationNavigator({
     required this.navigatorKey,
     required this.connector,
     required this.notifications,
+    this.simpleMode,
   });
 
   void attach() {
@@ -41,6 +48,19 @@ class NotificationNavigator {
 
     final sep = payload.indexOf(':');
     if (sep <= 0) return;
+
+    final simple = simpleMode;
+    if (simple != null && (simple.isSimple || simple.needsSetup)) {
+      if (!simple.isSimple) return;
+      navigator.pushAndRemoveUntil(
+        MaterialPageRoute<void>(builder: (_) => const MainHome()),
+        (_) => false,
+      );
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const SimpleInboxScreen()),
+      );
+      return;
+    }
     final kind = payload.substring(0, sep);
     final value = payload.substring(sep + 1);
 
