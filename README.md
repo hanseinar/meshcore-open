@@ -17,13 +17,22 @@ Bare Android er bygget. Appen installeres ved siden av den vanlige MeshCore-appe
 - **Hurtigmeldinger**, **deltakerliste i kanaler**, **kopier reverse path**, **Enter gir linjeskift** og **hold skjermen på i samtaler**.
 - **Engelsk** når telefonens språk ikke finnes i appen.
 
+### Fra MeshCore Open
+
+Alt det andre i appen er laget av utviklerne bak MeshCore Open, blant annet meldinger, kart, line of sight, repeateradministrasjon og regioner. To funksjoner bruker AI som kjører lokalt på telefonen, uten at noe sendes til nettet:
+
+- **Bilder over LoRa**: bilder i kanaler komprimeres kraftig med en AI-modell, sendes over radio i små pakker og gjenskapes av modellen hos mottakeren. Det gjenskapte bildet kan avvike fra originalen, og er merket som AI-gjenskapt. Modellen lastes ned én gang (rundt 1 GB).
+- **Oversetting** av meldinger inn og ut, med en språkmodell på telefonen.
+
 | Kanalsjekk | Skjulte kanaler | Dekningskart |
 |:-:|:-:|:-:|
 | <img src="documentation/nb/bilder/kanalsjekk.jpg" width="220" alt="Kanalsjekk"> | <img src="documentation/nb/bilder/kanaler-skjulte.jpg" width="220" alt="Kanallista med skjulte kanaler"> | <img src="documentation/nb/bilder/dekning-kart.jpg" width="220" alt="Dekningskart"> |
 | **Lag for dekningskart** | **Topografisk kart** | **Satellittbilder** |
 | <img src="documentation/nb/bilder/dekning-innstillinger.jpg" width="220" alt="Innstillinger for et lag i dekningskartet"> | <img src="documentation/nb/bilder/kart-topo.jpg" width="220" alt="OpenTopoMap"> | <img src="documentation/nb/bilder/kart-satellitt.jpg" width="220" alt="Satellittbilder"> |
+| **Bilder over LoRa** (MeshCore Open) | **Line of sight** (MeshCore Open) | **Regioner** (MeshCore Open) |
+| <img src="documentation/nb/bilder/bildemeldinger.jpg" width="220" alt="Innstillinger for bildemeldinger med AI-modell"> | <img src="documentation/nb/bilder/line-of-sight.jpg" width="220" alt="Line of sight mellom to repeatere"> | <img src="documentation/nb/bilder/regioner.jpg" width="220" alt="Regionoppsett"> |
 
-Kildekoden for tilleggene ligger i grenen `hes`. PC-appen er et eget prosjekt med eget repo: [hanseinar/Meshcore-X](https://github.com/hanseinar/Meshcore-X). Appen er skrevet med hjelp fra AI, og er testet med automatiske tester og i bruk på få radioer.
+Kildekoden for tilleggene ligger i grenen `hes`. Appen er skrevet med hjelp fra AI, og er testet med automatiske tester og i bruk på få radioer.
 
 Teksten under er README-en fra MeshCore Open, på engelsk. Den beskriver hele appen og alle plattformene MeshCore Open finnes for. LA8DKA-utgaven bygges bare for Android.
 
