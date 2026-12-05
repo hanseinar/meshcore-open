@@ -268,7 +268,7 @@ Every settings entry opens its own page, even for one field. On a settings page,
 
 Layout follows App Settings: `SectionHeader` + `MeshCard` groups, an optional `MeshInfoCard` at the top, and `SettingsReveal` for sub-options that only apply while a switch is on. Text fields and dropdowns use the theme's input style; don't set a border per field.
 
-A list that can grow long gets its own page, so it does not push the other settings down: a `MeshNavTile` titled `Label (N)` opens a page with the items in one `MeshCard`, a `FloatingActionButton.extended` to add, and `EmptyState` when there are none (Message Filter → Rules).
+A list that can grow long gets its own page, so it does not push the other settings down: a `MeshNavTile` titled `Label (N)` opens a page with the items in one `MeshCard`, a `FloatingActionButton.extended` to add, and `EmptyState` when there are none (Message Filter → Rules). When each item is one short text, the rows are text fields edited in place and saved as you type, with a delete icon and an Undo snackbar (Quick messages, `quick_messages_screen.dart`).
 
 | Stored | Saved | Examples |
 |---|---|---|

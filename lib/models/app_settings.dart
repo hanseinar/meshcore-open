@@ -126,6 +126,9 @@ class AppSettings {
 
   /// Keeps the screen on while a chat is open.
   final bool keepScreenOnInChats;
+
+  /// Ready-made texts the composer can insert ("Quick message").
+  final List<String> quickMessages;
   final bool showCompressionIndicator;
   final Map<String, double>? mapCacheBounds;
   final int mapCacheMinZoom;
@@ -309,6 +312,7 @@ class AppSettings {
     this.enableMessageTracing = false,
     this.regionOnHopsLine = false,
     this.keepScreenOnInChats = false,
+    this.quickMessages = const [],
     this.showCompressionIndicator = false,
     this.mapCacheBounds,
     this.mapCacheMinZoom = 10,
@@ -414,6 +418,7 @@ class AppSettings {
       'enable_message_tracing': enableMessageTracing,
       'region_on_hops_line': regionOnHopsLine,
       'keep_screen_on_in_chats': keepScreenOnInChats,
+      'quick_messages': quickMessages,
       'show_compression_indicator': showCompressionIndicator,
       'map_cache_bounds': mapCacheBounds,
       'map_cache_min_zoom': mapCacheMinZoom,
@@ -558,6 +563,11 @@ class AppSettings {
       enableMessageTracing: json['enable_message_tracing'] as bool? ?? false,
       regionOnHopsLine: json['region_on_hops_line'] as bool? ?? false,
       keepScreenOnInChats: json['keep_screen_on_in_chats'] as bool? ?? false,
+      quickMessages: [
+        if (json['quick_messages'] case final List<dynamic> list)
+          for (final item in list)
+            if (item case final String text) text,
+      ],
       showCompressionIndicator:
           json['show_compression_indicator'] as bool? ?? false,
       mapCacheBounds: (json['map_cache_bounds'] as Map?)?.map(
@@ -746,6 +756,7 @@ class AppSettings {
     bool? enableMessageTracing,
     bool? regionOnHopsLine,
     bool? keepScreenOnInChats,
+    List<String>? quickMessages,
     bool? showCompressionIndicator,
     Object? mapCacheBounds = _unset,
     int? mapCacheMinZoom,
@@ -836,6 +847,7 @@ class AppSettings {
       enableMessageTracing: enableMessageTracing ?? this.enableMessageTracing,
       regionOnHopsLine: regionOnHopsLine ?? this.regionOnHopsLine,
       keepScreenOnInChats: keepScreenOnInChats ?? this.keepScreenOnInChats,
+      quickMessages: quickMessages ?? this.quickMessages,
       showCompressionIndicator:
           showCompressionIndicator ?? this.showCompressionIndicator,
       mapCacheBounds: mapCacheBounds == _unset

@@ -26,6 +26,7 @@ import '../widgets/sync_progress_overlay.dart';
 import '../widgets/translation_settings_section.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'map_cache_screen.dart';
+import 'quick_messages_screen.dart';
 import 'themes_screen.dart';
 
 class AppSettingsScreen extends StatelessWidget {
@@ -312,6 +313,18 @@ class AppSettingsScreen extends StatelessWidget {
           subtitle: Text(context.l10n.appSettings_regionOnHopsLineSubtitle),
           value: settingsService.settings.regionOnHopsLine,
           onChanged: settingsService.setRegionOnHopsLine,
+        ),
+        const Divider(height: 1, indent: 16),
+        MeshNavTile(
+          key: const ValueKey('quick_messages_tile'),
+          icon: Icons.bolt_outlined,
+          title: context.l10n.quickMessages_titleCount(
+            settingsService.settings.quickMessages.length,
+          ),
+          subtitle: context.l10n.quickMessages_description,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const QuickMessagesScreen()),
+          ),
         ),
         const Divider(height: 1, indent: 16),
         SwitchListTile(

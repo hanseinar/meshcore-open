@@ -47,7 +47,7 @@ The top-right menu has a **Compression: Off**, **SMAZ** or **Cyr2Lat** item for 
 
 The composer is a rounded bubble at the bottom of the chat with one round button beside it. With a chat background set, the bubble floats over the background.
 
-- **Round button** (right): shows **+** while the field is empty and **Send** once you type. **+** opens the send action menu: **Send GIF** (GIF picker bottom sheet), **Share my location**, **Share contact**, and, when set up, image uploads
+- **Round button** (right): shows **+** while the field is empty and **Send** once you type. **+** opens the send action menu: **Quick message** (LA8DKA fork; see below), **Send GIF** (GIF picker bottom sheet), **Share my location**, **Share contact**, and, when set up, image uploads
 - **Share my location**: Sends your radio's current position (from the radio, not the phone's GPS) as a location pin. You're asked for a label (default: your node name) before sending; the keyboard's Send key confirms. If the radio reports no usable position (none set, or 0,0), the item is hidden and a snackbar says "Your radio has no location set". Location shares follow the same send cooldown as typed messages and are never sent as a reply. In channel chat the menu also holds **Send low-res image over radio** when image messages are set up
 - **Text field**: Auto-capitalization, enforces the UTF-8 byte limit in real time. It grows to five lines (fewer with very large text while the keyboard is open), then scrolls
 - **Byte counter**: appears in the bottom-right of the bubble once a message passes 70 % of the limit, and turns red near the limit
@@ -56,6 +56,12 @@ The composer is a rounded bubble at the bottom of the chat with one round button
 - On phones the keyboard shows an Enter key that adds a line break; the round **Send** button sends. On desktop and web, Enter/Numpad Enter sends (LA8DKA fork; upstream sends with the keyboard's Send key on phones too)
 - When a GIF is selected, the bubble shows a GIF preview with a remove button; Enter sends it
 - With no radio connected, the bubble says so and a **Connect** button takes the place of the round button
+
+### Quick Messages (LA8DKA fork)
+
+Ready-made texts you send often. **+ → Quick message** opens a sheet with them; tapping one puts it in the message field, where you can edit it before sending (it is not sent at once). The sheet's last row, **Edit quick messages** (or **Add quick message** when there are none), opens the page that manages them, also reachable from App Settings → Messaging → **Quick messages (N)**.
+
+On that page, **Add quick message** adds a row; type the text (up to 100 characters) and it is saved as you type. The bin icon removes a message, with **Undo** in the snackbar. Blank rows are not saved. Quick messages are stored in the app for all radios.
 
 ## Message Types
 

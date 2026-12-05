@@ -138,6 +138,18 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(regionOnHopsLine: value));
   }
 
+  /// Saves the quick messages; blank ones are dropped.
+  Future<void> setQuickMessages(List<String> messages) async {
+    await updateSettings(
+      _settings.copyWith(
+        quickMessages: [
+          for (final m in messages)
+            if (m.trim().isNotEmpty) m.trim(),
+        ],
+      ),
+    );
+  }
+
   Future<void> setKeepScreenOnInChats(bool value) async {
     await updateSettings(_settings.copyWith(keepScreenOnInChats: value));
   }

@@ -57,6 +57,7 @@ import '../widgets/filter_rule_dialog.dart';
 import '../widgets/filtered_message_ghost.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/keep_screen_on.dart';
+import '../widgets/quick_message_sheet.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
@@ -2935,6 +2936,11 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         final connector = context.read<MeshCoreConnector>();
         return [
           ChatComposerAction(
+            id: 'quick-message',
+            icon: Icons.bolt_outlined,
+            label: context.l10n.quickMessages_action,
+          ),
+          ChatComposerAction(
             id: 'gif',
             icon: Icons.gif_box,
             label: context.l10n.chat_sendGif,
@@ -2975,6 +2981,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       onAction: (action) {
         if (!mounted) return;
         switch (action) {
+          case 'quick-message':
+            showQuickMessageSheet(
+              context,
+              _textController,
+              focusNode: _textFieldFocusNode,
+            );
           case 'gif':
             showChatGifPicker(context, _textController);
           case 'ipfs-image':

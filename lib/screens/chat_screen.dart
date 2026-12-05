@@ -39,6 +39,7 @@ import '../services/path_history_service.dart';
 import '../services/translation_service.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/keep_screen_on.dart';
+import '../widgets/quick_message_sheet.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
@@ -943,6 +944,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
             .isNotEmpty;
         return [
           ChatComposerAction(
+            id: 'quick-message',
+            icon: Icons.bolt_outlined,
+            label: context.l10n.quickMessages_action,
+          ),
+          ChatComposerAction(
             id: 'gif',
             icon: Icons.gif_box,
             label: context.l10n.chat_sendGif,
@@ -968,6 +974,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       onAction: (action) {
         if (!mounted) return;
         switch (action) {
+          case 'quick-message':
+            showQuickMessageSheet(
+              context,
+              _textController,
+              focusNode: _textFieldFocusNode,
+            );
           case 'gif':
             showChatGifPicker(context, _textController);
           case 'ipfs-image':
