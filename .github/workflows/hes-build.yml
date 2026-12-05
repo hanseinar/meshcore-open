@@ -307,6 +307,47 @@ jobs:
           for ($i = 0; $i -lt $s.Length; $i += 4000) { Write-Host $s.Substring($i, [Math]::Min(4000, $s.Length - $i)) }
           Write-Host "--- END start.png"
 
+  # Screenshots of the desktop app on Windows: integration_test drives the
+  # real app with the built-in review-mode radio. PNGs are printed to the job
+  # log as base64 between "--- BEGIN <name>" and "--- END <name>" markers.
+  windows-screens:
+    if: github.ref == 'refs/heads/hes'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - name: Take screenshots
+        id: shots
+        continue-on-error: true
+        shell: bash
+        env:
+          LA8DKA_SCREENSHOT_DIR: ${{ runner.temp }}/shots
+        run: |
+          flutter pub get
+          flutter test integration_test/screenshots_test.dart -d windows
+
+      - name: Print screenshots
+        if: always()
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "shots"
+          if (-not (Test-Path $dir)) { Write-Host "No screenshots"; exit 0 }
+          foreach ($f in Get-ChildItem $dir -Filter *.png | Sort-Object Name) {
+            Write-Host "--- BEGIN $($f.Name)"
+            $s = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
+            for ($i = 0; $i -lt $s.Length; $i += 4000) { Write-Host $s.Substring($i, [Math]::Min(4000, $s.Length - $i)) }
+            Write-Host "--- END $($f.Name)"
+          }
+
+      - name: Fail if the screenshot test failed
+        if: steps.shots.outcome == 'failure'
+        run: exit 1
+
   web:
     if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
