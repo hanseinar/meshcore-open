@@ -26,9 +26,9 @@ Tekstene i enkel modus er på engelsk, som resten av appen, til appen får norsk
 | Skjerm | Hva den viser |
 |---|---|
 | Start | En linje som sier om radioen er tilkoblet, og to store knapper: **Messages** og **Write**. Nederst **Settings**. |
-| Messages | Mottatte meldinger, nyeste øverst. Navn, tid, en **New**-merking på uleste, og en stor **Reply**-knapp. Meldinger fra en prategruppe har «(group)» etter navnet og hvem som skrev. |
-| Write | Steg 1: velg hvem du skriver til, blant personene og prategruppene på listen. Steg 2: skriv meldingen og trykk **Send**. |
-| Etter Send | Samtalen med de siste meldingene og statusen med ord, og en forklaring av ordene. **Done** går tilbake til start. |
+| Messages | Én rad per person eller prategruppe, med siste melding og tid, og «N new» når det er uleste. Samtalen med den nyeste meldingen ligger øverst. Prategrupper har «(group)» etter navnet. |
+| Samtale | Trykk på en rad, og hele samtalen åpnes: sendte og mottatte meldinger i rekkefølge, den nyeste nederst, med status på det du har sendt. **Reply** skriver et svar, og etter **Send** kommer du tilbake til den samme samtalen. **Done** går til start. «What the words mean» øverst forklarer statusordene. |
+| Write | Steg 1: velg hvem du skriver til, blant personene og prategruppene på listen. Steg 2: skriv meldingen og trykk **Send**. Etterpå vises samtalen. |
 | Settings | Bare tekststørrelse (Large, Larger, Largest) og **Advanced**, som krever PIN-koden. |
 
 Det er ingen kart, ruter, kanalvalg eller menyer i enkel modus.
@@ -89,7 +89,7 @@ Siden hvem som helst kan sette koden tilbake på denne måten, bør ikke enkel m
 
 ## Meldingsstatus
 
-Etter **Send** vises statusen med ord:
+I samtalen vises statusen på det du har sendt med ord:
 
 | Ord | Betyr |
 |---|---|
@@ -102,7 +102,7 @@ I prategrupper får du ikke vite hvem som har fått meldingen, så der stopper s
 
 ## Varsler
 
-I enkel modus gir appen bare varsel om meldinger fra personer og prategrupper som vises i enkel modus. Varsler om nye noder (adverts) slås av. Trykker du på et varsel, åpnes innboksen i enkel modus, ikke den vanlige samtalen.
+I enkel modus gir appen bare varsel om meldinger fra personer og prategrupper som vises i enkel modus. Varsler om nye noder (adverts) slås av. Trykker du på et varsel, åpnes samtalen i enkel modus, så svaret står rett under meldingen det svarer på.
 
 ## Tilkobling
 

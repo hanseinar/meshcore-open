@@ -9,11 +9,11 @@ Simple Mode uses the same radio connection as the rest of the app. It does not h
 | Screen | Source | Shows |
 |---|---|---|
 | Start | `simple_mode/simple_home_screen.dart` | Connection line, **Messages** (with "N new"), **Write**, **Settings**. Offline with no reconnect under way: one message and **Connect again** |
-| Messages | `simple_inbox_screen.dart` | Received messages from what Simple Mode shows, newest first, **New** on unread ones, **Reply**. Marked read when the page closes |
+| Messages | `simple_inbox_screen.dart` | One row per conversation Simple Mode shows (`SimpleModeService.conversations`), newest message first: the latest message, sent or received, and "N new". A tap opens the conversation |
 | Write, step 1 | `simple_pick_recipient_screen.dart` | Allowed people and group chats as tiles; **Find someone else** with free search on |
 | Find someone else | `simple_search_screen.dart` | People only (`advTypeChat`), ranked with `compareContactQueryRank` |
-| Write, step 2 | `simple_write_screen.dart` | Large text field with the byte limit of the target, **Send** |
-| After Send | `simple_conversation_screen.dart` | The last eight messages, status in words, a legend, **Done** |
+| Write, step 2, and Reply | `simple_write_screen.dart` | Large text field with the byte limit of the target, **Send**. From Reply it returns to the conversation; from Write it opens the conversation over the start screen |
+| Conversation | `simple_conversation_screen.dart` | The last 40 messages in order, scrolled to the newest, status in words, a folded legend, **Reply** and **Done**. Opening it marks the conversation read |
 | Settings | `simple_settings_screen.dart` | Text size (1.0, 1.2, 1.4 × the system scale) and **Advanced** |
 | PIN | `simple_pin_screen.dart` | Six-digit keypad; the right code switches to Advanced Mode and opens the Simple Mode page |
 | Forgot the code? | `simple_forgot_pin_screen.dart` | Hold a button for 10 seconds to set the PIN back to 123456 |
@@ -40,7 +40,7 @@ Group chats have no delivery receipt, so they stop at Sent, and the legend says 
 
 ## Notifications
 
-In Simple Mode, `NotificationService` checks `contactNotificationFilter` and `channelNotificationFilter` (set in `main.dart` from `SimpleModeService`) and drops notifications for what Simple Mode does not show; advert notifications are off. A tapped notification opens the Simple Mode inbox (`NotificationNavigator`). In Advanced Mode every filter lets everything through.
+In Simple Mode, `NotificationService` checks `contactNotificationFilter` and `channelNotificationFilter` (set in `main.dart` from `SimpleModeService`) and drops notifications for what Simple Mode does not show; advert notifications are off. A tapped notification opens that conversation in Simple Mode, or the inbox when Simple Mode does not show it (`NotificationNavigator`). In Advanced Mode every filter lets everything through.
 
 ## Start-up and modes
 
