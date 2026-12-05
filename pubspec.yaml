@@ -71,7 +71,9 @@ dependencies:
   koni_jxl_flutter: ^0.1.4 # Chat background pictures stored as JPEG XL
   qr_flutter: ^4.1.0      # QR code generation
   url_launcher: ^6.3.0    # Launch URLs in system browser
-  wakelock_plus: ^1.8.2   # Keep the screen on while a chat is open (LA8DKA fork)
+  # Keep the screen on while a chat is open (LA8DKA fork). 1.8.1+ needs dbus
+  # 0.8, which flutter_blue_plus_linux (bluez <0.9) does not allow.
+  wakelock_plus: ">=1.4.0 <1.8.1"
   flutter_linkify: ^6.0.0 # Auto-detect and linkify URLs in text
   gpx: ^2.3.0
   path_provider: ^2.1.5
