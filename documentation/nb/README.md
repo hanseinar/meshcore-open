@@ -1,0 +1,38 @@
+# MeshCore Open LA8DKA: brukerveiledning
+
+MeshCore Open LA8DKA er en Android-app for MeshCore-radioer. Den bygger på [MeshCore Open](https://github.com/zjs81/meshcore-open) (åpen kildekode, MIT-lisens) og har noen tillegg for det norske MeshCore-nettet, laget av Hans Einar Steinsland, LA8DKA. Det meste i appen er laget av utviklerne bak MeshCore Open.
+
+Appen kobler seg til din egen MeshCore-radio (companion) med Bluetooth, USB eller WiFi (TCP), og lar deg sende meldinger til kontakter og i kanaler, se noder på kart og administrere repeatere.
+
+Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knapper og menyer, slik du ser dem i appen.
+
+## Innhold
+
+1. [Installere og koble til](installere-og-koble-til.md)
+2. [Kanaler og meldinger](kanaler-og-meldinger.md): kanalsjekk, regioner, skjulte kanaler, deltakere, hurtigmeldinger
+3. [Kart og dekning](kart-og-dekning.md): kartvalg, dekningskart med flere lag, line of sight
+4. [Innstillinger og feilsøking](innstillinger-og-feilsoking.md)
+
+## Det LA8DKA-utgaven har i tillegg
+
+| Funksjon | Hvor | Beskrevet i |
+|---|---|---|
+| Kanalsjekk: sjekker #kanaler og regioner mot MeshNO-reglene for stedet ditt, og retter feil | Settings → Channel check | [Kanaler og meldinger](kanaler-og-meldinger.md#kanalsjekk) |
+| Skjule kanaler fra lista; de er fortsatt aktive og dukker opp ved ny melding | Langt trykk på en kanal, eller ⋮ i kanalen | [Kanaler og meldinger](kanaler-og-meldinger.md#skjule-kanaler) |
+| Deltakerliste for en kanal | ⋮ i kanalen → Participants | [Kanaler og meldinger](kanaler-og-meldinger.md#deltakere-i-en-kanal) |
+| Hurtigmeldinger | + i meldingsfeltet → Quick message | [Kanaler og meldinger](kanaler-og-meldinger.md#hurtigmeldinger) |
+| Enter gir linjeskift; meldingen sendes med send-knappen | Meldingsfeltet | [Kanaler og meldinger](kanaler-og-meldinger.md#meldingsfeltet) |
+| Kopiere ruten baklengs (reverse path) | Rutevisningen for en melding | [Kanaler og meldinger](kanaler-og-meldinger.md#rute-og-reverse-path) |
+| Dekningskart med flere lag, opp til 100 km | Kart → ⋮ → Antenna Coverage | [Kart og dekning](kart-og-dekning.md#dekningskart) |
+| Topografisk kart og satellittbilder med rask bytting | Kartknappen øverst på kartene | [Kart og dekning](kart-og-dekning.md#kartvalg) |
+| Hold skjermen på i samtaler | App Settings → Messaging | [Innstillinger](innstillinger-og-feilsoking.md#innstillinger-fra-la8dka-utgaven) |
+| Engelsk når telefonens språk ikke finnes i appen | Automatisk | [Innstillinger](innstillinger-og-feilsoking.md#språk) |
+
+## Kildekode og lisens
+
+- Kildekoden til LA8DKA-utgaven: [hanseinar/meshcore-open](https://github.com/hanseinar/meshcore-open), grenen `hes`.
+- Opprinnelig prosjekt: [zjs81/meshcore-open](https://github.com/zjs81/meshcore-open), MIT-lisens.
+- Reglene for kanalsjekken: [hanseinar/meshcore-no-scopes](https://github.com/hanseinar/meshcore-no-scopes), etter MeshNO-standarden ([meshno.github.io](https://meshno.github.io)).
+- Den engelske dokumentasjonen i [documentation/](../README.md) beskriver hele appen i detalj, også det som ikke er tatt med her.
+
+Appen er skrevet med hjelp fra AI. Den er testet med automatiske tester og i bruk, men på få radioer og telefoner. Sjekk at meldingene kommer fram før du stoler på den.

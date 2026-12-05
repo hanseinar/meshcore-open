@@ -1,3 +1,34 @@
+# MeshCore Open LA8DKA
+
+**Norsk Android-utgave av [MeshCore Open](https://github.com/zjs81/meshcore-open), med tillegg for det norske MeshCore-nettet.**
+
+Den vanlige MeshCore-appen er gratis, men har lukket kildekode. MeshCore Open er et åpent alternativ (MIT-lisens), laget av zjs81 og bidragsytere. MeshCore Open LA8DKA er en forgreining (fork) av den, laget av Hans Einar Steinsland, LA8DKA, med noen få tillegg. Det meste i appen er de opprinnelige utviklernes arbeid.
+
+**[Last ned for Android (APK)](https://github.com/hanseinar/meshcore-open/releases/download/la8dka-latest/MeshCore-Open-LA8DKA.apk)** · **[Norsk brukerveiledning](documentation/nb/README.md)**
+
+Bare Android er bygget. Appen installeres ved siden av den vanlige MeshCore-appen og oppdateres ikke automatisk. Menyene er på engelsk.
+
+### Tillegg i LA8DKA-utgaven
+
+- **Kanalsjekk**: sjekker #kanalene og regionene dine mot MeshNO-reglene for stedet ditt, og retter feil. Reglene ligger i [meshcore-no-scopes](https://github.com/hanseinar/meshcore-no-scopes).
+- **Skjule kanaler**: kanaler du sjelden bruker, kan skjules fra lista. De er fortsatt aktive og varsler, og dukker opp igjen når det kommer en melding.
+- **Dekningskart med flere lag**: fri sikt over terrenget fra flere punkter samtidig, opp til 100 km, for å planlegge linker mellom repeatere.
+- **Topografisk kart og satellittbilder**, med rask bytting fra kartknappen.
+- **Hurtigmeldinger**, **deltakerliste i kanaler**, **kopier reverse path**, **Enter gir linjeskift** og **hold skjermen på i samtaler**.
+- **Engelsk** når telefonens språk ikke finnes i appen.
+
+| Kanalsjekk | Skjulte kanaler | Dekningskart |
+|:-:|:-:|:-:|
+| <img src="documentation/nb/bilder/kanalsjekk.jpg" width="220" alt="Kanalsjekk"> | <img src="documentation/nb/bilder/kanaler-skjulte.jpg" width="220" alt="Kanallista med skjulte kanaler"> | <img src="documentation/nb/bilder/dekning-kart.jpg" width="220" alt="Dekningskart"> |
+| **Lag for dekningskart** | **Topografisk kart** | **Satellittbilder** |
+| <img src="documentation/nb/bilder/dekning-innstillinger.jpg" width="220" alt="Innstillinger for et lag i dekningskartet"> | <img src="documentation/nb/bilder/kart-topo.jpg" width="220" alt="OpenTopoMap"> | <img src="documentation/nb/bilder/kart-satellitt.jpg" width="220" alt="Satellittbilder"> |
+
+Kildekoden for tilleggene ligger i grenen `hes`. PC-appen er et eget prosjekt med eget repo: [hanseinar/Meshcore-X](https://github.com/hanseinar/Meshcore-X). Appen er skrevet med hjelp fra AI, og er testet med automatiske tester og i bruk på få radioer.
+
+Teksten under er README-en fra MeshCore Open, på engelsk. Den beskriver hele appen og alle plattformene MeshCore Open finnes for. LA8DKA-utgaven bygges bare for Android.
+
+---
+
 # MeshCore Open
 
 Open-source Flutter client for MeshCore LoRa mesh networking devices.

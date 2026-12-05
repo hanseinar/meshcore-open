@@ -1,0 +1,61 @@
+# Innstillinger og feilsøking
+
+[Tilbake til innholdet](README.md)
+
+Innstillingene ligger under **Settings** (tannhjulet, eller ⋮ → Settings). Innstillinger for selve radioen ligger øverst. **App Settings** gjelder bare appen.
+
+## Innstillinger fra LA8DKA-utgaven
+
+Under **App Settings → Messaging**:
+
+- **Quick messages (N)**: siden med hurtigmeldinger. Se [Hurtigmeldinger](kanaler-og-meldinger.md#hurtigmeldinger).
+- **Keep screen on in chats**: skjermen holdes på mens en samtale er åpen, og slipper når du går ut av den. Av som standard.
+
+Under **Settings**:
+
+- **Channel check**: se [Kanalsjekk](kanaler-og-meldinger.md#kanalsjekk).
+
+### Språk
+
+Appen har ikke norsk språk. Når telefonen står på et språk appen ikke har, for eksempel norsk, bruker LA8DKA-utgaven **engelsk**. Den opprinnelige MeshCore Open valgte da det første språket i lista, bulgarsk. Språket kan også velges under **App Settings → Appearance**.
+
+## Nyttige innstillinger fra MeshCore Open
+
+- **Settings → Regions**: regionene appen kjenner, standardregion for appen og for radioen. Se [Regioner](kanaler-og-meldinger.md#regioner).
+- **Settings → Radio stats**: støynivå, siste RSSI og SNR, og total sende- og mottakstid for radioen. Krever companion-firmware som støtter det.
+- **App Settings → Map Display → Raster Tile Source**: karttypen. Kan også byttes med kartknappen på kartene.
+- **App Settings → Translation**: oversetting av meldinger på telefonen. Språkmodellen lastes ned én gang og kjører lokalt, ingenting sendes til nettet.
+- **App Settings → Messaging → Enable image messages**: bilder i kanaler, komprimert for LoRa. Krever at en bildemodell lastes ned (rundt 1 GB). **Process images automatically** gjenskaper bildene med en gang de kommer, men bruker rundt 2 GB minne et øyeblikk hver gang. La den være av hvis telefonen har lite minne, så trykker du på bildet for å gjenskape det.
+- **Settings → Message Filter**: skjuler spam og gjentatte kanalmeldinger med egne regler og læring på telefonen.
+- **Backup & Restore**: sikkerhetskopi av appdata og radioinnstillinger til en fil, med passord. Kan også lese sikkerhetskopier fra den vanlige MeshCore-appen. Sikkerhetskopien kan inneholde radioens private nøkkel, kanalnøkler og meldinger, så ta godt vare på den.
+
+<img src="bilder/radiostatistikk.jpg" width="270" alt="Radio stats med støynivå, RSSI, SNR og sendetid"> <img src="bilder/bildemeldinger.jpg" width="270" alt="App Settings med bildemeldinger slått på og bildemodellen lastet ned">
+
+Alle innstillingene er beskrevet på engelsk i [Settings](../settings.md).
+
+## Feilsøking
+
+**Appen kobler fra når den ligger i bakgrunnen, eller jeg får ikke meldinger.**
+Sett batteribruk for appen til **Ubegrenset**: **Innstillinger → Apper → MeshCore Open LA8DKA → Batteri**. LA8DKA-utgaven er en egen app for Android og arver ikke unntakene du har gitt andre MeshCore-apper.
+
+**Kartet er grått, eller laster sakte.**
+Bytt karttype med kartknappen. Svarer en kartserver ikke, venter appen opptil 15 sekunder per flis før den gir opp. Bilder som er lastet, lagres på telefonen.
+
+**Dekningskartet sier «Terrain data unavailable».**
+Appen fikk ikke hentet terrengflisene. Sjekk nettforbindelsen og prøv igjen. Fliser som er lastet én gang, ligger lagret i et år.
+
+**Dekningen ser for liten ut fra en fjelltopp.**
+Sjekk bakkehøyden for laget. Er den klart lavere enn toppen, står punktet ved siden av. Trykk lenge nøyaktig på toppen, gjerne med topografisk kart og godt innzoomet.
+
+**Kanalen fikk ikke regionen fra kanalsjekken i en annen app.**
+Regionen per kanal lagres i appen, ikke på radioen. Andre apper på samme radio får den ikke.
+
+**Meldingene mine når ikke fram i en kanal med region.**
+Repeaterne rundt deg må ha regionen. Bruk **Fetch regions from repeaters** i kanalsjekken eller under **Settings → Regions** for å se hvilke regioner de har.
+
+**Jeg finner ikke en funksjon som er beskrevet her.**
+Sjekk at du har siste versjon. Versjonsnummeret står under **Settings → About the App** og slutter på `-la8dka.N`. Last ned på nytt fra [releases](https://github.com/hanseinar/meshcore-open/releases/tag/la8dka-latest).
+
+## Melde feil
+
+Feil i LA8DKA-tilleggene meldes til LA8DKA, for eksempel i Facebook-gruppa. Feil i resten av appen hører hjemme hos [MeshCore Open](https://github.com/zjs81/meshcore-open/issues), men sjekk først at feilen også finnes i den opprinnelige appen.

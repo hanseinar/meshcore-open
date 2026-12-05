@@ -1,0 +1,111 @@
+# Kanaler og meldinger
+
+[Tilbake til innholdet](README.md)
+
+## Kanaler
+
+Fanen **Channels** viser kanalene på radioen. En kanal er en gruppesamtale. Alle med samme kanal (samme navn og nøkkel) kan lese meldingene.
+
+- **Public** er felles for alle MeshCore-radioer.
+- **#hashtag-kanaler**, for eksempel `#rogaland` og `#hjelmeland`, har en nøkkel som er avledet av navnet. Alle som legger inn samme navn, kommer i samme kanal.
+- **Private kanaler** har en hemmelig nøkkel som du må få av den som laget kanalen.
+
+Under hvert kanalnavn står regionen kanalen sendes i, og den siste meldingen.
+
+### Regioner
+
+En region bestemmer hvor langt en kanalmelding sendes videre. Repeaterne er satt opp med regioner, og sender bare videre meldinger i regioner de har. En melding i `#hjelmeland` med regionen `no-1133` blir i Hjelmeland, mens en melding uten region kan gå over hele nettet.
+
+**Regionen for hver kanal lagres i appen, ikke på radioen.** MeshCore-radioen har ingen region per kanal, bare én standardregion. Bruker du en annen app på samme radio, får den ikke regionene du har satt her. Det er derfor kanalsjekken under ligger i appen.
+
+<img src="bilder/regioner.jpg" width="270" alt="Region Management med standardregion, radioens standardregion og lista over regioner">
+
+**Settings → Regions** viser regionene appen kjenner:
+
+- **Default region**: brukes av kanaler som ikke har sin egen region. Lagres i appen.
+- **Radio default region**: lagres på radioen og gjelder alle meldinger som sendes uten region, også fra andre apper. Krever companion-firmware 1.15 eller nyere.
+- **+** legger til en region for hånd. Søkeknappen henter regioner fra repeatere i nærheten.
+
+Inne i en kanal trykker du på tittelen for å velge en annen region for akkurat den kanalen.
+
+## Kanalsjekk
+
+*LA8DKA-tillegg.*
+
+Det største problemet i nettet nå er kanaler med feil eller manglende region. Da går lokale meldinger ut over et altfor stort område og tar plass for alle andre. Kanalsjekken finner dette og retter det.
+
+<img src="bilder/kanalsjekk.jpg" width="270" alt="Channel check for 4130 Hjelmeland der alle kanaler er OK">
+
+1. Koble til radioen og vent til kanalene er lastet.
+2. Gå til **Settings → Channel check**.
+3. Velg sted:
+   - **Node position**: radioens egen posisjon.
+   - **Postcode**: skriv inn postnummer.
+   - **Map**: pek på kartet.
+
+   Med posisjon og kart brukes nærmeste postnummer innenfor 50 km.
+4. Se over lista. Hver kanal er merket slik:
+   - **OK**: kanalen er på radioen med riktig nøkkel og har riktig region i appen.
+   - **Missing**: kanalen mangler på radioen. Kanaler for nabokommuner vises, men er ikke valgt.
+   - **Wrong region**: kanalen er på radioen, men har feil eller ingen region i appen.
+   - **Wrong key**: en kanal med dette navnet er på radioen, men med en annen nøkkel.
+5. **Fetch regions from repeaters** henter regionene repeaterne rundt deg har. En kanal med en region ingen repeater i nærheten har, blir ikke valgt automatisk.
+6. Trykk **Fix selected**. Appen legger manglende kanaler i ledige plasser, skriver om kanaler med feil nøkkel og setter riktig region. Står det «Everything selected matches the rules», er alt i orden.
+
+Kanaler reglene ikke dekker, for eksempel Public, private kanaler og andre #kanaler, vises i lista, men endres ikke.
+
+Reglene ligger åpent i [meshcore-no-scopes](https://github.com/hanseinar/meshcore-no-scopes) og følger MeshNO-standarden. De dekker fastlands-Norge og svenske områder nær grensen, men ikke Svalbard og Jan Mayen. Regioner i meldinger krever companion-firmware som støtter dem, og repeatere som har regionene.
+
+## Skjule kanaler
+
+*LA8DKA-tillegg.*
+
+Har du mange kanaler du vil ha, men sjelden bruker, kan du skjule dem fra lista. **De er fortsatt aktive**: radioen tar imot meldingene, og appen lagrer dem og varsler som før.
+
+<img src="bilder/kanaler-skjulte.jpg" width="270" alt="Kanallista med 9 skjulte kanaler og knappen Show">
+
+- **Skjul en kanal**: trykk lenge på kanalen i lista, eller åpne ⋮ inne i kanalen, og velg **Hide from channel list**. Du får en bekreftelse med **Undo**.
+- **Ny melding**: kommer det en melding i en skjult kanal, dukker den opp i lista igjen. Den blir liggende til du skjuler den på nytt. Meldinger som stoppes av meldingsfilteret, henter den ikke fram.
+- **Se de skjulte**: under søkefeltet står for eksempel «9 hidden channels». **Show** viser dem nedtonet med et overstreket øye, på sin vanlige plass. **Hide** skjuler dem igjen.
+- **Søk** finner alltid skjulte kanaler.
+- **Vis igjen**: **Show in channel list** viser én kanal igjen. **Show all hidden channels** i ⋮ over kanallista viser alle.
+- I manuell sortering beholder skjulte kanaler plassen sin når du drar de andre.
+
+Skjulingen lagres i appen for alle radioer, etter kanalnavnet.
+
+## Deltakere i en kanal
+
+*LA8DKA-tillegg.*
+
+⋮ inne i en kanal → **Participants** viser hvem som har skrevet i kanalen, med antall meldinger og tidspunktet for den siste. Lista lages fra meldingene som er lagret på telefonen, med den nyeste øverst.
+
+Kanalmeldinger har bare avsenderens navn, ikke nøkkelen, så to personer med samme navn regnes som én. Dine egne meldinger og meldinger stoppet av meldingsfilteret er ikke med.
+
+Trykker du på et navn, lukkes lista og `@[navn] ` settes inn først i meldingsfeltet.
+
+## Meldingsfeltet
+
+Meldingsfeltet nederst i samtalen vokser til fem linjer. Den runde knappen til høyre viser **+** når feltet er tomt, og **send** når du har skrevet noe.
+
+*LA8DKA-tillegg:* Enter på tastaturet gir **linjeskift**. Meldingen sendes med den runde send-knappen. Om andre apper viser linjeskiftet som linjeskift, er ikke testet.
+
+**+** åpner en meny med blant annet **Quick message**, **Send GIF**, **Share my location** og **Share contact**.
+
+### Hurtigmeldinger
+
+*LA8DKA-tillegg.*
+
+Ferdige tekster du sender ofte, for eksempel «QRV» eller «På vei».
+
+- **+ → Quick message** viser hurtigmeldingene. Trykk på en for å sette den inn i meldingsfeltet. Den sendes ikke før du trykker send, så du kan endre den først.
+- **Edit quick messages** nederst i lista, eller **App Settings → Messaging → Quick messages**, åpner siden der du legger til, endrer og sletter dem. **Add quick message** legger til en ny. Teksten lagres mens du skriver, og kan være opptil 100 tegn. Søppelbøtta sletter, med **Undo**.
+
+## Rute og reverse path
+
+Trykk lenge på en melding og velg **Path** for å se ruten meldingen tok gjennom repeaterne, med hopp, signal og kart.
+
+*LA8DKA-tillegg:* For en mottatt melding er det en kopi-knapp øverst. Den kopierer ruten **baklengs**, som hex-prefikser skilt med komma (for eksempel `12,BC,AA`). Det er ruten tilbake til avsenderen. Appen viser det som ble kopiert.
+
+Du kan lime den inn som manuell rute til en kontakt: i en direktesamtale åpner du **Routing** (trykk på linja under navnet, for eksempel «Flood (auto)»), velger **Manual** og limer inn i hex-feltet i **Build Path**.
+
+Neste: [Kart og dekning](kart-og-dekning.md)
