@@ -12,10 +12,13 @@ import '../../models/message.dart';
 import '../../theme/mesh_theme.dart';
 import '../../widgets/mesh_ui.dart';
 import '../../widgets/simple_mode_ui.dart';
+import 'simple_write_screen.dart';
 
-/// After Send: the latest messages with one contact or group chat, and the
-/// status of what was sent in words (Sending, Sent, Delivered, Did not
-/// arrive). Group chats have no delivery receipt, so they stop at Sent.
+/// One conversation with a contact or group chat: sent and received
+/// messages in order, oldest at the top and the newest just above the
+/// buttons, the status of what was sent in words (Sending, Sent, Delivered,
+/// Did not arrive), Reply and Done. Group chats have no delivery receipt, so
+/// they stop at Sent. Opened from the inbox, a notification, or after Send.
 class SimpleConversationScreen extends StatefulWidget {
   final Contact? contact;
   final Channel? channel;
@@ -49,8 +52,10 @@ class _Bubble {
 enum _Status { sending, sent, delivered, failed }
 
 class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
-  static const int _shown = 8;
+  static const int _shown = 40;
   late final MeshCoreConnector _connector;
+  final ScrollController _scroll = ScrollController();
+  int _lastCount = -1;
 
   @override
   void initState() {
@@ -66,6 +71,7 @@ class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
 
   @override
   void dispose() {
+    _scroll.dispose();
     if (widget.contact != null) {
       if (_connector.activeContactKey == widget.contact!.publicKeyHex) {
         _connector.setActiveContact(null);
@@ -140,23 +146,65 @@ class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
     }
   }
 
+  /// Keeps the newest message in view when the page opens and when a
+  /// message arrives or is sent.
+  void _scrollToNewest(int count) {
+    if (count == _lastCount) return;
+    _lastCount = count;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      _scroll.jumpTo(_scroll.position.maxScrollExtent);
+    });
+  }
+
+  void _reply() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SimpleWriteScreen(
+          contact: widget.contact,
+          channel: widget.channel,
+          showStep: false,
+          fromConversation: true,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final connector = context.watch<MeshCoreConnector>();
     final bubbles = _bubbles(connector);
+    _scrollToNewest(bubbles.length);
     final title =
         widget.contact?.name ??
         l10n.simpleMode_groupLabel(widget.channel!.name);
     return SimpleModePage(
-      showBack: false,
       title: title,
-      bottom: SimplePrimaryButton(
-        label: l10n.common_done,
-        onPressed: () =>
-            Navigator.of(context).popUntil((route) => route.isFirst),
+      controller: _scroll,
+      bottom: Row(
+        children: [
+          Expanded(
+            child: SimplePrimaryButton(
+              label: l10n.common_done,
+              outlined: true,
+              onPressed: () =>
+                  Navigator.of(context).popUntil((route) => route.isFirst),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: SimplePrimaryButton(
+              label: l10n.simpleMode_reply,
+              icon: Icons.reply,
+              onPressed: _reply,
+            ),
+          ),
+        ],
       ),
       children: [
+        _Legend(isGroup: widget.channel != null),
+        const SizedBox(height: 16),
         for (final bubble in bubbles)
           Padding(
             key: ValueKey(bubble.id),
@@ -167,8 +215,6 @@ class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
               onTryAgain: () => unawaited(_tryAgain(bubble.text)),
             ),
           ),
-        const SizedBox(height: 12),
-        _Legend(isGroup: widget.channel != null),
       ],
     );
   }
@@ -282,6 +328,8 @@ class _BubbleView extends StatelessWidget {
   }
 }
 
+/// "What the words mean", folded away at the top so the messages and the
+/// newest one stay in view.
 class _Legend extends StatelessWidget {
   final bool isGroup;
 
@@ -303,43 +351,60 @@ class _Legend extends StatelessWidget {
       ),
     );
     final background = scheme.surfaceContainerLow;
-    return Container(
-      decoration: BoxDecoration(
-        color: background,
+    return Material(
+      color: background,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(MeshRadii.lg),
-        border: Border.all(color: scheme.outlineVariant, width: 2),
+        side: BorderSide(color: scheme.outlineVariant, width: 2),
       ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.simpleMode_legendTitle, style: SimpleText.label(context)),
-          row(
-            Icons.schedule,
-            scheme.onSurfaceVariant,
-            l10n.simpleMode_legendSending,
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          minTileHeight: 56,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          leading: Icon(Icons.help_outline, color: scheme.onSurfaceVariant),
+          title: Text(
+            l10n.simpleMode_legendTitle,
+            style: SimpleText.meta(context).copyWith(
+              color: scheme.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-          row(
-            Icons.check,
-            readableAccent(scheme.primary, background, minContrast: 3),
-            l10n.simpleMode_legendSent,
-          ),
-          if (!isGroup)
+          children: [
             row(
-              Icons.done_all,
-              readableAccent(MeshPalette.signal, background, minContrast: 3),
-              l10n.simpleMode_legendDelivered,
+              Icons.schedule,
+              scheme.onSurfaceVariant,
+              l10n.simpleMode_legendSending,
             ),
-          row(Icons.error_outline, scheme.error, l10n.simpleMode_legendFailed),
-          if (isGroup)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Text(
-                l10n.simpleMode_legendGroup,
-                style: SimpleText.meta(context),
+            row(
+              Icons.check,
+              readableAccent(scheme.primary, background, minContrast: 3),
+              l10n.simpleMode_legendSent,
+            ),
+            if (!isGroup)
+              row(
+                Icons.done_all,
+                readableAccent(MeshPalette.signal, background, minContrast: 3),
+                l10n.simpleMode_legendDelivered,
               ),
+            row(
+              Icons.error_outline,
+              scheme.error,
+              l10n.simpleMode_legendFailed,
             ),
-        ],
+            if (isGroup)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  l10n.simpleMode_legendGroup,
+                  style: SimpleText.meta(context),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

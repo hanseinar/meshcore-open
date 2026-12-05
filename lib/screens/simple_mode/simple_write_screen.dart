@@ -11,8 +11,9 @@ import '../../models/contact.dart';
 import '../../widgets/simple_mode_ui.dart';
 import 'simple_conversation_screen.dart';
 
-/// Write, step 2 of 2: a large text field and Send. Sends to one contact
-/// or one group chat, then shows the conversation with the message status.
+/// Write, step 2 of 2, or Reply in a conversation: a large text field and
+/// Send. Sends to one contact or one group chat, then shows the
+/// conversation with the message status.
 class SimpleWriteScreen extends StatefulWidget {
   final Contact? contact;
   final Channel? channel;
@@ -20,11 +21,16 @@ class SimpleWriteScreen extends StatefulWidget {
   /// Shows "Step 2 of 2"; off when the page is opened from Reply.
   final bool showStep;
 
+  /// Opened from a conversation: Send goes back to it. Otherwise Send opens
+  /// the conversation on top of the start screen.
+  final bool fromConversation;
+
   const SimpleWriteScreen({
     super.key,
     this.contact,
     this.channel,
     this.showStep = true,
+    this.fromConversation = false,
   }) : assert((contact == null) != (channel == null));
 
   @override
@@ -58,7 +64,14 @@ class _SimpleWriteScreenState extends State<SimpleWriteScreen> {
       await connector.sendChannelMessage(channel, text);
     }
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
+    final navigator = Navigator.of(context);
+    if (widget.fromConversation) {
+      navigator.pop();
+      return;
+    }
+    // Start screen, then the conversation: Back from it goes home.
+    navigator.popUntil((route) => route.isFirst);
+    navigator.push(
       MaterialPageRoute<void>(
         builder: (_) =>
             SimpleConversationScreen(contact: contact, channel: channel),

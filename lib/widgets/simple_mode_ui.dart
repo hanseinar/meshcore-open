@@ -71,6 +71,7 @@ class SimpleModePage extends StatelessWidget {
   final List<Widget> children;
   final Widget? bottom;
   final EdgeInsetsGeometry padding;
+  final ScrollController? controller;
 
   const SimpleModePage({
     super.key,
@@ -81,6 +82,7 @@ class SimpleModePage extends StatelessWidget {
     required this.children,
     this.bottom,
     this.padding = const EdgeInsets.fromLTRB(16, 0, 16, 24),
+    this.controller,
   });
 
   @override
@@ -89,6 +91,7 @@ class SimpleModePage extends StatelessWidget {
       child: Scaffold(
         body: SafeArea(
           child: ListView(
+            controller: controller,
             padding: padding,
             children: [
               if (showBack)

@@ -5683,5 +5683,7 @@
   "simpleMode_setupChooseText": "Tick the people and group chats the user should see. You can change this later in Advanced Mode.",
   "simpleMode_setupDoneTitle": "Ready",
   "simpleMode_setupPinNote": "The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.",
-  "simpleMode_setupFinish": "Start Simple Mode"
+  "simpleMode_setupFinish": "Start Simple Mode",
+  "simpleMode_youWrote": "You: {text}",
+  "@simpleMode_youWrote": {"placeholders": {"text": {"type": "String"}}}
 }

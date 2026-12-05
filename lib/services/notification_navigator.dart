@@ -5,6 +5,7 @@ import '../connector/meshcore_protocol.dart';
 import '../screens/channel_chat_screen.dart';
 import '../screens/chat_screen.dart';
 import '../screens/main_home.dart';
+import '../screens/simple_mode/simple_conversation_screen.dart';
 import '../screens/simple_mode/simple_inbox_screen.dart';
 import 'notification_service.dart';
 import 'simple_mode_service.dart';
@@ -19,7 +20,8 @@ class NotificationNavigator {
   final MeshCoreConnector connector;
   final NotificationService notifications;
 
-  /// In Simple Mode a tap opens the Simple Mode inbox instead of a chat.
+  /// In Simple Mode a tap opens the Simple Mode conversation (or inbox)
+  /// instead of a chat.
   final SimpleModeService? simpleMode;
 
   NotificationNavigator({
@@ -51,14 +53,7 @@ class NotificationNavigator {
 
     final simple = simpleMode;
     if (simple != null && (simple.isSimple || simple.needsSetup)) {
-      if (!simple.isSimple) return;
-      navigator.pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const MainHome()),
-        (_) => false,
-      );
-      navigator.push(
-        MaterialPageRoute<void>(builder: (_) => const SimpleInboxScreen()),
-      );
+      if (simple.isSimple) _openInSimpleMode(simple, navigator, payload, sep);
       return;
     }
     final kind = payload.substring(0, sep);
@@ -95,5 +90,37 @@ class NotificationNavigator {
         ),
       );
     }
+  }
+
+  /// Start screen, then the conversation the notification is about when
+  /// Simple Mode shows it, else the inbox.
+  void _openInSimpleMode(
+    SimpleModeService simple,
+    NavigatorState navigator,
+    String payload,
+    int sep,
+  ) {
+    final kind = payload.substring(0, sep);
+    final value = payload.substring(sep + 1);
+    Widget page = const SimpleInboxScreen();
+    if (kind == 'message') {
+      final contact = connector.getContactByPubKeyHex(value);
+      if (contact != null && simple.showsContact(contact)) {
+        page = SimpleConversationScreen(contact: contact);
+      }
+    } else if (kind == 'channel') {
+      final index = int.tryParse(value);
+      final channel = connector.channels
+          .where((c) => c.index == index)
+          .firstOrNull;
+      if (channel != null && simple.isChannelAllowed(channel)) {
+        page = SimpleConversationScreen(channel: channel);
+      }
+    }
+    navigator.pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const MainHome()),
+      (_) => false,
+    );
+    navigator.push(MaterialPageRoute<void>(builder: (_) => page));
   }
 }

@@ -207,7 +207,7 @@ void main() {
 
     // Nothing allowed: nothing shown, nothing notifies.
     expect(service.allowedContacts(connector), isEmpty);
-    expect(service.inbox(connector), isEmpty);
+    expect(service.conversations(connector), isEmpty);
     expect(
       service.allowsContactNotification(connector, alice.publicKeyHex),
       isFalse,
@@ -222,7 +222,10 @@ void main() {
     });
     expect(service.allowedContacts(connector).map((c) => c.name), ['Alice']);
     expect(service.allowedChannels(connector).single.name, 'Family');
-    expect(service.inbox(connector).map((e) => e.text), ['dinner at five']);
+    final conversations = service.conversations(connector);
+    expect(conversations.map((c) => c.contact?.name), ['Alice']);
+    expect(conversations.single.lastText, 'dinner at five');
+    expect(conversations.single.lastOutgoing, isFalse);
     expect(
       service.allowsContactNotification(connector, alice.publicKeyHex),
       isTrue,
@@ -235,7 +238,7 @@ void main() {
 
     // Messages from people not on the list, when the adult allows it.
     await tester.runAsync(() => service.setShowUnknown(true));
-    expect(service.inbox(connector).map((e) => e.text), [
+    expect(service.conversations(connector).map((c) => c.lastText), [
       'hello from bob',
       'dinner at five',
     ]);

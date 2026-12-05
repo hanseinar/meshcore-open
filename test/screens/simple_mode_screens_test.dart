@@ -13,6 +13,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/message.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_conversation_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_forgot_pin_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_inbox_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_mode_onboarding_screen.dart';
@@ -184,7 +185,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Inbox shows allowed messages with Reply', (tester) async {
+  testWidgets('Inbox lists conversations that open the whole thread', (
+    tester,
+  ) async {
     final harness = await _harness(tester);
     await tester.pumpWidget(_app(harness, const SimpleInboxScreen()));
     await _settle(tester);
@@ -196,12 +199,24 @@ void main() {
     );
     await tester.pumpWidget(_app(harness, const SimpleInboxScreen()));
     await _settle(tester);
+    expect(find.text('Alice'), findsOneWidget);
     expect(find.text('dinner at five'), findsOneWidget);
+
+    await tester.tap(find.text('dinner at five'));
+    await _settle(tester);
+    expect(find.byType(SimpleConversationScreen), findsOneWidget);
+    expect(find.text('dinner at five'), findsOneWidget);
+
     await tester.tap(find.text(_l10n.simpleMode_reply));
     await _settle(tester);
     expect(find.text(_l10n.simpleMode_writeTo('Alice')), findsOneWidget);
     // Offline the message can't be sent, and the page says so.
     expect(find.text(_l10n.simpleMode_cannotSend), findsOneWidget);
+
+    // Back goes to the conversation, not to a separate list of messages.
+    await tester.tap(find.text(_l10n.simpleMode_back));
+    await _settle(tester);
+    expect(find.byType(SimpleConversationScreen), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

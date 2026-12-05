@@ -5,48 +5,26 @@ import '../../connector/meshcore_connector.dart';
 import '../../l10n/l10n.dart';
 import '../../services/simple_mode_service.dart';
 import '../../theme/mesh_theme.dart';
+import '../../widgets/mesh_ui.dart';
 import '../../widgets/simple_mode_ui.dart';
-import 'simple_write_screen.dart';
+import 'simple_conversation_screen.dart';
 
-/// Simple Mode inbox: received messages, newest first, each with a large
-/// Reply button. No maps, routes or menus.
-///
-/// What is shown here is marked read when the page closes, so "New" stays
-/// on the messages while the user reads them.
-class SimpleInboxScreen extends StatefulWidget {
+/// Simple Mode inbox: one row per person or group chat, the one with the
+/// newest message first. A tap opens the whole conversation, so a reply
+/// shows under the message it answers.
+class SimpleInboxScreen extends StatelessWidget {
   const SimpleInboxScreen({super.key});
-
-  @override
-  State<SimpleInboxScreen> createState() => _SimpleInboxScreenState();
-}
-
-class _SimpleInboxScreenState extends State<SimpleInboxScreen> {
-  late final MeshCoreConnector _connector;
-  late final SimpleModeService _service;
-
-  @override
-  void initState() {
-    super.initState();
-    _connector = context.read<MeshCoreConnector>();
-    _service = context.read<SimpleModeService>();
-  }
-
-  @override
-  void dispose() {
-    _service.markInboxRead(_connector);
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final connector = context.watch<MeshCoreConnector>();
     final service = context.watch<SimpleModeService>();
-    final entries = service.inbox(connector);
+    final conversations = service.conversations(connector);
     return SimpleModePage(
       title: l10n.simpleMode_messages,
       children: [
-        if (entries.isEmpty)
+        if (conversations.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 8),
             child: Column(
@@ -72,109 +50,131 @@ class _SimpleInboxScreenState extends State<SimpleInboxScreen> {
             ),
           )
         else
-          for (final entry in entries)
+          for (final conversation in conversations)
             Padding(
-              key: ValueKey(entry.id),
+              key: ValueKey(conversation.id),
               padding: const EdgeInsets.only(bottom: 14),
-              child: _InboxCard(entry: entry),
+              child: _ConversationCard(conversation: conversation),
             ),
       ],
     );
   }
 }
 
-class _InboxCard extends StatelessWidget {
-  final SimpleInboxEntry entry;
+class _ConversationCard extends StatelessWidget {
+  final SimpleConversationSummary conversation;
 
-  const _InboxCard({required this.entry});
+  const _ConversationCard({required this.conversation});
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final channel = entry.channel;
+    final contact = conversation.contact;
+    final channel = conversation.channel;
     final title = channel != null
         ? l10n.simpleMode_groupLabel(channel.name)
-        : entry.sender;
-    return Container(
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
+        : contact!.name;
+    final hasNew = conversation.unread > 0;
+    final String preview;
+    if (conversation.lastOutgoing) {
+      preview = l10n.simpleMode_youWrote(conversation.lastText);
+    } else if (conversation.lastSender != null) {
+      preview = '${conversation.lastSender}: ${conversation.lastText}';
+    } else {
+      preview = conversation.lastText;
+    }
+    return Material(
+      color: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(MeshRadii.lg),
-        border: Border.all(
-          color: entry.isNew ? scheme.primary : scheme.outlineVariant,
+        side: BorderSide(
+          color: hasNew ? scheme.primary : scheme.outlineVariant,
           width: 2,
         ),
       ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          MergeSemantics(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                SimpleConversationScreen(contact: contact, channel: channel),
+          ),
+        ),
+        child: Semantics(
+          button: true,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Wrap(
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 8,
-                  children: [
-                    Text(title, style: SimpleText.label(context)),
-                    Text(
-                      simpleTimeLabel(context, entry.time),
-                      style: SimpleText.meta(context),
-                    ),
-                  ],
+                ExcludeSemantics(
+                  child: channel != null
+                      ? const AvatarCircle(
+                          name: '',
+                          size: 48,
+                          icon: Icons.groups_outlined,
+                        )
+                      : AvatarCircle(name: contact!.name, size: 48),
                 ),
-                if (entry.isNew)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.fiber_manual_record,
-                          size: 14,
-                          color: scheme.primary,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          l10n.simpleMode_new,
-                          style: SimpleText.meta(context).copyWith(
-                            color: scheme.primary,
-                            fontWeight: FontWeight.w700,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        children: [
+                          Text(title, style: SimpleText.label(context)),
+                          Text(
+                            simpleTimeLabel(context, conversation.time),
+                            style: SimpleText.meta(context),
+                          ),
+                        ],
+                      ),
+                      if (hasNew)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.fiber_manual_record,
+                                size: 14,
+                                color: scheme.primary,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                l10n.simpleMode_newCount(conversation.unread),
+                                style: SimpleText.meta(context).copyWith(
+                                  color: scheme.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
+                      const SizedBox(height: 8),
+                      Text(
+                        preview,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: SimpleText.body(context),
+                      ),
+                    ],
                   ),
-                if (channel != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(
-                      l10n.simpleMode_groupFrom(entry.sender),
-                      style: SimpleText.meta(context),
-                    ),
-                  ),
-                const SizedBox(height: 10),
-                Text(entry.text, style: SimpleText.body(context)),
+                ),
+                const SizedBox(width: 8),
+                Icon(
+                  Icons.chevron_right,
+                  size: 32,
+                  color: scheme.onSurfaceVariant,
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 14),
-          SimplePrimaryButton(
-            label: l10n.simpleMode_reply,
-            icon: Icons.reply,
-            outlined: !entry.isNew,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => SimpleWriteScreen(
-                  contact: entry.contact,
-                  channel: entry.channel,
-                  showStep: false,
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

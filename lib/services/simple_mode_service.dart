@@ -8,34 +8,43 @@ import '../models/channel.dart';
 import '../models/contact.dart';
 import '../storage/simple_mode_store.dart';
 
-/// One received message in the Simple Mode inbox.
-class SimpleInboxEntry {
-  /// Set for a direct message.
+/// One conversation in the Simple Mode inbox: a person or a group chat,
+/// with its latest message.
+class SimpleConversationSummary {
+  /// Set for a direct conversation.
   final Contact? contact;
 
-  /// Set for a group chat message.
+  /// Set for a group chat.
   final Channel? channel;
 
-  /// Who wrote it: the contact, or the sender's name in a group chat.
-  final String sender;
-  final String text;
+  /// Text of the latest message.
+  final String lastText;
+
+  /// The latest message was sent by this user.
+  final bool lastOutgoing;
+
+  /// Who wrote the latest message in a group chat; null for own messages
+  /// and direct conversations.
+  final String? lastSender;
   final DateTime time;
 
-  /// Not read yet when the inbox was built.
-  final bool isNew;
+  /// Unread messages in the conversation.
+  final int unread;
 
-  /// Stable id for list keys.
-  final String id;
-
-  const SimpleInboxEntry({
+  const SimpleConversationSummary({
     this.contact,
     this.channel,
-    required this.sender,
-    required this.text,
+    required this.lastText,
+    required this.lastOutgoing,
+    this.lastSender,
     required this.time,
-    required this.isNew,
-    required this.id,
+    required this.unread,
   });
+
+  /// Stable id for list keys.
+  String get id => contact != null
+      ? 'c:${contact!.publicKeyHex}'
+      : 'g:${channel!.storageId}';
 }
 
 /// Simple Mode: a small set of screens for children and new users, on the
@@ -289,68 +298,50 @@ class SimpleModeService extends ChangeNotifier {
     return total;
   }
 
-  /// Received messages that Simple Mode shows, newest first.
-  List<SimpleInboxEntry> inbox(MeshCoreConnector connector, {int limit = 50}) {
-    final entries = <SimpleInboxEntry>[];
+  /// The conversations Simple Mode shows that have messages, the one with
+  /// the newest message first. Sent and received messages both count, so a
+  /// reply lands in the same conversation as the message it answers.
+  List<SimpleConversationSummary> conversations(MeshCoreConnector connector) {
+    final list = <SimpleConversationSummary>[];
     for (final contact in connector.contacts) {
       if (!showsContact(contact)) continue;
-      final incoming = connector
+      final messages = connector
           .getMessages(contact)
-          .where((m) => !m.isOutgoing && !m.isCli && m.text.trim().isNotEmpty)
-          .toList();
-      final unread = connector.getUnreadCountForContact(contact);
-      for (var i = 0; i < incoming.length; i++) {
-        final message = incoming[i];
-        entries.add(
-          SimpleInboxEntry(
-            contact: contact,
-            sender: contact.name,
-            text: message.text,
-            time: message.timestamp,
-            isNew: i >= incoming.length - unread,
-            id: 'c:${contact.publicKeyHex}:${message.messageId}',
-          ),
-        );
-      }
+          .where((m) => !m.isCli && m.text.trim().isNotEmpty);
+      if (messages.isEmpty) continue;
+      final last = messages.reduce(
+        (a, b) => b.timestamp.isBefore(a.timestamp) ? a : b,
+      );
+      list.add(
+        SimpleConversationSummary(
+          contact: contact,
+          lastText: last.text,
+          lastOutgoing: last.isOutgoing,
+          time: last.timestamp,
+          unread: connector.getUnreadCountForContact(contact),
+        ),
+      );
     }
     for (final channel in allowedChannels(connector)) {
-      final incoming = connector
+      final messages = connector
           .getChannelMessages(channel)
-          .where(
-            (m) => !m.isOutgoing && !m.isFiltered && m.text.trim().isNotEmpty,
-          )
-          .toList();
-      final unread = connector.getUnreadCountForChannel(channel);
-      for (var i = 0; i < incoming.length; i++) {
-        final message = incoming[i];
-        entries.add(
-          SimpleInboxEntry(
-            channel: channel,
-            sender: message.senderName,
-            text: message.text,
-            time: message.timestamp,
-            isNew: i >= incoming.length - unread,
-            id: 'g:${channel.storageId}:${message.messageId}',
-          ),
-        );
-      }
+          .where((m) => !m.isFiltered && m.text.trim().isNotEmpty);
+      if (messages.isEmpty) continue;
+      final last = messages.reduce(
+        (a, b) => b.timestamp.isBefore(a.timestamp) ? a : b,
+      );
+      list.add(
+        SimpleConversationSummary(
+          channel: channel,
+          lastText: last.text,
+          lastOutgoing: last.isOutgoing,
+          lastSender: last.isOutgoing ? null : last.senderName,
+          time: last.timestamp,
+          unread: connector.getUnreadCountForChannel(channel),
+        ),
+      );
     }
-    entries.sort((a, b) => b.time.compareTo(a.time));
-    return entries.length > limit ? entries.sublist(0, limit) : entries;
-  }
-
-  /// Marks everything the inbox shows as read.
-  void markInboxRead(MeshCoreConnector connector) {
-    for (final contact in connector.contacts) {
-      if (showsContact(contact) &&
-          connector.getUnreadCountForContact(contact) > 0) {
-        connector.markContactRead(contact.publicKeyHex);
-      }
-    }
-    for (final channel in allowedChannels(connector)) {
-      if (connector.getUnreadCountForChannel(channel) > 0) {
-        connector.markChannelRead(channel.index);
-      }
-    }
+    list.sort((a, b) => b.time.compareTo(a.time));
+    return list;
   }
 }
