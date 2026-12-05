@@ -109,4 +109,27 @@ void main() {
     final dedup = DirectMessageDedup();
     expect(dedup.isRepeat(_out(text, _t(1)), [_out(text, _t(1))]), isFalse);
   });
+
+  test('a cleared conversation shows the same text again', () {
+    final dedup = DirectMessageDedup();
+    expect(dedup.isRepeat(_in(text, _t(1)), [], now: _t(1)), isFalse);
+    dedup.forget(_in(text, _t(1)).senderKeyHex);
+    expect(dedup.isRepeat(_in(text, _t(1, 5)), [], now: _t(1, 5)), isFalse);
+  });
+
+  test('room posts from different authors are kept apart', () {
+    Message post(int author, DateTime at) => Message(
+      senderKey: _eivind,
+      text: text,
+      timestamp: at,
+      isOutgoing: false,
+      fourByteRoomContactKey: Uint8List.fromList(List.filled(4, author)),
+    );
+    final shown = _feed(DirectMessageDedup(), [
+      post(1, _t(10)),
+      post(2, _t(10, 20)),
+      post(1, _t(10, 40)),
+    ]);
+    expect(shown, hasLength(2));
+  });
 }

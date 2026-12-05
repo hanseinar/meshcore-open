@@ -35,7 +35,7 @@ class DirectMessageDedup {
     final text = incoming.text.trim();
     if (text.isEmpty) return false;
     final at = now ?? DateTime.now();
-    final key = '${incoming.senderKeyHex}|$text';
+    final key = _key(incoming, text);
 
     var repeat = false;
     final seen = _lastSeen[key];
@@ -50,7 +50,7 @@ class DirectMessageDedup {
       for (var i = history.length - 1; i >= start; i--) {
         final m = history[i];
         if (m.isOutgoing || m.text.trim() != text) continue;
-        if (m.senderKeyHex != incoming.senderKeyHex) continue;
+        if (_key(m, text) != key) continue;
         if (m.timestamp.millisecondsSinceEpoch ==
                 incoming.timestamp.millisecondsSinceEpoch ||
             _close(m.receivedAt, at, m.timestamp, incoming)) {
@@ -83,7 +83,21 @@ class DirectMessageDedup {
     );
   }
 
-  /// Forgets everything, for example on disconnect or a radio switch.
+  /// Room-server posts all come from the room, so the author prefix is part
+  /// of who sent the text.
+  static String _key(Message m, String text) {
+    final author = m.fourByteRoomContactKey
+        .map((b) => b.toRadixString(16).padLeft(2, '0'))
+        .join();
+    return '${m.senderKeyHex}|$author|$text';
+  }
+
+  /// Forgets the copies seen from [senderKeyHex], for example when that
+  /// conversation is cleared, so the same text is shown again.
+  void forget(String senderKeyHex) =>
+      _lastSeen.removeWhere((key, _) => key.startsWith('$senderKeyHex|'));
+
+  /// Forgets everything, for example on a radio switch.
   void clear() => _lastSeen.clear();
 }
 

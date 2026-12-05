@@ -6477,6 +6477,7 @@ class MeshCoreConnector extends ChangeNotifier {
     unawaited(updateKnownDiscovered());
     unawaited(_persistContacts());
     _conversations.remove(contact.publicKeyHex);
+    _directMessageDedup.forget(contact.publicKeyHex);
     _loadedConversationKeys.remove(contact.publicKeyHex);
     _messageStore.forgetArchive(contact.publicKeyHex);
     final removedCount = _contactUnreadCount[contact.publicKeyHex] ?? 0;
@@ -10334,6 +10335,7 @@ class MeshCoreConnector extends ChangeNotifier {
     // store keys before both change below.
     unawaited(_coalescedWrites.flush());
     _conversations.clear();
+    _directMessageDedup.clear();
     _loadedConversationKeys.clear();
     _channelMessages.clear();
     _processedChannelReactions.clear();
@@ -11233,6 +11235,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void clearMessagesForContact(Contact contact) {
     final contactKeyHex = contact.publicKeyHex;
+    _directMessageDedup.forget(contactKeyHex);
     final messages = _conversations[contactKeyHex];
     if (messages == null) return;
     messages.clear();
