@@ -1,0 +1,13 @@
+== package:flutter_test/src/widget_tester.dart :: ChannelChatScreen & ChatScreen copy copies regular, @[username], and special DM messages (sent and received)
+Test failed. See exception logs above.
+The test description was: copies regular, @[username], and special DM messages (sent and received)
+
+
+== package:flutter_test/src/widget_tester.dart :: Holding for 10 seconds puts the PIN back to 123456
+Test failed. See exception logs above.
+The test description was: Holding for 10 seconds puts the PIN back to 123456
+
+
+== package:flutter_test/src/widget_tester.dart :: First-time setup can be skipped to Advanced Mode
+Test failed. See exception logs above.
+The test description was: First-time setup can be skipped to Advanced Mode
