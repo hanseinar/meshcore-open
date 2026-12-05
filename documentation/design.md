@@ -392,3 +392,21 @@ The current code does not yet follow this page everywhere:
 - **Unknown placeholders.** Repeater and companion stats screens use `—`; `line_of_sight_map_screen.dart` uses `--`.
 - **Missing tooltip.** The Contacts FAB (`contacts_screen.dart`) has no tooltip; about 18 of 111 `IconButton`s have no tooltip nearby.
 - **Stale doc comments.** `SectionHeader` is described as "mono" but uses the sans `accentLabel`; the `StatusChip` comment sits above `meshContrastRatio`.
+
+## 13. Simple Mode
+
+The Simple Mode screens (`lib/screens/simple_mode/`, feature page [simple-mode.md](simple-mode.md)) are for children and new users. They keep the theme, colours and shared rules above, with these differences, all in `lib/widgets/simple_mode_ui.dart`:
+
+| Thing | Simple Mode |
+|---|---|
+| Page | `SimpleModePage`: no app bar; a large `SimpleBackButton` (arrow and the word Back, 56 tall) at the top, an optional overline ("Step 1 of 2"), the heading, a `ListView` body, and an optional button pinned at the bottom like other long pages |
+| Text | `SimpleText`: heading `headlineSmall` w700, message text and buttons `titleLarge`, meta text `titleMedium` in `onSurfaceVariant`. 16 is the smallest size |
+| Text size | `SimpleTextScale` multiplies the system text scale by 1.0, 1.2 or 1.4 (Simple Mode settings). It applies to Simple Mode screens only |
+| Main action | `SimplePrimaryButton`: a full-width pill, 64 tall, 28px icon, `titleLarge` w700. `outlined: true` for a secondary action |
+| Start screen buttons | `SimpleBigButton`: at least 150 tall, 64px icon, `headlineMedium` w700 label; Write is filled (`primary`), Messages is a `surfaceContainerLow` card with a 2px `outlineVariant` border. "N new" is an `error` pill with the count in words |
+| Connection | `SimpleConnectionBanner`: words first ("The radio is connected" / "Connecting to the radio…"), a check icon or a spinner, `MeshPalette.signal` through `readableAccent` or `tertiary`. Offline with no reconnect under way the start screen is one `errorContainer` card and one button |
+| Message status | `SimpleStatusLine`: a 24px icon and the status in words (Sending, Sent, Delivered, Did not arrive), never the icon alone |
+| Cards | 18 radius (`MeshRadii.lg`), 2px border, 16 padding. A new message has a `primary` border and the word New |
+| Tiles to pick from | Two a row, one when (width / text scale) is under 300; at least 128 tall, a 56px `AvatarCircle`, the name in `titleLarge` w700 |
+
+The Advanced Mode pages for Simple Mode (`simple_mode_setup_screen.dart`, `simple_mode_pick_screens.dart`, `simple_mode_change_pin_screen.dart`) follow the normal settings rules: `MeshInfoCard` summary at the top, `SectionHeader` and `MeshCard` groups, `CheckboxListTile` rows with a tristate Select All, `SwitchListTile` options, saved on each change. Each picked row has a subtitle that says what ticking it means. The switch to Simple Mode confirms with `showConfirmClearDialog(warning: true)` and the same summary.

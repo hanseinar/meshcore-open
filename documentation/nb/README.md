@@ -12,6 +12,7 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 2. [Kanaler og meldinger](kanaler-og-meldinger.md): kanalsjekk, regioner, skjulte kanaler, deltakere, hurtigmeldinger
 3. [Kart og dekning](kart-og-dekning.md): kartvalg, dekningskart med flere lag, line of sight
 4. [Innstillinger og feilsøking](innstillinger-og-feilsoking.md)
+5. [Enkel modus](enkel-modus.md): enkel utgave av appen for barn og nye brukere, med avansert modus bak PIN-kode
 
 ## Det LA8DKA-utgaven har i tillegg
 
@@ -27,6 +28,7 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Topografisk kart og satellittbilder med rask bytting | Kartknappen øverst på kartene | [Kart og dekning](kart-og-dekning.md#kartvalg) |
 | Hold skjermen på i samtaler | App Settings → Messaging | [Innstillinger](innstillinger-og-feilsoking.md#innstillinger-fra-la8dka-utgaven) |
 | Engelsk når telefonens språk ikke finnes i appen | Automatisk | [Innstillinger](innstillinger-og-feilsoking.md#språk) |
+| Enkel modus for barn og nye brukere, avansert modus bak PIN-kode | Settings → Simple Mode | [Enkel modus](enkel-modus.md) |
 
 ## Kildekode og lisens
 
