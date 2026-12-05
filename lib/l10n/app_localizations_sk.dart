@@ -1482,6 +1482,45 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť región správy kanála v rovnakom riadku ako počet skokov namiesto pod ním.';
 
   @override
+  String get channelParticipants_title => 'Participants';
+
+  @override
+  String channelParticipants_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channelParticipants_description =>
+      'People who have written in this channel, from the messages stored on this device. Tap a name to mention them.';
+
+  @override
+  String channelParticipants_summary(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0 · last $time';
+  }
+
+  @override
+  String get channelParticipants_mention => 'Mention';
+
+  @override
+  String get channelParticipants_emptyTitle => 'No one has written here yet';
+
+  @override
+  String get channelParticipants_emptySubtitle =>
+      'Senders show up here as messages arrive.';
+
+  @override
   String get quickMessages_title => 'Quick messages';
 
   @override

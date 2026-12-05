@@ -46,9 +46,8 @@ Future<void> _open(
                 picked.value = await Navigator.push<String>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => ChannelParticipantsScreen(
-                      channel: Channel.empty(0),
-                    ),
+                    builder: (_) =>
+                        ChannelParticipantsScreen(channel: Channel.empty(0)),
                   ),
                 );
               },
@@ -72,7 +71,7 @@ void main() {
       _msg('Kari', 2),
       _msg('Ola', 3),
     ], picked);
-    expect(find.text('2 participants'), findsOneWidget);
+    expect(find.text('2 PARTICIPANTS'), findsOneWidget);
     expect(find.text('Ola'), findsOneWidget);
     expect(find.textContaining('2 messages'), findsOneWidget);
 

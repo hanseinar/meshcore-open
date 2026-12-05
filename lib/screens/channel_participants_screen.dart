@@ -34,7 +34,9 @@ class _ChannelParticipantsScreenState extends State<ChannelParticipantsScreen> {
     final locale = Localizations.localeOf(context).toString();
     final when = DateFormat.MMMd(locale).add_Hm();
     return Scaffold(
-      appBar: AppBar(title: AdaptiveAppBarTitle(l10n.channelParticipants_title)),
+      appBar: AppBar(
+        title: AdaptiveAppBarTitle(l10n.channelParticipants_title),
+      ),
       body: SafeArea(
         top: false,
         child: FutureBuilder<List<ChannelParticipant>>(

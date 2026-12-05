@@ -18,7 +18,9 @@ class ChannelParticipant {
 /// The senders of [messages], newest first. Channel messages carry only the
 /// sender's name, so people are told apart by name. Own messages and
 /// messages hidden by the message filter are left out.
-List<ChannelParticipant> channelParticipants(Iterable<ChannelMessage> messages) {
+List<ChannelParticipant> channelParticipants(
+  Iterable<ChannelMessage> messages,
+) {
   final counts = <String, int>{};
   final last = <String, DateTime>{};
   for (final message in messages) {

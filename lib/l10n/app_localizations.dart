@@ -2677,6 +2677,48 @@ abstract class AppLocalizations {
   /// **'Show a channel message\'s region on the same line as its hop count instead of below it.'**
   String get appSettings_regionOnHopsLineSubtitle;
 
+  /// No description provided for @channelParticipants_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get channelParticipants_title;
+
+  /// No description provided for @channelParticipants_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}}'**
+  String channelParticipants_count(int count);
+
+  /// No description provided for @channelParticipants_description.
+  ///
+  /// In en, this message translates to:
+  /// **'People who have written in this channel, from the messages stored on this device. Tap a name to mention them.'**
+  String get channelParticipants_description;
+
+  /// No description provided for @channelParticipants_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}} · last {time}'**
+  String channelParticipants_summary(int count, String time);
+
+  /// No description provided for @channelParticipants_mention.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention'**
+  String get channelParticipants_mention;
+
+  /// No description provided for @channelParticipants_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has written here yet'**
+  String get channelParticipants_emptyTitle;
+
+  /// No description provided for @channelParticipants_emptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Senders show up here as messages arrive.'**
+  String get channelParticipants_emptySubtitle;
+
   /// No description provided for @quickMessages_title.
   ///
   /// In en, this message translates to:

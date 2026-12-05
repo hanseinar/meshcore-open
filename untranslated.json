@@ -1,5 +1,12 @@
 {
   "bg": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -166,6 +173,13 @@
   ],
 
   "cs": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -335,6 +349,13 @@
   ],
 
   "de": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -501,6 +522,13 @@
   ],
 
   "es": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -667,6 +695,13 @@
   ],
 
   "fr": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -833,6 +868,13 @@
   ],
 
   "hu": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -999,6 +1041,13 @@
   ],
 
   "it": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -1165,6 +1214,13 @@
   ],
 
   "ja": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -1331,6 +1387,13 @@
   ],
 
   "ko": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -1497,6 +1560,13 @@
   ],
 
   "nl": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -1663,6 +1733,13 @@
   ],
 
   "pl": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -1829,6 +1906,13 @@
   ],
 
   "pt": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -1995,6 +2079,13 @@
   ],
 
   "pt_PT": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -2161,6 +2252,13 @@
   ],
 
   "ru": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -2327,6 +2425,13 @@
   ],
 
   "sk": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -2493,6 +2598,13 @@
   ],
 
   "sl": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -2659,6 +2771,13 @@
   ],
 
   "sv": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -2825,6 +2944,13 @@
   ],
 
   "uk": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
@@ -2991,6 +3117,13 @@
   ],
 
   "zh": [
+    "channelParticipants_title",
+    "channelParticipants_count",
+    "channelParticipants_description",
+    "channelParticipants_summary",
+    "channelParticipants_mention",
+    "channelParticipants_emptyTitle",
+    "channelParticipants_emptySubtitle",
     "quickMessages_title",
     "quickMessages_titleCount",
     "quickMessages_description",
