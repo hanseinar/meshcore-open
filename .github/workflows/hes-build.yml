@@ -236,6 +236,51 @@ jobs:
             --title "MeshCore Open LA8DKA for Windows, build ${{ github.run_number }}" \
             --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. Unzip and run ${HES_WIN_EXE}.exe. Not code-signed, so SmartScreen may warn. Runs next to the official MeshCore Open with its own data folder."
 
+      # Starts the packaged app, checks that it stays up, prints where it
+      # wrote its data and a screenshot (base64 PNG between markers, so it can
+      # be read from the job log without an artifact token).
+      - name: Smoke test and screenshot
+        shell: pwsh
+        run: |
+          $dir = Resolve-Path "dist\$env:HES_WIN_EXE"
+          Write-Host "--- NativeAssetsManifest.json"
+          Get-Content "$dir\data\flutter_assets\NativeAssetsManifest.json"
+          Write-Host ""
+          $p = Start-Process -FilePath "$dir\$env:HES_WIN_EXE.exe" -WorkingDirectory $dir -PassThru
+          Start-Sleep -Seconds 25
+          if ($p.HasExited) { Write-Error "App exited with code $($p.ExitCode)"; exit 1 }
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class W {
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+          }
+          "@
+          $p.Refresh()
+          Write-Host "Window title: $($p.MainWindowTitle)"
+          [W]::ShowWindow($p.MainWindowHandle, 3) | Out-Null
+          [W]::SetForegroundWindow($p.MainWindowHandle) | Out-Null
+          Start-Sleep -Seconds 5
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $png = Join-Path $env:RUNNER_TEMP "start.png"
+          $bmp.Save($png, [System.Drawing.Imaging.ImageFormat]::Png)
+          Write-Host "Screen $($b.Width)x$($b.Height)"
+          Write-Host "--- data folders"
+          foreach ($d in @("$env:APPDATA\LA8DKA", "$env:APPDATA\com.meshcore", "$env:LOCALAPPDATA\LA8DKA")) {
+            Write-Host "$d exists: $(Test-Path $d)"
+            if (Test-Path $d) { Get-ChildItem -Recurse $d | ForEach-Object { $_.FullName } }
+          }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "--- BEGIN start.png"
+          $s = [Convert]::ToBase64String([IO.File]::ReadAllBytes($png))
+          for ($i = 0; $i -lt $s.Length; $i += 4000) { Write-Host $s.Substring($i, [Math]::Min(4000, $s.Length - $i)) }
+          Write-Host "--- END start.png"
+
   web:
     if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
