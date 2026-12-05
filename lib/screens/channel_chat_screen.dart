@@ -58,6 +58,7 @@ import '../widgets/filtered_message_ghost.dart';
 import '../widgets/chat_composer.dart';
 import '../widgets/keep_screen_on.dart';
 import '../widgets/quick_message_sheet.dart';
+import 'channel_participants_screen.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
@@ -618,6 +619,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
               widget.channel,
               onSaved: _onChannelEdited,
             );
+          case 'participants':
+            _openParticipants();
           case 'showBookmarks':
             final channelLabel = widget.channel.name.isEmpty
                 ? '#${context.l10n.channels_channelIndex(widget.channel.index)}'
@@ -726,6 +729,13 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             value: 'editChannel',
             enabled: !readOnly,
             child: _menuRow(Icons.settings, context.l10n.channels_editChannel),
+          ),
+          PopupMenuItem(
+            value: 'participants',
+            child: _menuRow(
+              Icons.groups_outlined,
+              context.l10n.channelParticipants_title,
+            ),
           ),
           PopupMenuItem(
             value: 'showBookmarks',
@@ -2843,6 +2853,26 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         ],
       ),
     );
+  }
+
+  /// Opens the channel's participants; a chosen name is mentioned at the
+  /// start of the message field.
+  Future<void> _openParticipants() async {
+    final name = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ChannelParticipantsScreen(channel: widget.channel),
+      ),
+    );
+    if (name == null || !mounted) return;
+    final mention = '@[$name] ';
+    final current = _textController.text;
+    final text = current.startsWith(mention) ? current : '$mention$current';
+    _textController.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    _textFieldFocusNode.requestFocus();
   }
 
   /// The `@[name] ` prefix a reply prepends to the outgoing text.
