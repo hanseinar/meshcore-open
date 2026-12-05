@@ -27,9 +27,9 @@ Future<void> showQuickMessageSheet(
     );
     focusNode?.requestFocus();
   } else {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const QuickMessagesScreen()),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const QuickMessagesScreen()));
   }
 }
 

@@ -1416,6 +1416,43 @@ class AppLocalizationsKo extends AppLocalizations {
       '채널 메시지의 지역을 홉 수 아래가 아닌 같은 줄에 표시합니다.';
 
   @override
+  String get quickMessages_title => 'Quick messages';
+
+  @override
+  String quickMessages_titleCount(int count) {
+    return 'Quick messages ($count)';
+  }
+
+  @override
+  String get quickMessages_description =>
+      'Ready-made texts to put in the message field from the + menu.';
+
+  @override
+  String get quickMessages_action => 'Quick message';
+
+  @override
+  String get quickMessages_add => 'Add quick message';
+
+  @override
+  String get quickMessages_edit => 'Edit quick messages';
+
+  @override
+  String get quickMessages_hint => 'Message text';
+
+  @override
+  String get quickMessages_remove => 'Remove';
+
+  @override
+  String get quickMessages_removed => 'Quick message removed';
+
+  @override
+  String get quickMessages_emptyTitle => 'No quick messages yet';
+
+  @override
+  String get quickMessages_emptySubtitle =>
+      'Add texts you send often, such as \"On my way\" or \"QRV\".';
+
+  @override
   String get appSettings_keepScreenOn => 'Keep screen on in chats';
 
   @override

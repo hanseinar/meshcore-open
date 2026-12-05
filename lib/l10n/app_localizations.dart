@@ -2677,6 +2677,72 @@ abstract class AppLocalizations {
   /// **'Show a channel message\'s region on the same line as its hop count instead of below it.'**
   String get appSettings_regionOnHopsLineSubtitle;
 
+  /// No description provided for @quickMessages_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages'**
+  String get quickMessages_title;
+
+  /// No description provided for @quickMessages_titleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages ({count})'**
+  String quickMessages_titleCount(int count);
+
+  /// No description provided for @quickMessages_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made texts to put in the message field from the + menu.'**
+  String get quickMessages_description;
+
+  /// No description provided for @quickMessages_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick message'**
+  String get quickMessages_action;
+
+  /// No description provided for @quickMessages_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add quick message'**
+  String get quickMessages_add;
+
+  /// No description provided for @quickMessages_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit quick messages'**
+  String get quickMessages_edit;
+
+  /// No description provided for @quickMessages_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message text'**
+  String get quickMessages_hint;
+
+  /// No description provided for @quickMessages_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get quickMessages_remove;
+
+  /// No description provided for @quickMessages_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick message removed'**
+  String get quickMessages_removed;
+
+  /// No description provided for @quickMessages_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No quick messages yet'**
+  String get quickMessages_emptyTitle;
+
+  /// No description provided for @quickMessages_emptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add texts you send often, such as \"On my way\" or \"QRV\".'**
+  String get quickMessages_emptySubtitle;
+
   /// No description provided for @appSettings_keepScreenOn.
   ///
   /// In en, this message translates to:

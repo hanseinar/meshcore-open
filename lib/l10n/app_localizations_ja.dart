@@ -1414,6 +1414,43 @@ class AppLocalizationsJa extends AppLocalizations {
       'チャンネルメッセージの地域を、ホップ数の下ではなく同じ行に表示します。';
 
   @override
+  String get quickMessages_title => 'Quick messages';
+
+  @override
+  String quickMessages_titleCount(int count) {
+    return 'Quick messages ($count)';
+  }
+
+  @override
+  String get quickMessages_description =>
+      'Ready-made texts to put in the message field from the + menu.';
+
+  @override
+  String get quickMessages_action => 'Quick message';
+
+  @override
+  String get quickMessages_add => 'Add quick message';
+
+  @override
+  String get quickMessages_edit => 'Edit quick messages';
+
+  @override
+  String get quickMessages_hint => 'Message text';
+
+  @override
+  String get quickMessages_remove => 'Remove';
+
+  @override
+  String get quickMessages_removed => 'Quick message removed';
+
+  @override
+  String get quickMessages_emptyTitle => 'No quick messages yet';
+
+  @override
+  String get quickMessages_emptySubtitle =>
+      'Add texts you send often, such as \"On my way\" or \"QRV\".';
+
+  @override
   String get appSettings_keepScreenOn => 'Keep screen on in chats';
 
   @override
