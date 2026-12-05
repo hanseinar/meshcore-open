@@ -201,6 +201,28 @@ jobs:
             --build-name "${base_version}-la8dka.${{ github.run_number }}" \
             --build-number "$((1000 + ${{ github.run_number }}))"
 
+      # Native assets (llamadart's llama.cpp DLLs, sqlite3.dll) are listed in
+      # NativeAssetsManifest.json and loaded by bare file name, so they must
+      # sit next to the exe. The runner template only copies them from
+      # build\native_assets\windows\ when that folder exists; find them
+      # wherever this Flutter version put them and copy them in.
+      - name: Bundle native assets
+        shell: pwsh
+        run: |
+          $dir = "build\windows\x64\runner\Release"
+          $manifest = Get-Content "$dir\data\flutter_assets\NativeAssetsManifest.json" -Raw | ConvertFrom-Json
+          $names = $manifest.'native-assets'.windows_x64.PSObject.Properties | ForEach-Object { $_.Value[1] }
+          Write-Host "where.exe sqlite3.dll:"; where.exe sqlite3.dll 2>$null
+          $missing = @()
+          foreach ($n in $names) {
+            if (Test-Path (Join-Path $dir $n)) { Write-Host "present  $n"; continue }
+            $found = Get-ChildItem -Recurse -File -Path build, .dart_tool -Filter $n -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -notlike "*\runner\Release\*" } | Select-Object -First 1
+            if ($found) { Copy-Item $found.FullName $dir; Write-Host "copied   $n from $($found.FullName)" }
+            else { $missing += $n }
+          }
+          if ($missing) { Write-Error "Native assets not found: $($missing -join ', ')"; exit 1 }
+
       - name: Check build output
         shell: pwsh
         run: |
@@ -246,6 +268,10 @@ jobs:
           Write-Host "--- NativeAssetsManifest.json"
           Get-Content "$dir\data\flutter_assets\NativeAssetsManifest.json"
           Write-Host ""
+          # A user's PC has no build tools on PATH: start the app with the
+          # system folders only, so a DLL found only through the runner's PATH
+          # shows up as missing here too.
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
           $p = Start-Process -FilePath "$dir\$env:HES_WIN_EXE.exe" -WorkingDirectory $dir -PassThru
           Start-Sleep -Seconds 25
           if ($p.HasExited) { Write-Error "App exited with code $($p.ExitCode)"; exit 1 }
