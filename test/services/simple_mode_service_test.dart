@@ -39,7 +39,9 @@ Contact _contact(Uint8List key, String name, int type) => Contact(
 Message _incoming(Uint8List from, String text, int seconds) => Message(
   senderKey: from,
   text: text,
-  timestamp: DateTime.fromMillisecondsSinceEpoch(1700000000000 + seconds * 1000),
+  timestamp: DateTime.fromMillisecondsSinceEpoch(
+    1700000000000 + seconds * 1000,
+  ),
   isOutgoing: false,
   status: MessageStatus.delivered,
 );
@@ -218,10 +220,7 @@ void main() {
       await service.setContactAllowed(repeater.publicKeyHex, true);
       await service.setChannelAllowed(family.storageId!, true);
     });
-    expect(
-      service.allowedContacts(connector).map((c) => c.name),
-      ['Alice'],
-    );
+    expect(service.allowedContacts(connector).map((c) => c.name), ['Alice']);
     expect(service.allowedChannels(connector).single.name, 'Family');
     expect(service.inbox(connector).map((e) => e.text), ['dinner at five']);
     expect(

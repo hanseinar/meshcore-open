@@ -42,7 +42,9 @@ class _SimpleModeContactsScreenState extends State<SimpleModeContactsScreen> {
         .toList();
     final query = _query.text;
     final people =
-        everyone.where((contact) => matchesContactQuery(contact, query)).toList()
+        everyone
+            .where((contact) => matchesContactQuery(contact, query))
+            .toList()
           ..sort((a, b) => compareContactQueryRank(a, b, query));
     final keys = [for (final contact in people) contact.publicKeyHex];
     final ticked = keys.where(service.config.contactKeys.contains).length;
@@ -229,9 +231,7 @@ class _PickRow extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       secondary: Icon(icon, size: 24),
       title: Text(title),
-      subtitle: Text(
-        value ? allowedText : context.l10n.simpleMode_hiddenItem,
-      ),
+      subtitle: Text(value ? allowedText : context.l10n.simpleMode_hiddenItem),
       value: value,
       onChanged: (checked) => onChanged(checked ?? false),
     );

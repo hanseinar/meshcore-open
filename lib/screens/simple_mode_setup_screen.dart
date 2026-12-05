@@ -145,8 +145,7 @@ class SimpleModeSetupScreen extends StatelessWidget {
                 subtitle: service.isDefaultPin
                     ? l10n.simpleMode_changePinSubtitleDefault
                     : l10n.simpleMode_changePinSubtitle,
-                onTap: () =>
-                    _push(context, const SimpleModeChangePinScreen()),
+                onTap: () => _push(context, const SimpleModeChangePinScreen()),
               ),
             ),
           ],
@@ -182,7 +181,9 @@ class SimpleModeListsCard extends StatelessWidget {
             subtitle: hasRadio
                 ? l10n.simpleMode_contactsRowSubtitle
                 : l10n.simpleMode_noRadio,
-            onTap: hasRadio ? () => push(const SimpleModeContactsScreen()) : null,
+            onTap: hasRadio
+                ? () => push(const SimpleModeContactsScreen())
+                : null,
           ),
           const Divider(height: 1, indent: 16),
           MeshNavTile(
@@ -193,7 +194,9 @@ class SimpleModeListsCard extends StatelessWidget {
             subtitle: hasRadio
                 ? l10n.simpleMode_channelsRowSubtitle
                 : l10n.simpleMode_noRadio,
-            onTap: hasRadio ? () => push(const SimpleModeChannelsScreen()) : null,
+            onTap: hasRadio
+                ? () => push(const SimpleModeChannelsScreen())
+                : null,
           ),
         ],
       ),

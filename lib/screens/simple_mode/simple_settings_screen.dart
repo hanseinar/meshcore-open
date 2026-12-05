@@ -70,7 +70,10 @@ class SimpleSettingsScreen extends StatelessWidget {
                 style: SimpleText.meta(context),
               ),
               const SizedBox(height: 6),
-              Text(l10n.simpleMode_textPreview, style: SimpleText.body(context)),
+              Text(
+                l10n.simpleMode_textPreview,
+                style: SimpleText.body(context),
+              ),
             ],
           ),
         ),

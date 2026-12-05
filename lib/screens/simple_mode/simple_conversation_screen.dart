@@ -145,7 +145,8 @@ class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
     final l10n = context.l10n;
     final connector = context.watch<MeshCoreConnector>();
     final bubbles = _bubbles(connector);
-    final title = widget.contact?.name ??
+    final title =
+        widget.contact?.name ??
         l10n.simpleMode_groupLabel(widget.channel!.name);
     return SimpleModePage(
       showBack: false,
@@ -229,9 +230,9 @@ class _BubbleView extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 simpleTimeLabel(context, bubble.time),
-                style: SimpleText.meta(context).copyWith(
-                  color: outgoing ? foreground : null,
-                ),
+                style: SimpleText.meta(
+                  context,
+                ).copyWith(color: outgoing ? foreground : null),
               ),
               if (bubble.status != null) ...[
                 const SizedBox(height: 6),

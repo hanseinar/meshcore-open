@@ -9265,4 +9265,430 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareContact_info =>
       'To chat directly with someone, they must have you in their contacts and you must have them in yours.';
+
+  @override
+  String get simpleMode_connected => 'The radio is connected';
+
+  @override
+  String get simpleMode_connecting => 'Connecting to the radio…';
+
+  @override
+  String simpleMode_hello(String name) {
+    return 'Hi, $name!';
+  }
+
+  @override
+  String get simpleMode_messages => 'Messages';
+
+  @override
+  String get simpleMode_write => 'Write';
+
+  @override
+  String simpleMode_newCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String get simpleMode_back => 'Back';
+
+  @override
+  String get simpleMode_disconnectedTitle => 'The radio is not connected';
+
+  @override
+  String get simpleMode_disconnectedText =>
+      'Check that the radio is switched on and close to the phone.';
+
+  @override
+  String get simpleMode_noRadioText =>
+      'No radio is set up yet. Ask an adult to connect one in Advanced Mode.';
+
+  @override
+  String get simpleMode_reconnect => 'Connect again';
+
+  @override
+  String get simpleMode_reconnectFailed =>
+      'Could not connect. Try again in a little while.';
+
+  @override
+  String get simpleMode_autoReconnectNote =>
+      'The app also tries to connect again by itself.';
+
+  @override
+  String get simpleMode_inboxEmptyTitle => 'No messages yet';
+
+  @override
+  String get simpleMode_inboxEmptySubtitle => 'New messages show up here.';
+
+  @override
+  String get simpleMode_new => 'New';
+
+  @override
+  String get simpleMode_reply => 'Reply';
+
+  @override
+  String simpleMode_groupLabel(String name) {
+    return '$name (group)';
+  }
+
+  @override
+  String simpleMode_groupFrom(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String get simpleMode_yesterday => 'Yesterday';
+
+  @override
+  String simpleMode_stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get simpleMode_pickTitle => 'Who do you want to write to?';
+
+  @override
+  String get simpleMode_groupChats => 'Group chats';
+
+  @override
+  String get simpleMode_findOther => 'Find someone else';
+
+  @override
+  String get simpleMode_pickEmpty =>
+      'Nobody to write to yet. Ask an adult to choose people in Advanced Mode.';
+
+  @override
+  String get simpleMode_searchTitle => 'Find a person';
+
+  @override
+  String get simpleMode_searchHint => 'Name';
+
+  @override
+  String get simpleMode_searchEmpty => 'Nobody found';
+
+  @override
+  String simpleMode_writeTo(String name) {
+    return 'Write to $name';
+  }
+
+  @override
+  String get simpleMode_yourMessage => 'Your message';
+
+  @override
+  String get simpleMode_tooLong => 'The message is too long';
+
+  @override
+  String get simpleMode_shortHint => 'Short messages get through best.';
+
+  @override
+  String get simpleMode_send => 'Send';
+
+  @override
+  String get simpleMode_cannotSend =>
+      'The radio is not connected, so the message can\'t be sent now.';
+
+  @override
+  String get simpleMode_statusSending => 'Sending';
+
+  @override
+  String get simpleMode_statusSent => 'Sent';
+
+  @override
+  String get simpleMode_statusDelivered => 'Delivered';
+
+  @override
+  String get simpleMode_statusFailed => 'Did not arrive';
+
+  @override
+  String get simpleMode_tryAgain => 'Try again';
+
+  @override
+  String get simpleMode_legendTitle => 'What the words mean';
+
+  @override
+  String get simpleMode_legendSending => 'Sending: wait a little';
+
+  @override
+  String get simpleMode_legendSent => 'Sent: it has left your radio';
+
+  @override
+  String get simpleMode_legendDelivered => 'Delivered: the person got it';
+
+  @override
+  String get simpleMode_legendFailed => 'Did not arrive: tap Try again';
+
+  @override
+  String get simpleMode_legendGroup =>
+      'In group chats it only says Sent. There the app can\'t know who got the message.';
+
+  @override
+  String get simpleMode_textSize => 'Text size';
+
+  @override
+  String get simpleMode_textSizeLarge => 'Large';
+
+  @override
+  String get simpleMode_textSizeLarger => 'Larger';
+
+  @override
+  String get simpleMode_textSizeLargest => 'Largest';
+
+  @override
+  String get simpleMode_textPreviewLabel => 'This is how messages look:';
+
+  @override
+  String get simpleMode_textPreview => 'Dinner at five.';
+
+  @override
+  String get simpleMode_advanced => 'Advanced';
+
+  @override
+  String get simpleMode_advancedSubtitle => 'For adults, needs the PIN code';
+
+  @override
+  String get simpleMode_pinTitle => 'Advanced Mode';
+
+  @override
+  String get simpleMode_pinText =>
+      'Enter the PIN code. Only an adult should know it.';
+
+  @override
+  String get simpleMode_pinWrong => 'Wrong code. Try again.';
+
+  @override
+  String simpleMode_pinDigits(int count) {
+    return '$count of 6 digits entered';
+  }
+
+  @override
+  String get simpleMode_pinDelete => 'Delete';
+
+  @override
+  String get simpleMode_forgotPin => 'Forgot the code?';
+
+  @override
+  String get simpleMode_forgotText =>
+      'An adult can set the PIN code back to 123456.';
+
+  @override
+  String get simpleMode_forgotHold =>
+      'Hold the button below for 10 seconds, until the ring is full.';
+
+  @override
+  String get simpleMode_holdButton => 'Hold';
+
+  @override
+  String simpleMode_holdSeconds(int seconds) {
+    return '$seconds of 10 s';
+  }
+
+  @override
+  String get simpleMode_forgotNote =>
+      'Messages, contacts and the radio are not changed. Only the code is reset.';
+
+  @override
+  String get simpleMode_pinReset => 'The PIN code is 123456 again';
+
+  @override
+  String get simpleMode_title => 'Simple Mode';
+
+  @override
+  String get simpleMode_settingsRowSubtitle =>
+      'Screens for children and new users';
+
+  @override
+  String simpleMode_summaryLists(int contacts, int groups) {
+    return 'Shown in Simple Mode: $contacts contacts and $groups group chats. Everything else is hidden.';
+  }
+
+  @override
+  String get simpleMode_summarySearchOn =>
+      'The user can search for other people.';
+
+  @override
+  String get simpleMode_summarySearchOff =>
+      'The user can\'t search for other people.';
+
+  @override
+  String get simpleMode_summaryUnknownOn =>
+      'The user sees messages from people not on the list.';
+
+  @override
+  String get simpleMode_summaryUnknownOff =>
+      'The user doesn\'t see messages from people not on the list.';
+
+  @override
+  String get simpleMode_summaryEmpty =>
+      'Nobody is chosen, so the user can\'t write to anyone.';
+
+  @override
+  String get simpleMode_switchToSimple => 'Switch to Simple Mode';
+
+  @override
+  String get simpleMode_switchToSimpleSubtitle =>
+      'Shows only the screens and people chosen here';
+
+  @override
+  String get simpleMode_switchConfirmTitle => 'Switch to Simple Mode?';
+
+  @override
+  String get simpleMode_switchBackNote =>
+      'To come back: Settings, Advanced, then the PIN code.';
+
+  @override
+  String get simpleMode_switch => 'Switch';
+
+  @override
+  String get simpleMode_whoSection => 'Who Can Be Used';
+
+  @override
+  String simpleMode_contactsRow(int count) {
+    return 'Contacts ($count)';
+  }
+
+  @override
+  String get simpleMode_contactsRowSubtitle =>
+      'People the user can write to and get messages from';
+
+  @override
+  String simpleMode_channelsRow(int count) {
+    return 'Group Chats ($count)';
+  }
+
+  @override
+  String get simpleMode_channelsRowSubtitle =>
+      'Group chats the user can read and write in';
+
+  @override
+  String get simpleMode_optionsSection => 'Options';
+
+  @override
+  String get simpleMode_freeSearch => 'Free Search for People';
+
+  @override
+  String get simpleMode_freeSearchSubtitle =>
+      'Lets the user find people not on the list. Shows only people, not repeaters or room servers';
+
+  @override
+  String get simpleMode_showUnknown => 'Messages from Unknown People';
+
+  @override
+  String get simpleMode_showUnknownSubtitle =>
+      'Shows direct messages from people not on the list. Off: they can only be read in Advanced Mode';
+
+  @override
+  String get simpleMode_pinSection => 'PIN Code';
+
+  @override
+  String get simpleMode_changePin => 'Change PIN Code';
+
+  @override
+  String get simpleMode_changePinSubtitleDefault =>
+      'Still the default code 123456';
+
+  @override
+  String get simpleMode_changePinSubtitle => 'A code of your own is set';
+
+  @override
+  String get simpleMode_noRadio =>
+      'Connect a radio first. The lists are saved for each radio.';
+
+  @override
+  String get simpleMode_contactsTitle => 'Contacts';
+
+  @override
+  String get simpleMode_channelsTitle => 'Group Chats';
+
+  @override
+  String get simpleMode_contactsInfo =>
+      'Ticked people show up in Simple Mode. Only people are listed, not repeaters or room servers.';
+
+  @override
+  String get simpleMode_channelsInfo =>
+      'Ticked group chats show up in Simple Mode.';
+
+  @override
+  String get simpleMode_allowedContact => 'Can write to and get messages from';
+
+  @override
+  String get simpleMode_allowedChannel => 'Can read and write in the group';
+
+  @override
+  String get simpleMode_hiddenItem => 'Hidden in Simple Mode';
+
+  @override
+  String get simpleMode_contactsEmpty => 'No people in the contact list yet';
+
+  @override
+  String get simpleMode_channelsEmpty => 'No group chats on the radio yet';
+
+  @override
+  String get simpleMode_searchContacts => 'Search';
+
+  @override
+  String get simpleMode_newPin => 'New PIN code';
+
+  @override
+  String get simpleMode_repeatPin => 'Repeat the PIN code';
+
+  @override
+  String get simpleMode_pinRule =>
+      'Six digits. The code only guards against mistakes, it is not real security.';
+
+  @override
+  String get simpleMode_pinMismatch => 'The codes are not the same';
+
+  @override
+  String get simpleMode_pinInvalid => 'Use six digits';
+
+  @override
+  String get simpleMode_pinSaved => 'The PIN code is changed';
+
+  @override
+  String get simpleMode_welcomeTitle => 'Welcome';
+
+  @override
+  String get simpleMode_welcomeText =>
+      'The app can be very simple: two big buttons, Messages and Write. An adult chooses who the user can write to.';
+
+  @override
+  String get simpleMode_welcomeText2 =>
+      'The full app is in Advanced Mode, behind a PIN code.';
+
+  @override
+  String get simpleMode_setupStart => 'Set Up Simple Mode';
+
+  @override
+  String get simpleMode_useAdvanced => 'Use Advanced Mode';
+
+  @override
+  String get simpleMode_setupConnectTitle => 'Connect the radio';
+
+  @override
+  String get simpleMode_setupConnectText =>
+      'Switch on the radio and connect to it. Later the app connects to it by itself.';
+
+  @override
+  String get simpleMode_setupConnect => 'Connect a Radio';
+
+  @override
+  String simpleMode_setupConnected(String name) {
+    return 'Connected to $name';
+  }
+
+  @override
+  String get simpleMode_setupChooseTitle => 'Choose who can be used';
+
+  @override
+  String get simpleMode_setupChooseText =>
+      'Tick the people and group chats the user should see. You can change this later in Advanced Mode.';
+
+  @override
+  String get simpleMode_setupDoneTitle => 'Ready';
+
+  @override
+  String get simpleMode_setupPinNote =>
+      'The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.';
+
+  @override
+  String get simpleMode_setupFinish => 'Start Simple Mode';
 }

@@ -15459,6 +15459,744 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
   String get shareContact_info;
+
+  /// No description provided for @simpleMode_connected.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is connected'**
+  String get simpleMode_connected;
+
+  /// No description provided for @simpleMode_connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the radio…'**
+  String get simpleMode_connecting;
+
+  /// No description provided for @simpleMode_hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}!'**
+  String simpleMode_hello(String name);
+
+  /// No description provided for @simpleMode_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get simpleMode_messages;
+
+  /// No description provided for @simpleMode_write.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get simpleMode_write;
+
+  /// No description provided for @simpleMode_newCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String simpleMode_newCount(int count);
+
+  /// No description provided for @simpleMode_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get simpleMode_back;
+
+  /// No description provided for @simpleMode_disconnectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is not connected'**
+  String get simpleMode_disconnectedTitle;
+
+  /// No description provided for @simpleMode_disconnectedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the radio is switched on and close to the phone.'**
+  String get simpleMode_disconnectedText;
+
+  /// No description provided for @simpleMode_noRadioText.
+  ///
+  /// In en, this message translates to:
+  /// **'No radio is set up yet. Ask an adult to connect one in Advanced Mode.'**
+  String get simpleMode_noRadioText;
+
+  /// No description provided for @simpleMode_reconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect again'**
+  String get simpleMode_reconnect;
+
+  /// No description provided for @simpleMode_reconnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Try again in a little while.'**
+  String get simpleMode_reconnectFailed;
+
+  /// No description provided for @simpleMode_autoReconnectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app also tries to connect again by itself.'**
+  String get simpleMode_autoReconnectNote;
+
+  /// No description provided for @simpleMode_inboxEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get simpleMode_inboxEmptyTitle;
+
+  /// No description provided for @simpleMode_inboxEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages show up here.'**
+  String get simpleMode_inboxEmptySubtitle;
+
+  /// No description provided for @simpleMode_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get simpleMode_new;
+
+  /// No description provided for @simpleMode_reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get simpleMode_reply;
+
+  /// No description provided for @simpleMode_groupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (group)'**
+  String simpleMode_groupLabel(String name);
+
+  /// No description provided for @simpleMode_groupFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String simpleMode_groupFrom(String name);
+
+  /// No description provided for @simpleMode_yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get simpleMode_yesterday;
+
+  /// No description provided for @simpleMode_stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String simpleMode_stepOf(int step, int total);
+
+  /// No description provided for @simpleMode_pickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you want to write to?'**
+  String get simpleMode_pickTitle;
+
+  /// No description provided for @simpleMode_groupChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats'**
+  String get simpleMode_groupChats;
+
+  /// No description provided for @simpleMode_findOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Find someone else'**
+  String get simpleMode_findOther;
+
+  /// No description provided for @simpleMode_pickEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody to write to yet. Ask an adult to choose people in Advanced Mode.'**
+  String get simpleMode_pickEmpty;
+
+  /// No description provided for @simpleMode_searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a person'**
+  String get simpleMode_searchTitle;
+
+  /// No description provided for @simpleMode_searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get simpleMode_searchHint;
+
+  /// No description provided for @simpleMode_searchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found'**
+  String get simpleMode_searchEmpty;
+
+  /// No description provided for @simpleMode_writeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to {name}'**
+  String simpleMode_writeTo(String name);
+
+  /// No description provided for @simpleMode_yourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get simpleMode_yourMessage;
+
+  /// No description provided for @simpleMode_tooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The message is too long'**
+  String get simpleMode_tooLong;
+
+  /// No description provided for @simpleMode_shortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short messages get through best.'**
+  String get simpleMode_shortHint;
+
+  /// No description provided for @simpleMode_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get simpleMode_send;
+
+  /// No description provided for @simpleMode_cannotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is not connected, so the message can\'t be sent now.'**
+  String get simpleMode_cannotSend;
+
+  /// No description provided for @simpleMode_statusSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get simpleMode_statusSending;
+
+  /// No description provided for @simpleMode_statusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get simpleMode_statusSent;
+
+  /// No description provided for @simpleMode_statusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get simpleMode_statusDelivered;
+
+  /// No description provided for @simpleMode_statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not arrive'**
+  String get simpleMode_statusFailed;
+
+  /// No description provided for @simpleMode_tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get simpleMode_tryAgain;
+
+  /// No description provided for @simpleMode_legendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the words mean'**
+  String get simpleMode_legendTitle;
+
+  /// No description provided for @simpleMode_legendSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending: wait a little'**
+  String get simpleMode_legendSending;
+
+  /// No description provided for @simpleMode_legendSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent: it has left your radio'**
+  String get simpleMode_legendSent;
+
+  /// No description provided for @simpleMode_legendDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: the person got it'**
+  String get simpleMode_legendDelivered;
+
+  /// No description provided for @simpleMode_legendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not arrive: tap Try again'**
+  String get simpleMode_legendFailed;
+
+  /// No description provided for @simpleMode_legendGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'In group chats it only says Sent. There the app can\'t know who got the message.'**
+  String get simpleMode_legendGroup;
+
+  /// No description provided for @simpleMode_textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get simpleMode_textSize;
+
+  /// No description provided for @simpleMode_textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get simpleMode_textSizeLarge;
+
+  /// No description provided for @simpleMode_textSizeLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get simpleMode_textSizeLarger;
+
+  /// No description provided for @simpleMode_textSizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get simpleMode_textSizeLargest;
+
+  /// No description provided for @simpleMode_textPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how messages look:'**
+  String get simpleMode_textPreviewLabel;
+
+  /// No description provided for @simpleMode_textPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner at five.'**
+  String get simpleMode_textPreview;
+
+  /// No description provided for @simpleMode_advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get simpleMode_advanced;
+
+  /// No description provided for @simpleMode_advancedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For adults, needs the PIN code'**
+  String get simpleMode_advancedSubtitle;
+
+  /// No description provided for @simpleMode_pinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Mode'**
+  String get simpleMode_pinTitle;
+
+  /// No description provided for @simpleMode_pinText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PIN code. Only an adult should know it.'**
+  String get simpleMode_pinText;
+
+  /// No description provided for @simpleMode_pinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code. Try again.'**
+  String get simpleMode_pinWrong;
+
+  /// No description provided for @simpleMode_pinDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 6 digits entered'**
+  String simpleMode_pinDigits(int count);
+
+  /// No description provided for @simpleMode_pinDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get simpleMode_pinDelete;
+
+  /// No description provided for @simpleMode_forgotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot the code?'**
+  String get simpleMode_forgotPin;
+
+  /// No description provided for @simpleMode_forgotText.
+  ///
+  /// In en, this message translates to:
+  /// **'An adult can set the PIN code back to 123456.'**
+  String get simpleMode_forgotText;
+
+  /// No description provided for @simpleMode_forgotHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the button below for 10 seconds, until the ring is full.'**
+  String get simpleMode_forgotHold;
+
+  /// No description provided for @simpleMode_holdButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get simpleMode_holdButton;
+
+  /// No description provided for @simpleMode_holdSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} of 10 s'**
+  String simpleMode_holdSeconds(int seconds);
+
+  /// No description provided for @simpleMode_forgotNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages, contacts and the radio are not changed. Only the code is reset.'**
+  String get simpleMode_forgotNote;
+
+  /// No description provided for @simpleMode_pinReset.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN code is 123456 again'**
+  String get simpleMode_pinReset;
+
+  /// No description provided for @simpleMode_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple Mode'**
+  String get simpleMode_title;
+
+  /// No description provided for @simpleMode_settingsRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screens for children and new users'**
+  String get simpleMode_settingsRowSubtitle;
+
+  /// No description provided for @simpleMode_summaryLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in Simple Mode: {contacts} contacts and {groups} group chats. Everything else is hidden.'**
+  String simpleMode_summaryLists(int contacts, int groups);
+
+  /// No description provided for @simpleMode_summarySearchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The user can search for other people.'**
+  String get simpleMode_summarySearchOn;
+
+  /// No description provided for @simpleMode_summarySearchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The user can\'t search for other people.'**
+  String get simpleMode_summarySearchOff;
+
+  /// No description provided for @simpleMode_summaryUnknownOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The user sees messages from people not on the list.'**
+  String get simpleMode_summaryUnknownOn;
+
+  /// No description provided for @simpleMode_summaryUnknownOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The user doesn\'t see messages from people not on the list.'**
+  String get simpleMode_summaryUnknownOff;
+
+  /// No description provided for @simpleMode_summaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is chosen, so the user can\'t write to anyone.'**
+  String get simpleMode_summaryEmpty;
+
+  /// No description provided for @simpleMode_switchToSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Simple Mode'**
+  String get simpleMode_switchToSimple;
+
+  /// No description provided for @simpleMode_switchToSimpleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows only the screens and people chosen here'**
+  String get simpleMode_switchToSimpleSubtitle;
+
+  /// No description provided for @simpleMode_switchConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Simple Mode?'**
+  String get simpleMode_switchConfirmTitle;
+
+  /// No description provided for @simpleMode_switchBackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'To come back: Settings, Advanced, then the PIN code.'**
+  String get simpleMode_switchBackNote;
+
+  /// No description provided for @simpleMode_switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get simpleMode_switch;
+
+  /// No description provided for @simpleMode_whoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Who Can Be Used'**
+  String get simpleMode_whoSection;
+
+  /// No description provided for @simpleMode_contactsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts ({count})'**
+  String simpleMode_contactsRow(int count);
+
+  /// No description provided for @simpleMode_contactsRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People the user can write to and get messages from'**
+  String get simpleMode_contactsRowSubtitle;
+
+  /// No description provided for @simpleMode_channelsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chats ({count})'**
+  String simpleMode_channelsRow(int count);
+
+  /// No description provided for @simpleMode_channelsRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats the user can read and write in'**
+  String get simpleMode_channelsRowSubtitle;
+
+  /// No description provided for @simpleMode_optionsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get simpleMode_optionsSection;
+
+  /// No description provided for @simpleMode_freeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Search for People'**
+  String get simpleMode_freeSearch;
+
+  /// No description provided for @simpleMode_freeSearchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets the user find people not on the list. Shows only people, not repeaters or room servers'**
+  String get simpleMode_freeSearchSubtitle;
+
+  /// No description provided for @simpleMode_showUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from Unknown People'**
+  String get simpleMode_showUnknown;
+
+  /// No description provided for @simpleMode_showUnknownSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows direct messages from people not on the list. Off: they can only be read in Advanced Mode'**
+  String get simpleMode_showUnknownSubtitle;
+
+  /// No description provided for @simpleMode_pinSection.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN Code'**
+  String get simpleMode_pinSection;
+
+  /// No description provided for @simpleMode_changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN Code'**
+  String get simpleMode_changePin;
+
+  /// No description provided for @simpleMode_changePinSubtitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Still the default code 123456'**
+  String get simpleMode_changePinSubtitleDefault;
+
+  /// No description provided for @simpleMode_changePinSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A code of your own is set'**
+  String get simpleMode_changePinSubtitle;
+
+  /// No description provided for @simpleMode_noRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a radio first. The lists are saved for each radio.'**
+  String get simpleMode_noRadio;
+
+  /// No description provided for @simpleMode_contactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get simpleMode_contactsTitle;
+
+  /// No description provided for @simpleMode_channelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chats'**
+  String get simpleMode_channelsTitle;
+
+  /// No description provided for @simpleMode_contactsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked people show up in Simple Mode. Only people are listed, not repeaters or room servers.'**
+  String get simpleMode_contactsInfo;
+
+  /// No description provided for @simpleMode_channelsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked group chats show up in Simple Mode.'**
+  String get simpleMode_channelsInfo;
+
+  /// No description provided for @simpleMode_allowedContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Can write to and get messages from'**
+  String get simpleMode_allowedContact;
+
+  /// No description provided for @simpleMode_allowedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Can read and write in the group'**
+  String get simpleMode_allowedChannel;
+
+  /// No description provided for @simpleMode_hiddenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden in Simple Mode'**
+  String get simpleMode_hiddenItem;
+
+  /// No description provided for @simpleMode_contactsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No people in the contact list yet'**
+  String get simpleMode_contactsEmpty;
+
+  /// No description provided for @simpleMode_channelsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No group chats on the radio yet'**
+  String get simpleMode_channelsEmpty;
+
+  /// No description provided for @simpleMode_searchContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get simpleMode_searchContacts;
+
+  /// No description provided for @simpleMode_newPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN code'**
+  String get simpleMode_newPin;
+
+  /// No description provided for @simpleMode_repeatPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the PIN code'**
+  String get simpleMode_repeatPin;
+
+  /// No description provided for @simpleMode_pinRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Six digits. The code only guards against mistakes, it is not real security.'**
+  String get simpleMode_pinRule;
+
+  /// No description provided for @simpleMode_pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The codes are not the same'**
+  String get simpleMode_pinMismatch;
+
+  /// No description provided for @simpleMode_pinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use six digits'**
+  String get simpleMode_pinInvalid;
+
+  /// No description provided for @simpleMode_pinSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN code is changed'**
+  String get simpleMode_pinSaved;
+
+  /// No description provided for @simpleMode_welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get simpleMode_welcomeTitle;
+
+  /// No description provided for @simpleMode_welcomeText.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can be very simple: two big buttons, Messages and Write. An adult chooses who the user can write to.'**
+  String get simpleMode_welcomeText;
+
+  /// No description provided for @simpleMode_welcomeText2.
+  ///
+  /// In en, this message translates to:
+  /// **'The full app is in Advanced Mode, behind a PIN code.'**
+  String get simpleMode_welcomeText2;
+
+  /// No description provided for @simpleMode_setupStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up Simple Mode'**
+  String get simpleMode_setupStart;
+
+  /// No description provided for @simpleMode_useAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Advanced Mode'**
+  String get simpleMode_useAdvanced;
+
+  /// No description provided for @simpleMode_setupConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the radio'**
+  String get simpleMode_setupConnectTitle;
+
+  /// No description provided for @simpleMode_setupConnectText.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on the radio and connect to it. Later the app connects to it by itself.'**
+  String get simpleMode_setupConnectText;
+
+  /// No description provided for @simpleMode_setupConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Radio'**
+  String get simpleMode_setupConnect;
+
+  /// No description provided for @simpleMode_setupConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {name}'**
+  String simpleMode_setupConnected(String name);
+
+  /// No description provided for @simpleMode_setupChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who can be used'**
+  String get simpleMode_setupChooseTitle;
+
+  /// No description provided for @simpleMode_setupChooseText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the people and group chats the user should see. You can change this later in Advanced Mode.'**
+  String get simpleMode_setupChooseText;
+
+  /// No description provided for @simpleMode_setupDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get simpleMode_setupDoneTitle;
+
+  /// No description provided for @simpleMode_setupPinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.'**
+  String get simpleMode_setupPinNote;
+
+  /// No description provided for @simpleMode_setupFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Simple Mode'**
+  String get simpleMode_setupFinish;
 }
 
 class _AppLocalizationsDelegate

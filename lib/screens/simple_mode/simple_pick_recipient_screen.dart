@@ -119,8 +119,7 @@ class _TileGrid extends StatelessWidget {
           spacing: gap,
           runSpacing: gap,
           children: [
-            for (final child in children)
-              SizedBox(width: width, child: child),
+            for (final child in children) SizedBox(width: width, child: child),
           ],
         );
       },

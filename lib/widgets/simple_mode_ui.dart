@@ -352,12 +352,7 @@ class SimpleStatusLine extends StatelessWidget {
       children: [
         Icon(icon, size: 24, color: color),
         const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            text,
-            style: SimpleText.label(context),
-          ),
-        ),
+        Flexible(child: Text(text, style: SimpleText.label(context))),
       ],
     );
   }
