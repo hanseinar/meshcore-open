@@ -8,6 +8,7 @@ import '../helpers/gif_helper.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/platform_info.dart';
 import '../utils/radio_guard.dart';
 import 'byte_count_input.dart';
 import 'chat_background.dart';
@@ -318,6 +319,9 @@ class ChatComposer extends StatelessWidget {
     );
   }
 
+  /// Whether the keyboard's Enter key adds a line break instead of sending.
+  static bool get _enterAddsLineBreak => PlatformInfo.isMobile;
+
   /// [maxHeight] is the room the chat leaves the composer: above the
   /// keyboard, since the screen's body resizes for it.
   Widget _buildTextField(
@@ -343,7 +347,12 @@ class ChatComposer extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       hintText: context.l10n.chat_typeMessage,
-      onSubmitted: (_) => onSend(),
+      // On phones the keyboard's Enter key adds a line break and the send
+      // button sends. On desktop and web, Enter sends as before.
+      textInputAction: _enterAddsLineBreak
+          ? TextInputAction.newline
+          : TextInputAction.send,
+      onSubmitted: _enterAddsLineBreak ? null : (_) => onSend(),
       encoder: encoder,
       maxLines: maxLines,
       counterOnlyNearLimit: true,
