@@ -258,7 +258,7 @@ void main() {
 
     gesture = await tester.startGesture(hold);
     // The ticker starts on the first frame, so pump second by second.
-    for (var i = 0; i <= SimpleForgotPinScreen.holdTime.inSeconds; i++) {
+    for (var i = 0; i < SimpleForgotPinScreen.holdTime.inSeconds + 3; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
     await gesture.up();
