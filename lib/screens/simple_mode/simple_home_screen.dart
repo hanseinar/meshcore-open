@@ -32,15 +32,16 @@ class _SimpleHomeScreenState extends State<SimpleHomeScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final connector = context.read<MeshCoreConnector>();
-      if (connector.state == MeshCoreConnectionState.disconnected &&
-          !connector.isAutoReconnectScheduled &&
-          _canReconnect(connector)) {
-        unawaited(_reconnect(showFailure: false));
-      }
-    });
+    final connector = context.read<MeshCoreConnector>();
+    if (connector.state == MeshCoreConnectionState.disconnected &&
+        !connector.isAutoReconnectScheduled &&
+        _canReconnect(connector)) {
+      // Shown as "Connecting" from the first frame, not as offline.
+      _reconnecting = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_connect(showFailure: false));
+      });
+    }
   }
 
   static bool _canReconnect(MeshCoreConnector connector) {
@@ -50,9 +51,13 @@ class _SimpleHomeScreenState extends State<SimpleHomeScreen> {
         (radio.canReconnectBle || radio.canReconnectTcp);
   }
 
-  Future<void> _reconnect({bool showFailure = true}) async {
+  Future<void> _reconnect() async {
     if (_reconnecting) return;
     setState(() => _reconnecting = true);
+    await _connect(showFailure: true);
+  }
+
+  Future<void> _connect({required bool showFailure}) async {
     final connector = context.read<MeshCoreConnector>();
     final failedText = context.l10n.simpleMode_reconnectFailed;
     final connected = await connector.reconnectToLastRadio();

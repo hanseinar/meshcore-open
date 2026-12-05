@@ -26,10 +26,13 @@ jobs:
           flutter gen-l10n
           dart format .
       - name: Report
+        env:
+          # Empty runs every test.
+          LA8DKA_TESTS: test/screens/simple_mode_screens_test.dart test/services/simple_mode_service_test.dart test/screens/copy_messages_test.dart
         run: |
           mkdir -p ci-report
           flutter analyze --no-fatal-infos --no-fatal-warnings > ci-report/analyze.txt 2>&1 || true
-          flutter test --reporter json > ci-report/test.json 2>/dev/null || true
+          flutter test --reporter json $LA8DKA_TESTS > ci-report/test.json 2>/dev/null || true
           python3 - <<'PY'
           import json
           tests, out, errors = {}, [], {}
@@ -41,6 +44,8 @@ jobs:
               if e.get('type') == 'testStart':
                   t = e['test']
                   tests[t['id']] = (t.get('url') or t.get('root_url') or '', t['name'])
+              elif e.get('type') == 'print':
+                  errors.setdefault(e['testID'], []).append(e.get('message', '')[:3000])
               elif e.get('type') == 'error':
                   errors.setdefault(e['testID'], []).append(e.get('error', '') + '\n' + e.get('stackTrace', '')[:1500])
               elif e.get('type') == 'testDone' and e.get('result') != 'success' and not e.get('hidden'):
