@@ -5115,6 +5115,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get channelPath_viewMap => 'View map';
 
   @override
+  String get channelPath_copyReversePath => 'Copy reverse path';
+
+  @override
+  String channelPath_reversePathCopied(String path) {
+    return 'Reverse path copied: $path';
+  }
+
+  @override
   String get channelPath_otherObservedPaths => 'Other Observed Paths';
 
   @override

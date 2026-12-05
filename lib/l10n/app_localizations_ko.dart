@@ -4948,6 +4948,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get channelPath_viewMap => '지도 보기';
 
   @override
+  String get channelPath_copyReversePath => 'Copy reverse path';
+
+  @override
+  String channelPath_reversePathCopied(String path) {
+    return 'Reverse path copied: $path';
+  }
+
+  @override
   String get channelPath_otherObservedPaths => '관찰된 다른 경로';
 
   @override

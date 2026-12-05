@@ -4830,6 +4830,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get channelPath_viewMap => '查看地图';
 
   @override
+  String get channelPath_copyReversePath => 'Copy reverse path';
+
+  @override
+  String channelPath_reversePathCopied(String path) {
+    return 'Reverse path copied: $path';
+  }
+
+  @override
   String get channelPath_otherObservedPaths => '其他观察到的路径';
 
   @override

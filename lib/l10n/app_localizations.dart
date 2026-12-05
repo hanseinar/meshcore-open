@@ -8831,6 +8831,18 @@ abstract class AppLocalizations {
   /// **'View map'**
   String get channelPath_viewMap;
 
+  /// No description provided for @channelPath_copyReversePath.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy reverse path'**
+  String get channelPath_copyReversePath;
+
+  /// No description provided for @channelPath_reversePathCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse path copied: {path}'**
+  String channelPath_reversePathCopied(String path);
+
   /// No description provided for @channelPath_otherObservedPaths.
   ///
   /// In en, this message translates to:

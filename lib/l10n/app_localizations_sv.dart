@@ -5144,6 +5144,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get channelPath_viewMap => 'Visa karta';
 
   @override
+  String get channelPath_copyReversePath => 'Copy reverse path';
+
+  @override
+  String channelPath_reversePathCopied(String path) {
+    return 'Reverse path copied: $path';
+  }
+
+  @override
   String get channelPath_otherObservedPaths => 'Andra observerade rutter';
 
   @override
