@@ -131,8 +131,7 @@ class MessageRetryService extends ChangeNotifier {
   /// that stamps the message itself (Wadamesh) answers with an ACK hash the
   /// app cannot precompute; that reply is then matched to the send awaiting
   /// it, and the firmware's hash is the one the ACK will carry.
-  final List<({String messageId, int attempt, DateTime at})> _awaitingSent =
-      [];
+  final List<({String messageId, int attempt, DateTime at})> _awaitingSent = [];
 
   /// How long an unmatched RESP_CODE_SENT may take and still be credited to
   /// the send awaiting it.
