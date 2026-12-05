@@ -16197,6 +16197,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start Simple Mode'**
   String get simpleMode_setupFinish;
+
+  /// No description provided for @simpleMode_youWrote.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {text}'**
+  String simpleMode_youWrote(String text);
 }
 
 class _AppLocalizationsDelegate

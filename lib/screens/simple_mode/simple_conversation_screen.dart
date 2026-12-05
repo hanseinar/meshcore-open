@@ -368,10 +368,9 @@ class _Legend extends StatelessWidget {
           leading: Icon(Icons.help_outline, color: scheme.onSurfaceVariant),
           title: Text(
             l10n.simpleMode_legendTitle,
-            style: SimpleText.meta(context).copyWith(
-              color: scheme.onSurface,
-              fontWeight: FontWeight.w700,
-            ),
+            style: SimpleText.meta(
+              context,
+            ).copyWith(color: scheme.onSurface, fontWeight: FontWeight.w700),
           ),
           children: [
             row(

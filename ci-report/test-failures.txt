@@ -1,0 +1,10 @@
+== package:flutter_test/src/widget_tester.dart :: ChannelChatScreen & ChatScreen copy copies regular, @[username], and special DM messages (sent and received)
+Error initializing notifications: LateInitializationError: Field '_instance@3340271368' has not been initialized.
+══╡ EXCEPTION CAUGHT BY IMAGE RESOURCE SERVICE ╞════════════════════════════════════════════════════
+The following _Exception was thrown resolving an image frame:
+Exception: Codec failed to produce an image, possibly due to invalid image data.
+
+When the exception was thrown, this was the stack
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: copies regular, @[username], and special DM messages (sent and received)

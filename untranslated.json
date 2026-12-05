@@ -299,7 +299,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "cs": [
@@ -605,7 +606,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "de": [
@@ -908,7 +910,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "es": [
@@ -1211,7 +1214,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "fr": [
@@ -1514,7 +1518,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "hu": [
@@ -1817,7 +1822,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "it": [
@@ -2120,7 +2126,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "ja": [
@@ -2423,7 +2430,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "ko": [
@@ -2726,7 +2734,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "nl": [
@@ -3029,7 +3038,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "pl": [
@@ -3332,7 +3342,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "pt": [
@@ -3635,7 +3646,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "pt_PT": [
@@ -3938,7 +3950,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "ru": [
@@ -4241,7 +4254,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "sk": [
@@ -4544,7 +4558,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "sl": [
@@ -4847,7 +4862,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "sv": [
@@ -5150,7 +5166,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "uk": [
@@ -5453,7 +5470,8 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ],
 
   "zh": [
@@ -5756,6 +5774,7 @@
     "simpleMode_setupChooseText",
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
-    "simpleMode_setupFinish"
+    "simpleMode_setupFinish",
+    "simpleMode_youWrote"
   ]
 }

@@ -9856,4 +9856,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get simpleMode_setupFinish => 'Start Simple Mode';
+
+  @override
+  String simpleMode_youWrote(String text) {
+    return 'You: $text';
+  }
 }
