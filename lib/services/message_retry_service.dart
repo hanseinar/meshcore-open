@@ -126,6 +126,17 @@ class MessageRetryService extends ChangeNotifier {
   final Set<String> _activeMessages = {};
   final Set<String> _resolvedMessages = {};
   final Map<String, String> _expectedHashToMessageId = {};
+
+  /// Sends whose RESP_CODE_SENT has not arrived yet, oldest first. Firmware
+  /// that stamps the message itself (Wadamesh) answers with an ACK hash the
+  /// app cannot precompute; that reply is then matched to the send awaiting
+  /// it, and the firmware's hash is the one the ACK will carry.
+  final List<({String messageId, int attempt, DateTime at})> _awaitingSent =
+      [];
+
+  /// How long an unmatched RESP_CODE_SENT may take and still be credited to
+  /// the send awaiting it.
+  static const Duration sentByOrderWindow = Duration(seconds: 10);
   final Map<String, int> _attemptLimits = {};
 
   RetryServiceConfig? _config;
@@ -468,6 +479,12 @@ class MessageRetryService extends ChangeNotifier {
       );
     }
 
+    _awaitingSent.removeWhere((e) => e.messageId == messageId);
+    _awaitingSent.add((
+      messageId: messageId,
+      attempt: attempt,
+      at: DateTime.now(),
+    ));
     await config.sendMessage(contact, message.text, attempt, timestampSeconds);
     _startSentWatchdog(messageId, attempt, expectedHashHex);
   }
@@ -571,6 +588,7 @@ class MessageRetryService extends ChangeNotifier {
       final message = _pendingMessages[messageId];
 
       if (contact != null && message != null) {
+        _awaitingSent.removeWhere((e) => e.messageId == messageId);
         final shortText = message.text.length > 20
             ? '${message.text.substring(0, 20)}...'
             : message.text;
@@ -586,6 +604,11 @@ class MessageRetryService extends ChangeNotifier {
         messageId = null;
         contact = null;
       }
+    }
+
+    if (messageId == null) {
+      messageId = _claimSentByOrder(ackHashHex);
+      contact = messageId == null ? null : _pendingContacts[messageId];
     }
 
     if (messageId == null || contact == null) {
@@ -633,6 +656,44 @@ class MessageRetryService extends ChangeNotifier {
     return true;
   }
 
+  /// Credits an unmatched RESP_CODE_SENT to the one send still awaiting its
+  /// reply. Only when exactly one recent send waits, so a SENT that belongs to
+  /// another command (login, status request) is never taken when it is
+  /// unclear. The precomputed hash stays ACK-matchable, so firmware that does
+  /// use the app's timestamp is not affected.
+  String? _claimSentByOrder(String ackHashHex) {
+    final now = DateTime.now();
+    _awaitingSent.removeWhere((e) {
+      final m = _pendingMessages[e.messageId];
+      return m == null ||
+          _resolvedMessages.contains(e.messageId) ||
+          m.retryCount != e.attempt ||
+          m.status != MessageStatus.pending ||
+          now.difference(e.at) > sentByOrderWindow;
+    });
+    if (_awaitingSent.length != 1) return null;
+    final entry = _awaitingSent.removeAt(0);
+    final message = _pendingMessages[entry.messageId]!;
+
+    String? precomputed;
+    _expectedHashToMessageId.removeWhere((hash, id) {
+      if (id != entry.messageId) return false;
+      precomputed = hash;
+      return true;
+    });
+    if (precomputed != null) {
+      _addAckHashMapping(precomputed!, entry.messageId, message);
+    }
+
+    _config?.debugLogService?.info(
+      'RESP_CODE_SENT: ACK hash $ackHashHex not precomputed '
+      '(firmware set its own timestamp), matched to the waiting send '
+      '(attempt ${entry.attempt})',
+      tag: 'AckHash',
+    );
+    return entry.messageId;
+  }
+
   bool get hasPendingMessages => _pendingMessages.isNotEmpty;
 
   /// Update the stored contact snapshot for all pending messages to this contact.
@@ -666,6 +727,7 @@ class MessageRetryService extends ChangeNotifier {
       return mappings.isEmpty;
     });
     _expectedHashToMessageId.removeWhere((_, msgId) => msgId == messageId);
+    _awaitingSent.removeWhere((e) => e.messageId == messageId);
     final contactKey = _pendingContacts[messageId]?.publicKeyHex;
     _pendingMessages.remove(messageId);
     _pendingContacts.remove(messageId);
@@ -1033,6 +1095,7 @@ class MessageRetryService extends ChangeNotifier {
     _expectedAckHashes.clear();
     _ackHistory.clear();
     _ackHashToMessageId.clear();
+    _awaitingSent.clear();
     _sendQueue.clear();
     _activeMessages.clear();
     _resolvedMessages.clear();
