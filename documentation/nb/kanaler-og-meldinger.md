@@ -108,6 +108,8 @@ Får ikke avsenderen bekreftelse (ACK) tilbake, sender den meldingen på nytt. N
 
 Ulempen er at samme tekst sendt med vilje to ganger innen 3 minutter, for eksempel «ok» og «ok», bare vises én gang.
 
+*LA8DKA-tillegg:* Sender du selv fra appen via en radio med Wadamesh (for eksempel T-Deck), setter radioen sitt eget tidsstempel på meldingen. Appen kjenner nå igjen bekreftelsen likevel, så meldingen merkes som levert og sendes ikke på nytt unødig.
+
 Det kan også hjelpe å slå på **Settings → Privacy Settings → Messaging → Multi-ACKs** på din radio. Da sender radioen 2 bekreftelser i stedet for 1, og avsenderen må sjeldnere prøve på nytt.
 
 ## Rute og reverse path
