@@ -71,6 +71,7 @@ dependencies:
   koni_jxl_flutter: ^0.1.4 # Chat background pictures stored as JPEG XL
   qr_flutter: ^4.1.0      # QR code generation
   url_launcher: ^6.3.0    # Launch URLs in system browser
+  wakelock_plus: ^1.8.2   # Keep the screen on while a chat is open (LA8DKA fork)
   flutter_linkify: ^6.0.0 # Auto-detect and linkify URLs in text
   gpx: ^2.3.0
   path_provider: ^2.1.5

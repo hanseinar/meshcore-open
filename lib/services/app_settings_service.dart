@@ -138,6 +138,10 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(regionOnHopsLine: value));
   }
 
+  Future<void> setKeepScreenOnInChats(bool value) async {
+    await updateSettings(_settings.copyWith(keepScreenOnInChats: value));
+  }
+
   Future<void> setShowCompressionIndicator(bool value) async {
     await updateSettings(_settings.copyWith(showCompressionIndicator: value));
   }

@@ -315,6 +315,19 @@ class AppSettingsScreen extends StatelessWidget {
         ),
         const Divider(height: 1, indent: 16),
         SwitchListTile(
+          key: const ValueKey('keep_screen_on_in_chats'),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          secondary: const Icon(Icons.light_mode_outlined, size: 24),
+          title: Text(context.l10n.appSettings_keepScreenOn),
+          subtitle: Text(context.l10n.appSettings_keepScreenOnSubtitle),
+          value: settingsService.settings.keepScreenOnInChats,
+          onChanged: settingsService.setKeepScreenOnInChats,
+        ),
+        const Divider(height: 1, indent: 16),
+        SwitchListTile(
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 4,

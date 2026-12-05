@@ -140,6 +140,7 @@ Individual channels can be muted from the channel chat bell icon, the channel li
 - **Jump to Oldest Unread**: When opening a chat, scrolls to the oldest unread message instead of the newest
 - **Enable Message Tracing**: Shows path trace overlays and extra metadata on messages
 - **Region next to hop count** (default off): Shows a channel message's region chip on the same line as its hop count instead of below it
+- **Keep screen on in chats** (default off, LA8DKA fork): The screen stays on while a direct or channel chat is open, and is released when you leave the chat
 - **Compression indicator** (default off): Shows an icon on direct and channel messages that were compressed with SMAZ
 
 ### Routing

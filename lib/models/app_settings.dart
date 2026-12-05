@@ -123,6 +123,9 @@ class AppSettings {
   final bool mapClusterNodes;
   final bool enableMessageTracing;
   final bool regionOnHopsLine;
+
+  /// Keeps the screen on while a chat is open.
+  final bool keepScreenOnInChats;
   final bool showCompressionIndicator;
   final Map<String, double>? mapCacheBounds;
   final int mapCacheMinZoom;
@@ -305,6 +308,7 @@ class AppSettings {
     this.mapClusterNodes = true,
     this.enableMessageTracing = false,
     this.regionOnHopsLine = false,
+    this.keepScreenOnInChats = false,
     this.showCompressionIndicator = false,
     this.mapCacheBounds,
     this.mapCacheMinZoom = 10,
@@ -409,6 +413,7 @@ class AppSettings {
       'map_cluster_nodes': mapClusterNodes,
       'enable_message_tracing': enableMessageTracing,
       'region_on_hops_line': regionOnHopsLine,
+      'keep_screen_on_in_chats': keepScreenOnInChats,
       'show_compression_indicator': showCompressionIndicator,
       'map_cache_bounds': mapCacheBounds,
       'map_cache_min_zoom': mapCacheMinZoom,
@@ -552,6 +557,7 @@ class AppSettings {
       mapClusterNodes: json['map_cluster_nodes'] as bool? ?? true,
       enableMessageTracing: json['enable_message_tracing'] as bool? ?? false,
       regionOnHopsLine: json['region_on_hops_line'] as bool? ?? false,
+      keepScreenOnInChats: json['keep_screen_on_in_chats'] as bool? ?? false,
       showCompressionIndicator:
           json['show_compression_indicator'] as bool? ?? false,
       mapCacheBounds: (json['map_cache_bounds'] as Map?)?.map(
@@ -739,6 +745,7 @@ class AppSettings {
     bool? mapClusterNodes,
     bool? enableMessageTracing,
     bool? regionOnHopsLine,
+    bool? keepScreenOnInChats,
     bool? showCompressionIndicator,
     Object? mapCacheBounds = _unset,
     int? mapCacheMinZoom,
@@ -828,6 +835,7 @@ class AppSettings {
       mapClusterNodes: mapClusterNodes ?? this.mapClusterNodes,
       enableMessageTracing: enableMessageTracing ?? this.enableMessageTracing,
       regionOnHopsLine: regionOnHopsLine ?? this.regionOnHopsLine,
+      keepScreenOnInChats: keepScreenOnInChats ?? this.keepScreenOnInChats,
       showCompressionIndicator:
           showCompressionIndicator ?? this.showCompressionIndicator,
       mapCacheBounds: mapCacheBounds == _unset

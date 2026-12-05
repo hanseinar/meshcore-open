@@ -38,6 +38,7 @@ import '../services/chat_text_scale_service.dart';
 import '../services/path_history_service.dart';
 import '../services/translation_service.dart';
 import '../widgets/chat_composer.dart';
+import '../widgets/keep_screen_on.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
@@ -426,7 +427,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           _closeSearch();
         }
       },
-      child: _buildScaffold(context),
+      child: KeepScreenOn(child: _buildScaffold(context)),
     );
   }
 

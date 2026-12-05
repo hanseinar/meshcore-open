@@ -56,6 +56,7 @@ import '../widgets/empty_state.dart';
 import '../widgets/filter_rule_dialog.dart';
 import '../widgets/filtered_message_ghost.dart';
 import '../widgets/chat_composer.dart';
+import '../widgets/keep_screen_on.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
@@ -806,7 +807,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
           _closeSearch();
         }
       },
-      child: _buildScaffold(context),
+      child: KeepScreenOn(child: _buildScaffold(context)),
     );
   }
 

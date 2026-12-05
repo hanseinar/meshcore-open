@@ -655,6 +655,8 @@
   "appSettings_enableMessageTracingSubtitle": "Also show repeat counts and trip times. Long-press a message and choose Path for full details.",
   "appSettings_regionOnHopsLine": "Region next to hop count",
   "appSettings_regionOnHopsLineSubtitle": "Show a channel message's region on the same line as its hop count instead of below it.",
+  "appSettings_keepScreenOn": "Keep screen on in chats",
+  "appSettings_keepScreenOnSubtitle": "The screen stays on while a chat is open.",
   "appSettings_showCompressionIndicator": "Compression indicator",
   "appSettings_showCompressionIndicatorSubtitle": "Show an icon on messages compressed with SMAZ.",
   "appSettings_notifications": "Notifications",
