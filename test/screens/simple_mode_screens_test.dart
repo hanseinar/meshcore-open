@@ -249,14 +249,18 @@ void main() {
     final hold = tester.getCenter(find.text(_l10n.simpleMode_holdButton));
     // Letting go early changes nothing.
     var gesture = await tester.startGesture(hold);
-    await tester.pump(const Duration(seconds: 3));
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
     await gesture.up();
     await tester.pump();
     expect(harness.service.checkPin('424242'), isTrue);
 
     gesture = await tester.startGesture(hold);
-    await tester.pump(SimpleForgotPinScreen.holdTime);
-    await tester.pump(const Duration(milliseconds: 100));
+    // The ticker starts on the first frame, so pump second by second.
+    for (var i = 0; i <= SimpleForgotPinScreen.holdTime.inSeconds; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
     await gesture.up();
     await _settle(tester);
     expect(harness.service.checkPin(SimpleModeStore.defaultPin), isTrue);
@@ -310,6 +314,11 @@ void main() {
     tester,
   ) async {
     final harness = await _harness(tester);
+    // As on a new install: nothing saved about Simple Mode yet.
+    await tester.runAsync(() async {
+      await PrefsManager.instance.remove('simple_mode_setup_done');
+      await PrefsManager.instance.remove('simple_mode_enabled');
+    });
     final fresh = SimpleModeService()
       ..load(existingInstall: false)
       ..attachConnector(harness.connector);
