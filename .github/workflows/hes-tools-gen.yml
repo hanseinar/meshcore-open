@@ -25,11 +25,35 @@ jobs:
           flutter pub get
           flutter gen-l10n
           dart format .
+      - name: Report
+        run: |
+          mkdir -p ci-report
+          flutter analyze --no-fatal-infos --no-fatal-warnings > ci-report/analyze.txt 2>&1 || true
+          flutter test --reporter json > ci-report/test.json 2>/dev/null || true
+          python3 - <<'PY'
+          import json
+          tests, out, errors = {}, [], {}
+          for line in open('ci-report/test.json'):
+              try:
+                  e = json.loads(line)
+              except Exception:
+                  continue
+              if e.get('type') == 'testStart':
+                  t = e['test']
+                  tests[t['id']] = (t.get('url') or t.get('root_url') or '', t['name'])
+              elif e.get('type') == 'error':
+                  errors.setdefault(e['testID'], []).append(e.get('error', '') + '\n' + e.get('stackTrace', '')[:1500])
+              elif e.get('type') == 'testDone' and e.get('result') != 'success' and not e.get('hidden'):
+                  url, name = tests.get(e['testID'], ('', '?'))
+                  out.append('== ' + url + ' :: ' + name + '\n' + '\n'.join(errors.get(e['testID'], []))[:4000])
+          open('ci-report/test-failures.txt', 'w').write('\n\n'.join(out) or 'no failures')
+          PY
+          rm ci-report/test.json
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add -A lib test integration_test untranslated.json
+          git add -A lib test integration_test untranslated.json ci-report
           if git diff --cached --quiet; then
             echo "Nothing to commit"
           else
