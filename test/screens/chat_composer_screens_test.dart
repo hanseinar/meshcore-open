@@ -132,7 +132,10 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.newline);
     await _settle(tester);
     expect(
-      connector.getMessages(contact).where((m) => m.isOutgoing).map((m) => m.text),
+      connector
+          .getMessages(contact)
+          .where((m) => m.isOutgoing)
+          .map((m) => m.text),
       isNot(contains('first line\nsecond line')),
     );
 
