@@ -1479,6 +1479,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toon de regio van een kanaalbericht op dezelfde regel als het aantal hops in plaats van eronder.';
 
   @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
   String get appSettings_showCompressionIndicator => 'Compressie-indicator';
 
   @override

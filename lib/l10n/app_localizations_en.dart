@@ -1462,6 +1462,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show a channel message\'s region on the same line as its hop count instead of below it.';
 
   @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
   String get appSettings_showCompressionIndicator => 'Compression indicator';
 
   @override

@@ -1482,6 +1482,13 @@ class AppLocalizationsSk extends AppLocalizations {
       'Zobraziť región správy kanála v rovnakom riadku ako počet skokov namiesto pod ním.';
 
   @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
   String get appSettings_showCompressionIndicator => 'Indikátor kompresie';
 
   @override

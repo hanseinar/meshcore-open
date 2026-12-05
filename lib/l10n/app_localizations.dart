@@ -2677,6 +2677,18 @@ abstract class AppLocalizations {
   /// **'Show a channel message\'s region on the same line as its hop count instead of below it.'**
   String get appSettings_regionOnHopsLineSubtitle;
 
+  /// No description provided for @appSettings_keepScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen on in chats'**
+  String get appSettings_keepScreenOn;
+
+  /// No description provided for @appSettings_keepScreenOnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The screen stays on while a chat is open.'**
+  String get appSettings_keepScreenOnSubtitle;
+
   /// No description provided for @appSettings_showCompressionIndicator.
   ///
   /// In en, this message translates to:

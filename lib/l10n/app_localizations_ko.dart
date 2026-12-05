@@ -1416,6 +1416,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '채널 메시지의 지역을 홉 수 아래가 아닌 같은 줄에 표시합니다.';
 
   @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
   String get appSettings_showCompressionIndicator => '압축 표시';
 
   @override

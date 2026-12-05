@@ -1486,6 +1486,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Afficher la région d\'un message de canal sur la même ligne que son nombre de sauts plutôt qu\'en dessous.';
 
   @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
   String get appSettings_showCompressionIndicator =>
       'Indicateur de compression';
 

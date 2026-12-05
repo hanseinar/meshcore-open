@@ -1393,6 +1393,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '将频道消息的地区与跳数显示在同一行，而不是在其下方。';
 
   @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
   String get appSettings_showCompressionIndicator => '压缩标记';
 
   @override

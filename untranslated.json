@@ -1,5 +1,7 @@
 {
   "bg": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -151,6 +153,8 @@
   ],
 
   "cs": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -305,6 +309,8 @@
   ],
 
   "de": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -456,6 +462,8 @@
   ],
 
   "es": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -607,6 +615,8 @@
   ],
 
   "fr": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -758,6 +768,8 @@
   ],
 
   "hu": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -909,6 +921,8 @@
   ],
 
   "it": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1060,6 +1074,8 @@
   ],
 
   "ja": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1211,6 +1227,8 @@
   ],
 
   "ko": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1362,6 +1380,8 @@
   ],
 
   "nl": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1513,6 +1533,8 @@
   ],
 
   "pl": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1664,6 +1686,8 @@
   ],
 
   "pt": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1815,6 +1839,8 @@
   ],
 
   "pt_PT": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -1966,6 +1992,8 @@
   ],
 
   "ru": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -2117,6 +2145,8 @@
   ],
 
   "sk": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -2268,6 +2298,8 @@
   ],
 
   "sl": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -2419,6 +2451,8 @@
   ],
 
   "sv": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -2570,6 +2604,8 @@
   ],
 
   "uk": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
@@ -2721,6 +2757,8 @@
   ],
 
   "zh": [
+    "appSettings_keepScreenOn",
+    "appSettings_keepScreenOnSubtitle",
     "bookmarks_removeConfirmTitle",
     "bookmarks_removeConfirmMessage",
     "bookmarks_removeSelectedConfirmTitle",
