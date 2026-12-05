@@ -1,7 +1,8 @@
 # Fork-only build for hanseinar/meshcore-open (branch "hes").
 # Not meant for upstream: it renames the Android app so it can sit next to
 # the official MeshCore Open, signs it with the fork's own key, publishes the
-# APK as the "la8dka-latest" pre-release and the web build to GitHub Pages.
+# APK as the "la8dka-latest" pre-release, the Windows build as the separate
+# "la8dka-windows-latest" pre-release and the web build to GitHub Pages.
 #
 # Required repository secrets:
 #   HES_KEYSTORE_BASE64   base64 of the PKCS12 keystore (alias "hes")
@@ -140,6 +141,100 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "MeshCore Open LA8DKA, build ${{ github.run_number }}" \
             --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. App ID ${HES_APP_ID}, installs next to the official MeshCore Open."
+
+  # Windows build, published as its own pre-release so it never touches the
+  # Android release. Not code-signed. Renamed so it runs next to upstream
+  # MeshCore Open: own exe name, own data folder (%APPDATA%\<CompanyName>\
+  # <ProductName>) and its own notification identity.
+  windows:
+    if: github.ref == 'refs/heads/hes'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      HES_WIN_RELEASE_TAG: la8dka-windows-latest
+      HES_WIN_EXE: MeshCore-Open-LA8DKA
+      HES_WIN_COMPANY: LA8DKA
+      HES_WIN_AUMID: no.la8dka.meshcore.open
+      HES_WIN_GUID: fa0e3bff-9258-4d95-907a-93083350d815
+      HES_WIN_ZIP: MeshCore-Open-LA8DKA-Windows.zip
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - name: Rename app for the fork
+        run: |
+          sed -i "s/set(BINARY_NAME \"meshcore_open\")/set(BINARY_NAME \"${HES_WIN_EXE}\")/" windows/CMakeLists.txt
+          sed -i "s/window.Create(L\"meshcore_open\"/window.Create(L\"${HES_APP_LABEL}\"/" windows/runner/main.cpp
+          sed -i \
+            -e "s/VALUE \"CompanyName\", \"com.meshcore\"/VALUE \"CompanyName\", \"${HES_WIN_COMPANY}\"/" \
+            -e "s/VALUE \"FileDescription\", \"meshcore_open\"/VALUE \"FileDescription\", \"${HES_APP_LABEL}\"/" \
+            -e "s/VALUE \"InternalName\", \"meshcore_open\"/VALUE \"InternalName\", \"${HES_WIN_EXE}\"/" \
+            -e "s/VALUE \"OriginalFilename\", \"meshcore_open.exe\"/VALUE \"OriginalFilename\", \"${HES_WIN_EXE}.exe\"/" \
+            -e "s/VALUE \"ProductName\", \"meshcore_open\"/VALUE \"ProductName\", \"${HES_APP_LABEL}\"/" \
+            windows/runner/Runner.rc
+          sed -i \
+            -e "s/appName: 'MeshCore Open',/appName: '${HES_APP_LABEL}',/" \
+            -e "s/appUserModelId: 'org.meshcore.open.app',/appUserModelId: '${HES_WIN_AUMID}',/" \
+            -e "s/guid: 'e7ea8f85-72f5-4f36-91f6-038f740ccf86',/guid: '${HES_WIN_GUID}',/" \
+            lib/services/notification_service.dart
+          grep -q "set(BINARY_NAME \"${HES_WIN_EXE}\")" windows/CMakeLists.txt
+          grep -q "window.Create(L\"${HES_APP_LABEL}\"" windows/runner/main.cpp
+          grep -q "\"CompanyName\", \"${HES_WIN_COMPANY}\"" windows/runner/Runner.rc
+          grep -q "\"ProductName\", \"${HES_APP_LABEL}\"" windows/runner/Runner.rc
+          grep -q "appUserModelId: '${HES_WIN_AUMID}'" lib/services/notification_service.dart
+          grep -q "guid: '${HES_WIN_GUID}'" lib/services/notification_service.dart
+          git diff --stat
+
+      - name: Build Windows
+        run: |
+          flutter pub get
+          base_version=$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)
+          flutter build windows --release --no-pub \
+            --build-name "${base_version}-la8dka.${{ github.run_number }}" \
+            --build-number "$((1000 + ${{ github.run_number }}))"
+
+      - name: Check build output
+        shell: pwsh
+        run: |
+          $dir = "build\windows\x64\runner\Release"
+          Get-ChildItem -Recurse $dir | Select-Object FullName, Length | Format-Table -AutoSize | Out-String -Width 300
+          $exe = Join-Path $dir "$env:HES_WIN_EXE.exe"
+          if (-not (Test-Path $exe)) { Write-Error "$exe missing"; exit 1 }
+          $v = (Get-Item $exe).VersionInfo
+          $v | Format-List CompanyName, ProductName, FileDescription, OriginalFilename, ProductVersion, FileVersion
+          if ($v.CompanyName -ne $env:HES_WIN_COMPANY) { Write-Error "CompanyName is $($v.CompanyName)"; exit 1 }
+          if ($v.ProductName -ne $env:HES_APP_LABEL) { Write-Error "ProductName is $($v.ProductName)"; exit 1 }
+          if (-not (Test-Path (Join-Path $dir "data\app.so"))) { Write-Error "data\app.so missing"; exit 1 }
+
+      - name: Package zip
+        shell: pwsh
+        run: |
+          # The folder inside the zip keeps exe, DLLs and data\ together.
+          $src = "build\windows\x64\runner\Release"
+          $dst = "dist\$env:HES_WIN_EXE"
+          New-Item -ItemType Directory -Force -Path $dst | Out-Null
+          Copy-Item -Recurse -Path "$src\*" -Destination $dst
+          Compress-Archive -Path $dst -DestinationPath $env:HES_WIN_ZIP -CompressionLevel Optimal
+          Get-Item $env:HES_WIN_ZIP | Select-Object Name, Length
+
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "$HES_WIN_RELEASE_TAG" --yes --cleanup-tag || true
+          gh release create "$HES_WIN_RELEASE_TAG" "$HES_WIN_ZIP" \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "MeshCore Open LA8DKA for Windows, build ${{ github.run_number }}" \
+            --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. Unzip and run ${HES_WIN_EXE}.exe. Not code-signed, so SmartScreen may warn. Runs next to the official MeshCore Open with its own data folder."
 
   web:
     if: github.ref == 'refs/heads/hes'
