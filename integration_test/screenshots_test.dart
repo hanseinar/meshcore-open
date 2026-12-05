@@ -72,10 +72,19 @@ void main() {
         String name,
         Widget screen, {
         Duration wait = const Duration(seconds: 4),
+        Finder? scrollTo,
       }) async {
         current = name;
         navigator().push(MaterialPageRoute<void>(builder: (_) => screen));
         await _settle(tester, wait);
+        if (scrollTo != null) {
+          await tester.scrollUntilVisible(
+            scrollTo,
+            300,
+            scrollable: find.byType(Scrollable).first,
+          );
+          await _settle(tester, const Duration(seconds: 1));
+        }
         await shot(name);
         navigator().pop();
         await _settle(tester, const Duration(seconds: 1));
@@ -110,6 +119,13 @@ void main() {
       await open('06-settings', const SettingsScreen());
       await open('07-channel-check', const ChannelWashScreen());
       await open('08-app-settings', const AppSettingsScreen());
+      if (Platform.isWindows) {
+        await open(
+          '08b-app-settings-windows',
+          const AppSettingsScreen(),
+          scrollTo: find.byKey(const ValueKey('windows_close_to_tray')),
+        );
+      }
       await open('09-quick-messages', const QuickMessagesScreen());
       await open(
         '10-map',

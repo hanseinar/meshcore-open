@@ -1545,6 +1545,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'The screen stays on while a chat is open.';
 
   @override
+  String get windows_section => 'Windows';
+
+  @override
+  String get windows_closeToTray => 'Keep running in the notification area';
+
+  @override
+  String get windows_closeToTraySubtitle =>
+      'Closing the window keeps the radio connected. Right-click the icon by the clock to quit.';
+
+  @override
+  String get windows_trayOpen => 'Open';
+
+  @override
+  String get windows_trayQuit => 'Quit';
+
+  @override
+  String get windows_stillRunningTitle =>
+      'MeshCore Open LA8DKA is still running';
+
+  @override
+  String get windows_stillRunningBody =>
+      'It stays connected in the notification area. Right-click the icon to quit.';
+
+  @override
   String get appSettings_showCompressionIndicator => 'Compression indicator';
 
   @override

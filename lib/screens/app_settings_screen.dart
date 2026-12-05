@@ -24,6 +24,7 @@ import '../models/send_attempt_plan.dart';
 import '../widgets/settings_reveal.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/translation_settings_section.dart';
+import '../widgets/windows_desktop_settings_section.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'map_cache_screen.dart';
 import 'quick_messages_screen.dart';
@@ -70,6 +71,15 @@ class AppSettingsScreen extends StatelessWidget {
                 const MeshCard(
                   padding: EdgeInsets.zero,
                   child: NotificationsSettingsSection(),
+                ),
+              ],
+
+              // WINDOWS (LA8DKA fork): notification area and start-up.
+              if (PlatformInfo.isWindows) ...[
+                SectionHeader(context.l10n.windows_section),
+                const MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: WindowsDesktopSettingsSection(),
                 ),
               ],
 

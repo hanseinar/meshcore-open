@@ -169,17 +169,11 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
 
+      # windows/ carries the fork's name in git (exe, window title, version
+      # resource: the data folder). Only the notification identity, in shared
+      # Dart code, is changed here.
       - name: Rename app for the fork
         run: |
-          sed -i "s/set(BINARY_NAME \"meshcore_open\")/set(BINARY_NAME \"${HES_WIN_EXE}\")/" windows/CMakeLists.txt
-          sed -i "s/window.Create(L\"meshcore_open\"/window.Create(L\"${HES_APP_LABEL}\"/" windows/runner/main.cpp
-          sed -i \
-            -e "s/VALUE \"CompanyName\", \"com.meshcore\"/VALUE \"CompanyName\", \"${HES_WIN_COMPANY}\"/" \
-            -e "s/VALUE \"FileDescription\", \"meshcore_open\"/VALUE \"FileDescription\", \"${HES_APP_LABEL}\"/" \
-            -e "s/VALUE \"InternalName\", \"meshcore_open\"/VALUE \"InternalName\", \"${HES_WIN_EXE}\"/" \
-            -e "s/VALUE \"OriginalFilename\", \"meshcore_open.exe\"/VALUE \"OriginalFilename\", \"${HES_WIN_EXE}.exe\"/" \
-            -e "s/VALUE \"ProductName\", \"meshcore_open\"/VALUE \"ProductName\", \"${HES_APP_LABEL}\"/" \
-            windows/runner/Runner.rc
           sed -i \
             -e "s/appName: 'MeshCore Open',/appName: '${HES_APP_LABEL}',/" \
             -e "s/appUserModelId: 'org.meshcore.open.app',/appUserModelId: '${HES_WIN_AUMID}',/" \
@@ -281,6 +275,8 @@ jobs:
           public static class W {
             [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
             [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
           }
           "@
           $p.Refresh()
@@ -301,6 +297,24 @@ jobs:
             Write-Host "$d exists: $(Test-Path $d)"
             if (Test-Path $d) { Get-ChildItem -Recurse $d | ForEach-Object { $_.FullName } }
           }
+          # LA8DKA desktop integration: the close button hides the window to
+          # the notification area, a second launch brings it back and exits,
+          # and there is never more than one process.
+          $exe = "$dir\$env:HES_WIN_EXE.exe"
+          $hwnd = $p.MainWindowHandle
+          [W]::PostMessage($hwnd, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+          Start-Sleep -Seconds 3
+          $p.Refresh()
+          if ($p.HasExited) { Write-Error "Closing the window ended the app"; exit 1 }
+          if ([W]::IsWindowVisible($hwnd)) { Write-Error "Window still visible after close"; exit 1 }
+          Write-Host "Close button: hidden to the notification area, still running"
+          $second = Start-Process -FilePath $exe -WorkingDirectory $dir -PassThru
+          if (-not $second.WaitForExit(15000)) { Write-Error "Second launch did not exit"; exit 1 }
+          Start-Sleep -Seconds 2
+          if (-not [W]::IsWindowVisible($hwnd)) { Write-Error "Second launch did not show the window"; exit 1 }
+          $count = @(Get-Process -Name $env:HES_WIN_EXE -ErrorAction SilentlyContinue).Count
+          if ($count -ne 1) { Write-Error "$count processes running, expected 1"; exit 1 }
+          Write-Host "Second launch: exited and showed the running window ($count process)"
           Stop-Process -Id $p.Id -Force
           Write-Host "--- BEGIN start.png"
           $s = [Convert]::ToBase64String([IO.File]::ReadAllBytes($png))

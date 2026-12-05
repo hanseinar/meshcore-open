@@ -2797,6 +2797,48 @@ abstract class AppLocalizations {
   /// **'The screen stays on while a chat is open.'**
   String get appSettings_keepScreenOnSubtitle;
 
+  /// No description provided for @windows_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows'**
+  String get windows_section;
+
+  /// No description provided for @windows_closeToTray.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running in the notification area'**
+  String get windows_closeToTray;
+
+  /// No description provided for @windows_closeToTraySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the window keeps the radio connected. Right-click the icon by the clock to quit.'**
+  String get windows_closeToTraySubtitle;
+
+  /// No description provided for @windows_trayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get windows_trayOpen;
+
+  /// No description provided for @windows_trayQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get windows_trayQuit;
+
+  /// No description provided for @windows_stillRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MeshCore Open LA8DKA is still running'**
+  String get windows_stillRunningTitle;
+
+  /// No description provided for @windows_stillRunningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays connected in the notification area. Right-click the icon to quit.'**
+  String get windows_stillRunningBody;
+
   /// No description provided for @appSettings_showCompressionIndicator.
   ///
   /// In en, this message translates to:

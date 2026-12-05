@@ -42,6 +42,7 @@ import 'services/map_tile_cache_service.dart';
 import 'services/chat_text_scale_service.dart';
 import 'services/translation_service.dart';
 import 'services/ui_view_state_service.dart';
+import 'services/windows_desktop_service.dart';
 import 'services/chat_background_service.dart';
 import 'services/timeout_prediction_service.dart';
 import 'storage/prefs_manager.dart';
@@ -553,6 +554,10 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
               // Update notification service with resolved locale
               final locale = Localizations.localeOf(context);
               NotificationService().setLocale(locale);
+              // LA8DKA fork: tray menu texts in the app's language.
+              WindowsDesktopService.instance.updateTexts(
+                AppLocalizations.of(context),
+              );
               return AnnotatedRegion<SystemUiOverlayStyle>(
                 value: _systemUiOverlayStyle(context),
                 child: AndroidImeInsetGuard(child: child),
