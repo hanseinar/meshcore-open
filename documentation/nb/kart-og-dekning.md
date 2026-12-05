@@ -75,4 +75,6 @@ Målt dekning finner du på [MeshMapper](https://svg.meshmapper.net).
 
 Kartet → ⋮ → **Line of Sight** viser terrengprofilen mellom to punkter A og B, med avstanden. Appen sier om linjen er fri eller blokkert, og ved blokkering hvor mye terrenget stikker opp (**Blocked by**) og hvor langt fra A hindringen ligger (**Obstruction**).
 
+<img src="bilder/line-of-sight.jpg" width="270" alt="Line of Sight mellom to repeatere: blokkert, 30,16 km, terrenget stikker 43,5 m over linjen 28,65 km fra A">
+
 Neste: [Innstillinger og feilsøking](innstillinger-og-feilsoking.md)
