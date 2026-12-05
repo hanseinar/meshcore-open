@@ -42,6 +42,7 @@ import '../services/image_chunk_transport.dart'
         parseImageChunkHeader,
         respCodeChannelDataRecv,
         senderPrefixFromKey;
+import '../services/direct_message_dedup.dart';
 import '../services/image_codec_service.dart';
 import '../services/received_image_store.dart';
 import '../services/message_filter/message_filter_service.dart';
@@ -266,6 +267,7 @@ class MeshCoreConnector extends ChangeNotifier {
   final List<Contact> _discoveredContacts = [];
   final List<Channel> _channels = [];
   final Map<String, List<Message>> _conversations = {};
+  final DirectMessageDedup _directMessageDedup = DirectMessageDedup();
   final Map<int, List<ChannelMessage>> _channelMessages = {};
   final List<String> _pendingChannelSentQueue = [];
   final PendingCommandReplies _pendingGenericAckQueue = PendingCommandReplies(
@@ -8617,15 +8619,11 @@ class MeshCoreConnector extends ChangeNotifier {
         _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
       if (!message.isOutgoing) {
-        final existing = _conversations[message.senderKeyHex];
-        final incomingTimestamp = message.timestamp.millisecondsSinceEpoch;
-        if (existing != null && existing.isNotEmpty) {
-          final last = existing.last;
-          if (!last.isOutgoing &&
-              last.timestamp.millisecondsSinceEpoch == incomingTimestamp &&
-              last.text == message.text) {
-            return;
-          }
+        // Senders retry when no ACK comes back; drop the repeated copies.
+        final existing =
+            _conversations[message.senderKeyHex] ?? const <Message>[];
+        if (_directMessageDedup.isRepeat(message, existing)) {
+          return;
         }
       }
       _addMessage(message.senderKeyHex, message);

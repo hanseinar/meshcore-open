@@ -100,6 +100,16 @@ Ferdige tekster du sender ofte, for eksempel «QRV» eller «På vei».
 - **+ → Quick message** viser hurtigmeldingene. Trykk på en for å sette den inn i meldingsfeltet. Den sendes ikke før du trykker send, så du kan endre den først.
 - **Edit quick messages** nederst i lista, eller **App Settings → Messaging → Quick messages**, åpner siden der du legger til, endrer og sletter dem. **Add quick message** legger til en ny. Teksten lagres mens du skriver, og kan være opptil 100 tegn. Søppelbøtta sletter, med **Undo**.
 
+### Gjentatte direktemeldinger
+
+*LA8DKA-tillegg.*
+
+Får ikke avsenderen bekreftelse (ACK) tilbake, sender den meldingen på nytt. Noen apper og firmwarer, for eksempel Wadamesh på T-Deck, gir hvert forsøk nytt tidsstempel. Appen viser likevel bare den første kopien når samme person sender samme tekst på nytt innen 3 minutter, også om du har svart i mellomtiden. Hver ny kopi forlenger tidsrommet, så en lang rekke forsøk blir også kjent igjen.
+
+Ulempen er at samme tekst sendt med vilje to ganger innen 3 minutter, for eksempel «ok» og «ok», bare vises én gang.
+
+Det kan også hjelpe å slå på **Settings → Privacy Settings → Messaging → Multi-ACKs** på din radio. Da sender radioen 2 bekreftelser i stedet for 1, og avsenderen må sjeldnere prøve på nytt.
+
 ## Rute og reverse path
 
 Trykk lenge på en melding og velg **Path** for å se ruten meldingen tok gjennom repeaterne, med hopp, signal og kart.

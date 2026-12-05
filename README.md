@@ -19,7 +19,7 @@ Den vanlige MeshCore-appen er gratis, men har lukket kildekode. MeshCore Open er
 - **Skjule kanaler**: kanaler du sjelden bruker, kan skjules fra lista. De er fortsatt aktive og varsler, og dukker opp igjen når det kommer en melding.
 - **Dekningskart med flere lag**: fri sikt over terrenget fra flere punkter samtidig, opp til 100 km, for å planlegge linker mellom repeatere.
 - **Topografisk kart og satellittbilder**, med rask bytting fra kartknappen.
-- **Hurtigmeldinger**, **deltakerliste i kanaler**, **kopier reverse path**, **Enter gir linjeskift** og **hold skjermen på i samtaler**.
+- **Hurtigmeldinger**, **deltakerliste i kanaler**, **kopier reverse path**, **Enter gir linjeskift**, **hold skjermen på i samtaler** og **bedre fjerning av gjentatte direktemeldinger**.
 - **Engelsk** når telefonens språk ikke finnes i appen.
 
 ## Fra MeshCore Open
