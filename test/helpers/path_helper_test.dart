@@ -82,4 +82,13 @@ void main() {
 
     expect(resolved, equals('Repeater1 → Room42'));
   });
+
+  test('formatReversedHops reverses hops, keeping multi-byte hops intact', () {
+    expect(PathHelper.formatReversedHops([0xAA, 0xBC, 0x12], 1), '12,BC,AA');
+    expect(
+      PathHelper.formatReversedHops([0xAA, 0xBB, 0x01, 0x02], 2),
+      '0102,AABB',
+    );
+    expect(PathHelper.formatReversedHops([], 1), '');
+  });
 }

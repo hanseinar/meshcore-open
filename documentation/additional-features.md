@@ -118,6 +118,7 @@ In a channel chat, long-press a message (or right-click on desktop) and choose P
 - "Repeater Hops" section listing each hop with hex prefix, resolved name, and GPS coordinates
 
 ### Actions
+- **Copy icon** (received messages; LA8DKA fork): Copies the hops in reverse order, as comma-separated hex prefixes (for example `12,BC,AA`), the route back to the sender. A snackbar shows what was copied. Paste it into a contact's manual path editor.
 - **Radar icon**: Opens path trace map for live trace
 - **Map icon**: Opens a map with hop markers and polyline
 - **Path dropdown**: Switch between observed path variants (if multiple)

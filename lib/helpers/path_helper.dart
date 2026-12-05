@@ -34,6 +34,15 @@ class PathHelper {
     return matches.map((c) => c.name).join(' | ');
   }
 
+  /// The hops of [pathBytes] in the opposite order, as comma-separated hex
+  /// prefixes: the route back to the sender of a received message, in the
+  /// form the path editor accepts.
+  static String formatReversedHops(List<int> pathBytes, int hashByteWidth) =>
+      splitPathBytes(
+        pathBytes,
+        hashByteWidth,
+      ).reversed.map(formatHopHex).join(',');
+
   static List<Uint8List> splitPathBytes(
     List<int> pathBytes,
     int hashByteWidth,

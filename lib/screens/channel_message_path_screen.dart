@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:meshcore_open/helpers/path_helper.dart';
@@ -9,6 +10,7 @@ import 'package:meshcore_open/screens/path_trace_map.dart';
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
+import '../helpers/snack_bar_builder.dart';
 import '../helpers/path_hop_resolver.dart';
 import '../services/map_tile_cache_service.dart';
 import '../services/app_settings_service.dart';
@@ -88,6 +90,24 @@ class ChannelMessagePathScreen extends StatelessWidget {
           appBar: AppBar(
             title: AdaptiveAppBarTitle(l10n.channelPath_title),
             actions: [
+              // The route back to the sender, for a manual path (LA8DKA fork).
+              if (hasHopDetails && !message.isOutgoing)
+                IconButton(
+                  key: const ValueKey('copy_reverse_path'),
+                  icon: const Icon(Icons.content_copy_outlined),
+                  tooltip: l10n.channelPath_copyReversePath,
+                  onPressed: () {
+                    final text = PathHelper.formatReversedHops(
+                      primaryPath,
+                      hashByteWidth,
+                    );
+                    Clipboard.setData(ClipboardData(text: text));
+                    showDismissibleSnackBar(
+                      context,
+                      content: Text(l10n.channelPath_reversePathCopied(text)),
+                    );
+                  },
+                ),
               IconButton(
                 icon: const Icon(Icons.radar_outlined),
                 tooltip: l10n.channelPath_viewMap,
