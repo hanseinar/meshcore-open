@@ -327,8 +327,10 @@ jobs:
         shell: bash
         env:
           LA8DKA_SCREENSHOT_DIR: ${{ runner.temp }}/shots
+        # integration_test is added here only: in pubspec.yaml it lands in
+        # Android's GeneratedPluginRegistrant and breaks the release APK.
         run: |
-          flutter pub get
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
           flutter test integration_test/screenshots_test.dart -d windows
 
       - name: Print screenshots

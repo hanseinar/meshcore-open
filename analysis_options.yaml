@@ -16,6 +16,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # LA8DKA fork: needs integration_test, which only the windows-screens CI
+    # job adds (as a dev dependency it breaks the Android release build).
+    - integration_test/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
