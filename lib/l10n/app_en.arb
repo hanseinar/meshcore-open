@@ -5685,5 +5685,8 @@
   "simpleMode_setupPinNote": "The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.",
   "simpleMode_setupFinish": "Start Simple Mode",
   "simpleMode_youWrote": "You: {text}",
-  "@simpleMode_youWrote": {"placeholders": {"text": {"type": "String"}}}
+  "@simpleMode_youWrote": {"placeholders": {"text": {"type": "String"}}},
+  "chat_imageSourceTitle": "Send a Photo",
+  "chat_imageSourceCamera": "Take Photo",
+  "chat_imageSourceGallery": "Choose from Gallery"
 }

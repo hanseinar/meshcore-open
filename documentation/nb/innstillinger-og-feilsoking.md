@@ -26,6 +26,8 @@ Appen har ikke norsk språk. Når telefonen står på et språk appen ikke har, 
 - **App Settings → Map Display → Raster Tile Source**: karttypen. Kan også byttes med kartknappen på kartene.
 - **App Settings → Translation**: oversetting av meldinger på telefonen. Språkmodellen lastes ned én gang og kjører lokalt, ingenting sendes til nettet.
 - **App Settings → Messaging → Enable image messages**: bilder i kanaler, komprimert for LoRa. Krever at en bildemodell lastes ned (rundt 1 GB). **Process images automatically** gjenskaper bildene med en gang de kommer, men bruker rundt 2 GB minne et øyeblikk hver gang. La den være av hvis telefonen har lite minne, så trykker du på bildet for å gjenskape det.
+
+  Bildeknappen i en kanal spør om du vil ta et bilde med kameraet (**Take Photo**) eller velge et fra galleriet (**Choose from Gallery**). Bilder kan bare sendes i kanaler, ikke i direktemeldinger, fordi radioen bare kan sende slike datapakker til kanaler.
 - **Settings → Message Filter**: skjuler spam og gjentatte kanalmeldinger med egne regler og læring på telefonen.
 - **Backup & Restore**: sikkerhetskopi av appdata og radioinnstillinger til en fil, med passord. Kan også lese sikkerhetskopier fra den vanlige MeshCore-appen. Sikkerhetskopien kan inneholde radioens private nøkkel, kanalnøkler og meldinger, så ta godt vare på den.
 

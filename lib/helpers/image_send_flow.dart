@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../l10n/l10n.dart';
 import '../widgets/image_send_codec_binding.dart';
+import '../widgets/image_source_sheet.dart';
 import '../widgets/image_send_preview_sheet.dart';
 
 /// Shared "attach an image" flow, used by both the direct-message and channel
@@ -21,10 +22,12 @@ Future<ImageSendPreviewResult?> pickAndPreviewImage({
   required ImageSendCodec codec,
   ImagePicker? picker,
 }) async {
+  final source = await chooseImageSource(context);
+  if (source == null || !context.mounted) return null;
   final XFile? picked;
   try {
     picked = await (picker ?? ImagePicker()).pickImage(
-      source: ImageSource.gallery,
+      source: source,
       // The codec centre-crops to 512x512 anyway, so there is nothing to gain
       // from decoding a 12 MP original -- but stay well above 512 so the crop
       // still has detail to work with.

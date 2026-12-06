@@ -18,7 +18,7 @@ Downloads use the configured Hugging Face model bundle, support resume, and veri
 ## Send an image
 
 1. Open channel chat and tap the image button beside the composer.
-2. Pick a photo from your gallery.
+2. Pick a photo. On Android and iOS a sheet offers **Take Photo** (the camera) or **Choose from Gallery** (LA8DKA fork); on desktop and web the file picker opens directly.
 3. Wait for the preview. The sheet shows **What recipients see**: the photo encoded and then decoded on your device, which is the picture recipients reconstruct. Switch to **Original** to compare.
 4. If the reconstruction got something wrong, tap **Try another version**. Each version encodes the whole photo with a tiny, invisible change of framing, and the model reconstructs each one a little differently. Tap the version you want to send; the packet count and time on air follow your choice. Up to six versions can be made, one at a time.
 5. Review transmitted bytes, packet count, and estimated send duration. Estimates use the current radio settings and are unavailable if those settings are unknown.

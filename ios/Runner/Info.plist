@@ -36,7 +36,7 @@
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>This app uses Bluetooth to communicate with MeshCore devices.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>This app uses the camera to scan QR codes for joining communities.</string>
+	<string>This app uses the camera to scan QR codes for joining communities and to take photos to send as image messages.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>This app connects to MeshCore devices on your Wi-Fi network.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

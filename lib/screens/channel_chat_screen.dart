@@ -77,6 +77,7 @@ import '../widgets/translated_message_content.dart';
 import '../widgets/unread_divider.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/future_timestamp_indicator.dart';
+import '../widgets/image_source_sheet.dart';
 import '../widgets/mention_suggestion_bar.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/share_contact_sheet.dart';
@@ -2056,10 +2057,12 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     // The picked bytes are kept past the preview on purpose: the sender's own
     // bubble falls back to them (see [_registerOutgoingImage]) when the sheet
     // could not decode the chosen version on this device.
+    final source = await chooseImageSource(context);
+    if (source == null || !mounted) return;
     final XFile? picked;
     try {
       picked = await ImagePicker().pickImage(
-        source: ImageSource.gallery,
+        source: source,
         // The codec centre-crops to 512x512 anyway, so there is nothing to
         // gain from decoding a 12 MP original — but stay well above 512 so the
         // crop still has detail to work with.
