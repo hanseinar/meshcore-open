@@ -83,6 +83,19 @@ Kanalmeldinger har bare avsenderens navn, ikke nøkkelen, så to personer med sa
 
 Trykker du på et navn, lukkes lista og `@[navn] ` settes inn først i meldingsfeltet.
 
+## Navneforslag når du skriver @
+
+*LA8DKA-tillegg.*
+
+Skriver du `@` i meldingsfeltet i en kanal, kommer en rad med navn over feltet. Skriv noen bokstaver for å snevre inn. Trykker du på et navn, blir `@navn` byttet ut med `@[navn] `, slik at mottakeren får det som en omtale.
+
+- `@` må stå først i meldingen eller etter et mellomrom. En e-postadresse gir ingen forslag.
+- Først kommer de som har skrevet i kanalen nylig, deretter resten av kanalens historikk på telefonen, og til slutt personer i kontaktlista. Repeatere og romservere er ikke med, og heller ikke ditt eget navn.
+- Navn som begynner med bokstavene du har skrevet, står før navn som bare inneholder dem. Store og små bokstaver regnes likt.
+- Høyst seks navn vises om gangen.
+
+Den du nevner, kan få varsel selv om kanalen står på **Mentions only**. Det gjelder alle apper som tolker `@[navn]` som omtale.
+
 ## Meldingsfeltet
 
 Meldingsfeltet nederst i samtalen vokser til fem linjer. Den runde knappen til høyre viser **+** når feltet er tomt, og **send** når du har skrevet noe.

@@ -23,6 +23,8 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
+import '../helpers/mention_suggestions.dart';
+import '../helpers/channel_participants.dart';
 import '../helpers/message_search.dart';
 import '../widgets/chat_search_results.dart';
 import '../helpers/message_url_image_helper.dart';
@@ -75,6 +77,7 @@ import '../widgets/translated_message_content.dart';
 import '../widgets/unread_divider.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/future_timestamp_indicator.dart';
+import '../widgets/mention_suggestion_bar.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/share_contact_sheet.dart';
 import '../widgets/shared_contact_card.dart';
@@ -117,6 +120,13 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   bool _focusLostToRoute = false;
   ChannelMessage? _replyingToMessage;
   bool _useReplyRegion = false;
+
+  /// The `@name` being typed, for the name suggestions above the field.
+  MentionQuery? _mention;
+
+  /// Everyone who has written in this channel, newest first, from the whole
+  /// stored history; loaded once when the chat opens.
+  List<String> _historyParticipants = const [];
   final CommunityStore _communityStore = CommunityStore();
   final CommunityPskIndex _communityIndex = CommunityPskIndex();
   final Map<String, GlobalKey> _messageKeys = {};
@@ -191,6 +201,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _textFieldFocusNode.addListener(_onTextFieldFocusChange);
+    _textController.addListener(_onTextChangedForMention);
     _scrollController.onScrollNearTop = _loadOlderMessages;
     _scrollController.showJumpToBottom.addListener(_clearDividerAtBottom);
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -208,6 +219,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         if (anchor != null) _unreadDividerMessageId = anchor.messageId;
       });
       _connector = connector;
+      _loadHistoryParticipants(connector);
       if (_route?.isCurrent ?? true) _registerActive();
       if (anchor != null && settings.jumpToOldestUnread) {
         _channelSkipNextBottomSnap = true;
@@ -388,6 +400,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     _unregisterActive();
     _scrollController.showJumpToBottom.removeListener(_clearDividerAtBottom);
     _textFieldFocusNode.removeListener(_onTextFieldFocusChange);
+    _textController.removeListener(_onTextChangedForMention);
     _textFieldFocusNode.dispose();
     _textController.dispose();
     _searchController.dispose();
@@ -2875,6 +2888,56 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     _textFieldFocusNode.requestFocus();
   }
 
+  Future<void> _loadHistoryParticipants(MeshCoreConnector connector) async {
+    final messages = await connector.allChannelMessagesForSearch(
+      widget.channel.index,
+    );
+    if (!mounted) return;
+    _historyParticipants = [
+      for (final participant in channelParticipants(messages))
+        participant.name,
+    ];
+    if (_mention != null) setState(() {});
+  }
+
+  void _onTextChangedForMention() {
+    final mention = activeMentionQuery(_textController.value);
+    final same =
+        mention?.start == _mention?.start && mention?.query == _mention?.query;
+    if (same) return;
+    setState(() => _mention = mention);
+  }
+
+  /// Names for the `@name` being typed: people who wrote in the loaded
+  /// messages, then in the whole history, then people in the contact list.
+  List<String> _mentionNames(String? selfName) {
+    final mention = _mention;
+    if (mention == null) return const [];
+    final connector = context.read<MeshCoreConnector>();
+    final recent = channelParticipants(
+      connector.getChannelMessages(widget.channel),
+    ).map((p) => p.name);
+    final contacts = connector.contacts
+        .where((c) => c.type == advTypeChat)
+        .map((c) => c.name);
+    return mentionSuggestions(mention.query, [
+      ...recent,
+      ..._historyParticipants,
+      ...contacts,
+    ], selfName: selfName);
+  }
+
+  void _pickMention(String name) {
+    final mention = _mention;
+    if (mention == null) return;
+    _textController.value = insertMention(
+      _textController.value,
+      mention,
+      name,
+    );
+    _textFieldFocusNode.requestFocus();
+  }
+
   /// The `@[name] ` prefix a reply prepends to the outgoing text.
   static String _replyPrefix(ChannelMessage replyTo) =>
       '@[${replyTo.senderName}] ';
@@ -2940,6 +3003,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       maxChannelMessageBytes(selfName) - replyPrefixBytes,
     );
     final scheme = Theme.of(context).colorScheme;
+    final mentionNames = _mentionNames(selfName);
     return ChatComposer(
       controller: _textController,
       focusNode: _textFieldFocusNode,
@@ -2951,7 +3015,11 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
           : null,
       onSend: _sendMessage,
       sendTooltip: context.l10n.chat_sendMessage,
-      header: [if (_imageSendTotal > 0) _buildImageSendProgress(scheme)],
+      header: [
+        if (_imageSendTotal > 0) _buildImageSendProgress(scheme),
+        if (mentionNames.isNotEmpty)
+          MentionSuggestionBar(names: mentionNames, onPick: _pickMention),
+      ],
       replyPreview: replyTo == null
           ? null
           : Builder(

@@ -411,3 +411,7 @@ The Simple Mode screens (`lib/screens/simple_mode/`, feature page [simple-mode.m
 | Tiles to pick from | Two a row, one when (width / text scale) is under 300; at least 128 tall, a 56px `AvatarCircle`, the name in `titleLarge` w700 |
 
 The Advanced Mode pages for Simple Mode (`simple_mode_setup_screen.dart`, `simple_mode_pick_screens.dart`, `simple_mode_change_pin_screen.dart`) follow the normal settings rules: `MeshInfoCard` summary at the top, `SectionHeader` and `MeshCard` groups, `CheckboxListTile` rows with a tristate Select All, `SwitchListTile` options, saved on each change. Each picked row has a subtitle that says what ticking it means. The switch to Simple Mode confirms with `showConfirmClearDialog(warning: true)` and the same summary.
+
+### Name suggestions in the channel composer
+
+While `@` and the start of a name are typed in a channel, `MentionSuggestionBar` sits in the composer's `header`, above the bubble: a 56-tall horizontal row of `ActionChip`s, each with an `alternate_email` 18px avatar icon and the name. It has no title and disappears when the cursor leaves the `@name`.
