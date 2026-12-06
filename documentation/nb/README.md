@@ -21,6 +21,8 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Kanalsjekk: sjekker #kanaler og regioner mot MeshNO-reglene for stedet ditt, og retter feil | Settings → Channel check | [Kanaler og meldinger](kanaler-og-meldinger.md#kanalsjekk) |
 | Skjule kanaler fra lista; de er fortsatt aktive og dukker opp ved ny melding | Langt trykk på en kanal, eller ⋮ i kanalen | [Kanaler og meldinger](kanaler-og-meldinger.md#skjule-kanaler) |
 | Deltakerliste for en kanal | ⋮ i kanalen → Participants | [Kanaler og meldinger](kanaler-og-meldinger.md#deltakere-i-en-kanal) |
+| Navneforslag når du skriver @ i en kanal | Meldingsfeltet i en kanal | [Kanaler og meldinger](kanaler-og-meldinger.md#navneforslag-når-du-skriver-) |
+| Ta bilde med kameraet eller velge fra galleriet når du sender bilde | Bildeknappen i en kanal | [Innstillinger](innstillinger-og-feilsoking.md) |
 | Hurtigmeldinger | + i meldingsfeltet → Quick message | [Kanaler og meldinger](kanaler-og-meldinger.md#hurtigmeldinger) |
 | Enter gir linjeskift; meldingen sendes med send-knappen | Meldingsfeltet | [Kanaler og meldinger](kanaler-og-meldinger.md#meldingsfeltet) |
 | Kopiere ruten baklengs (reverse path) | Rutevisningen for en melding | [Kanaler og meldinger](kanaler-og-meldinger.md#rute-og-reverse-path) |
