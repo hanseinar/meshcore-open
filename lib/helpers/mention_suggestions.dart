@@ -83,8 +83,6 @@ TextEditingValue insertMention(
   final result = text.substring(0, mention.start) + inserted + after;
   return TextEditingValue(
     text: result,
-    selection: TextSelection.collapsed(
-      offset: mention.start + inserted.length,
-    ),
+    selection: TextSelection.collapsed(offset: mention.start + inserted.length),
   );
 }

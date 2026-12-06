@@ -2894,8 +2894,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     );
     if (!mounted) return;
     _historyParticipants = [
-      for (final participant in channelParticipants(messages))
-        participant.name,
+      for (final participant in channelParticipants(messages)) participant.name,
     ];
     if (_mention != null) setState(() {});
   }
@@ -2930,11 +2929,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   void _pickMention(String name) {
     final mention = _mention;
     if (mention == null) return;
-    _textController.value = insertMention(
-      _textController.value,
-      mention,
-      name,
-    );
+    _textController.value = insertMention(_textController.value, mention, name);
     _textFieldFocusNode.requestFocus();
   }
 
