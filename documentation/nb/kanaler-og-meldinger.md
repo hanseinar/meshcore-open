@@ -94,7 +94,7 @@ Skriver du `@` i meldingsfeltet i en kanal, kommer en rad med navn over feltet. 
 - Navn som begynner med bokstavene du har skrevet, står før navn som bare inneholder dem. Store og små bokstaver regnes likt.
 - Høyst seks navn vises om gangen.
 
-Den du nevner, kan få varsel selv om kanalen står på **Mentions only**. Det gjelder alle apper som tolker `@[navn]` som omtale.
+I denne appen får den du nevner varsel også når kanalen står på **Mentions only**. Om andre MeshCore-apper gjør det samme, er usikkert.
 
 ## Meldingsfeltet
 
