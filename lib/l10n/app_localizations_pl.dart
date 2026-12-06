@@ -9877,4 +9877,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String simpleMode_youWrote(String text) {
     return 'You: $text';
   }
+
+  @override
+  String get chat_imageSourceTitle => 'Send a Photo';
+
+  @override
+  String get chat_imageSourceCamera => 'Take Photo';
+
+  @override
+  String get chat_imageSourceGallery => 'Choose from Gallery';
 }

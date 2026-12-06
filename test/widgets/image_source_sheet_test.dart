@@ -48,9 +48,7 @@ Future<ImageSource?> _choose(WidgetTester tester, {String? tap}) async {
 void main() {
   tearDown(() => PlatformInfo.debugIsAndroidOverride = null);
 
-  testWidgets('on a phone the sheet offers camera and gallery', (
-    tester,
-  ) async {
+  testWidgets('on a phone the sheet offers camera and gallery', (tester) async {
     PlatformInfo.debugIsAndroidOverride = true;
     expect(
       await _choose(tester, tap: _l10n.chat_imageSourceCamera),

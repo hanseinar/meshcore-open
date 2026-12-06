@@ -300,7 +300,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "cs": [
@@ -607,7 +610,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "de": [
@@ -911,7 +917,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "es": [
@@ -1215,7 +1224,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "fr": [
@@ -1519,7 +1531,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "hu": [
@@ -1823,7 +1838,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "it": [
@@ -2127,7 +2145,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "ja": [
@@ -2431,7 +2452,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "ko": [
@@ -2735,7 +2759,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "nl": [
@@ -3039,7 +3066,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "pl": [
@@ -3343,7 +3373,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "pt": [
@@ -3647,7 +3680,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "pt_PT": [
@@ -3951,7 +3987,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "ru": [
@@ -4255,7 +4294,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "sk": [
@@ -4559,7 +4601,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "sl": [
@@ -4863,7 +4908,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "sv": [
@@ -5167,7 +5215,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "uk": [
@@ -5471,7 +5522,10 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ],
 
   "zh": [
@@ -5775,6 +5829,9 @@
     "simpleMode_setupDoneTitle",
     "simpleMode_setupPinNote",
     "simpleMode_setupFinish",
-    "simpleMode_youWrote"
+    "simpleMode_youWrote",
+    "chat_imageSourceTitle",
+    "chat_imageSourceCamera",
+    "chat_imageSourceGallery"
   ]
 }

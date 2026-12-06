@@ -16203,6 +16203,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You: {text}'**
   String simpleMode_youWrote(String text);
+
+  /// No description provided for @chat_imageSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a Photo'**
+  String get chat_imageSourceTitle;
+
+  /// No description provided for @chat_imageSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get chat_imageSourceCamera;
+
+  /// No description provided for @chat_imageSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chat_imageSourceGallery;
 }
 
 class _AppLocalizationsDelegate
