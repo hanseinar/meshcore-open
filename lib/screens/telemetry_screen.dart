@@ -140,7 +140,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
           _statusTimeout?.cancel();
           final isAutoRefreshRequest = _activeTelemetryRequestIsAutoRefresh;
           _statusTimeout = Timer(
-            Duration(milliseconds: _tripTime),
+            Duration(milliseconds: _telemetryTimeoutMs(connector, _tripTime)),
             () => _handleRequestFailed(isAutoRefreshRequest),
           );
         }
@@ -175,6 +175,25 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
         // If parsing fails, ignore the frame
       }
     });
+  }
+
+  /// How long to wait for a telemetry reply after RESP_CODE_SENT.
+  ///
+  /// The firmware's est_timeout in RESP_CODE_SENT is sized from the small
+  /// request going out, so over 4-5 hops or flood it ran out before the
+  /// larger reply could come back. Wait as repeater status and login do: the
+  /// connector's timeout for a full-size reply on this route, with the
+  /// firmware's estimate as a floor.
+  int _telemetryTimeoutMs(MeshCoreConnector connector, int deviceTimeoutMs) {
+    final selection = _pendingStatusSelection;
+    final pathLength = selection == null || selection.useFlood
+        ? -1
+        : selection.hopCount;
+    return connector.calculateTimeout(
+      pathLength: pathLength,
+      messageBytes: maxFrameSize,
+      deviceTimeoutMs: deviceTimeoutMs > 0 ? deviceTimeoutMs : null,
+    );
   }
 
   /// Ends a telemetry request that timed out or was rejected by the radio.
