@@ -13,6 +13,7 @@ import '../widgets/radio_disconnected_banner.dart';
 import 'repeater_status_screen.dart';
 import 'repeater_cli_screen.dart';
 import 'repeater_settings_screen.dart';
+import 'repeater_timing_screen.dart';
 import 'telemetry_screen.dart';
 import 'neighbors_screen.dart';
 
@@ -280,6 +281,24 @@ class RepeaterHubScreen extends StatelessWidget {
                   );
                 },
               ),
+              if (repeater.type == advTypeRepeater)
+                _HubActionTile(
+                  index: 5,
+                  icon: Icons.tune,
+                  title: l10n.timingTune_title,
+                  subtitle: l10n.timingTune_hubSubtitle,
+                  accentColor: MeshPalette.signal,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            RepeaterTimingScreen(repeater: repeater),
+                      ),
+                    );
+                  },
+                ),
             ],
           ],
         ),

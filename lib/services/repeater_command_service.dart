@@ -39,6 +39,8 @@ class RepeaterCommandService {
   /// Send a CLI command to a repeater with automatic retries
   /// Returns a future that completes when a response is received or after max retries.
   /// With [raw], the command is sent verbatim without the `XX|` reply prefix.
+  /// With [forceFlood], the route is reset and the command goes by flood.
+  /// [minTimeoutMs] is the shortest wait for a reply.
   Future<String> sendCommand(
     Contact repeater,
     String command, {
@@ -46,13 +48,25 @@ class RepeaterCommandService {
     Function(int)? onAttempt,
     int retries = maxRetries,
     bool raw = false,
+    bool forceFlood = false,
+    int? minTimeoutMs,
   }) async {
     if (!raw) command = normalizeRepeaterClockSyncCommand(command);
     final attemptCount = retries < 1 ? 1 : retries;
     final pending = _PendingCommand(repeater.publicKeyHex);
     _pendingCommands.add(pending);
     try {
-      final selection = await _connector.preparePathForContactSend(repeater);
+      final PathSelection selection;
+      if (forceFlood) {
+        await _connector.clearContactPath(repeater);
+        selection = const PathSelection(
+          pathBytes: [],
+          hopCount: -1,
+          useFlood: true,
+        );
+      } else {
+        selection = await _connector.preparePathForContactSend(repeater);
+      }
 
       for (int attempt = 0; attempt < attemptCount; attempt++) {
         onAttempt?.call(attempt + 1);
@@ -64,6 +78,7 @@ class RepeaterCommandService {
             attempt,
             raw,
             pending,
+            minTimeoutMs,
           );
           onResponse?.call(response);
           return response;
@@ -85,6 +100,7 @@ class RepeaterCommandService {
     int attempt,
     bool raw,
     _PendingCommand pending,
+    int? minTimeoutMs,
   ) async {
     // A reply to an earlier attempt may have arrived during the backoff.
     if (pending.completer.isCompleted) return pending.completer.future;
@@ -93,7 +109,7 @@ class RepeaterCommandService {
     pending.prefixes.add(prefix);
     _pendingByPrefix[prefix] = pending;
 
-    final int timeoutMs;
+    int timeoutMs;
     try {
       final framedCommand = raw ? command : '$prefix$command';
       final pathLengthValue = selection.useFlood ? -1 : selection.hopCount;
@@ -118,6 +134,9 @@ class RepeaterCommandService {
         pathLength: pathLengthValue,
         messageBytes: responseBytes,
       );
+      if (minTimeoutMs != null && timeoutMs < minTimeoutMs) {
+        timeoutMs = minTimeoutMs;
+      }
       await _connector.sendFrame(frame);
     } catch (e) {
       throw Exception('Failed to send command: $e');
