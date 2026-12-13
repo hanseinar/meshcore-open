@@ -4,6 +4,17 @@
 
 Innstillingene ligger under **Settings** (tannhjulet, eller ⋮ → Settings). Innstillinger for selve radioen ligger øverst. **App Settings** gjelder bare appen.
 
+## Topplinjen
+
+*LA8DKA-tillegg.*
+
+Til høyre i topplinjen står batteriet til radioen, signalstreker og en blå prikk. Trykk hvor som helst på dem for å få en forklaring:
+
+- **Connected by**: hvordan appen er koblet til radioen (Bluetooth, USB eller WiFi/nett med adresse).
+- **Radio battery**: prosent og spenning.
+- **Repeaters heard directly**: repeaterne radioen din hører uten mellomledd de siste 30 minuttene, med SNR. Signalstrekene viser den beste av dem. De viser altså ikke WiFi-styrken. Radioen sender ikke WiFi-styrken til appen.
+- **Radio activity**: den blå prikken blinker når radioen sender eller tar imot. Trykk for radiostatistikk.
+
 ## Innstillinger fra LA8DKA-utgaven
 
 Under **App Settings → Messaging**:

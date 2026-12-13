@@ -16,7 +16,7 @@ Fanen **Map** (**Node Map**) viser nodene som har sendt posisjon: repeatere, rom
 
 *LA8DKA-tillegg.*
 
-Kartknappen (lag-ikonet) øverst på kartet, i Line of Sight og i Antenna Coverage viser alle karttypene og bytter kart overalt på én gang. Det er samme innstilling som **App Settings → Raster Tile Source**.
+Kartknappen (lag-ikonet) øverst på kartet, i Line of Sight og i Antenna Coverage bytter kart overalt på én gang. Øverst står **OpenTopoMap**, **OpenStreetMap Standard** og **Satellite (Esri World Imagery)**. De andre ligger under **More maps**. Velger du et kart derfra, står det sammen med de tre neste gang. Det er samme innstilling som **App Settings → Raster Tile Source**.
 
 I tillegg til OpenStreetMap har appen to karttyper som ikke krever API-nøkkel:
 
@@ -48,7 +48,7 @@ Dekningskartet viser hvor en antenne har fri sikt over terrenget, fra flere punk
 
 **Layer Settings:**
 
-- **Radius**: 5, 10, 20, 40, 70 eller 100 km.
+- **Radius**: 5, 10, 20, 40, 70, 100 eller 150 km.
 - **Antenna height at site**: antennehøyden over bakken der punktet står (0 til 120 m, standard 10 m).
 - **Receiving antenna height**: høyden på mottakerens antenne over bakken (standard 2 m, omtrent en håndholdt radio).
 - **Color**: fargen på laget.
@@ -58,7 +58,7 @@ Endringene gjelder når du går tilbake, og da regnes laget ut på nytt. **Remov
 ### Slik regnes det
 
 - Terrenget kommer fra åpne terrengfliser hos AWS (Mapzen/Tilezen). For Norge bygger de på Kartverkets høydemodell med 10 m oppløsning.
-- Jo større radius, desto grovere terreng: omtrent 10 m per punkt ved 5 km, 76 m ved 40 km og 153 m ved 70 og 100 km.
+- Jo større radius, desto grovere terreng: omtrent 10 m per punkt ved 5 km, 76 m ved 40 km, 153 m ved 70 og 100 km og 306 m ved 150 km.
 - Jordkrumningen er tatt med, med vanlig korreksjon for radiobølger (k = 4/3). Fjorder og sjø regnes som havnivå.
 - Fliser som er lastet ned, lagres i et år, så et lag kan regnes ut uten nett etterpå.
 - Kantene glattes ut, så kartet ikke ser trappete ut. Prosenten med fri sikt regnes på de ugjorte dataene.
@@ -74,6 +74,13 @@ Målt dekning finner du på [MeshMapper](https://svg.meshmapper.net).
 ## Line of Sight
 
 Kartet → ⋮ → **Line of Sight** viser terrengprofilen mellom to punkter A og B, med avstanden. Appen sier om linjen er fri eller blokkert, og ved blokkering hvor mye terrenget stikker opp (**Blocked by**) og hvor langt fra A hindringen ligger (**Obstruction**).
+
+Ingen punkter er valgt når du åpner den. Feltet øverst sier hva du skal gjøre:
+
+1. **Choose point A**: trykk på en node, eller trykk lenge på kartet for et vilkårlig sted.
+2. **Now choose point B**: gjør det samme for B. Beregningen starter av seg selv.
+
+Knappen med sikte-ikonet i feltet setter inn din egen posisjon som neste punkt. Krysset fjerner A og B, så du kan begynne på nytt. Firkanten med prikk i kartknappene viser A og B, eller området rundt deg når ingen er valgt.
 
 <img src="bilder/line-of-sight.jpg" width="270" alt="Line of Sight mellom to repeatere: blokkert, 30,16 km, terrenget stikker 43,5 m over linjen 28,65 km fra A">
 
