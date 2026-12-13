@@ -10007,4 +10007,90 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get timingTune_verdictOldWeak => 'old and weak';
+
+  @override
+  String get map_moreMaps => 'More maps';
+
+  @override
+  String get losChooseA =>
+      'Choose point A: tap a node, or long-press the map for any spot.';
+
+  @override
+  String get losChooseB => 'Now choose point B.';
+
+  @override
+  String get losUseMyPosition => 'Use my position';
+
+  @override
+  String get losClearPoints => 'Clear A and B';
+
+  @override
+  String get connStatus_open => 'Connection and signal';
+
+  @override
+  String get connStatus_link => 'Connected by';
+
+  @override
+  String get connStatus_bluetooth => 'Bluetooth';
+
+  @override
+  String get connStatus_usb => 'USB cable';
+
+  @override
+  String get connStatus_tcp => 'WiFi / network';
+
+  @override
+  String connStatus_tcpTo(String endpoint) {
+    return 'WiFi / network to $endpoint';
+  }
+
+  @override
+  String get connStatus_review => 'Offline (saved data)';
+
+  @override
+  String get connStatus_battery => 'Radio battery';
+
+  @override
+  String get connStatus_repeatersTitle => 'Repeaters heard directly';
+
+  @override
+  String get connStatus_repeatersHelp =>
+      'The signal bars show the best of these: how well your radio hears the nearest repeater.';
+
+  @override
+  String get connStatus_noRepeaters => 'None heard in the last 30 minutes.';
+
+  @override
+  String connStatus_secondsAgo(String seconds) {
+    return '$seconds s ago';
+  }
+
+  @override
+  String connStatus_minutesAgo(String minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String get connStatus_activityTitle => 'Radio activity';
+
+  @override
+  String get connStatus_activityHelp =>
+      'The dot blinks when your radio sends or receives. Open for radio statistics.';
+
+  @override
+  String get connStatus_wifiNote =>
+      'The radio does not report its WiFi signal, so it cannot be shown here.';
+
+  @override
+  String get channels_hiddenChannels => 'Hidden channels';
+
+  @override
+  String get channels_hiddenChannelsHelp =>
+      'Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.';
+
+  @override
+  String get channels_chooseHidden => 'Choose';
+
+  @override
+  String get channels_apply => 'Apply';
 }

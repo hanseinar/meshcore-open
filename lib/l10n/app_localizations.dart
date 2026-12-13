@@ -16449,6 +16449,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'old and weak'**
   String get timingTune_verdictOldWeak;
+
+  /// No description provided for @map_moreMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'More maps'**
+  String get map_moreMaps;
+
+  /// No description provided for @losChooseA.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose point A: tap a node, or long-press the map for any spot.'**
+  String get losChooseA;
+
+  /// No description provided for @losChooseB.
+  ///
+  /// In en, this message translates to:
+  /// **'Now choose point B.'**
+  String get losChooseB;
+
+  /// No description provided for @losUseMyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my position'**
+  String get losUseMyPosition;
+
+  /// No description provided for @losClearPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear A and B'**
+  String get losClearPoints;
+
+  /// No description provided for @connStatus_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and signal'**
+  String get connStatus_open;
+
+  /// No description provided for @connStatus_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected by'**
+  String get connStatus_link;
+
+  /// No description provided for @connStatus_bluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth'**
+  String get connStatus_bluetooth;
+
+  /// No description provided for @connStatus_usb.
+  ///
+  /// In en, this message translates to:
+  /// **'USB cable'**
+  String get connStatus_usb;
+
+  /// No description provided for @connStatus_tcp.
+  ///
+  /// In en, this message translates to:
+  /// **'WiFi / network'**
+  String get connStatus_tcp;
+
+  /// No description provided for @connStatus_tcpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'WiFi / network to {endpoint}'**
+  String connStatus_tcpTo(String endpoint);
+
+  /// No description provided for @connStatus_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline (saved data)'**
+  String get connStatus_review;
+
+  /// No description provided for @connStatus_battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio battery'**
+  String get connStatus_battery;
+
+  /// No description provided for @connStatus_repeatersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters heard directly'**
+  String get connStatus_repeatersTitle;
+
+  /// No description provided for @connStatus_repeatersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The signal bars show the best of these: how well your radio hears the nearest repeater.'**
+  String get connStatus_repeatersHelp;
+
+  /// No description provided for @connStatus_noRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'None heard in the last 30 minutes.'**
+  String get connStatus_noRepeaters;
+
+  /// No description provided for @connStatus_secondsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s ago'**
+  String connStatus_secondsAgo(String seconds);
+
+  /// No description provided for @connStatus_minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String connStatus_minutesAgo(String minutes);
+
+  /// No description provided for @connStatus_activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio activity'**
+  String get connStatus_activityTitle;
+
+  /// No description provided for @connStatus_activityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The dot blinks when your radio sends or receives. Open for radio statistics.'**
+  String get connStatus_activityHelp;
+
+  /// No description provided for @connStatus_wifiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio does not report its WiFi signal, so it cannot be shown here.'**
+  String get connStatus_wifiNote;
+
+  /// No description provided for @channels_hiddenChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden channels'**
+  String get channels_hiddenChannels;
+
+  /// No description provided for @channels_hiddenChannelsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.'**
+  String get channels_hiddenChannelsHelp;
+
+  /// No description provided for @channels_chooseHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get channels_chooseHidden;
+
+  /// No description provided for @channels_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get channels_apply;
 }
 
 class _AppLocalizationsDelegate

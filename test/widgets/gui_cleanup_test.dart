@@ -17,7 +17,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class _StatusConnector extends MeshCoreConnector {
   final List<DirectRepeater> _heard = [
-    DirectRepeater(pubkeyPrefix: const [0xA1, 0x2B], pathHashWidth: 2, snr: 9.5),
+    DirectRepeater(
+      pubkeyPrefix: const [0xA1, 0x2B],
+      pathHashWidth: 2,
+      snr: 9.5,
+    ),
     DirectRepeater(
       pubkeyPrefix: const [0x4C, 0x07],
       pathHashWidth: 2,

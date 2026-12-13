@@ -244,7 +244,10 @@ void main() {
   testWidgets('Choose lists every channel; Apply hides and unhides', (
     tester,
   ) async {
-    final settings = await pumpChannels(tester, hidden: {'#quiet': _arrived(1)});
+    final settings = await pumpChannels(
+      tester,
+      hidden: {'#quiet': _arrived(1)},
+    );
 
     await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
     await tester.pumpAndSettle();
@@ -271,10 +274,11 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Cancel leaves the hidden channels as they were', (
-    tester,
-  ) async {
-    final settings = await pumpChannels(tester, hidden: {'#quiet': _arrived(1)});
+  testWidgets('Cancel leaves the hidden channels as they were', (tester) async {
+    final settings = await pumpChannels(
+      tester,
+      hidden: {'#quiet': _arrived(1)},
+    );
 
     await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
     await tester.pumpAndSettle();
