@@ -19,7 +19,18 @@ import '../widgets/radio_disconnected_banner.dart';
 class RepeaterTimingScreen extends StatefulWidget {
   final Contact repeater;
 
-  const RepeaterTimingScreen({super.key, required this.repeater});
+  /// Tests put a fake radio and clock in here.
+  @visibleForTesting
+  final RepeaterTuneLink Function(MeshCoreConnector, Contact)? linkFactory;
+  @visibleForTesting
+  final DateTime Function()? now;
+
+  const RepeaterTimingScreen({
+    super.key,
+    required this.repeater,
+    this.linkFactory,
+    this.now,
+  });
 
   @override
   State<RepeaterTimingScreen> createState() => _RepeaterTimingScreenState();
@@ -28,7 +39,7 @@ class RepeaterTimingScreen extends StatefulWidget {
 enum _Phase { ready, counting, counted, applying, applied, failed }
 
 class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
-  late final ConnectorTuneLink _link;
+  late final RepeaterTuneLink _link;
   late final RepeaterTimingTuner _tuner;
   DiscoveryChoice _choice = DiscoveryChoice.auto;
   _Phase _phase = _Phase.ready;
@@ -40,8 +51,11 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
   void initState() {
     super.initState();
     final connector = context.read<MeshCoreConnector>();
-    _link = ConnectorTuneLink(connector, widget.repeater);
-    _tuner = RepeaterTimingTuner(_link)..addListener(_changed);
+    _link =
+        widget.linkFactory?.call(connector, widget.repeater) ??
+        ConnectorTuneLink(connector, widget.repeater);
+    _tuner = RepeaterTimingTuner(_link, now: widget.now)
+      ..addListener(_changed);
   }
 
   void _changed() {
@@ -53,7 +67,8 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     _tuner.stop();
     _tuner.removeListener(_changed);
     _tuner.dispose();
-    _link.dispose();
+    final link = _link;
+    if (link is ConnectorTuneLink) link.dispose();
     super.dispose();
   }
 

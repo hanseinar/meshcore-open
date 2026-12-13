@@ -28,14 +28,15 @@ jobs:
       - name: Report
         env:
           # Empty runs every test.
-          LA8DKA_TESTS: test/services/repeater_timing_tuner_test.dart test/services/repeater_command_service_test.dart test/services/repeater_clock_sync_test.dart
+          LA8DKA_SHOTS: ci-report/shots
+          LA8DKA_TESTS: test/screens/repeater_timing_screen_test.dart test/services/repeater_timing_tuner_test.dart test/services/repeater_command_service_test.dart test/services/repeater_clock_sync_test.dart
         run: |
           mkdir -p ci-report
           flutter analyze --no-fatal-infos --no-fatal-warnings > ci-report/analyze.txt 2>&1 || true
           flutter test --reporter json $LA8DKA_TESTS > ci-report/test.json 2>/dev/null || true
           python3 - <<'PY'
           import json
-          tests, out, errors = {}, [], {}
+          tests, out, errors, passed = {}, [], {}, []
           for line in open('ci-report/test.json'):
               try:
                   e = json.loads(line)
@@ -48,10 +49,12 @@ jobs:
                   errors.setdefault(e['testID'], []).append(e.get('message', '')[:3000])
               elif e.get('type') == 'error':
                   errors.setdefault(e['testID'], []).append(e.get('error', '') + '\n' + e.get('stackTrace', '')[:1500])
+              elif e.get('type') == 'testDone' and e.get('result') == 'success' and not e.get('hidden'):
+                  passed.append(tests.get(e['testID'], ('', '?'))[1])
               elif e.get('type') == 'testDone' and e.get('result') != 'success' and not e.get('hidden'):
                   url, name = tests.get(e['testID'], ('', '?'))
                   out.append('== ' + url + ' :: ' + name + '\n' + '\n'.join(errors.get(e['testID'], []))[:4000])
-          open('ci-report/test-failures.txt', 'w').write('\n\n'.join(out) or 'no failures')
+          open('ci-report/test-failures.txt', 'w').write(f'{len(passed)} passed, {len(out)} failed\n\n' + ('\n\n'.join(out) or 'no failures'))
           PY
           rm ci-report/test.json
       - name: Commit
