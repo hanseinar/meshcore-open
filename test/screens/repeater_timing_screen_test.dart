@@ -179,12 +179,18 @@ void main() {
   testWidgets('shows what to expect before the start', (tester) async {
     await loadFonts(tester);
     await pumpScreen(tester);
-    expect(find.text(l10n.timingTune_route(l10n.timingTune_routeHops('4'))),
-        findsOneWidget);
-    expect(find.text(l10n.timingTune_waitPerRequest('11', '14')),
-        findsOneWidget);
-    expect(find.text(l10n.timingTune_requestCount('6', '9', '13')),
-        findsOneWidget);
+    expect(
+      find.text(l10n.timingTune_route(l10n.timingTune_routeHops('4'))),
+      findsOneWidget,
+    );
+    expect(
+      find.text(l10n.timingTune_waitPerRequest('11', '14')),
+      findsOneWidget,
+    );
+    expect(
+      find.text(l10n.timingTune_requestCount('6', '9', '13')),
+      findsOneWidget,
+    );
     await tester.scrollUntilVisible(
       find.text(l10n.timingTune_start),
       300,
@@ -217,7 +223,10 @@ void main() {
     await advance(tester, 120);
     await tester.pump();
     expect(find.text(l10n.timingTune_strong('5')), findsOneWidget);
-    expect(find.text(l10n.timingTune_proposed('1.4 / 0.7 / 3')), findsOneWidget);
+    expect(
+      find.text(l10n.timingTune_proposed('1.4 / 0.7 / 3')),
+      findsOneWidget,
+    );
     expect(link.sent.where((c) => c.startsWith('set ')), isEmpty);
     await toTop(tester);
     await _shot(tester, 'tune-3-counted');

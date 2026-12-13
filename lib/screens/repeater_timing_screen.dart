@@ -54,8 +54,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     _link =
         widget.linkFactory?.call(connector, widget.repeater) ??
         ConnectorTuneLink(connector, widget.repeater);
-    _tuner = RepeaterTimingTuner(_link, now: widget.now)
-      ..addListener(_changed);
+    _tuner = RepeaterTimingTuner(_link, now: widget.now)..addListener(_changed);
   }
 
   void _changed() {
