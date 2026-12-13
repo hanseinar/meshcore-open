@@ -13,6 +13,7 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 3. [Kart og dekning](kart-og-dekning.md): kartvalg, dekningskart med flere lag, line of sight
 4. [Innstillinger og feilsøking](innstillinger-og-feilsoking.md)
 5. [Enkel modus](enkel-modus.md): enkel utgave av appen for barn og nye brukere, med avansert modus bak PIN-kode
+6. [Repeatere](repeatere.md): finjustere ventetidene på en repeater ut fra naboene den hører
 
 ## Det LA8DKA-utgaven har i tillegg
 
@@ -31,6 +32,7 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Hold skjermen på i samtaler | App Settings → Messaging | [Innstillinger](innstillinger-og-feilsoking.md#innstillinger-fra-la8dka-utgaven) |
 | Engelsk når telefonens språk ikke finnes i appen | Automatisk | [Innstillinger](innstillinger-og-feilsoking.md#språk) |
 | Enkel modus for barn og nye brukere, avansert modus bak PIN-kode | Settings → Simple Mode | [Enkel modus](enkel-modus.md) |
+| Finjustere ventetidene på en repeater etter naboene den hører (som MeshNO), også flere hopp unna, med forventet svartid | Manage Repeater → Tune delays | [Repeatere](repeatere.md#finjustere-ventetidene) |
 
 ## Kildekode og lisens
 

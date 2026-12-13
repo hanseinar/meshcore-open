@@ -225,6 +225,17 @@ Most settings are declared once in `repeaterSettingSpecs` (`lib/models/repeater_
 - Some changes (e.g. radio parameters) require a reboot; the firmware response triggers an orange "reboot needed" snackbar
 - Advertisement interval sliders reset to their minimum when re-enabled (local: 60 min, flood: 3 hours)
 
+## Tune delays
+
+*LA8DKA fork.* Admin only, repeaters only. **Tune delays** in the hub counts the neighbours the repeater hears and sets `txdelay`, `direct.txdelay` and `rxdelay` from the MeshNO table (meshno.github.io v2.6.4), over the mesh.
+
+1. `clock sync`, then the binary status request for uptime.
+2. Neighbour discovery (`discover.neighbors`, 20 s quiet, read the table), 2 to 4 rounds; past two only while a round finds new neighbours. Automatic runs it up to 85 h of uptime; under 24 h it always runs.
+3. The whole neighbour table (`REQ_TYPE_GET_NEIGHBOURS`, 4-byte prefixes, paged). Strong: heard within 4 days, SNR above 0 dB.
+4. `get` of the three delays, then a pause showing current and proposed values. Nothing is sent until the user confirms; then three `set` and three `get` to check.
+
+Each request waits at least 8 s, longer on long routes or when the firmware's own estimate (RESP_CODE_SENT) doubled plus 3 s is longer, and is tried up to 4 times with 0.5, 1 and 2 s between; the last two tries go by flood. The screen shows the route, the wait per request, the number of requests (6 without discovery, 9 to 13 with it) and, from the first reply on, the typical reply time and time left. Logic: `lib/services/repeater_timing_tuner.dart`; radio side: `lib/services/repeater_tune_link.dart`. Norwegian guide: [nb/repeatere.md](nb/repeatere.md).
+
 ## Region configuration and companion statistics
 
 Repeater region commands configure the relay’s forwarding policy. The app’s [region list and channel selector](regions.md) choose scopes for outgoing channel floods; adding a name locally does not configure a repeater. [Companion radio statistics](radio-statistics.md) describe your paired radio rather than the remote repeater shown here.

@@ -13,12 +13,11 @@ class _FakeLink implements RepeaterTuneLink {
   _FakeLink({
     required this.uptime,
     List<List<TuneNeighbour>>? tables,
-    this.pageSize = 14,
   }) : tables = tables ?? [[]];
 
   final int? uptime;
   final List<List<TuneNeighbour>> tables;
-  final int pageSize;
+  final int pageSize = 14;
   final List<String> sent = [];
   final List<bool> floods = [];
   final Map<String, int> failFirst = {};

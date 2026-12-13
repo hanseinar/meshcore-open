@@ -12,7 +12,6 @@ import '../services/repeater_tune_link.dart';
 import '../theme/mesh_theme.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/radio_disconnected_banner.dart';
-import 'neighbors_screen.dart';
 
 /// Tunes a repeater's delays from the neighbours it hears, the MeshNO way.
 /// Shows what to expect of reply times before and during the run, since a
@@ -119,6 +118,23 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     final secs = (d.inMilliseconds / 1000).round();
     if (secs < 60) return l10n.timingTune_seconds('$secs');
     return l10n.timingTune_minutes('${secs ~/ 60}', '${secs % 60}');
+  }
+
+  /// Same wording as the neighbour list.
+  String _ago(AppLocalizations l10n, double seconds) {
+    if (seconds < 60) {
+      return l10n.neighbors_durationSeconds(seconds.toStringAsFixed(1));
+    }
+    final m = seconds ~/ 60;
+    if (m < 60) {
+      return l10n.neighbors_durationMinutes(
+        m,
+        (seconds - 60 * m).toStringAsFixed(0),
+      );
+    }
+    final h = m ~/ 60;
+    if (h < 24) return l10n.neighbors_durationHours(h, m % 60);
+    return l10n.neighbors_durationDays(h ~/ 24, h % 24);
   }
 
   String _value(AppLocalizations l10n, double? v) {
@@ -422,7 +438,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
             if (count.uptimeSecs != null)
               Text(
                 l10n.timingTune_uptime(
-                  NeighborsScreen.fmtDuration(
+                  _ago(
                     l10n,
                     count.uptimeSecs!.toDouble(),
                   ),
@@ -501,7 +517,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     final verdict = _verdictText(l10n, n.verdict);
     final line = l10n.timingTune_neighbourLine(
       n.snr.toStringAsFixed(1),
-      NeighborsScreen.fmtDuration(l10n, n.lastHeardSecs.toDouble()),
+      _ago(l10n, n.lastHeardSecs.toDouble()),
     );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),

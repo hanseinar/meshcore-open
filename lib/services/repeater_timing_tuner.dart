@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/foundation.dart';
 
 /// Automatic tuning of a repeater's forwarding delays (`txdelay`,
