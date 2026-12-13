@@ -10,10 +10,8 @@ TuneNeighbour _n(int id, {double snr = 5, int heard = 3600}) => TuneNeighbour(
 );
 
 class _FakeLink implements RepeaterTuneLink {
-  _FakeLink({
-    required this.uptime,
-    List<List<TuneNeighbour>>? tables,
-  }) : tables = tables ?? [[]];
+  _FakeLink({required this.uptime, List<List<TuneNeighbour>>? tables})
+    : tables = tables ?? [[]];
 
   final int? uptime;
   final List<List<TuneNeighbour>> tables;

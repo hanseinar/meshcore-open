@@ -1,9 +1,2 @@
 Analyzing meshcore-open...                                      
-
-  error • The method 'fmtDuration' isn't defined for the type 'NeighborsScreen'. Try correcting the name to the name of an existing method, or defining a method named 'fmtDuration' • lib/screens/repeater_timing_screen.dart:425:35 • undefined_method
-  error • The method 'fmtDuration' isn't defined for the type 'NeighborsScreen'. Try correcting the name to the name of an existing method, or defining a method named 'fmtDuration' • lib/screens/repeater_timing_screen.dart:504:23 • undefined_method
-   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • lib/services/repeater_timing_tuner.dart:1:8 • unnecessary_import
-   info • The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive • lib/services/repeater_tune_link.dart:2:8 • unnecessary_import
-warning • A value for optional parameter 'pageSize' isn't ever given. Try removing the unused parameter • test/services/repeater_timing_tuner_test.dart:16:10 • unused_element_parameter
-
-5 issues found. (ran in 38.0s)
+No issues found! (ran in 38.0s)

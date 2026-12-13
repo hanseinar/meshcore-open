@@ -438,10 +438,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
             if (count.uptimeSecs != null)
               Text(
                 l10n.timingTune_uptime(
-                  _ago(
-                    l10n,
-                    count.uptimeSecs!.toDouble(),
-                  ),
+                  _ago(l10n, count.uptimeSecs!.toDouble()),
                 ),
               ),
             Text(_clockText(l10n)),
