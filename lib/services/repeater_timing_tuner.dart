@@ -491,7 +491,10 @@ class RepeaterTimingTuner extends ChangeNotifier {
           'clock sync',
           (flood) => _link.cli('clock sync', flood: flood),
         );
-        if (RegExp('cannot go backwards', caseSensitive: false).hasMatch(reply)) {
+        if (RegExp(
+          'cannot go backwards',
+          caseSensitive: false,
+        ).hasMatch(reply)) {
           clock = TuneClock.ahead;
         } else if (isErrorReply(reply)) {
           clock = TuneClock.error;

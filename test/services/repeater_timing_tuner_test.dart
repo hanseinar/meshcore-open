@@ -87,14 +87,38 @@ Future<void> _noSleep(Duration _) async {}
 void main() {
   group('timing table', () {
     test('matches MeshNO v2.6.4', () {
-      expect(timingForStrongNeighbours(0), const TimingValues('1.2', '0.6', '3'));
-      expect(timingForStrongNeighbours(3), const TimingValues('1.2', '0.6', '3'));
-      expect(timingForStrongNeighbours(4), const TimingValues('1.3', '0.7', '3'));
-      expect(timingForStrongNeighbours(6), const TimingValues('1.5', '0.7', '4'));
-      expect(timingForStrongNeighbours(9), const TimingValues('1.8', '0.8', '5'));
-      expect(timingForStrongNeighbours(11), const TimingValues('2.0', '0.9', '7'));
-      expect(timingForStrongNeighbours(12), const TimingValues('2.0', '0.9', '8'));
-      expect(timingForStrongNeighbours(40), const TimingValues('2.0', '0.9', '8'));
+      expect(
+        timingForStrongNeighbours(0),
+        const TimingValues('1.2', '0.6', '3'),
+      );
+      expect(
+        timingForStrongNeighbours(3),
+        const TimingValues('1.2', '0.6', '3'),
+      );
+      expect(
+        timingForStrongNeighbours(4),
+        const TimingValues('1.3', '0.7', '3'),
+      );
+      expect(
+        timingForStrongNeighbours(6),
+        const TimingValues('1.5', '0.7', '4'),
+      );
+      expect(
+        timingForStrongNeighbours(9),
+        const TimingValues('1.8', '0.8', '5'),
+      );
+      expect(
+        timingForStrongNeighbours(11),
+        const TimingValues('2.0', '0.9', '7'),
+      );
+      expect(
+        timingForStrongNeighbours(12),
+        const TimingValues('2.0', '0.9', '8'),
+      );
+      expect(
+        timingForStrongNeighbours(40),
+        const TimingValues('2.0', '0.9', '8'),
+      );
     });
 
     test('set commands', () {
@@ -112,10 +136,7 @@ void main() {
         judgeNeighbour(snr: 0.25, lastHeardSecs: strongNeighbourMaxAgeSecs),
         NeighbourVerdict.strong,
       );
-      expect(
-        judgeNeighbour(snr: 0, lastHeardSecs: 10),
-        NeighbourVerdict.weak,
-      );
+      expect(judgeNeighbour(snr: 0, lastHeardSecs: 10), NeighbourVerdict.weak);
       expect(
         judgeNeighbour(snr: 3, lastHeardSecs: strongNeighbourMaxAgeSecs + 1),
         NeighbourVerdict.old,
@@ -164,7 +185,10 @@ void main() {
       expect(page.entries[0].lastHeardSecs, 3600);
       expect(page.entries[0].snr, 5.0);
       expect(page.entries[1].snr, -2.0);
-      expect(NeighbourPage.tryParse(Uint8List.fromList([2, 0, 2, 0]), 4), isNull);
+      expect(
+        NeighbourPage.tryParse(Uint8List.fromList([2, 0, 2, 0]), 4),
+        isNull,
+      );
     });
 
     test('cli number', () {
@@ -220,10 +244,7 @@ void main() {
       final result = await tuner.count(DiscoveryChoice.off);
       expect(result.discovered, isTrue);
       expect(result.rounds, 2);
-      expect(
-        link.sent.where((c) => c == 'discover.neighbors'),
-        hasLength(2),
-      );
+      expect(link.sent.where((c) => c == 'discover.neighbors'), hasLength(2));
     });
 
     test('keeps going while new neighbours turn up, at most four', () async {
@@ -249,10 +270,11 @@ void main() {
       final result = await tuner.count(DiscoveryChoice.off);
       expect(result.neighbours, hasLength(30));
       expect(result.strong, 30);
-      expect(
-        link.sent.where((c) => c.startsWith('neighbours')),
-        ['neighbours 0', 'neighbours 14', 'neighbours 28'],
-      );
+      expect(link.sent.where((c) => c.startsWith('neighbours')), [
+        'neighbours 0',
+        'neighbours 14',
+        'neighbours 28',
+      ]);
     });
 
     test('retries, and floods from the third try', () async {
@@ -260,10 +282,7 @@ void main() {
         ..failFirst['clock sync'] = 2
         ..failFirst['neighbours'] = 3;
       final waits = <Duration>[];
-      final tuner = RepeaterTimingTuner(
-        link,
-        sleep: (d) async => waits.add(d),
-      );
+      final tuner = RepeaterTimingTuner(link, sleep: (d) async => waits.add(d));
       final result = await tuner.count(DiscoveryChoice.off);
       expect(tuner.clock, TuneClock.set);
       expect(result.strong, 0);

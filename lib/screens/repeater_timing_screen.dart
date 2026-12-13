@@ -551,8 +551,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
             icon: const Icon(Icons.stop),
             label: Text(l10n.timingTune_stop),
           ),
-          if (_tuner.step == TuneStep.discover ||
-              _tuner.step == TuneStep.quiet)
+          if (_tuner.step == TuneStep.discover || _tuner.step == TuneStep.quiet)
             OutlinedButton(
               onPressed: _tuner.skipDiscovery,
               child: Text(l10n.timingTune_skip),
