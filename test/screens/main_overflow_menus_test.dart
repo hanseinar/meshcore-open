@@ -426,6 +426,7 @@ void main() {
           _l10n.bookmarks_title,
           _l10n.community_manageCommunities,
           _l10n.channels_markAllRead,
+          _l10n.channels_hiddenChannels,
           '---',
           connectionLabel,
           _l10n.settings_title,
