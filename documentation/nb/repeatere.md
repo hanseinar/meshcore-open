@@ -15,13 +15,15 @@
 ### Slik gjør du det
 
 1. Åpne repeateren og logg inn som admin (**Manage Repeater**).
-2. Velg **Tune delays**.
-3. Les **Expected response times** (se under) og velg **Neighbour discovery**.
-4. Trykk **Count neighbours**. Fremdriften vises underveis, og **Stop** avbryter når som helst.
-5. Appen viser antall sterke naboer, hva repeateren har nå (**Now**) og hva MeshNO-tabellen gir (**MeshNO**). Trykk **Send these values** for å sende dem. Ingenting endres før du trykker.
-6. Appen leser verdiene tilbake og viser **Set and checked** når repeateren har fått dem.
+2. Velg **Tune delays** og trykk **Start**.
+3. Vent. Appen viser hva den gjør og omtrent hvor lang tid som gjenstår. **Stop** avbryter uten å endre noe.
+4. Du får ett av tre svar:
+   - **All OK**: ventetidene passer allerede. Trykk **Close**.
+   - **New delays recommended**: appen viser dagens og nye verdier. Trykk **Apply** for å sende dem, eller **Close** for å la være.
+   - **Could not finish**: repeateren svarte ikke. Logg inn på nytt og trykk **Try again**.
+5. Etter **Apply** leser appen verdiene tilbake og viser **Done** når repeateren har dem.
 
-Er verdiene allerede riktige, står det **Already right**, og det er ingenting å sende.
+Under svaret ligger **Neighbours** sammenslått. Trykk på den for å se hvilke naboer som ble talt med.
 
 ### Hva appen gjør
 
@@ -54,17 +56,11 @@ Tabellen og reglene er hentet fra MeshNO v2.6.4 (november 2026). Endrer MeshNO d
 
 ### Svartider over flere hopp
 
-Hver forespørsel går hele veien til repeateren og svaret samme vei tilbake. Hver repeater på veien venter et tilfeldig øyeblikk før den sender videre, så hvert hopp legger til tid. Flere hopp unna kan et svar ta mange sekunder.
+Hver forespørsel går hele veien til repeateren og svaret samme vei tilbake. Hvert hopp legger til tid, så flere hopp unna kan en kjøring ta noen minutter. Appen viser omtrent hvor lang tid som gjenstår når første svar er kommet.
 
-Det appen viser under **Expected response times**:
+Hver forespørsel prøves opptil 4 ganger, de to siste som flood i tilfelle ruten er brutt. Hver forespørsel venter minst 8 s, og nabolisten (det største svaret) like lenge som en pakke i full størrelse.
 
-- **Route now**: antall hopp på ruten appen bruker, eller flood når ingen rute er kjent.
-- Hvor lenge hver forespørsel venter på svar. Det er aldri under 8 s, og lengre når ruten er lang. Tar firmwaren selv høyde for mer (anslaget den gir når den sender), venter appen dobbelt så lenge pluss 3 s.
-- Hver forespørsel prøves opptil 4 ganger, med 0,5, 1 og 2 s pause mellom. De to siste forsøkene går som flood, i tilfelle ruten er brutt.
-- Antall forespørsler: 6 uten nabooppdaging, 9 til 13 med. Nabooppdaging legger i tillegg til 20 s stille tid per runde, 40 til 80 s til sammen.
-- Når det første svaret er kommet, viser appen typisk svartid og omtrent hvor lang tid som gjenstår. Typisk svartid er medianen av svarene så langt.
-
-Sending av verdiene er 6 forespørsler til (3 `set` og 3 `get` for kontroll).
+Detaljene står i appens logg, merket `TuneDelays`. Slå på **App Debug Logging** i appinnstillingene først, og les loggen under **Settings → App Debug Log**. Loggen viser rute, ventetid og svartid for hver forespørsel, forsøk, flood, klokke, oppetid, alle naboer med SNR og hvilke verdier som ble lest og sendt.
 
 ### Begrensninger
 

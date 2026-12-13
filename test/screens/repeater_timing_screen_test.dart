@@ -27,11 +27,12 @@ TuneNeighbour _n(int id, double snr, int heard) => TuneNeighbour(
 
 /// A repeater four hops away that answers every request after 3 s.
 class _SlowLink implements RepeaterTuneLink {
-  final Map<String, String> values = {
-    'txdelay': '0.5',
-    'direct.txdelay': '0.3',
-    'rxdelay': '0',
-  };
+  _SlowLink({bool alreadyRight = false})
+    : values = alreadyRight
+          ? {'txdelay': '1.4', 'direct.txdelay': '0.7', 'rxdelay': '3'}
+          : {'txdelay': '0.5', 'direct.txdelay': '0.3', 'rxdelay': '0'};
+
+  final Map<String, String> values;
   final List<String> sent = [];
   final table = [
     _n(1, 9.5, 1800),
@@ -104,6 +105,8 @@ Future<void> _shot(WidgetTester tester, String name) async {
   });
 }
 
+final _navigatorKey = GlobalKey<NavigatorState>();
+
 void main() {
   late AppLocalizations l10n;
   late DateTime now;
@@ -124,46 +127,51 @@ void main() {
     });
   }
 
-  Future<void> pumpScreen(WidgetTester tester) async {
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    bool alreadyRight = false,
+  }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.7;
     addTearDown(tester.view.reset);
     now = DateTime(2026, 12, 13, 12);
-    link = _SlowLink();
+    link = _SlowLink(alreadyRight: alreadyRight);
     await tester.pumpWidget(
       RepaintBoundary(
         key: _shotKey,
         child: ChangeNotifierProvider<MeshCoreConnector>(
           create: (_) => _ConnectedConnector(),
           child: MaterialApp(
+            navigatorKey: _navigatorKey,
             theme: MeshTheme.light(),
             locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: RepeaterTimingScreen(
-              repeater: _repeater,
-              linkFactory: (_, _) => link,
-              now: () => now,
-            ),
+            home: const Scaffold(body: Center(child: Text('home'))),
           ),
         ),
       ),
     );
+    _navigatorKey.currentState!.push(
+      MaterialPageRoute<void>(
+        builder: (_) => RepeaterTimingScreen(
+          repeater: _repeater,
+          linkFactory: (_, _) => link,
+          now: () => now,
+        ),
+      ),
+    );
     await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   Future<void> tapText(WidgetTester tester, String text) async {
     await tester.scrollUntilVisible(
       find.text(text),
       300,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find.byType(Scrollable).last,
     );
     await tester.tap(find.text(text));
-    await tester.pump();
-  }
-
-  Future<void> toTop(WidgetTester tester) async {
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
     await tester.pump();
   }
 
@@ -175,86 +183,67 @@ void main() {
     }
   }
 
-  testWidgets('shows what to expect before the start', (tester) async {
+  testWidgets('starts with one short text and one button', (tester) async {
     await loadFonts(tester);
     await pumpScreen(tester);
-    expect(
-      find.text(l10n.timingTune_route(l10n.timingTune_routeHops('4'))),
-      findsOneWidget,
-    );
-    expect(
-      find.text(l10n.timingTune_waitPerRequest('11', '14')),
-      findsOneWidget,
-    );
-    expect(
-      find.text(l10n.timingTune_requestCount('6', '9', '13')),
-      findsOneWidget,
-    );
-    await tester.scrollUntilVisible(
-      find.text(l10n.timingTune_start),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    expect(find.text(l10n.timingTune_intro), findsOneWidget);
+    expect(find.text(l10n.timingTune_start), findsOneWidget);
     await _shot(tester, 'tune-1-ready');
   });
 
-  testWidgets('counts, shows time left, and sends only on confirm', (
-    tester,
-  ) async {
+  testWidgets('recommends, applies on confirm and says done', (tester) async {
     await loadFonts(tester);
     await pumpScreen(tester);
     await tapText(tester, l10n.timingTune_start);
 
-    // Clock, status and the first discovery request: 3 s each.
-    await advance(tester, 9);
-    await tester.pump();
-    expect(
-      find.text(l10n.timingTune_stepQuiet('20')).evaluate().isNotEmpty ||
-          find.text(l10n.timingTune_stepQuiet('19')).evaluate().isNotEmpty,
-      isTrue,
-    );
-    expect(find.textContaining('Typical reply so far: 3 s'), findsOneWidget);
-    await advance(tester, 5);
-    await toTop(tester);
-    await _shot(tester, 'tune-2-counting');
+    await advance(tester, 14);
+    expect(find.text(l10n.timingTune_stepDiscover), findsOneWidget);
+    expect(find.textContaining('About '), findsOneWidget);
+    await _shot(tester, 'tune-2-working');
 
-    // Two discovery rounds; the second finds no one new.
     await advance(tester, 120);
-    await tester.pump();
-    expect(find.text(l10n.timingTune_strong('5')), findsOneWidget);
-    expect(
-      find.text(l10n.timingTune_proposed('1.4 / 0.7 / 3')),
-      findsOneWidget,
-    );
+    expect(find.text(l10n.timingTune_changeTitle), findsOneWidget);
+    expect(find.text('1.4'), findsOneWidget);
     expect(link.sent.where((c) => c.startsWith('set ')), isEmpty);
-    await toTop(tester);
-    await _shot(tester, 'tune-3-counted');
+    await _shot(tester, 'tune-3-recommend');
 
-    await tapText(tester, l10n.timingTune_send);
+    await tapText(tester, l10n.timingTune_apply);
     await advance(tester, 20);
-    await tester.pump();
     expect(link.sent.where((c) => c.startsWith('set ')), [
       'set txdelay 1.4',
       'set direct.txdelay 0.7',
       'set rxdelay 3',
     ]);
-    await tester.scrollUntilVisible(
-      find.text(l10n.timingTune_applied),
-      -300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text(l10n.timingTune_applied), findsOneWidget);
-    await _shot(tester, 'tune-4-applied');
+    expect(find.text(l10n.timingTune_doneTitle), findsOneWidget);
+    await _shot(tester, 'tune-4-done');
+
+    await tapText(tester, l10n.timingTune_close);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('home'), findsOneWidget);
   });
 
-  testWidgets('stop ends the run', (tester) async {
+  testWidgets('says all OK when nothing needs changing', (tester) async {
+    await loadFonts(tester);
+    await pumpScreen(tester, alreadyRight: true);
+    await tapText(tester, l10n.timingTune_start);
+    await advance(tester, 140);
+    expect(find.text(l10n.timingTune_okTitle), findsOneWidget);
+    expect(find.text(l10n.timingTune_apply), findsNothing);
+    expect(find.text(l10n.timingTune_close), findsOneWidget);
+    await _shot(tester, 'tune-5-ok');
+    await tester.tap(find.text(l10n.timingTune_neighboursCount('5', '7')));
+    await tester.pump(const Duration(seconds: 1));
+    await _shot(tester, 'tune-6-neighbours');
+  });
+
+  testWidgets('stop ends the run without changes', (tester) async {
     await pumpScreen(tester);
     await tapText(tester, l10n.timingTune_start);
     await advance(tester, 4);
     await tapText(tester, l10n.timingTune_stop);
     await advance(tester, 4);
-    await tester.pump();
     expect(find.text(l10n.timingTune_stopped), findsOneWidget);
     expect(link.sent, isNot(contains('discover.neighbors')));
+    expect(find.text(l10n.timingTune_tryAgain), findsOneWidget);
   });
 }

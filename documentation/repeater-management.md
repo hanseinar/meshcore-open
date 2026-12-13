@@ -232,9 +232,9 @@ Most settings are declared once in `repeaterSettingSpecs` (`lib/models/repeater_
 1. `clock sync`, then the binary status request for uptime.
 2. Neighbour discovery (`discover.neighbors`, 20 s quiet, read the table), 2 to 4 rounds; past two only while a round finds new neighbours. Automatic runs it up to 85 h of uptime; under 24 h it always runs.
 3. The whole neighbour table (`REQ_TYPE_GET_NEIGHBOURS`, 4-byte prefixes, paged). Strong: heard within 4 days, SNR above 0 dB.
-4. `get` of the three delays, then a pause showing current and proposed values. Nothing is sent until the user confirms; then three `set` and three `get` to check.
+4. `get` of the three delays, then a pause showing current and proposed values (or All OK when they already match). Nothing is sent until the user confirms; then three `set` and three `get` to check.
 
-Each request waits at least 8 s, longer on long routes or when the firmware's own estimate (RESP_CODE_SENT) doubled plus 3 s is longer, and is tried up to 4 times with 0.5, 1 and 2 s between; the last two tries go by flood. The screen shows the route, the wait per request, the number of requests (6 without discovery, 9 to 13 with it) and, from the first reply on, the typical reply time and time left. Logic: `lib/services/repeater_timing_tuner.dart`; radio side: `lib/services/repeater_tune_link.dart`. Norwegian guide: [nb/repeatere.md](nb/repeatere.md).
+Each request waits at least 8 s, longer on long routes or when the firmware's own estimate (RESP_CODE_SENT) doubled plus 3 s is longer, and is tried up to 4 times with 0.5, 1 and 2 s between; the last two tries go by flood. The screen keeps to plain steps, the time left and one answer (All OK, New delays recommended with Apply, Done, or Could not finish); discovery is always automatic. Route, waits, reply times, tries, clock, uptime and every neighbour go to the app log with tag `TuneDelays`. The neighbour table gets the wait of a full-size frame, and a late reply to an earlier try of the same page is accepted. Logic: `lib/services/repeater_timing_tuner.dart`; radio side: `lib/services/repeater_tune_link.dart`. Norwegian guide: [nb/repeatere.md](nb/repeatere.md).
 
 ## Region configuration and companion statistics
 

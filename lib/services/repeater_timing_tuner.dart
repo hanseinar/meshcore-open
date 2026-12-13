@@ -311,11 +311,19 @@ typedef TuneSleep = Future<void> Function(Duration duration);
 /// screen: the current step, round, try, quiet time left and the measured
 /// reply times.
 class RepeaterTimingTuner extends ChangeNotifier {
-  RepeaterTimingTuner(this._link, {TuneSleep? sleep, DateTime Function()? now})
-    : _sleep = sleep ?? Future<void>.delayed,
-      _now = now ?? DateTime.now;
+  RepeaterTimingTuner(
+    this._link, {
+    TuneSleep? sleep,
+    DateTime Function()? now,
+    void Function(String message)? log,
+  }) : _sleep = sleep ?? Future<void>.delayed,
+       _now = now ?? DateTime.now,
+       _logger = log;
 
   final RepeaterTuneLink _link;
+  final void Function(String message)? _logger;
+
+  void _log(String message) => _logger?.call(message);
   final TuneSleep _sleep;
   final DateTime Function() _now;
 
@@ -405,10 +413,18 @@ class RepeaterTimingTuner extends ChangeNotifier {
       attempt = tryNo;
       flooding = tryNo >= floodFromAttempt;
       notifyListeners();
+      final waitMs = _link.timeoutMs(flood: flooding);
+      _log(
+        '$name: try $tryNo of $requestAttempts'
+        '${flooding ? ' by flood' : ' on ${_link.hops} hops'}, '
+        'waits up to $waitMs ms',
+      );
       final started = _now();
       try {
         final result = await send(flooding);
-        replyTimes.add(_now().difference(started));
+        final took = _now().difference(started);
+        replyTimes.add(took);
+        _log('$name: reply after ${took.inMilliseconds} ms');
         requestsDone++;
         attempt = 0;
         flooding = false;
@@ -418,7 +434,8 @@ class RepeaterTimingTuner extends ChangeNotifier {
         rethrow;
       } on TuneRejectedException {
         rethrow;
-      } catch (_) {
+      } catch (e) {
+        _log('$name: no reply ($e)');
         if (tryNo == requestAttempts) {
           attempt = 0;
           flooding = false;
@@ -502,6 +519,7 @@ class RepeaterTimingTuner extends ChangeNotifier {
       } on TuneTimeoutException {
         clock = TuneClock.noAnswer;
       }
+      _log('Clock: ${clock.name}');
       notifyListeners();
 
       step = TuneStep.status;
@@ -517,6 +535,10 @@ class RepeaterTimingTuner extends ChangeNotifier {
       }
 
       final discover = shouldDiscover(uptime, choice);
+      _log(
+        'Uptime: ${uptime ?? 'unknown'} s, discovery: '
+        '${discover ? 'yes' : 'no'} (${choice.name})',
+      );
       var table = <TuneNeighbour>[];
       if (discover) {
         requestsPlanned = countRequests(discoveryRounds: discoveryMinRounds);
@@ -544,6 +566,7 @@ class RepeaterTimingTuner extends ChangeNotifier {
             break;
           }
           heard = table.length;
+          _log('Round $round: ${table.length} neighbours in the table');
           final before = seen.length;
           seen.addAll(table.map((n) => n.prefixHex));
           final fresh = seen.length > before;
@@ -572,6 +595,17 @@ class RepeaterTimingTuner extends ChangeNotifier {
       }
 
       final strong = countStrongNeighbours(table);
+      for (final n in table) {
+        _log(
+          'Neighbour ${n.prefixHex}: SNR ${n.snr} dB, '
+          'heard ${n.lastHeardSecs} s ago, ${n.verdict.name}',
+        );
+      }
+      final proposed = timingForStrongNeighbours(strong);
+      _log(
+        'Strong: $strong of ${table.length}. Now ${current[0]} / '
+        '${current[1]} / ${current[2]}, MeshNO $proposed',
+      );
       step = TuneStep.done;
       notifyListeners();
       return TuneCount(
@@ -581,7 +615,7 @@ class RepeaterTimingTuner extends ChangeNotifier {
         discovered: discover,
         skipped: _skip,
         uptimeSecs: uptime,
-        proposed: timingForStrongNeighbours(strong),
+        proposed: proposed,
         currentTx: current[0],
         currentDirectTx: current[1],
         currentRx: current[2],
@@ -626,6 +660,7 @@ class RepeaterTimingTuner extends ChangeNotifier {
           read.add(null);
         }
       }
+      _log('Read back ${read[0]} / ${read[1]} / ${read[2]}');
       return TuneApplyResult(
         verified:
             sameDelay(read[0], values.txDelay) &&

@@ -10,12 +10,13 @@ import '../models/contact.dart';
 import '../services/repeater_timing_tuner.dart';
 import '../services/repeater_tune_link.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/app_logger.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/radio_disconnected_banner.dart';
 
 /// Tunes a repeater's delays from the neighbours it hears, the MeshNO way.
-/// Shows what to expect of reply times before and during the run, since a
-/// repeater several hops away answers slowly.
+/// The screen says what is happening in plain words and ends with a clear
+/// answer; reply times, tries and routes go to the app log (tag TuneDelays).
 class RepeaterTimingScreen extends StatefulWidget {
   final Contact repeater;
 
@@ -39,9 +40,10 @@ class RepeaterTimingScreen extends StatefulWidget {
 enum _Phase { ready, counting, counted, applying, applied, failed }
 
 class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
+  static const _logTag = 'TuneDelays';
+
   late final RepeaterTuneLink _link;
   late final RepeaterTimingTuner _tuner;
-  DiscoveryChoice _choice = DiscoveryChoice.auto;
   _Phase _phase = _Phase.ready;
   TuneCount? _count;
   TuneApplyResult? _applied;
@@ -54,7 +56,11 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     _link =
         widget.linkFactory?.call(connector, widget.repeater) ??
         ConnectorTuneLink(connector, widget.repeater);
-    _tuner = RepeaterTimingTuner(_link, now: widget.now)..addListener(_changed);
+    _tuner = RepeaterTimingTuner(
+      _link,
+      now: widget.now,
+      log: (m) => appLogger.info('${widget.repeater.name}: $m', tag: _logTag),
+    )..addListener(_changed);
   }
 
   void _changed() {
@@ -71,9 +77,10 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
   }
 
   String _failure(Object e, AppLocalizations l10n) {
-    if (e is TuneTimeoutException) return l10n.timingTune_noReply(e.request);
+    appLogger.warn('${widget.repeater.name}: stopped: $e', tag: _logTag);
+    if (e is TuneTimeoutException) return l10n.timingTune_noReply;
     if (e is TuneRejectedException) {
-      return l10n.timingTune_rejected(e.request, e.reply);
+      return l10n.timingTune_rejected(e.reply);
     }
     if (e is TuneStoppedException) return l10n.timingTune_stopped;
     return e.toString();
@@ -88,7 +95,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
       _error = null;
     });
     try {
-      final count = await _tuner.count(_choice);
+      final count = await _tuner.count(DiscoveryChoice.auto);
       if (!mounted) return;
       setState(() {
         _count = count;
@@ -127,6 +134,8 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     }
   }
 
+  void _close() => Navigator.of(context).maybePop();
+
   String _duration(AppLocalizations l10n, Duration d) {
     final secs = (d.inMilliseconds / 1000).round();
     if (secs < 60) return l10n.timingTune_seconds('$secs');
@@ -155,9 +164,6 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     return v == v.roundToDouble() ? v.toStringAsFixed(0) : '$v';
   }
 
-  String _values(AppLocalizations l10n, double? tx, double? dtx, double? rx) =>
-      '${_value(l10n, tx)} / ${_value(l10n, dtx)} / ${_value(l10n, rx)}';
-
   Contact? _contactFor(MeshCoreConnector connector, TuneNeighbour n) {
     for (final c in connector.allContactsUnfiltered) {
       if (c.type != advTypeRepeater) continue;
@@ -177,7 +183,20 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     final connector = context.watch<MeshCoreConnector>();
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final connected = connector.isConnected;
+    final count = _count;
+
+    final Widget main;
+    if (_busy) {
+      main = _progressCard(l10n, textTheme, scheme);
+    } else if (_phase == _Phase.failed) {
+      main = _failedCard(l10n, textTheme, scheme, connector.isConnected);
+    } else if (_phase == _Phase.applied && _applied != null) {
+      main = _appliedCard(l10n, textTheme, scheme, _applied!);
+    } else if (_phase == _Phase.counted && count != null) {
+      main = _countedCard(l10n, textTheme, scheme, count, connector);
+    } else {
+      main = _readyCard(l10n, textTheme, connector.isConnected);
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -201,133 +220,27 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
           padding: const EdgeInsets.only(bottom: 24),
           children: [
             const RadioDisconnectedBanner(),
-            MeshCard(
-              margin: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.timingTune_intro),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.timingTune_weekHint,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (_count != null)
-              ..._resultCards(connector, l10n, textTheme, scheme, _count!),
-            SectionHeader(l10n.timingTune_timesTitle),
-            _timesCard(l10n, textTheme, scheme),
-            if (_phase == _Phase.ready || _phase == _Phase.failed) ...[
-              SectionHeader(l10n.timingTune_discoveryTitle),
-              _discoveryCard(l10n, textTheme, scheme),
-            ],
-            if (_busy) _progressCard(l10n, textTheme, scheme),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: ErrorRetryCard(message: _error!),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: _actions(l10n, connected),
-            ),
+            const SizedBox(height: 16),
+            main,
+            if (count != null && count.neighbours.isNotEmpty && !_busy)
+              _neighboursCard(connector, l10n, textTheme, scheme, count),
           ],
         ),
       ),
     );
   }
 
-  Widget _timesCard(
-    AppLocalizations l10n,
-    TextTheme textTheme,
-    ColorScheme scheme,
-  ) {
-    final hops = _link.hops;
-    final route = hops < 0
-        ? l10n.timingTune_routeFlood
-        : l10n.timingTune_routeHops('$hops');
-    final waitSecs = (_link.timeoutMs(flood: false) / 1000).ceil();
-    final floodSecs = (_link.timeoutMs(flood: true) / 1000).ceil();
-    final typical = _tuner.typicalReply;
-    final left = _tuner.remaining();
-    final muted = textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+  Widget _readyCard(AppLocalizations l10n, TextTheme textTheme, bool ok) {
     return MeshCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.timingTune_route(route)),
-          const SizedBox(height: 6),
-          Text(l10n.timingTune_waitPerRequest('$waitSecs', '$floodSecs')),
-          const SizedBox(height: 6),
-          Text(
-            l10n.timingTune_requestCount(
-              '${countRequests(discoveryRounds: 0)}',
-              '${countRequests(discoveryRounds: discoveryMinRounds)}',
-              '${countRequests(discoveryRounds: discoveryMaxRounds)}',
-            ),
+          Text(l10n.timingTune_intro, style: textTheme.bodyLarge),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: ok ? _start : null,
+            child: Text(l10n.timingTune_start),
           ),
-          const SizedBox(height: 6),
-          Text(l10n.timingTune_quietTime),
-          const SizedBox(height: 6),
-          Text(l10n.timingTune_hopsNote, style: muted),
-          if (typical != null) ...[
-            const SizedBox(height: 10),
-            Text(
-              _busy && left != null
-                  ? l10n.timingTune_measured(
-                      _duration(l10n, typical),
-                      _duration(l10n, left),
-                    )
-                  : l10n.timingTune_measuredOnly(_duration(l10n, typical)),
-              style: textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _discoveryCard(
-    AppLocalizations l10n,
-    TextTheme textTheme,
-    ColorScheme scheme,
-  ) {
-    final muted = textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
-    return MeshCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.timingTune_discoveryHelp),
-          const SizedBox(height: 10),
-          SegmentedButton<DiscoveryChoice>(
-            segments: [
-              ButtonSegment(
-                value: DiscoveryChoice.auto,
-                label: Text(l10n.timingTune_discoveryAuto),
-              ),
-              ButtonSegment(
-                value: DiscoveryChoice.on,
-                label: Text(l10n.timingTune_discoveryOn),
-              ),
-              ButtonSegment(
-                value: DiscoveryChoice.off,
-                label: Text(l10n.timingTune_discoveryOff),
-              ),
-            ],
-            selected: {_choice},
-            showSelectedIcon: false,
-            onSelectionChanged: (s) => setState(() => _choice = s.first),
-          ),
-          const SizedBox(height: 8),
-          if (_choice == DiscoveryChoice.auto)
-            Text(l10n.timingTune_discoveryAutoHelp, style: muted),
-          Text(l10n.timingTune_discoveryForcedNote, style: muted),
         ],
       ),
     );
@@ -336,21 +249,18 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
   String _stepText(AppLocalizations l10n) {
     if (_phase == _Phase.applying) return l10n.timingTune_stepApply;
     switch (_tuner.step) {
+      case TuneStep.idle:
       case TuneStep.clock:
-        return l10n.timingTune_stepClock;
       case TuneStep.status:
-        return l10n.timingTune_stepStatus;
+        return l10n.timingTune_stepConnect;
       case TuneStep.discover:
-        return l10n.timingTune_stepDiscover('${_tuner.round}');
       case TuneStep.quiet:
-        return l10n.timingTune_stepQuiet('${_tuner.quietLeftSecs}');
+        return l10n.timingTune_stepDiscover;
       case TuneStep.table:
         return l10n.timingTune_stepTable;
       case TuneStep.current:
-        return l10n.timingTune_stepCurrent;
-      case TuneStep.idle:
       case TuneStep.done:
-        return l10n.timingTune_stepClock;
+        return l10n.timingTune_stepCurrent;
     }
   }
 
@@ -361,46 +271,277 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
   ) {
     final planned = _tuner.requestsPlanned;
     final done = _tuner.requestsDone;
-    final muted = textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+    final left = _tuner.remaining();
+    final muted = textTheme.bodyMedium?.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
     return MeshCard(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             _stepText(l10n),
-            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           LinearProgressIndicator(
             value: planned > 0 ? (done / planned).clamp(0.0, 1.0) : null,
           ),
           const SizedBox(height: 8),
-          Text(l10n.timingTune_requests('$done', '$planned'), style: muted),
-          if (_tuner.attempt > 1)
-            Text(
-              _tuner.flooding
-                  ? l10n.timingTune_tryFlood('${_tuner.attempt}')
-                  : l10n.timingTune_try('${_tuner.attempt}'),
-              style: muted,
+          Text(
+            left == null
+                ? l10n.timingTune_waitNote
+                : l10n.timingTune_left(_duration(l10n, left)),
+            style: muted,
+          ),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton(
+              onPressed: _tuner.stop,
+              child: Text(l10n.timingTune_stop),
             ),
+          ),
         ],
       ),
     );
   }
 
-  String _clockText(AppLocalizations l10n) {
-    switch (_tuner.clock) {
-      case TuneClock.set:
-        return l10n.timingTune_clockSet;
-      case TuneClock.ahead:
-        return l10n.timingTune_clockAhead;
-      case TuneClock.error:
-        return l10n.timingTune_clockError;
-      case TuneClock.noAnswer:
-      case TuneClock.unknown:
-        return l10n.timingTune_clockNoAnswer;
+  Widget _answer({
+    required TextTheme textTheme,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String body,
+  }) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 40, color: color),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(body, style: textTheme.bodyLarge),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _closeButton(AppLocalizations l10n, {bool primary = true}) {
+    return primary
+        ? FilledButton(onPressed: _close, child: Text(l10n.timingTune_close))
+        : TextButton(onPressed: _close, child: Text(l10n.timingTune_close));
+  }
+
+  Widget _countedCard(
+    AppLocalizations l10n,
+    TextTheme textTheme,
+    ColorScheme scheme,
+    TuneCount count,
+    MeshCoreConnector connector,
+  ) {
+    if (count.alreadyRight) {
+      return MeshCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _answer(
+              textTheme: textTheme,
+              icon: Icons.check_circle,
+              color: MeshPalette.signal,
+              title: l10n.timingTune_okTitle,
+              body: l10n.timingTune_okBody('${count.strong}'),
+            ),
+            const SizedBox(height: 20),
+            _closeButton(l10n),
+          ],
+        ),
+      );
     }
+    final p = count.proposed;
+    final rows = [
+      ('txdelay', count.currentTx, p.txDelay),
+      ('direct.txdelay', count.currentDirectTx, p.directTxDelay),
+      ('rxdelay', count.currentRx, p.rxDelay),
+    ];
+    final mono = MeshTheme.mono(fontSize: 15);
+    final monoBold = MeshTheme.mono(fontSize: 15, fontWeight: FontWeight.w700);
+    final head = textTheme.labelMedium?.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
+    return MeshCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _answer(
+            textTheme: textTheme,
+            icon: Icons.tune,
+            color: scheme.primary,
+            title: l10n.timingTune_changeTitle,
+            body: l10n.timingTune_changeBody('${count.strong}'),
+          ),
+          const SizedBox(height: 16),
+          Table(
+            columnWidths: const {
+              0: FlexColumnWidth(2),
+              1: FlexColumnWidth(1),
+              2: FlexColumnWidth(1),
+            },
+            children: [
+              TableRow(
+                children: [
+                  const SizedBox.shrink(),
+                  Text(l10n.timingTune_now, style: head),
+                  Text(l10n.timingTune_new, style: head),
+                ],
+              ),
+              for (final (name, now, next) in rows)
+                TableRow(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Text(name, style: mono),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Text(_value(l10n, now), style: mono),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Text(next, style: monoBold),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: connector.isConnected ? _apply : null,
+            child: Text(l10n.timingTune_apply),
+          ),
+          const SizedBox(height: 4),
+          _closeButton(l10n, primary: false),
+        ],
+      ),
+    );
+  }
+
+  Widget _appliedCard(
+    AppLocalizations l10n,
+    TextTheme textTheme,
+    ColorScheme scheme,
+    TuneApplyResult applied,
+  ) {
+    return MeshCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          applied.verified
+              ? _answer(
+                  textTheme: textTheme,
+                  icon: Icons.check_circle,
+                  color: MeshPalette.signal,
+                  title: l10n.timingTune_doneTitle,
+                  body: l10n.timingTune_doneBody,
+                )
+              : _answer(
+                  textTheme: textTheme,
+                  icon: Icons.warning_amber_rounded,
+                  color: scheme.error,
+                  title: l10n.timingTune_mismatchTitle,
+                  body: l10n.timingTune_mismatchBody(
+                    '${_value(l10n, applied.tx)} / '
+                    '${_value(l10n, applied.directTx)} / '
+                    '${_value(l10n, applied.rx)}',
+                  ),
+                ),
+          const SizedBox(height: 20),
+          _closeButton(l10n),
+        ],
+      ),
+    );
+  }
+
+  Widget _failedCard(
+    AppLocalizations l10n,
+    TextTheme textTheme,
+    ColorScheme scheme,
+    bool connected,
+  ) {
+    return MeshCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _answer(
+            textTheme: textTheme,
+            icon: Icons.error_outline,
+            color: scheme.error,
+            title: l10n.timingTune_failedTitle,
+            body: _error ?? '',
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: connected ? _start : null,
+            child: Text(l10n.timingTune_tryAgain),
+          ),
+          const SizedBox(height: 4),
+          _closeButton(l10n, primary: false),
+        ],
+      ),
+    );
+  }
+
+  Widget _neighboursCard(
+    MeshCoreConnector connector,
+    AppLocalizations l10n,
+    TextTheme textTheme,
+    ColorScheme scheme,
+    TuneCount count,
+  ) {
+    final neighbours = [...count.neighbours]
+      ..sort((a, b) {
+        final aStrong = a.verdict == NeighbourVerdict.strong ? 0 : 1;
+        final bStrong = b.verdict == NeighbourVerdict.strong ? 0 : 1;
+        if (aStrong != bStrong) return aStrong - bStrong;
+        return b.snr.compareTo(a.snr);
+      });
+    return MeshCard(
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: EdgeInsets.zero,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          title: Text(
+            l10n.timingTune_neighboursCount(
+              '${count.strong}',
+              '${count.neighbours.length}',
+            ),
+          ),
+          subtitle: Text(
+            l10n.timingTune_strongRule,
+            style: textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          children: [
+            for (final n in neighbours)
+              _neighbourRow(connector, l10n, textTheme, scheme, n),
+          ],
+        ),
+      ),
+    );
   }
 
   String? _verdictText(AppLocalizations l10n, NeighbourVerdict v) {
@@ -416,118 +557,6 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     }
   }
 
-  List<Widget> _resultCards(
-    MeshCoreConnector connector,
-    AppLocalizations l10n,
-    TextTheme textTheme,
-    ColorScheme scheme,
-    TuneCount count,
-  ) {
-    final muted = textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
-    final p = count.proposed;
-    final neighbours = [...count.neighbours]
-      ..sort((a, b) {
-        final aStrong = a.verdict == NeighbourVerdict.strong ? 0 : 1;
-        final bStrong = b.verdict == NeighbourVerdict.strong ? 0 : 1;
-        if (aStrong != bStrong) return aStrong - bStrong;
-        final bySnr = b.snr.compareTo(a.snr);
-        return bySnr != 0 ? bySnr : a.lastHeardSecs.compareTo(b.lastHeardSecs);
-      });
-    final applied = _applied;
-    return [
-      SectionHeader(l10n.timingTune_resultTitle),
-      MeshCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.timingTune_strong('${count.strong}'),
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            Text(
-              l10n.timingTune_heardInAll('${count.neighbours.length}'),
-              style: muted,
-            ),
-            Text(l10n.timingTune_strongRule, style: muted),
-            const SizedBox(height: 8),
-            if (count.uptimeSecs != null)
-              Text(
-                l10n.timingTune_uptime(
-                  _ago(l10n, count.uptimeSecs!.toDouble()),
-                ),
-              ),
-            Text(_clockText(l10n)),
-            Text(
-              count.discovered
-                  ? l10n.timingTune_rounds('${count.rounds}')
-                  : l10n.timingTune_noDiscovery,
-            ),
-            if (_tuner.lostLastRound) Text(l10n.timingTune_lostLastRound),
-            const SizedBox(height: 12),
-            Text(l10n.timingTune_valuesTitle, style: muted),
-            const SizedBox(height: 4),
-            Text(
-              l10n.timingTune_current(
-                _values(
-                  l10n,
-                  count.currentTx,
-                  count.currentDirectTx,
-                  count.currentRx,
-                ),
-              ),
-              style: MeshTheme.mono(fontSize: 14),
-            ),
-            Text(
-              l10n.timingTune_proposed(
-                '${p.txDelay} / ${p.directTxDelay} / ${p.rxDelay}',
-              ),
-              style: MeshTheme.mono(fontSize: 14, fontWeight: FontWeight.w700),
-            ),
-            if (count.alreadyRight) ...[
-              const SizedBox(height: 8),
-              Text(l10n.timingTune_alreadyRight),
-            ],
-            if (_phase == _Phase.counted && !count.alreadyRight) ...[
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: connector.isConnected ? _apply : null,
-                icon: const Icon(Icons.send),
-                label: Text(l10n.timingTune_send),
-              ),
-            ],
-            if (applied != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                applied.verified
-                    ? l10n.timingTune_applied
-                    : l10n.timingTune_appliedMismatch(
-                        _values(l10n, applied.tx, applied.directTx, applied.rx),
-                      ),
-                style: textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: applied.verified ? MeshPalette.signal : scheme.error,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-      if (neighbours.isNotEmpty) ...[
-        SectionHeader(l10n.timingTune_neighboursTitle),
-        MeshCard(
-          child: Column(
-            children: [
-              for (final n in neighbours)
-                _neighbourRow(connector, l10n, textTheme, scheme, n),
-            ],
-          ),
-        ),
-      ],
-    ];
-  }
-
   Widget _neighbourRow(
     MeshCoreConnector connector,
     AppLocalizations l10n,
@@ -541,18 +570,15 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
       n.snr.toStringAsFixed(1),
       _ago(l10n, n.lastHeardSecs.toDouble()),
     );
+    final strong = n.verdict == NeighbourVerdict.strong;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
           Icon(
-            n.verdict == NeighbourVerdict.strong
-                ? Icons.check_circle
-                : Icons.remove_circle_outline,
+            strong ? Icons.check_circle : Icons.remove_circle_outline,
             size: 18,
-            color: n.verdict == NeighbourVerdict.strong
-                ? MeshPalette.signal
-                : scheme.onSurfaceVariant,
+            color: strong ? MeshPalette.signal : scheme.onSurfaceVariant,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -575,46 +601,6 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _actions(AppLocalizations l10n, bool connected) {
-    if (_busy) {
-      return Wrap(
-        spacing: 12,
-        runSpacing: 8,
-        children: [
-          OutlinedButton.icon(
-            onPressed: _tuner.stop,
-            icon: const Icon(Icons.stop),
-            label: Text(l10n.timingTune_stop),
-          ),
-          if (_tuner.step == TuneStep.discover || _tuner.step == TuneStep.quiet)
-            OutlinedButton(
-              onPressed: _tuner.skipDiscovery,
-              child: Text(l10n.timingTune_skip),
-            ),
-        ],
-      );
-    }
-    final count = _count;
-    return Wrap(
-      spacing: 12,
-      runSpacing: 8,
-      children: [
-        if (count == null)
-          FilledButton.icon(
-            onPressed: connected ? _start : null,
-            icon: const Icon(Icons.radar),
-            label: Text(l10n.timingTune_start),
-          )
-        else
-          OutlinedButton.icon(
-            onPressed: connected ? _start : null,
-            icon: const Icon(Icons.radar),
-            label: Text(l10n.timingTune_again),
-          ),
-      ],
     );
   }
 }
