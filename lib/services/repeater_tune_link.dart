@@ -71,7 +71,6 @@ class ConnectorTuneLink implements RepeaterTuneLink {
   static const int prefixLength = 4;
   // Firmware packs results into a 130-byte buffer (simple_repeater/MyMesh.cpp).
   static const int pageSize = 130 ~/ (prefixLength + 5);
-  static const int _statusBytes = RemoteNodeStats.payloadOffset + 56;
 
   final MeshCoreConnector _connector;
   final String _key;
@@ -79,6 +78,12 @@ class ConnectorTuneLink implements RepeaterTuneLink {
   final RepeaterCommandService _commands;
   StreamSubscription<Uint8List>? _frames;
   _PendingReply<Uint8List>? _table;
+
+  /// Tags of earlier tries of the page being read, and a reply to one of
+  /// them that came while no try was waiting.
+  int? _tableOffset;
+  final List<Uint8List> _earlierTags = [];
+  Uint8List? _lateTable;
   _PendingReply<int>? _status;
 
   Contact get _repeater {
@@ -145,11 +150,22 @@ class ConnectorTuneLink implements RepeaterTuneLink {
         }
       case pushCodeBinaryResponse:
         {
+          if (frame.length < 6) return;
+          final frameTag = frame.sublist(2, 6);
+          final data = Uint8List.fromList(frame.sublist(6));
           final pending = _table;
           final tag = pending?.tag;
-          if (pending == null || tag == null || frame.length < 6) return;
-          if (!listEquals(frame.sublist(2, 6), tag)) return;
-          pending.complete(Uint8List.fromList(frame.sublist(6)));
+          if (pending != null && tag != null && listEquals(frameTag, tag)) {
+            pending.complete(data);
+            return;
+          }
+          // A late reply to an earlier try of the same page counts too.
+          if (!_earlierTags.any((t) => listEquals(frameTag, t))) return;
+          if (pending != null) {
+            pending.complete(data);
+          } else {
+            _lateTable = data;
+          }
         }
       case pushCodeStatusResponse:
         {
@@ -175,6 +191,20 @@ class ConnectorTuneLink implements RepeaterTuneLink {
 
   @override
   Future<NeighbourPage> neighbours(int offset, {required bool flood}) async {
+    if (_tableOffset != offset) {
+      _tableOffset = offset;
+      _earlierTags.clear();
+      _lateTable = null;
+    }
+    final waiting = _lateTable;
+    _lateTable = null;
+    if (waiting != null) {
+      final page = NeighbourPage.tryParse(waiting, prefixLength);
+      if (page != null) {
+        _earlierTags.clear();
+        return page;
+      }
+    }
     final repeater = _repeater;
     final selection = await _select(flood);
     final frame = buildSendBinaryReq(
@@ -190,19 +220,20 @@ class ConnectorTuneLink implements RepeaterTuneLink {
         prefixLength,
       ]),
     );
+    // The reply is the longest the repeater sends (up to 134 bytes), so it
+    // gets the wait of a full-size frame.
     final pending = _PendingReply<Uint8List>(
-      _timeout(
-        selection.useFlood ? -1 : selection.hopCount,
-        frame.length > _statusBytes ? frame.length : _statusBytes,
-      ),
+      _timeout(selection.useFlood ? -1 : selection.hopCount, maxFrameSize),
     );
     _table = pending;
+    var ok = false;
     try {
       await _connector.sendFrame(frame);
       final data = await pending.completer.future;
       final page = NeighbourPage.tryParse(data, prefixLength);
       if (page == null) throw const FormatException('Neighbour reply');
       _connector.recordRepeaterPathResult(repeater, selection, true, null);
+      ok = true;
       return page;
     } catch (_) {
       _connector.recordRepeaterPathResult(repeater, selection, false, null);
@@ -210,6 +241,12 @@ class ConnectorTuneLink implements RepeaterTuneLink {
     } finally {
       pending.cancel();
       if (identical(_table, pending)) _table = null;
+      final tag = pending.tag;
+      if (ok) {
+        _earlierTags.clear();
+      } else if (tag != null) {
+        _earlierTags.add(tag);
+      }
     }
   }
 
