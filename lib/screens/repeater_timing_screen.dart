@@ -489,6 +489,14 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
               const SizedBox(height: 8),
               Text(l10n.timingTune_alreadyRight),
             ],
+            if (_phase == _Phase.counted && !count.alreadyRight) ...[
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: connector.isConnected ? _apply : null,
+                icon: const Icon(Icons.send),
+                label: Text(l10n.timingTune_send),
+              ),
+            ],
             if (applied != null) ...[
               const SizedBox(height: 8),
               Text(
@@ -590,18 +598,10 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
       );
     }
     final count = _count;
-    final canSend =
-        _phase == _Phase.counted && count != null && !count.alreadyRight;
     return Wrap(
       spacing: 12,
       runSpacing: 8,
       children: [
-        if (canSend)
-          FilledButton.icon(
-            onPressed: connected ? _apply : null,
-            icon: const Icon(Icons.send),
-            label: Text(l10n.timingTune_send),
-          ),
         if (count == null)
           FilledButton.icon(
             onPressed: connected ? _start : null,
