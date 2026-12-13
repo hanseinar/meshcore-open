@@ -1,0 +1,83 @@
+2533 passed, 2 failed
+
+== package:flutter_test/src/widget_tester.dart :: Main screen overflow menus order and state Channels overflow menu (connected)
+[ChannelSync] Channels already loaded, skipping fetch (use force=true to reload)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: [
+            'Bookmarks',
+            'Manage Communities',
+            'Mark All as Read',
+            '---',
+            'Disconnect',
+            'Settings'
+          ]
+  Actual: [
+            'Bookmarks',
+            'Manage Communities',
+            'Mark All as Read',
+            'Hidden channels',
+            '---',
+            'Disconnect',
+            'Settings'
+          ]
+   Which: at location [3] is 'Hidden channels' instead of '---'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/meshcore-open/meshcore-open/test/screens/main_overflow_menus_test.dart:425:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/meshcore-open/meshcore-open/test/screens/main_overflow_menus_test.dart line 425
+The test description was:
+  Channels overflow menu (connected)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: Channels overflow menu (connected)
+
+
+== package:flutter_test/src/widget_tester.dart :: Main screen overflow menus order and state Channels overflow menu (disconnected)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: [
+            'Bookmarks',
+            'Manage Communities',
+            'Mark All as Read',
+            '---',
+            'Connect',
+            'Settings'
+          ]
+  Actual: [
+            'Bookmarks',
+            'Manage Communities',
+            'Mark All as Read',
+            'Hidden channels',
+            '---',
+            'Connect',
+            'Settings'
+          ]
+   Which: at location [3] is 'Hidden channels' instead of '---'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/meshcore-open/meshcore-open/test/screens/main_overflow_menus_test.dart:425:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/meshcore-open/meshcore-open/test/screens/main_overflow_menus_test.dart line 425
+The test description was:
+  Channels overflow menu (disconnected)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: Channels overflow menu (disconnected)
