@@ -63,7 +63,6 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
 
   @override
   void dispose() {
-    _tuner.stop();
     _tuner.removeListener(_changed);
     _tuner.dispose();
     final link = _link;
@@ -218,6 +217,8 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
                 ],
               ),
             ),
+            if (_count != null)
+              ..._resultCards(connector, l10n, textTheme, scheme, _count!),
             SectionHeader(l10n.timingTune_timesTitle),
             _timesCard(l10n, textTheme, scheme),
             if (_phase == _Phase.ready || _phase == _Phase.failed) ...[
@@ -230,8 +231,6 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: ErrorRetryCard(message: _error!),
               ),
-            if (_count != null)
-              ..._resultCards(connector, l10n, textTheme, scheme, _count!),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: _actions(l10n, connected),
@@ -322,6 +321,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
               ),
             ],
             selected: {_choice},
+            showSelectedIcon: false,
             onSelectionChanged: (s) => setState(() => _choice = s.first),
           ),
           const SizedBox(height: 8),
@@ -427,6 +427,9 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
     final p = count.proposed;
     final neighbours = [...count.neighbours]
       ..sort((a, b) {
+        final aStrong = a.verdict == NeighbourVerdict.strong ? 0 : 1;
+        final bStrong = b.verdict == NeighbourVerdict.strong ? 0 : 1;
+        if (aStrong != bStrong) return aStrong - bStrong;
         final bySnr = b.snr.compareTo(a.snr);
         return bySnr != 0 ? bySnr : a.lastHeardSecs.compareTo(b.lastHeardSecs);
       });
@@ -556,7 +559,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
                 Text(
                   verdict == null ? line : '$line · $verdict',
                   style: textTheme.bodySmall?.copyWith(
-                    color: MeshTheme.snrColor(n.snr, blocked: false),
+                    color: scheme.onSurfaceVariant,
                   ),
                 ),
               ],
