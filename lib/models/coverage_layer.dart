@@ -8,6 +8,7 @@ class CoverageLayer {
     40000,
     70000,
     100000,
+    150000,
   ];
 
   static const double defaultRadiusMeters = 20000;

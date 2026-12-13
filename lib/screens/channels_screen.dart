@@ -62,7 +62,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   Timer? _searchDebounce;
 
   /// Shows channels the user has hidden, dimmed, in their usual places.
-  bool _showHidden = false;
 
   /// Whether [channel] is hidden from the list right now: the user hid it
   /// and no message has arrived since.
@@ -171,20 +170,15 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   ),
                   onTap: () => _markAllChannelsRead(connector),
                 ),
-                if (settings.settings.hiddenChannels.isNotEmpty)
-                  PopupMenuItem(
-                    key: const ValueKey('channels_unhide_all'),
-                    child: MeshMenuItemRow(
-                      icon: Icons.visibility_outlined,
-                      label: menuContext.l10n.channels_unhideAll,
-                    ),
-                    onTap: () {
-                      setState(() => _showHidden = false);
-                      unawaited(
-                        context.read<AppSettingsService>().unhideAllChannels(),
-                      );
-                    },
+                PopupMenuItem(
+                  key: const ValueKey('channels_choose_hidden'),
+                  enabled: connector.channels.isNotEmpty,
+                  child: MeshMenuItemRow(
+                    icon: Icons.visibility_off_outlined,
+                    label: menuContext.l10n.channels_hiddenChannels,
                   ),
+                  onTap: () => unawaited(_chooseHiddenChannels(connector)),
+                ),
                 ...mainOverflowTrailingItems(context, menuContext),
               ],
               icon: const Icon(Icons.more_vert),
@@ -249,9 +243,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                     channels,
                     connector,
                     viewState,
-                    hiddenSlots: searching || _showHidden
-                        ? const {}
-                        : hiddenSlots,
+                    hiddenSlots: searching ? const {} : hiddenSlots,
                   );
 
                   return Column(
@@ -687,10 +679,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     );
   }
 
-  /// "N hidden channels" with a button that shows or hides them.
+  /// "N hidden channels" with a button that opens the list to choose them.
   Widget _buildHiddenRow(BuildContext context, int count) {
     final scheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
+    final connector = context.read<MeshCoreConnector>();
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 8, 0),
       child: Row(
@@ -711,14 +704,39 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
           ),
           TextButton(
             key: const ValueKey('channels_toggle_hidden'),
-            onPressed: () => setState(() => _showHidden = !_showHidden),
-            child: Text(
-              _showHidden ? l10n.channels_hideHidden : l10n.channels_showHidden,
-            ),
+            onPressed: () => _chooseHiddenChannels(connector),
+            child: Text(l10n.channels_chooseHidden),
           ),
         ],
       ),
     );
+  }
+
+  /// Every channel with a tick for hidden; nothing changes until Apply.
+  Future<void> _chooseHiddenChannels(MeshCoreConnector connector) async {
+    final settings = context.read<AppSettingsService>();
+    final channels = [...connector.channels]
+      ..sort((a, b) => a.index.compareTo(b.index));
+    final hiddenNow = {
+      for (final c in channels)
+        if (_isHidden(c, connector, settings)) c.muteKey,
+    };
+    final chosen = await showMeshSheet<Set<String>>(
+      context,
+      builder: (sheetContext) =>
+          _HiddenChannelsSheet(channels: channels, initiallyHidden: hiddenNow),
+    );
+    if (chosen == null || !mounted) return;
+    for (final c in channels) {
+      final key = c.muteKey;
+      final want = chosen.contains(key);
+      final was = hiddenNow.contains(key);
+      if (want && !was) {
+        await settings.hideChannel(key);
+      } else if (!want && was) {
+        await settings.unhideChannel(key);
+      }
+    }
   }
 
   void _showChannelActions(
@@ -2414,4 +2432,88 @@ class _SheetTextControllersState extends State<_SheetTextControllers> {
 
   @override
   Widget build(BuildContext context) => widget.builder(_controllers);
+}
+
+class _HiddenChannelsSheet extends StatefulWidget {
+  final List<Channel> channels;
+  final Set<String> initiallyHidden;
+
+  const _HiddenChannelsSheet({
+    required this.channels,
+    required this.initiallyHidden,
+  });
+
+  @override
+  State<_HiddenChannelsSheet> createState() => _HiddenChannelsSheetState();
+}
+
+class _HiddenChannelsSheetState extends State<_HiddenChannelsSheet> {
+  late final Set<String> _hidden = {...widget.initiallyHidden};
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final maxHeight = MediaQuery.sizeOf(context).height * 0.75;
+    return SafeArea(
+      top: false,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            BottomSheetHeader(title: l10n.channels_hiddenChannels),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Text(
+                l10n.channels_hiddenChannelsHelp,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final c in widget.channels)
+                    CheckboxListTile(
+                      key: ValueKey('hidden_channel_${c.index}'),
+                      value: _hidden.contains(c.muteKey),
+                      title: Text(c.muteKey),
+                      onChanged: (v) => setState(() {
+                        if (v ?? false) {
+                          _hidden.add(c.muteKey);
+                        } else {
+                          _hidden.remove(c.muteKey);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(l10n.common_cancel),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    key: const ValueKey('hidden_channels_apply'),
+                    onPressed: () => Navigator.pop(context, {..._hidden}),
+                    child: Text(l10n.channels_apply),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

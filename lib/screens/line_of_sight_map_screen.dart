@@ -98,12 +98,7 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.candidates.isNotEmpty) {
-      _start = widget.candidates.first;
-      if (widget.candidates.length > 1) {
-        _end = widget.candidates[1];
-      }
-    }
+    // Nothing is picked in advance: the banner asks for point A, then B.
     _scheduleInitialRun();
   }
 
@@ -260,6 +255,44 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
     }
   }
 
+  LatLng? _myPoint(MeshCoreConnector connector) {
+    final lat = connector.selfLatitude;
+    final lon = connector.selfLongitude;
+    if (lat == null || lon == null) return null;
+    if (lat.abs() < 1e-6 && lon.abs() < 1e-6) return null;
+    return LatLng(lat, lon);
+  }
+
+  /// Puts your own position in as the next point.
+  void _useMyPosition() {
+    final connector = context.read<MeshCoreConnector>();
+    final mine = _myPoint(connector);
+    if (mine == null) return;
+    final youLabel = context.l10n.pathTrace_you;
+    LineOfSightEndpoint? endpoint;
+    for (final c in widget.candidates) {
+      if (c.label == youLabel && c.point == mine) endpoint = c;
+    }
+    endpoint ??= LineOfSightEndpoint(
+      label: youLabel,
+      point: mine,
+      icon: Icons.person_pin_circle,
+    );
+    if (identical(_start, endpoint) || identical(_end, endpoint)) return;
+    _selectFromMap(endpoint);
+  }
+
+  /// Unpicks A and B; points you placed stay on the map.
+  void _clearSelection() {
+    setState(() {
+      _start = null;
+      _end = null;
+      _result = null;
+      _selectedObstruction = null;
+      _error = _errorSelectStartEnd;
+    });
+  }
+
   void _addCustomPoint(LatLng point) {
     final endpoint = LineOfSightEndpoint(
       label: context.l10n.losCustomPointLabel(_customEndpoints.length + 1),
@@ -351,13 +384,23 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
       if (_start != null) _start!.point,
       if (_end != null) _end!.point,
     ];
+    final myPoint = _myPoint(context.watch<MeshCoreConnector>());
+    final fallback =
+        myPoint ??
+        (widget.candidates.isNotEmpty ? widget.candidates.first.point : null);
     final initialCenter = mapPoints.isNotEmpty
         ? mapPoints.first
-        : const LatLng(0, 0);
+        : fallback ?? const LatLng(0, 0);
     final bounds = mapPoints.length > 1
         ? LatLngBounds.fromPoints(mapPoints)
         : null;
-    final initialZoom = mapPoints.length > 1 ? 13.0 : 2.0;
+    // One point or none: a close view around it (or around you), not the
+    // whole world.
+    final initialZoom = mapPoints.length > 1
+        ? 13.0
+        : (mapPoints.isNotEmpty || fallback != null)
+        ? 11.0
+        : 2.0;
     if (!_didReceivePositionUpdate) {
       _showMarkerLabels = initialZoom >= _labelZoomThreshold;
     }
@@ -468,8 +511,6 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
     final connector = context.watch<MeshCoreConnector>();
     final segment = _primarySegmentResult();
     final status = _losStatusFor(segment);
-    final battery = connector.batteryPercent;
-    final snr = connector.latestRadioStats?.lastSnrDb;
     return Positioned(
       top: 10,
       left: 12,
@@ -542,45 +583,24 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
                   child: Text(context.l10n.common_retry),
                 ),
               ],
-              _headerMetric(
-                Icons.battery_5_bar,
-                battery == null ? '--' : '$battery%',
-              ),
-              const SizedBox(width: 10),
-              _headerMetric(
-                Icons.network_cell,
-                snr == null
-                    ? '--'
-                    : context.l10n.losSnrValue(snr.toStringAsFixed(1)),
-              ),
+              if (_myPoint(connector) != null)
+                IconButton(
+                  key: const ValueKey('los_use_my_position'),
+                  color: LosPalette.text,
+                  icon: const Icon(Icons.my_location),
+                  tooltip: context.l10n.losUseMyPosition,
+                  onPressed: _loading ? null : _useMyPosition,
+                ),
+              if (_start != null || _end != null)
+                IconButton(
+                  key: const ValueKey('los_clear_points'),
+                  color: LosPalette.text,
+                  icon: const Icon(Icons.close),
+                  tooltip: context.l10n.losClearPoints,
+                  onPressed: _loading ? null : _clearSelection,
+                ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _headerMetric(IconData icon, String value) {
-    // Capped so very large text scales shrink the reading instead of pushing
-    // the panel off a narrow screen.
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 80),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: LosPalette.textMuted, size: 16),
-            const SizedBox(height: 2),
-            Text(
-              value,
-              style: MeshTheme.mono(
-                color: LosPalette.text,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -1658,6 +1678,8 @@ class _LineOfSightMapScreenState extends State<LineOfSightMapScreen> {
 
   String _statusText() {
     if (_loading) return context.l10n.losStatusChecking;
+    if (_start == null) return context.l10n.losChooseA;
+    if (_end == null) return context.l10n.losChooseB;
     if (_error == _errorSelectStartEnd) {
       return context.l10n.losSelectStartEnd;
     }

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../l10n/l10n.dart';
 import 'connect_sheet.dart';
 import 'radio_stats_entry.dart';
+import 'connection_status_sheet.dart';
 import 'snr_indicator.dart';
 
 class AppBarTitle extends StatelessWidget {
@@ -72,16 +73,29 @@ class AppBarTitle extends StatelessWidget {
               ),
             ),
             if (showIndicators) const SizedBox(width: 6),
+            // One tap target for all indicators: it opens a sheet that
+            // explains each of them.
             if (showIndicators)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (showBattery) BatteryIndicator(connector: connector),
-                  if (showSnr) SNRIndicator(connector: connector),
-                  if (connector.supportsCompanionRadioStats)
-                    const RadioStatsIconButton(compact: true),
-                ],
+              Semantics(
+                button: true,
+                label: context.l10n.connStatus_open,
+                child: InkWell(
+                  key: const ValueKey('app_bar_status'),
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () => showConnectionStatusSheet(context, connector),
+                  child: IgnorePointer(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (showBattery) BatteryIndicator(connector: connector),
+                        if (showSnr) SNRIndicator(connector: connector),
+                        if (connector.supportsCompanionRadioStats)
+                          const RadioStatsIconButton(compact: true),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             if (showConnect) const SizedBox(width: 6),
             if (showConnect) ConnectButton(iconOnly: availableWidth < 220),

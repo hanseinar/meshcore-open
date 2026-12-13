@@ -21,6 +21,13 @@ class MapSourceButton extends StatelessWidget {
   }
 }
 
+/// The map types shown first; the rest fold away under "More maps".
+const List<MapRasterSourcePreset> mainMapSources = [
+  MapRasterSourcePreset.openTopoMap,
+  MapRasterSourcePreset.osmStandard,
+  MapRasterSourcePreset.esriWorldImagery,
+];
+
 /// Lists the map types and saves the one picked. Same setting as
 /// App Settings → Raster Tile Source.
 Future<void> showMapSourceSheet(BuildContext context) async {
@@ -28,6 +35,11 @@ Future<void> showMapSourceSheet(BuildContext context) async {
   final current = MapRasterSourcePreset.fromId(
     settingsService.settings.mapRasterSourceId,
   ).id;
+  final others = [
+    for (final preset in MapRasterSourcePreset.values)
+      if (!mainMapSources.contains(preset)) preset,
+  ];
+  final currentIsOther = others.any((p) => p.id == current);
   final maxHeight = MediaQuery.sizeOf(context).height * 0.7;
   final selected = await showMeshSheet<String>(
     context,
@@ -45,8 +57,20 @@ Future<void> showMapSourceSheet(BuildContext context) async {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    for (final preset in MapRasterSourcePreset.values)
-                      _sourceTile(preset),
+                    for (final preset in mainMapSources) _sourceTile(preset),
+                    Theme(
+                      data: Theme.of(
+                        sheetContext,
+                      ).copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        key: const ValueKey('map_more_sources'),
+                        title: Text(sheetContext.l10n.map_moreMaps),
+                        initiallyExpanded: currentIsOther,
+                        children: [
+                          for (final preset in others) _sourceTile(preset),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),

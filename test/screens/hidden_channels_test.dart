@@ -241,30 +241,47 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Show lists hidden channels dimmed, Hide leaves them out', (
+  testWidgets('Choose lists every channel; Apply hides and unhides', (
     tester,
   ) async {
-    await pumpChannels(tester, hidden: {'#quiet': _arrived(1)});
+    final settings = await pumpChannels(tester, hidden: {'#quiet': _arrived(1)});
 
     await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
     await tester.pumpAndSettle();
+    // Every channel is listed with a tick for hidden.
+    expect(find.byType(CheckboxListTile), findsNWidgets(3));
+    final quiet = find.widgetWithText(CheckboxListTile, '#quiet');
+    final normal = find.widgetWithText(CheckboxListTile, '#normal');
+    expect(tester.widget<CheckboxListTile>(quiet).value, isTrue);
+    expect(tester.widget<CheckboxListTile>(normal).value, isFalse);
+
+    await tester.tap(quiet);
+    await tester.tap(normal);
+    await tester.pump();
+    // Nothing changes before Apply.
+    expect(settings.channelHiddenAt('#quiet'), isNotNull);
+    expect(settings.channelHiddenAt('#normal'), isNull);
+
+    await tester.tap(find.byKey(const ValueKey('hidden_channels_apply')));
+    await tester.pumpAndSettle();
+    expect(settings.channelHiddenAt('#quiet'), isNull);
+    expect(settings.channelHiddenAt('#normal'), isNotNull);
     expect(find.text('#quiet'), findsOneWidget);
-    expect(
-      find.byWidgetPredicate(
-        (w) =>
-            w is Icon &&
-            w.icon == Icons.visibility_off_outlined &&
-            w.semanticLabel == 'Hidden from channel list',
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.ancestor(of: find.text('#quiet'), matching: find.byType(Opacity)),
-      findsWidgets,
-    );
+    expect(find.text('#normal'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Cancel leaves the hidden channels as they were', (
+    tester,
+  ) async {
+    final settings = await pumpChannels(tester, hidden: {'#quiet': _arrived(1)});
 
     await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(CheckboxListTile, '#quiet'));
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(settings.channelHiddenAt('#quiet'), isNotNull);
     expect(find.text('#quiet'), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
@@ -304,7 +321,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Show all hidden channels clears every hide', (tester) async {
+  testWidgets('the menu opens the same list', (tester) async {
     final settings = await pumpChannels(
       tester,
       hidden: {'#quiet': _arrived(1), '#normal': _arrived(1)},
@@ -313,10 +330,15 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.more_vert));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('channels_unhide_all')));
+    await tester.tap(find.byKey(const ValueKey('channels_choose_hidden')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(CheckboxListTile, '#quiet'));
+    await tester.tap(find.widgetWithText(CheckboxListTile, '#normal'));
+    await tester.tap(find.byKey(const ValueKey('hidden_channels_apply')));
     await tester.pumpAndSettle();
 
-    expect(settings.settings.hiddenChannels, isEmpty);
+    expect(settings.channelHiddenAt('#quiet'), isNull);
+    expect(settings.channelHiddenAt('#normal'), isNull);
     expect(find.text('#quiet'), findsOneWidget);
     expect(find.text('#normal'), findsOneWidget);
     expect(find.textContaining('hidden channel'), findsNothing);
