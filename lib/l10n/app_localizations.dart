@@ -16231,80 +16231,86 @@ abstract class AppLocalizations {
   /// No description provided for @timingTune_hubSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Set txdelay, direct.txdelay and rxdelay from the neighbours it hears'**
+  /// **'Set the delays from the neighbours it hears'**
   String get timingTune_hubSubtitle;
 
   /// No description provided for @timingTune_intro.
   ///
   /// In en, this message translates to:
-  /// **'Counts the neighbours this repeater hears and takes txdelay, direct.txdelay and rxdelay from the MeshNO table for that many. Nothing is changed until you confirm.'**
+  /// **'Checks which repeaters this one hears and sets its delays to match. Nothing is changed until you confirm.'**
   String get timingTune_intro;
 
-  /// No description provided for @timingTune_weekHint.
+  /// No description provided for @timingTune_start.
   ///
   /// In en, this message translates to:
-  /// **'Tune it once it has stood where it will stay for about a week, and again when neighbours come or go.'**
-  String get timingTune_weekHint;
+  /// **'Start'**
+  String get timingTune_start;
 
-  /// No description provided for @timingTune_timesTitle.
+  /// No description provided for @timingTune_stop.
   ///
   /// In en, this message translates to:
-  /// **'Expected response times'**
-  String get timingTune_timesTitle;
+  /// **'Stop'**
+  String get timingTune_stop;
 
-  /// No description provided for @timingTune_route.
+  /// No description provided for @timingTune_close.
   ///
   /// In en, this message translates to:
-  /// **'Route now: {route}'**
-  String timingTune_route(String route);
+  /// **'Close'**
+  String get timingTune_close;
 
-  /// No description provided for @timingTune_routeHops.
+  /// No description provided for @timingTune_apply.
   ///
   /// In en, this message translates to:
-  /// **'{hops} hops'**
-  String timingTune_routeHops(String hops);
+  /// **'Apply'**
+  String get timingTune_apply;
 
-  /// No description provided for @timingTune_routeFlood.
+  /// No description provided for @timingTune_tryAgain.
   ///
   /// In en, this message translates to:
-  /// **'flood, no known route'**
-  String get timingTune_routeFlood;
+  /// **'Try again'**
+  String get timingTune_tryAgain;
 
-  /// No description provided for @timingTune_waitPerRequest.
+  /// No description provided for @timingTune_stepConnect.
   ///
   /// In en, this message translates to:
-  /// **'Each request waits up to {direct} s for a reply ({flood} s by flood) and is tried up to 4 times. The last two tries go by flood.'**
-  String timingTune_waitPerRequest(String direct, String flood);
+  /// **'Talking to the repeater'**
+  String get timingTune_stepConnect;
 
-  /// No description provided for @timingTune_requestCount.
+  /// No description provided for @timingTune_stepDiscover.
   ///
   /// In en, this message translates to:
-  /// **'Requests: {plain} without neighbour discovery, {low} to {high} with it.'**
-  String timingTune_requestCount(String plain, String low, String high);
+  /// **'Asking its neighbours to answer'**
+  String get timingTune_stepDiscover;
 
-  /// No description provided for @timingTune_quietTime.
+  /// No description provided for @timingTune_stepTable.
   ///
   /// In en, this message translates to:
-  /// **'Discovery adds 20 s of quiet per round so the neighbours can answer: 40 to 80 s in all.'**
-  String get timingTune_quietTime;
+  /// **'Reading which neighbours it hears'**
+  String get timingTune_stepTable;
 
-  /// No description provided for @timingTune_hopsNote.
+  /// No description provided for @timingTune_stepCurrent.
   ///
   /// In en, this message translates to:
-  /// **'Every hop adds time. Each repeater on the way waits a random moment before passing the request on, and the reply comes back the same way. Several hops away, a reply can take many seconds. The time left is shown once the first reply is in.'**
-  String get timingTune_hopsNote;
+  /// **'Reading its current delays'**
+  String get timingTune_stepCurrent;
 
-  /// No description provided for @timingTune_measured.
+  /// No description provided for @timingTune_stepApply.
   ///
   /// In en, this message translates to:
-  /// **'Typical reply so far: {typical}. About {left} left.'**
-  String timingTune_measured(String typical, String left);
+  /// **'Sending the new delays'**
+  String get timingTune_stepApply;
 
-  /// No description provided for @timingTune_measuredOnly.
+  /// No description provided for @timingTune_waitNote.
   ///
   /// In en, this message translates to:
-  /// **'Typical reply in the last run: {typical}.'**
-  String timingTune_measuredOnly(String typical);
+  /// **'This can take a few minutes when the repeater is several hops away.'**
+  String get timingTune_waitNote;
+
+  /// No description provided for @timingTune_left.
+  ///
+  /// In en, this message translates to:
+  /// **'About {time} left'**
+  String timingTune_left(String time);
 
   /// No description provided for @timingTune_seconds.
   ///
@@ -16318,227 +16324,41 @@ abstract class AppLocalizations {
   /// **'{minutes} min {seconds} s'**
   String timingTune_minutes(String minutes, String seconds);
 
-  /// No description provided for @timingTune_discoveryTitle.
+  /// No description provided for @timingTune_okTitle.
   ///
   /// In en, this message translates to:
-  /// **'Neighbour discovery'**
-  String get timingTune_discoveryTitle;
+  /// **'All OK'**
+  String get timingTune_okTitle;
 
-  /// No description provided for @timingTune_discoveryHelp.
+  /// No description provided for @timingTune_okBody.
   ///
   /// In en, this message translates to:
-  /// **'Asks the repeaters around it to answer, in rounds of 20 s (2 to 4), so quiet ones are heard too.'**
-  String get timingTune_discoveryHelp;
+  /// **'The delays already match the {count} strong neighbours it hears. Nothing to change.'**
+  String timingTune_okBody(String count);
 
-  /// No description provided for @timingTune_discoveryAuto.
+  /// No description provided for @timingTune_changeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Automatic'**
-  String get timingTune_discoveryAuto;
+  /// **'New delays recommended'**
+  String get timingTune_changeTitle;
 
-  /// No description provided for @timingTune_discoveryOn.
+  /// No description provided for @timingTune_changeBody.
   ///
   /// In en, this message translates to:
-  /// **'Always'**
-  String get timingTune_discoveryOn;
+  /// **'It hears {count} strong neighbours. These delays suit that better.'**
+  String timingTune_changeBody(String count);
 
-  /// No description provided for @timingTune_discoveryOff.
+  /// No description provided for @timingTune_now.
   ///
   /// In en, this message translates to:
-  /// **'Never'**
-  String get timingTune_discoveryOff;
+  /// **'Now'**
+  String get timingTune_now;
 
-  /// No description provided for @timingTune_discoveryAutoHelp.
+  /// No description provided for @timingTune_new.
   ///
   /// In en, this message translates to:
-  /// **'Automatic: runs when the repeater has been up 85 hours or less. After that its table is already full.'**
-  String get timingTune_discoveryAutoHelp;
-
-  /// No description provided for @timingTune_discoveryForcedNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Under 24 hours of uptime it always runs, since the table cannot be trusted yet.'**
-  String get timingTune_discoveryForcedNote;
-
-  /// No description provided for @timingTune_start.
-  ///
-  /// In en, this message translates to:
-  /// **'Count neighbours'**
-  String get timingTune_start;
-
-  /// No description provided for @timingTune_again.
-  ///
-  /// In en, this message translates to:
-  /// **'Count again'**
-  String get timingTune_again;
-
-  /// No description provided for @timingTune_stop.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop'**
-  String get timingTune_stop;
-
-  /// No description provided for @timingTune_skip.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop discovering'**
-  String get timingTune_skip;
-
-  /// No description provided for @timingTune_send.
-  ///
-  /// In en, this message translates to:
-  /// **'Send these values'**
-  String get timingTune_send;
-
-  /// No description provided for @timingTune_stepClock.
-  ///
-  /// In en, this message translates to:
-  /// **'Setting the clock'**
-  String get timingTune_stepClock;
-
-  /// No description provided for @timingTune_stepStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading uptime'**
-  String get timingTune_stepStatus;
-
-  /// No description provided for @timingTune_stepDiscover.
-  ///
-  /// In en, this message translates to:
-  /// **'Asking the neighbours to answer, round {round}'**
-  String timingTune_stepDiscover(String round);
-
-  /// No description provided for @timingTune_stepQuiet.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for answers, {seconds} s'**
-  String timingTune_stepQuiet(String seconds);
-
-  /// No description provided for @timingTune_stepTable.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading the neighbour table'**
-  String get timingTune_stepTable;
-
-  /// No description provided for @timingTune_stepCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading the current delays'**
-  String get timingTune_stepCurrent;
-
-  /// No description provided for @timingTune_stepApply.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending and checking the delays'**
-  String get timingTune_stepApply;
-
-  /// No description provided for @timingTune_requests.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests: {done} of about {planned}'**
-  String timingTune_requests(String done, String planned);
-
-  /// No description provided for @timingTune_try.
-  ///
-  /// In en, this message translates to:
-  /// **'No reply yet: try {attempt} of 4'**
-  String timingTune_try(String attempt);
-
-  /// No description provided for @timingTune_tryFlood.
-  ///
-  /// In en, this message translates to:
-  /// **'No reply yet: try {attempt} of 4, by flood'**
-  String timingTune_tryFlood(String attempt);
-
-  /// No description provided for @timingTune_resultTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Result'**
-  String get timingTune_resultTitle;
-
-  /// No description provided for @timingTune_strong.
-  ///
-  /// In en, this message translates to:
-  /// **'Strong neighbours: {count}'**
-  String timingTune_strong(String count);
-
-  /// No description provided for @timingTune_heardInAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Heard in all: {count}'**
-  String timingTune_heardInAll(String count);
-
-  /// No description provided for @timingTune_strongRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Strong means heard within 4 days with SNR above 0 dB.'**
-  String get timingTune_strongRule;
-
-  /// No description provided for @timingTune_uptime.
-  ///
-  /// In en, this message translates to:
-  /// **'Uptime: {value}'**
-  String timingTune_uptime(String value);
-
-  /// No description provided for @timingTune_clockSet.
-  ///
-  /// In en, this message translates to:
-  /// **'Clock set'**
-  String get timingTune_clockSet;
-
-  /// No description provided for @timingTune_clockAhead.
-  ///
-  /// In en, this message translates to:
-  /// **'Clock already ahead, not set back'**
-  String get timingTune_clockAhead;
-
-  /// No description provided for @timingTune_clockNoAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'No answer to the clock'**
-  String get timingTune_clockNoAnswer;
-
-  /// No description provided for @timingTune_clockError.
-  ///
-  /// In en, this message translates to:
-  /// **'The repeater refused the clock'**
-  String get timingTune_clockError;
-
-  /// No description provided for @timingTune_rounds.
-  ///
-  /// In en, this message translates to:
-  /// **'Discovery rounds: {count}'**
-  String timingTune_rounds(String count);
-
-  /// No description provided for @timingTune_noDiscovery.
-  ///
-  /// In en, this message translates to:
-  /// **'No discovery: the table was read as it is.'**
-  String get timingTune_noDiscovery;
-
-  /// No description provided for @timingTune_lostLastRound.
-  ///
-  /// In en, this message translates to:
-  /// **'The table did not come back after the last round, so the one before is used.'**
-  String get timingTune_lostLastRound;
-
-  /// No description provided for @timingTune_valuesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'txdelay / direct.txdelay / rxdelay'**
-  String get timingTune_valuesTitle;
-
-  /// No description provided for @timingTune_current.
-  ///
-  /// In en, this message translates to:
-  /// **'Now: {values}'**
-  String timingTune_current(String values);
-
-  /// No description provided for @timingTune_proposed.
-  ///
-  /// In en, this message translates to:
-  /// **'MeshNO: {values}'**
-  String timingTune_proposed(String values);
+  /// **'New'**
+  String get timingTune_new;
 
   /// No description provided for @timingTune_unknownValue.
   ///
@@ -16546,29 +16366,65 @@ abstract class AppLocalizations {
   /// **'?'**
   String get timingTune_unknownValue;
 
-  /// No description provided for @timingTune_alreadyRight.
+  /// No description provided for @timingTune_doneTitle.
   ///
   /// In en, this message translates to:
-  /// **'Already right. Nothing to send.'**
-  String get timingTune_alreadyRight;
+  /// **'Done'**
+  String get timingTune_doneTitle;
 
-  /// No description provided for @timingTune_applied.
+  /// No description provided for @timingTune_doneBody.
   ///
   /// In en, this message translates to:
-  /// **'Set and checked: the repeater now has these delays.'**
-  String get timingTune_applied;
+  /// **'The repeater has the new delays.'**
+  String get timingTune_doneBody;
 
-  /// No description provided for @timingTune_appliedMismatch.
+  /// No description provided for @timingTune_mismatchTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sent, but it reads back {values}.'**
-  String timingTune_appliedMismatch(String values);
+  /// **'Not confirmed'**
+  String get timingTune_mismatchTitle;
 
-  /// No description provided for @timingTune_neighboursTitle.
+  /// No description provided for @timingTune_mismatchBody.
   ///
   /// In en, this message translates to:
-  /// **'Neighbours'**
-  String get timingTune_neighboursTitle;
+  /// **'The delays were sent, but the repeater reads back {values}. Try again.'**
+  String timingTune_mismatchBody(String values);
+
+  /// No description provided for @timingTune_failedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish'**
+  String get timingTune_failedTitle;
+
+  /// No description provided for @timingTune_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater did not answer. It may be out of reach right now, or the login may have run out. Log in again and try once more.'**
+  String get timingTune_noReply;
+
+  /// No description provided for @timingTune_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater refused: {reply}'**
+  String timingTune_rejected(String reply);
+
+  /// No description provided for @timingTune_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Nothing was changed.'**
+  String get timingTune_stopped;
+
+  /// No description provided for @timingTune_neighboursCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbours: {strong} strong of {count}'**
+  String timingTune_neighboursCount(String strong, String count);
+
+  /// No description provided for @timingTune_strongRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong: heard in the last 4 days with SNR above 0 dB'**
+  String get timingTune_strongRule;
 
   /// No description provided for @timingTune_neighbourLine.
   ///
@@ -16593,24 +16449,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'old and weak'**
   String get timingTune_verdictOldWeak;
-
-  /// No description provided for @timingTune_noReply.
-  ///
-  /// In en, this message translates to:
-  /// **'No reply to {request} after 4 tries.'**
-  String timingTune_noReply(String request);
-
-  /// No description provided for @timingTune_rejected.
-  ///
-  /// In en, this message translates to:
-  /// **'{request} was refused: {reply}'**
-  String timingTune_rejected(String request, String reply);
-
-  /// No description provided for @timingTune_stopped.
-  ///
-  /// In en, this message translates to:
-  /// **'Stopped.'**
-  String get timingTune_stopped;
 }
 
 class _AppLocalizationsDelegate

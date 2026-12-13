@@ -9848,58 +9848,49 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get timingTune_hubSubtitle =>
-      'Set txdelay, direct.txdelay and rxdelay from the neighbours it hears';
+      'Set the delays from the neighbours it hears';
 
   @override
   String get timingTune_intro =>
-      'Counts the neighbours this repeater hears and takes txdelay, direct.txdelay and rxdelay from the MeshNO table for that many. Nothing is changed until you confirm.';
+      'Checks which repeaters this one hears and sets its delays to match. Nothing is changed until you confirm.';
 
   @override
-  String get timingTune_weekHint =>
-      'Tune it once it has stood where it will stay for about a week, and again when neighbours come or go.';
+  String get timingTune_start => 'Start';
 
   @override
-  String get timingTune_timesTitle => 'Expected response times';
+  String get timingTune_stop => 'Stop';
 
   @override
-  String timingTune_route(String route) {
-    return 'Route now: $route';
-  }
+  String get timingTune_close => 'Close';
 
   @override
-  String timingTune_routeHops(String hops) {
-    return '$hops hops';
-  }
+  String get timingTune_apply => 'Apply';
 
   @override
-  String get timingTune_routeFlood => 'flood, no known route';
+  String get timingTune_tryAgain => 'Try again';
 
   @override
-  String timingTune_waitPerRequest(String direct, String flood) {
-    return 'Each request waits up to $direct s for a reply ($flood s by flood) and is tried up to 4 times. The last two tries go by flood.';
-  }
+  String get timingTune_stepConnect => 'Talking to the repeater';
 
   @override
-  String timingTune_requestCount(String plain, String low, String high) {
-    return 'Requests: $plain without neighbour discovery, $low to $high with it.';
-  }
+  String get timingTune_stepDiscover => 'Asking its neighbours to answer';
 
   @override
-  String get timingTune_quietTime =>
-      'Discovery adds 20 s of quiet per round so the neighbours can answer: 40 to 80 s in all.';
+  String get timingTune_stepTable => 'Reading which neighbours it hears';
 
   @override
-  String get timingTune_hopsNote =>
-      'Every hop adds time. Each repeater on the way waits a random moment before passing the request on, and the reply comes back the same way. Several hops away, a reply can take many seconds. The time left is shown once the first reply is in.';
+  String get timingTune_stepCurrent => 'Reading its current delays';
 
   @override
-  String timingTune_measured(String typical, String left) {
-    return 'Typical reply so far: $typical. About $left left.';
-  }
+  String get timingTune_stepApply => 'Sending the new delays';
 
   @override
-  String timingTune_measuredOnly(String typical) {
-    return 'Typical reply in the last run: $typical.';
+  String get timingTune_waitNote =>
+      'This can take a few minutes when the repeater is several hops away.';
+
+  @override
+  String timingTune_left(String time) {
+    return 'About $time left';
   }
 
   @override
@@ -9913,161 +9904,67 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get timingTune_discoveryTitle => 'Neighbour discovery';
+  String get timingTune_okTitle => 'All OK';
 
   @override
-  String get timingTune_discoveryHelp =>
-      'Asks the repeaters around it to answer, in rounds of 20 s (2 to 4), so quiet ones are heard too.';
-
-  @override
-  String get timingTune_discoveryAuto => 'Automatic';
-
-  @override
-  String get timingTune_discoveryOn => 'Always';
-
-  @override
-  String get timingTune_discoveryOff => 'Never';
-
-  @override
-  String get timingTune_discoveryAutoHelp =>
-      'Automatic: runs when the repeater has been up 85 hours or less. After that its table is already full.';
-
-  @override
-  String get timingTune_discoveryForcedNote =>
-      'Under 24 hours of uptime it always runs, since the table cannot be trusted yet.';
-
-  @override
-  String get timingTune_start => 'Count neighbours';
-
-  @override
-  String get timingTune_again => 'Count again';
-
-  @override
-  String get timingTune_stop => 'Stop';
-
-  @override
-  String get timingTune_skip => 'Stop discovering';
-
-  @override
-  String get timingTune_send => 'Send these values';
-
-  @override
-  String get timingTune_stepClock => 'Setting the clock';
-
-  @override
-  String get timingTune_stepStatus => 'Reading uptime';
-
-  @override
-  String timingTune_stepDiscover(String round) {
-    return 'Asking the neighbours to answer, round $round';
+  String timingTune_okBody(String count) {
+    return 'The delays already match the $count strong neighbours it hears. Nothing to change.';
   }
 
   @override
-  String timingTune_stepQuiet(String seconds) {
-    return 'Waiting for answers, $seconds s';
+  String get timingTune_changeTitle => 'New delays recommended';
+
+  @override
+  String timingTune_changeBody(String count) {
+    return 'It hears $count strong neighbours. These delays suit that better.';
   }
 
   @override
-  String get timingTune_stepTable => 'Reading the neighbour table';
+  String get timingTune_now => 'Now';
 
   @override
-  String get timingTune_stepCurrent => 'Reading the current delays';
-
-  @override
-  String get timingTune_stepApply => 'Sending and checking the delays';
-
-  @override
-  String timingTune_requests(String done, String planned) {
-    return 'Requests: $done of about $planned';
-  }
-
-  @override
-  String timingTune_try(String attempt) {
-    return 'No reply yet: try $attempt of 4';
-  }
-
-  @override
-  String timingTune_tryFlood(String attempt) {
-    return 'No reply yet: try $attempt of 4, by flood';
-  }
-
-  @override
-  String get timingTune_resultTitle => 'Result';
-
-  @override
-  String timingTune_strong(String count) {
-    return 'Strong neighbours: $count';
-  }
-
-  @override
-  String timingTune_heardInAll(String count) {
-    return 'Heard in all: $count';
-  }
-
-  @override
-  String get timingTune_strongRule =>
-      'Strong means heard within 4 days with SNR above 0 dB.';
-
-  @override
-  String timingTune_uptime(String value) {
-    return 'Uptime: $value';
-  }
-
-  @override
-  String get timingTune_clockSet => 'Clock set';
-
-  @override
-  String get timingTune_clockAhead => 'Clock already ahead, not set back';
-
-  @override
-  String get timingTune_clockNoAnswer => 'No answer to the clock';
-
-  @override
-  String get timingTune_clockError => 'The repeater refused the clock';
-
-  @override
-  String timingTune_rounds(String count) {
-    return 'Discovery rounds: $count';
-  }
-
-  @override
-  String get timingTune_noDiscovery =>
-      'No discovery: the table was read as it is.';
-
-  @override
-  String get timingTune_lostLastRound =>
-      'The table did not come back after the last round, so the one before is used.';
-
-  @override
-  String get timingTune_valuesTitle => 'txdelay / direct.txdelay / rxdelay';
-
-  @override
-  String timingTune_current(String values) {
-    return 'Now: $values';
-  }
-
-  @override
-  String timingTune_proposed(String values) {
-    return 'MeshNO: $values';
-  }
+  String get timingTune_new => 'New';
 
   @override
   String get timingTune_unknownValue => '?';
 
   @override
-  String get timingTune_alreadyRight => 'Already right. Nothing to send.';
+  String get timingTune_doneTitle => 'Done';
 
   @override
-  String get timingTune_applied =>
-      'Set and checked: the repeater now has these delays.';
+  String get timingTune_doneBody => 'The repeater has the new delays.';
 
   @override
-  String timingTune_appliedMismatch(String values) {
-    return 'Sent, but it reads back $values.';
+  String get timingTune_mismatchTitle => 'Not confirmed';
+
+  @override
+  String timingTune_mismatchBody(String values) {
+    return 'The delays were sent, but the repeater reads back $values. Try again.';
   }
 
   @override
-  String get timingTune_neighboursTitle => 'Neighbours';
+  String get timingTune_failedTitle => 'Could not finish';
+
+  @override
+  String get timingTune_noReply =>
+      'The repeater did not answer. It may be out of reach right now, or the login may have run out. Log in again and try once more.';
+
+  @override
+  String timingTune_rejected(String reply) {
+    return 'The repeater refused: $reply';
+  }
+
+  @override
+  String get timingTune_stopped => 'Stopped. Nothing was changed.';
+
+  @override
+  String timingTune_neighboursCount(String strong, String count) {
+    return 'Neighbours: $strong strong of $count';
+  }
+
+  @override
+  String get timingTune_strongRule =>
+      'Strong: heard in the last 4 days with SNR above 0 dB';
 
   @override
   String timingTune_neighbourLine(String snr, String heard) {
@@ -10082,17 +9979,4 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get timingTune_verdictOldWeak => 'old and weak';
-
-  @override
-  String timingTune_noReply(String request) {
-    return 'No reply to $request after 4 tries.';
-  }
-
-  @override
-  String timingTune_rejected(String request, String reply) {
-    return '$request was refused: $reply';
-  }
-
-  @override
-  String get timingTune_stopped => 'Stopped.';
 }
