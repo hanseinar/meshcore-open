@@ -31,8 +31,8 @@ QuickSwitchBar tab 1 (middle) from any main screen.
   - Unread badge (if messages are unread)
   - Drag handle (when manual sort is active)
 - **"+" FAB** to add a new channel
-- **Overflow menu**: Bookmarks, Manage Communities, Mark All as Read, **Show all hidden channels** (only when some channel has been hidden), Connect or Disconnect, Settings
-- **Hidden channels row** under the search bar ("3 hidden channels", with **Show** / **Hide**) when channels are hidden from the list; see [Hiding Channels from the List](#hiding-channels-from-the-list)
+- **Overflow menu**: Bookmarks, Manage Communities, Mark All as Read, **Hidden channels** (LA8DKA: every channel with a tick, saved with Apply), Connect or Disconnect, Settings
+- **Hidden channels row** under the search bar ("3 hidden channels", with **Choose**, which opens the same list) when channels are hidden from the list; see [Hiding Channels from the List](#hiding-channels-from-the-list)
 
 If no channels exist, an empty state with an "Add Public Channel" shortcut is shown. If a search produces no results, a separate "no results" empty state with a search-off icon is shown.
 
@@ -77,8 +77,8 @@ Hide channels you want to keep but rarely use (for example wide-area hashtag cha
 - **Long-press** a channel (right-click on desktop) or open its **overflow menu (⋮)** and choose **Hide from channel list**. A snackbar confirms it, with **Undo**.
 - The channel stays **active**: it still receives and stores messages and notifies according to its notification setting. Hiding does not mute it.
 - It **shows again when a message arrives** after it was hidden, and stays in the list until you hide it again. Messages hidden by the message filter do not bring it back. Arrival time on this device decides, not the sender's clock.
-- **Show** in the hidden-channels row lists hidden channels dimmed, with a crossed-out eye, in their usual places. **Search** always includes hidden channels.
-- **Show in channel list** (in the sheet or the chat menu) unhides one channel; **Show all hidden channels** in the list's overflow menu unhides all.
+- **Choose** in the hidden-channels row, or **Hidden channels** in the overflow menu, lists every channel with a tick for hidden. Nothing changes until **Apply**. **Search** always includes hidden channels.
+- **Show in channel list** (in the sheet or the chat menu) unhides one channel; unticking it in **Hidden channels** does the same.
 - In manual sort, hidden channels keep their places when you drag the others.
 - Hidden channels are stored with the app settings by channel name (like notification settings), for the app as a whole, not per radio.
 

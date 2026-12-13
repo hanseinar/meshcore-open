@@ -62,13 +62,11 @@ Reglene ligger åpent i [meshcore-no-scopes](https://github.com/hanseinar/meshco
 
 Har du mange kanaler du vil ha, men sjelden bruker, kan du skjule dem fra lista. **De er fortsatt aktive**: radioen tar imot meldingene, og appen lagrer dem og varsler som før.
 
-<img src="bilder/kanaler-skjulte.jpg" width="270" alt="Kanallista med 9 skjulte kanaler og knappen Show">
-
 - **Skjul en kanal**: trykk lenge på kanalen i lista, eller åpne ⋮ inne i kanalen, og velg **Hide from channel list**. Du får en bekreftelse med **Undo**.
 - **Ny melding**: kommer det en melding i en skjult kanal, dukker den opp i lista igjen. Den blir liggende til du skjuler den på nytt. Meldinger som stoppes av meldingsfilteret, henter den ikke fram.
-- **Se de skjulte**: under søkefeltet står for eksempel «9 hidden channels». **Show** viser dem nedtonet med et overstreket øye, på sin vanlige plass. **Hide** skjuler dem igjen.
+- **Velg hvilke som er skjult**: under søkefeltet står for eksempel «9 hidden channels» med knappen **Choose**. Den, og **Hidden channels** i ⋮ over kanallista, åpner en liste over alle kanaler med avkryssing. Kryss av de du vil skjule, fjern krysset for de du vil se igjen, og trykk **Apply**. **Cancel** endrer ingenting.
 - **Søk** finner alltid skjulte kanaler.
-- **Vis igjen**: **Show in channel list** viser én kanal igjen. **Show all hidden channels** i ⋮ over kanallista viser alle.
+- **Vis igjen**: **Show in channel list** viser én kanal igjen, eller fjern krysset i **Hidden channels**.
 - I manuell sortering beholder skjulte kanaler plassen sin når du drar de andre.
 
 Skjulingen lagres i appen for alle radioer, etter kanalnavnet.

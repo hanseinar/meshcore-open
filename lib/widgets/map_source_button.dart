@@ -35,11 +35,17 @@ Future<void> showMapSourceSheet(BuildContext context) async {
   final current = MapRasterSourcePreset.fromId(
     settingsService.settings.mapRasterSourceId,
   ).id;
+  // A map picked from More maps stays on top with the three, so the sheet
+  // opens folded whatever is chosen.
+  final shown = [
+    ...mainMapSources,
+    for (final preset in MapRasterSourcePreset.values)
+      if (preset.id == current && !mainMapSources.contains(preset)) preset,
+  ];
   final others = [
     for (final preset in MapRasterSourcePreset.values)
-      if (!mainMapSources.contains(preset)) preset,
+      if (!shown.contains(preset)) preset,
   ];
-  final currentIsOther = others.any((p) => p.id == current);
   final maxHeight = MediaQuery.sizeOf(context).height * 0.7;
   final selected = await showMeshSheet<String>(
     context,
@@ -57,7 +63,7 @@ Future<void> showMapSourceSheet(BuildContext context) async {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    for (final preset in mainMapSources) _sourceTile(preset),
+                    for (final preset in shown) _sourceTile(preset),
                     Theme(
                       data: Theme.of(
                         sheetContext,
@@ -65,7 +71,6 @@ Future<void> showMapSourceSheet(BuildContext context) async {
                       child: ExpansionTile(
                         key: const ValueKey('map_more_sources'),
                         title: Text(sheetContext.l10n.map_moreMaps),
-                        initiallyExpanded: currentIsOther,
                         children: [
                           for (final preset in others) _sourceTile(preset),
                         ],
