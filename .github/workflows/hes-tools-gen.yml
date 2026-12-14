@@ -29,8 +29,7 @@ jobs:
         env:
           # Empty runs every test.
           LA8DKA_SHOTS: ci-report/shots
-          LA8DKA_SHOTS: ci-report/shots
-          LA8DKA_TESTS: test/services/update_check_service_test.dart test/screens/small_screen_layout_test.dart test/screens/main_overflow_menus_test.dart
+          LA8DKA_TESTS: ""
         run: |
           mkdir -p ci-report
           flutter analyze --no-fatal-infos --no-fatal-warnings > ci-report/analyze.txt 2>&1 || true
