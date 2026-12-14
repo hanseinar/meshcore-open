@@ -130,7 +130,9 @@ class _UpdateCheckBodyState extends State<_UpdateCheckBody> {
                 ),
                 const SizedBox(height: 16),
                 FilledButton(
-                  onPressed: () => setState(() => _future = _start()),
+                  onPressed: () => setState(() {
+                    _future = _start();
+                  }),
                   child: Text(l10n.update_tryAgain),
                 ),
               ]);
