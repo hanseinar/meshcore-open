@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../helpers/snack_bar_builder.dart';
+import '../services/update_check_service.dart';
+import '../widgets/update_check_sheet.dart';
 import '../widgets/confirm_clear_dialog.dart';
 import '../widgets/mesh_nav_tile.dart';
 import '../widgets/adaptive_app_bar_title.dart';
@@ -209,10 +211,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SectionHeader(l10n.settings_about),
             MeshCard(
               padding: EdgeInsets.zero,
-              child: MeshNavTile(
-                icon: Icons.info_outline,
-                title: l10n.settings_aboutTheApp,
-                onTap: () => _push(context, const AboutScreen()),
+              child: Column(
+                children: [
+                  MeshNavTile(
+                    icon: Icons.info_outline,
+                    title: l10n.settings_aboutTheApp,
+                    onTap: () => _push(context, const AboutScreen()),
+                  ),
+                  // LA8DKA: compare with the newest published build.
+                  if (releaseForPlatform() case final release?)
+                    MeshNavTile(
+                      key: const ValueKey('settings_check_update'),
+                      icon: Icons.system_update,
+                      title: l10n.update_title,
+                      subtitle: l10n.update_subtitle,
+                      onTap: () => showUpdateCheckSheet(context, release),
+                    ),
+                ],
               ),
             ),
           ],

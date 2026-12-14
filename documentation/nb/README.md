@@ -30,6 +30,7 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Dekningskart med flere lag, opp til 150 km | Kart → ⋮ → Antenna Coverage | [Kart og dekning](kart-og-dekning.md#dekningskart) |
 | Topografisk kart og satellittbilder med rask bytting | Kartknappen øverst på kartene | [Kart og dekning](kart-og-dekning.md#kartvalg) |
 | Line of Sight uten forhåndsvalgte punkter, med veiledning og Use my position | Kart → ⋮ → Line of Sight | [Kart og dekning](kart-og-dekning.md#line-of-sight) |
+| Se om det finnes en nyere versjon, med lenke til nedlasting | Settings → About → Check for updates | [Innstillinger](innstillinger-og-feilsoking.md#se-etter-ny-versjon) |
 | Ett trykk på batteri og signal i topplinjen forklarer tilkobling, batteri, nærmeste repeatere og radioaktivitet | Topplinjen | [Innstillinger](innstillinger-og-feilsoking.md#topplinjen) |
 | Hold skjermen på i samtaler | App Settings → Messaging | [Innstillinger](innstillinger-og-feilsoking.md#innstillinger-fra-la8dka-utgaven) |
 | Engelsk når telefonens språk ikke finnes i appen | Automatisk | [Innstillinger](innstillinger-og-feilsoking.md#språk) |

@@ -5763,5 +5763,21 @@
   "channels_hiddenChannels": "Hidden channels",
   "channels_hiddenChannelsHelp": "Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.",
   "channels_chooseHidden": "Choose",
-  "channels_apply": "Apply"
+  "channels_apply": "Apply",
+  "update_title": "Check for updates",
+  "update_subtitle": "Compare with the newest published build",
+  "update_checking": "Checking…",
+  "update_failedTitle": "Could not check",
+  "update_failedBody": "No answer from GitHub. Check the internet connection and try again.",
+  "update_tryAgain": "Try again",
+  "update_upToDateTitle": "Up to date",
+  "update_upToDateBody": "You have build {build}, the newest.",
+  "@update_upToDateBody": {"placeholders": {"build": {"type": "String"}}},
+  "update_newerTitle": "New version available",
+  "update_newerBody": "Build {latest} was published {published}. You have build {installed}.",
+  "@update_newerBody": {"placeholders": {"latest": {"type": "String"}, "published": {"type": "String"}, "installed": {"type": "String"}}},
+  "update_download": "Download",
+  "update_localTitle": "Not a published build",
+  "update_localBody": "This app was built outside the release. The newest published build is {latest} ({published}).",
+  "@update_localBody": {"placeholders": {"latest": {"type": "String"}, "published": {"type": "String"}}}
 }

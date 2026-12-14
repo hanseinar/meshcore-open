@@ -4,6 +4,19 @@
 
 Innstillingene ligger under **Settings** (tannhjulet, eller ⋮ → Settings). Innstillinger for selve radioen ligger øverst. **App Settings** gjelder bare appen.
 
+## Se etter ny versjon
+
+*LA8DKA-tillegg, Android og Windows.*
+
+**Settings → About → Check for updates** spør GitHub om siste bygg og sammenligner med appen du har:
+
+- **Up to date**: du har det nyeste bygget.
+- **New version available**: viser nummeret på det nye bygget, når det ble lagt ut og hvilket du har. **Download** åpner nedlastingssiden i nettleseren.
+- **Not a published build**: appen er bygget utenfor den vanlige utgivelsen. **Download** åpner siden med det publiserte bygget.
+- **Could not check**: ingen svar fra GitHub. Sjekk nettet og trykk **Try again**.
+
+Byggnummeret står også i tittelen på utgivelsen på GitHub («build 215»).
+
 ## Topplinjen
 
 *LA8DKA-tillegg.*
