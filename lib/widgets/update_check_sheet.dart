@@ -33,7 +33,11 @@ class _UpdateCheckBody extends StatefulWidget {
 }
 
 class _UpdateCheckBodyState extends State<_UpdateCheckBody> {
-  late Future<UpdateCheckResult> _future = widget.check();
+  late Future<UpdateCheckResult> _future = _start();
+
+  /// The error is shown by the FutureBuilder; ignore() keeps it from also
+  /// counting as uncaught before the builder listens.
+  Future<UpdateCheckResult> _start() => widget.check()..ignore();
 
   Future<void> _download() async {
     final opened = await launchUrl(
@@ -96,13 +100,11 @@ class _UpdateCheckBodyState extends State<_UpdateCheckBody> {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.only(bottom: 16),
         child: FutureBuilder<UpdateCheckResult>(
           future: _future,
           builder: (context, snapshot) {
-            final children = <Widget>[
-              BottomSheetHeader(title: l10n.update_title),
-            ];
+            final children = <Widget>[];
             if (snapshot.connectionState != ConnectionState.done) {
               children.add(
                 Row(
@@ -128,7 +130,7 @@ class _UpdateCheckBodyState extends State<_UpdateCheckBody> {
                 ),
                 const SizedBox(height: 16),
                 FilledButton(
-                  onPressed: () => setState(() => _future = widget.check()),
+                  onPressed: () => setState(() => _future = _start()),
                   child: Text(l10n.update_tryAgain),
                 ),
               ]);
@@ -189,7 +191,17 @@ class _UpdateCheckBodyState extends State<_UpdateCheckBody> {
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: children,
+              children: [
+                BottomSheetHeader(title: l10n.update_title),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
+                ),
+              ],
             );
           },
         ),

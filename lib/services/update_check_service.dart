@@ -7,7 +7,7 @@ import '../utils/platform_info.dart';
 
 /// Checks whether a newer LA8DKA build is out. CI numbers every build: the
 /// app gets build number 1000 + the workflow run, and the release title ends
-/// in "build <run>" (.github/workflows/hes-build.yml). So the installed and
+/// in `build N` (.github/workflows/hes-build.yml). So the installed and
 /// the published build can be compared without anything else.
 class UpdateRelease {
   final String tag;
