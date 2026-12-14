@@ -366,7 +366,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "cs": [
@@ -739,7 +752,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "de": [
@@ -1109,7 +1135,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "es": [
@@ -1479,7 +1518,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "fr": [
@@ -1849,7 +1901,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "hu": [
@@ -2219,7 +2284,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "it": [
@@ -2589,7 +2667,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "ja": [
@@ -2959,7 +3050,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "ko": [
@@ -3329,7 +3433,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "nl": [
@@ -3699,7 +3816,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "pl": [
@@ -4069,7 +4199,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "pt": [
@@ -4439,7 +4582,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "pt_PT": [
@@ -4809,7 +4965,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "ru": [
@@ -5179,7 +5348,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "sk": [
@@ -5549,7 +5731,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "sl": [
@@ -5919,7 +6114,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "sv": [
@@ -6289,7 +6497,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "uk": [
@@ -6659,7 +6880,20 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ],
 
   "zh": [
@@ -7029,6 +7263,19 @@
     "channels_hiddenChannels",
     "channels_hiddenChannelsHelp",
     "channels_chooseHidden",
-    "channels_apply"
+    "channels_apply",
+    "update_title",
+    "update_subtitle",
+    "update_checking",
+    "update_failedTitle",
+    "update_failedBody",
+    "update_tryAgain",
+    "update_upToDateTitle",
+    "update_upToDateBody",
+    "update_newerTitle",
+    "update_newerBody",
+    "update_download",
+    "update_localTitle",
+    "update_localBody"
   ]
 }

@@ -16599,6 +16599,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Apply'**
   String get channels_apply;
+
+  /// No description provided for @update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get update_title;
+
+  /// No description provided for @update_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with the newest published build'**
+  String get update_subtitle;
+
+  /// No description provided for @update_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get update_checking;
+
+  /// No description provided for @update_failedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check'**
+  String get update_failedTitle;
+
+  /// No description provided for @update_failedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from GitHub. Check the internet connection and try again.'**
+  String get update_failedBody;
+
+  /// No description provided for @update_tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get update_tryAgain;
+
+  /// No description provided for @update_upToDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get update_upToDateTitle;
+
+  /// No description provided for @update_upToDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have build {build}, the newest.'**
+  String update_upToDateBody(String build);
+
+  /// No description provided for @update_newerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get update_newerTitle;
+
+  /// No description provided for @update_newerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Build {latest} was published {published}. You have build {installed}.'**
+  String update_newerBody(String latest, String published, String installed);
+
+  /// No description provided for @update_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get update_download;
+
+  /// No description provided for @update_localTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a published build'**
+  String get update_localTitle;
+
+  /// No description provided for @update_localBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app was built outside the release. The newest published build is {latest} ({published}).'**
+  String update_localBody(String latest, String published);
 }
 
 class _AppLocalizationsDelegate

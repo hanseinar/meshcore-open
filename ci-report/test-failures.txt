@@ -1,0 +1,62 @@
+2541 passed, 2 failed
+
+== package:flutter_test/src/widget_tester.dart :: ChannelChatScreen & ChatScreen copy copies regular, @[username], and special DM messages (sent and received)
+Error initializing notifications: LateInitializationError: Field '_instance@3353271368' has not been initialized.
+══╡ EXCEPTION CAUGHT BY IMAGE RESOURCE SERVICE ╞════════════════════════════════════════════════════
+The following _Exception was thrown resolving an image frame:
+Exception: Codec failed to produce an image, possibly due to invalid image data.
+
+When the exception was thrown, this was the stack
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: copies regular, @[username], and special DM messages (sent and received)
+
+
+== package:flutter_test/src/widget_tester.dart :: sheet no answer: try again
+══╡ EXCEPTION CAUGHT BY GESTURE ╞═══════════════════════════════════════════════════════════════════
+The following assertion was thrown while handling a gesture:
+setState() callback argument returned a Future.
+The setState() method on _UpdateCheckBodyState#911b4 was called with a closure or method that
+returned a Future. Maybe it is marked as "async".
+Instead of performing asynchronous work inside a call to setState(), first execute the work (without
+updating the widget state), and then synchronously update the state inside a call to setState().
+
+When the exception was thrown, this was the stack:
+#0      State.setState.<anonymous closure> (package:flutter/src/widgets/framework.dart:1204:9)
+#1      State.setState (package:flutter/src/widgets/framework.dart:1220:6)
+#2      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:131:36)
+#3      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224:21)
+#4      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362:24)
+#5      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+#6      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+#7      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+#8      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+#9      GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542:20)
+#10     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:508:22)
+#11     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+#12     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:447:7)
+#13     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:404:5)
+#14     TestWidgetsFlutterBinding.handlePointerEventForSource.<anonymous closure> (package:flutter_test/src/binding.dart:1571:42)
+#15     TestWidgetsFlutterBinding.withPointerEventSource (package:flutter_test/src/binding.dart:1581:11)
+#16     TestWidgetsFlutterBinding.handlePointerEventForSource (package:flutter_test/src/binding.dart:1571:5)
+#17     WidgetTester.sendEventToBinding.<anonymous closure> (package:flutter_test/src/widget_tester.dart:869:15)
+#20     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#21     WidgetTester.sendEventToBinding (package:flutter_test/src/widget_tester.dart:868:27)
+#22     TestGesture.up.<anonymous closure> (package:flutter_test/src/test_pointer.dart:587:26)
+#25     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#26     TestGesture.up (package:flutter_test/src/test_pointer.dart:580:27)
+#27     WidgetController.tapAt.<anonymous closure> (package:flutter_test/src/controller.dart:1155:21)
+<asynchronous suspension>
+#28     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following UpdateCheckException was thrown running a test:
+offline
+
+When the exception was thrown, this was the stack:
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///home/runner/work/meshcore-open/meshcore-open/test/services/update_check_service_test.dart:189:9)
+#1      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:131:73)
+#2      State.setState (package:flutter/src/widgets/framework.dart:1201:30)
+#3      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:131:36)
+#4      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224:21)
+#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362:24)
+#6      TapGestureRecognizer.handleTapU

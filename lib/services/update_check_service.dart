@@ -114,7 +114,10 @@ Future<UpdateCheckResult> checkForUpdate(
   try {
     final response = await c
         .get(
-          Uri.https('api.github.com', '/repos/$_repo/releases/tags/${release.tag}'),
+          Uri.https(
+            'api.github.com',
+            '/repos/$_repo/releases/tags/${release.tag}',
+          ),
           headers: const {'Accept': 'application/vnd.github+json'},
         )
         .timeout(const Duration(seconds: 15));

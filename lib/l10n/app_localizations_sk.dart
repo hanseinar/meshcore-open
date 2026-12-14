@@ -10046,4 +10046,50 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get channels_apply => 'Apply';
+
+  @override
+  String get update_title => 'Check for updates';
+
+  @override
+  String get update_subtitle => 'Compare with the newest published build';
+
+  @override
+  String get update_checking => 'Checking…';
+
+  @override
+  String get update_failedTitle => 'Could not check';
+
+  @override
+  String get update_failedBody =>
+      'No answer from GitHub. Check the internet connection and try again.';
+
+  @override
+  String get update_tryAgain => 'Try again';
+
+  @override
+  String get update_upToDateTitle => 'Up to date';
+
+  @override
+  String update_upToDateBody(String build) {
+    return 'You have build $build, the newest.';
+  }
+
+  @override
+  String get update_newerTitle => 'New version available';
+
+  @override
+  String update_newerBody(String latest, String published, String installed) {
+    return 'Build $latest was published $published. You have build $installed.';
+  }
+
+  @override
+  String get update_download => 'Download';
+
+  @override
+  String get update_localTitle => 'Not a published build';
+
+  @override
+  String update_localBody(String latest, String published) {
+    return 'This app was built outside the release. The newest published build is $latest ($published).';
+  }
 }
