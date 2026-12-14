@@ -1,22 +1,10 @@
-2541 passed, 2 failed
-
-== package:flutter_test/src/widget_tester.dart :: ChannelChatScreen & ChatScreen copy copies regular, @[username], and special DM messages (sent and received)
-Error initializing notifications: LateInitializationError: Field '_instance@3353271368' has not been initialized.
-══╡ EXCEPTION CAUGHT BY IMAGE RESOURCE SERVICE ╞════════════════════════════════════════════════════
-The following _Exception was thrown resolving an image frame:
-Exception: Codec failed to produce an image, possibly due to invalid image data.
-
-When the exception was thrown, this was the stack
-════════════════════════════════════════════════════════════════════════════════════════════════════
-Test failed. See exception logs above.
-The test description was: copies regular, @[username], and special DM messages (sent and received)
-
+7 passed, 1 failed
 
 == package:flutter_test/src/widget_tester.dart :: sheet no answer: try again
 ══╡ EXCEPTION CAUGHT BY GESTURE ╞═══════════════════════════════════════════════════════════════════
 The following assertion was thrown while handling a gesture:
 setState() callback argument returned a Future.
-The setState() method on _UpdateCheckBodyState#911b4 was called with a closure or method that
+The setState() method on _UpdateCheckBodyState#87f5d was called with a closure or method that
 returned a Future. Maybe it is marked as "async".
 Instead of performing asynchronous work inside a call to setState(), first execute the work (without
 updating the widget state), and then synchronously update the state inside a call to setState().
@@ -24,7 +12,7 @@ updating the widget state), and then synchronously update the state inside a cal
 When the exception was thrown, this was the stack:
 #0      State.setState.<anonymous closure> (package:flutter/src/widgets/framework.dart:1204:9)
 #1      State.setState (package:flutter/src/widgets/framework.dart:1220:6)
-#2      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:131:36)
+#2      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:133:36)
 #3      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224:21)
 #4      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362:24)
 #5      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
@@ -48,15 +36,5 @@ When the exception was thrown, this was the stack:
 #27     WidgetController.tapAt.<anonymous closure> (package:flutter_test/src/controller.dart:1155:21)
 <asynchronous suspension>
 #28     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following UpdateCheckException was thrown running a test:
-offline
-
-When the exception was thrown, this was the stack:
-#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///home/runner/work/meshcore-open/meshcore-open/test/services/update_check_service_test.dart:189:9)
-#1      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:131:73)
-#2      State.setState (package:flutter/src/widgets/framework.dart:1201:30)
-#3      _UpdateCheckBodyState.build.<anonymous closure>.<anonymous closure> (package:meshcore_open/widgets/update_check_sheet.dart:131:36)
-#4      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224:21)
-#5      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362:24)
-#6      TapGestureRecognizer.handleTapU
+Test failed. See exception logs above.
+The test description was: no answer: try again
