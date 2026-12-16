@@ -94,6 +94,17 @@ Skriver du `@` i meldingsfeltet i en kanal, kommer en rad med navn over feltet. 
 
 I denne appen får den du nevner varsel også når kanalen står på **Mentions only**. Om andre MeshCore-apper gjør det samme, er usikkert.
 
+## Søk i kontakter
+
+*LA8DKA-tillegg.*
+
+Øverst i **Contacts** står søkefeltet klart, du trenger ikke trykke på noe først. Skriv, så filtreres lista. **X** tømmer søket.
+
+Til høyre i feltet er to knapper:
+
+- **Gruppeknappen** (personikon) velger gruppe og har **Manage groups** nederst. Er en gruppe valgt, blir ikonet fylt og gruppenavnet står ved siden av, så du ser at lista er filtrert. Velg **All** for å se alle igjen.
+- **Filterknappen** sorterer og filtrerer på type og uleste, som før.
+
 ## Meldingsfeltet
 
 Meldingsfeltet nederst i samtalen vokser til fem linjer. Den runde knappen til høyre viser **+** når feltet er tomt, og **send** når du har skrevet noe.
@@ -101,6 +112,24 @@ Meldingsfeltet nederst i samtalen vokser til fem linjer. Den runde knappen til h
 *LA8DKA-tillegg:* Enter på tastaturet gir **linjeskift**. Meldingen sendes med den runde send-knappen. Om andre apper viser linjeskiftet som linjeskift, er ikke testet.
 
 **+** åpner en meny med blant annet **Quick message**, **Send GIF**, **Share my location** og **Share contact**.
+
+### Lange meldinger
+
+*LA8DKA-tillegg.*
+
+En melding over nettet har plass til litt under 150 tegn, færre med æ, ø, å og emoji. Er teksten lengre, deler appen den i flere meldinger når du trykker send. Du kan skrive eller lime inn hele teksten på én gang.
+
+- Under feltet står det **Sends as N messages** når teksten blir delt.
+- Hver del starter med nummeret, for eksempel `(1/3)`, og alle deler unntatt den siste slutter med `..`, så mottakeren ser at det kommer mer.
+- Teksten deles mellom ord, og ved linjeskift når det passer. Bare et ord som er lengre enn en hel melding, deles inne i ordet.
+- **Kanaler:** høyst 5 deler. Neste del sendes tidligst 10 sekunder etter den forrige, så delene kommer i riktig rekkefølge og ikke fyller kanalen. Svarer du på en melding, er det første del som er svaret.
+- **Direktemeldinger:** høyst 10 deler. Neste del sendes først når den forrige er levert, og tidligst 10 sekunder etter.
+
+Over meldingsfeltet står det hvilken del som sendes, med en fremdriftslinje og **Stop sending**. Sendingen fortsetter selv om du går ut av samtalen. Mens den pågår, kan du ikke sende andre meldinger i samme samtale.
+
+Kommer en del i en direktemelding ikke fram etter alle forsøkene, eller svarer ikke mottakeren innen 5 minutter, stopper sendingen. Det samme skjer om du trykker **Stop sending**. **Put back** legger teksten som ikke ble sendt tilbake i meldingsfeltet, så du kan sende den på nytt.
+
+Ventetidene er satt romslig fordi det tar tid over flere hopp. De er ikke målt.
 
 ### Hurtigmeldinger
 

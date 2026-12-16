@@ -123,6 +123,10 @@ class ChatComposer extends StatelessWidget {
   final VoidCallback onSend;
   final String sendTooltip;
 
+  /// Replaces the byte counter, for example with the number of messages a
+  /// long text is split into. Null keeps the byte counter.
+  final String? Function(String text)? counterLabelBuilder;
+
   /// Builds the "+" menu entries when it is opened, so they reflect the
   /// current state (e.g. whether the radio has a position).
   final List<ChatComposerAction> Function() actionsBuilder;
@@ -152,6 +156,7 @@ class ChatComposer extends StatelessWidget {
     this.encoder,
     this.header = const [],
     this.replyPreview,
+    this.counterLabelBuilder,
   });
 
   Future<void> _openActionMenu(BuildContext buttonContext) async {
@@ -356,6 +361,7 @@ class ChatComposer extends StatelessWidget {
       encoder: encoder,
       maxLines: maxLines,
       counterOnlyNearLimit: true,
+      counterLabelBuilder: counterLabelBuilder,
       decoration: InputDecoration(
         hintText: context.l10n.chat_typeMessage,
         hintStyle: TextStyle(color: scheme.onSurfaceVariant),

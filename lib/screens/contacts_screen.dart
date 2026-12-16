@@ -611,9 +611,12 @@ class _ContactsScreenState extends State<ContactsScreen> {
     List<Contact> contacts,
     List<ContactGroup> sortedGroups,
   ) {
+    final selectedGroup = _selectedGroupForName(
+      viewState.contactsSelectedGroupName,
+    );
+    final groupSelected = selectedGroup != null;
     final selectedGroupName =
-        _selectedGroupForName(viewState.contactsSelectedGroupName)?.name ??
-        context.l10n.listFilter_all;
+        selectedGroup?.name ?? context.l10n.listFilter_all;
     final double menuWidth = (MediaQuery.sizeOf(context).width - 16).clamp(
       0.0,
       double.infinity,
@@ -649,27 +652,37 @@ class _ContactsScreenState extends State<ContactsScreen> {
           ),
         ),
       ],
-      child: SizedBox(
-        height: _controlHeight(context),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border.all(color: Theme.of(context).colorScheme.outline),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Row(
-              children: [
-                Expanded(
+      tooltip: context.l10n.contacts_groupFilter(selectedGroupName),
+      // Compact: an icon, plus the group's name only while one is picked,
+      // so a filtered list is never mistaken for all contacts.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                groupSelected ? Icons.group : Icons.group_outlined,
+                color: groupSelected
+                    ? Theme.of(context).colorScheme.primary
+                    : null,
+              ),
+              if (groupSelected) ...[
+                const SizedBox(width: 4),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 96),
                   child: Text(
                     selectedGroupName,
                     overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                const Icon(Icons.arrow_drop_down),
               ],
-            ),
+            ],
           ),
         ),
       ),
@@ -771,16 +784,6 @@ class _ContactsScreenState extends State<ContactsScreen> {
     final sortedGroups = groupsByName.values.toList()
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final searchExpandedWidth = (screenWidth * 0.52).clamp(
-      97.0,
-      double.infinity,
-    ); // allow expansion up to 52% of screen width, but not less than the collapsed width
-    final searchCollapsedWidth = (screenWidth * 0.22).clamp(
-      97.0,
-      120.0,
-    ); //two 48px icon buttons + 1px divider
-
     // Scrolls with the list rather than staying pinned above it, so large
     // text or an open keyboard on a short screen can't squeeze the list out.
     final discoveredTile = ListTile(
@@ -800,100 +803,91 @@ class _ContactsScreenState extends State<ContactsScreen> {
 
     return Column(
       children: [
+        // Search gets the row: it is used far more than the group filter,
+        // which sits beside the sort/filter button.
         Padding(
           padding: const EdgeInsets.all(8.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: _buildGroupButton(
-                  context,
-                  connector,
-                  viewState,
-                  contacts,
-                  sortedGroups,
+          child: SizedBox(
+            height: _controlHeight(context),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.outline,
                 ),
+                borderRadius: BorderRadius.circular(12),
               ),
-              const SizedBox(width: 8),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                width: viewState.contactsSearchExpanded
-                    ? searchExpandedWidth
-                    : searchCollapsedWidth,
-                height: _controlHeight(context),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Theme.of(context).colorScheme.outline,
-                    ),
-                    borderRadius: BorderRadius.circular(12),
+              child: Row(
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(left: 12),
+                    child: Icon(Icons.search),
                   ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: viewState.contactsSearchExpanded
-                            ? TextField(
-                                controller: _searchController,
-                                autofocus: true,
-                                decoration: InputDecoration(
-                                  hintText: hintText,
-                                  border: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 10,
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  _searchDebounce?.cancel();
-                                  _searchDebounce = Timer(
-                                    const Duration(milliseconds: 300),
-                                    () {
-                                      if (!mounted) return;
-                                      context
-                                          .read<UiViewStateService>()
-                                          .setContactsSearchText(value);
-                                    },
-                                  );
-                                },
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                      SizedBox(
-                        width: 48,
-                        height: 48,
-                        child: IconButton(
-                          tooltip: viewState.contactsSearchExpanded
-                              ? context.l10n.contacts_searchClose
-                              : context.l10n.contacts_searchOpen,
-                          onPressed: () {
-                            if (viewState.contactsSearchExpanded) {
-                              _collapseContactsSearch(viewState);
-                              return;
-                            }
-                            viewState.setContactsSearchExpanded(true);
-                          },
-                          icon: Icon(
-                            viewState.contactsSearchExpanded
-                                ? Icons.close
-                                : Icons.search,
-                          ),
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('contacts_search_field'),
+                      controller: _searchController,
+                      decoration: InputDecoration(
+                        hintText: hintText,
+                        border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 10,
                         ),
                       ),
-                      Container(
-                        width: 1,
-                        height: 24,
-                        color: Theme.of(context).colorScheme.outlineVariant,
-                      ),
-                      SizedBox(
-                        width: 48,
-                        height: 48,
-                        child: _buildFilterButton(context, viewState),
-                      ),
-                    ],
+                      onChanged: (value) {
+                        _searchDebounce?.cancel();
+                        _searchDebounce = Timer(
+                          const Duration(milliseconds: 300),
+                          () {
+                            if (!mounted) return;
+                            context
+                                .read<UiViewStateService>()
+                                .setContactsSearchText(value);
+                          },
+                        );
+                      },
+                    ),
                   ),
-                ),
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _searchController,
+                    builder: (context, value, _) => value.text.isEmpty
+                        ? const SizedBox.shrink()
+                        : SizedBox(
+                            width: 48,
+                            height: 48,
+                            child: IconButton(
+                              tooltip: context.l10n.contacts_searchClose,
+                              onPressed: () =>
+                                  _collapseContactsSearch(viewState),
+                              icon: const Icon(Icons.close),
+                            ),
+                          ),
+                  ),
+                  Container(
+                    width: 1,
+                    height: 24,
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
+                  _buildGroupButton(
+                    context,
+                    connector,
+                    viewState,
+                    contacts,
+                    sortedGroups,
+                  ),
+                  Container(
+                    width: 1,
+                    height: 24,
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
+                  SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: _buildFilterButton(context, viewState),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
         if (connector.contactsStorageFull)

@@ -453,4 +453,27 @@ void main() {
     expect(find.byType(ChatScreen), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('Contacts search field is shown at once and filters by typing', (
+    tester,
+  ) async {
+    List<Message> none(Uint8List key) => [];
+    await _seed(contactMessages: {'Amy': none, 'Ben': none});
+    final connector = await _connector(tester);
+    final viewState = UiViewStateService();
+    await _pumpScreen(tester, connector, viewState, const ContactsScreen());
+
+    final field = find.byKey(const ValueKey('contacts_search_field'));
+    expect(field, findsOneWidget);
+    await tester.enterText(field, 'Ben');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.text('Amy'), findsNothing);
+    expect(viewState.contactsSearchText, 'Ben');
+
+    await tester.tap(find.byTooltip('Close search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Amy'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

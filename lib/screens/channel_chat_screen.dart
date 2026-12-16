@@ -26,6 +26,7 @@ import '../helpers/marker_message.dart';
 import '../helpers/mention_suggestions.dart';
 import '../helpers/channel_participants.dart';
 import '../helpers/message_search.dart';
+import '../helpers/message_splitter.dart';
 import '../widgets/chat_search_results.dart';
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/path_helper.dart';
@@ -43,6 +44,7 @@ import '../services/image_chunk_transport.dart';
 import '../services/image_codec_service.dart';
 import '../services/message_filter/message_filter_service.dart';
 import '../services/message_filter/message_filter_text.dart';
+import '../services/multipart_send_service.dart';
 import '../services/received_image_store.dart';
 import '../services/translation_service.dart';
 import '../utils/image_save.dart';
@@ -80,6 +82,7 @@ import '../widgets/future_timestamp_indicator.dart';
 import '../widgets/image_source_sheet.dart';
 import '../widgets/mention_suggestion_bar.dart';
 import '../widgets/mesh_ui.dart';
+import '../widgets/multipart_send_banner.dart';
 import '../widgets/share_contact_sheet.dart';
 import '../widgets/shared_contact_card.dart';
 import 'app_settings_screen.dart';
@@ -3005,7 +3008,14 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     return ChatComposer(
       controller: _textController,
       focusNode: _textFieldFocusNode,
-      maxBytes: maxBytes,
+      // Long text is split into numbered messages when sent.
+      maxBytes: maxBytes * MultipartSendService.maxChannelParts,
+      counterLabelBuilder: (text) {
+        final parts = _splitIfLong(text.trim(), replyTo);
+        return parts == null
+            ? null
+            : context.l10n.multipart_partsCounter(parts.parts.length);
+      },
       encoder: useEncoder
           ? (text) => context
                 .read<MeshCoreConnector>()
@@ -3014,6 +3024,10 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       onSend: _sendMessage,
       sendTooltip: context.l10n.chat_sendMessage,
       header: [
+        MultipartSendBanner(
+          conversationKey: _multipartKey,
+          onPutBack: _putBackText,
+        ),
         if (_imageSendTotal > 0) _buildImageSendProgress(scheme),
         if (mentionNames.isNotEmpty)
           MentionSuggestionBar(names: mentionNames, onPick: _pickMention),
@@ -3123,9 +3137,74 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     return _sendGuard.runExclusive(_sendMessageInner);
   }
 
+  String get _multipartKey => 'ch:${widget.channel.index}';
+
+  /// The numbered parts of [text], or null when it fits in one message.
+  /// Only the first part carries the reply.
+  SplitResult? _splitIfLong(String text, ChannelMessage? replyTo) {
+    if (text.isEmpty) return null;
+    final connector = context.read<MeshCoreConnector>();
+    final prefix = replyTo == null ? '' : _replyPrefix(replyTo);
+    final max = maxChannelMessageBytes(connector.selfName);
+    int bytes(String t) => utf8
+        .encode(connector.prepareChannelOutboundText(widget.channel.index, t))
+        .length;
+    if (bytes('$prefix$text') <= max) return null;
+    return MessageSplitter.split(
+      text,
+      maxParts: MultipartSendService.maxChannelParts,
+      fits: (part, index) =>
+          bytes(index == 0 ? '$prefix$part' : part) <= max,
+    );
+  }
+
+  void _putBackText(String text) {
+    final current = _textController.text.trim();
+    _textController.text = current.isEmpty ? text : '$text\n$current';
+    _textFieldFocusNode.requestFocus();
+  }
+
+  /// Sends the parts one at a time, at least [MultipartSendService.minGap]
+  /// apart. Uses the connector, not this screen, so it goes on if the chat
+  /// closes.
+  Future<void> _sendParts(
+    SplitResult split, {
+    ChannelMessage? replyTo,
+    String? region,
+  }) {
+    final connector = context.read<MeshCoreConnector>();
+    final channel = widget.channel;
+    final prefix = replyTo == null ? '' : _replyPrefix(replyTo);
+    return MultipartSendService.instance.run(
+      conversationKey: _multipartKey,
+      parts: split.parts,
+      chunks: split.chunks,
+      sendPart: (part, index) async {
+        var text = index == 0 ? '$prefix$part' : part;
+        if (connector.isChannelCyr2LatEnabled(channel.index)) {
+          text = Cyr2Lat.encode(text);
+        }
+        await connector.sendChannelMessage(
+          channel,
+          text,
+          region: region,
+          replyTo: index == 0 ? replyTo : null,
+        );
+        return PartOutcome.sent;
+      },
+    );
+  }
+
   Future<void> _sendMessageInner() async {
     final text = _textController.text.trim();
     if (text.isEmpty) return;
+    if (MultipartSendService.instance.isActive(_multipartKey)) {
+      showDismissibleSnackBar(
+        context,
+        content: Text(context.l10n.multipart_busy),
+      );
+      return;
+    }
     // Capture the reply target now; the user may change it while the
     // outgoing translation runs.
     final replyTo = _replyingToMessage;
@@ -3152,10 +3231,27 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
       messageText,
     );
     if (utf8.encode(outboundText).length > maxBytes) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.chat_messageTooLong(maxBytes)),
-      );
+      final split = _splitIfLong(translation.text.trim(), replyTo);
+      if (split == null) {
+        showDismissibleSnackBar(
+          context,
+          content: Text(
+            context.l10n.multipart_tooLong(
+              MultipartSendService.maxChannelParts,
+            ),
+          ),
+        );
+        return;
+      }
+      if (_textController.text.trim() == text) {
+        _textController.clear();
+      }
+      if (identical(_replyingToMessage, replyTo)) {
+        _cancelReply();
+      }
+      _textFieldFocusNode.requestFocus();
+      _sendGuard.markDispatched();
+      unawaited(_sendParts(split, replyTo: replyTo, region: replyRegion));
       return;
     }
 

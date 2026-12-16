@@ -70,6 +70,10 @@ class ByteCountedTextField extends StatelessWidget {
   /// it no space until then. By default the row keeps its height while hidden.
   final bool counterOnlyNearLimit;
 
+  /// Text for the counter instead of "used / max". When it gives a label,
+  /// the counter shows whatever the byte usage; null keeps the byte counter.
+  final String? Function(String text)? counterLabelBuilder;
+
   const ByteCountedTextField({
     super.key,
     required this.maxBytes,
@@ -90,6 +94,7 @@ class ByteCountedTextField extends StatelessWidget {
     this.softLimitNote,
     this.maxLines,
     this.counterOnlyNearLimit = false,
+    this.counterLabelBuilder,
   });
 
   @override
@@ -101,11 +106,15 @@ class ByteCountedTextField extends StatelessWidget {
             ? encoder!(value.text)
             : value.text;
         final usedBytes = utf8.encode(effectiveText).length;
+        final customLabel = counterLabelBuilder?.call(value.text);
         final ratio = maxBytes > 0 ? usedBytes / maxBytes : 0.0;
-        final showCounter = counterOnlyNearLimit
-            ? ratio > warningThreshold
-            : !(hideCounterWhenEmpty && value.text.isEmpty);
+        final showCounter =
+            customLabel != null ||
+            (counterOnlyNearLimit
+                ? ratio > warningThreshold
+                : !(hideCounterWhenEmpty && value.text.isEmpty));
         final showSoftLimitNote =
+            customLabel == null &&
             softLimitNote != null &&
             softLimitBytes != null &&
             usedBytes > softLimitBytes!;
@@ -126,8 +135,13 @@ class ByteCountedTextField extends StatelessWidget {
               )
             : null;
         final counter = Text(
-          '$usedBytes / $maxBytes',
-          style: TextStyle(fontSize: 12, color: counterColor),
+          customLabel ?? '$usedBytes / $maxBytes',
+          style: TextStyle(
+            fontSize: 12,
+            color: customLabel != null
+                ? Theme.of(context).colorScheme.primary
+                : counterColor,
+          ),
         );
 
         return Column(
