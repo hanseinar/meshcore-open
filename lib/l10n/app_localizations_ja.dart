@@ -9708,4 +9708,68 @@ class AppLocalizationsJa extends AppLocalizations {
   String update_localBody(String latest, String published) {
     return 'This app was built outside the release. The newest published build is $latest ($published).';
   }
+
+  @override
+  String contacts_groupFilter(String name) {
+    return 'Group: $name';
+  }
+
+  @override
+  String multipart_partsCounter(int count) {
+    return 'Sends as $count messages';
+  }
+
+  @override
+  String multipart_tooLong(int max) {
+    return 'Too long: at most $max messages here.';
+  }
+
+  @override
+  String get multipart_busy => 'Wait until the long message has been sent.';
+
+  @override
+  String multipart_sending(int current, int total) {
+    return 'Sending part $current of $total';
+  }
+
+  @override
+  String multipart_sendingDirect(int current, int total) {
+    return 'Sending part $current of $total, waiting for delivery';
+  }
+
+  @override
+  String multipart_waiting(int next, int total) {
+    return 'Part $next of $total in a few seconds';
+  }
+
+  @override
+  String multipart_done(int total) {
+    return 'All $total parts sent';
+  }
+
+  @override
+  String multipart_failed(int current, int total) {
+    return 'Part $current of $total did not get through. The rest was not sent.';
+  }
+
+  @override
+  String multipart_cancelled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parts were',
+      one: '1 part was',
+    );
+    return 'Stopped. $_temp0 not sent.';
+  }
+
+  @override
+  String get multipart_cancel => 'Stop sending';
+
+  @override
+  String get multipart_putBack => 'Put back';
+
+  @override
+  String get multipart_putBackTooltip =>
+      'Put the text that was not sent back in the message field';
 }

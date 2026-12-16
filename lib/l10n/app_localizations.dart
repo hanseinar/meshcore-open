@@ -16677,6 +16677,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This app was built outside the release. The newest published build is {latest} ({published}).'**
   String update_localBody(String latest, String published);
+
+  /// No description provided for @contacts_groupFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {name}'**
+  String contacts_groupFilter(String name);
+
+  /// No description provided for @multipart_partsCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends as {count} messages'**
+  String multipart_partsCounter(int count);
+
+  /// No description provided for @multipart_tooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long: at most {max} messages here.'**
+  String multipart_tooLong(int max);
+
+  /// No description provided for @multipart_busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until the long message has been sent.'**
+  String get multipart_busy;
+
+  /// No description provided for @multipart_sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending part {current} of {total}'**
+  String multipart_sending(int current, int total);
+
+  /// No description provided for @multipart_sendingDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending part {current} of {total}, waiting for delivery'**
+  String multipart_sendingDirect(int current, int total);
+
+  /// No description provided for @multipart_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {next} of {total} in a few seconds'**
+  String multipart_waiting(int next, int total);
+
+  /// No description provided for @multipart_done.
+  ///
+  /// In en, this message translates to:
+  /// **'All {total} parts sent'**
+  String multipart_done(int total);
+
+  /// No description provided for @multipart_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {current} of {total} did not get through. The rest was not sent.'**
+  String multipart_failed(int current, int total);
+
+  /// No description provided for @multipart_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. {count, plural, =1{1 part was} other{{count} parts were}} not sent.'**
+  String multipart_cancelled(int count);
+
+  /// No description provided for @multipart_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sending'**
+  String get multipart_cancel;
+
+  /// No description provided for @multipart_putBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back'**
+  String get multipart_putBack;
+
+  /// No description provided for @multipart_putBackTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the text that was not sent back in the message field'**
+  String get multipart_putBackTooltip;
 }
 
 class _AppLocalizationsDelegate

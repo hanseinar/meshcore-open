@@ -3153,8 +3153,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     return MessageSplitter.split(
       text,
       maxParts: MultipartSendService.maxChannelParts,
-      fits: (part, index) =>
-          bytes(index == 0 ? '$prefix$part' : part) <= max,
+      fits: (part, index) => bytes(index == 0 ? '$prefix$part' : part) <= max,
     );
   }
 

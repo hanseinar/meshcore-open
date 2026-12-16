@@ -151,7 +151,8 @@ void main() {
       final changes = ChangeNotifier();
       final future = sendDirectPartAndWait(
         messages: () => list,
-        send: () async => list.add(out('(1/2) a..', MessageStatus.pending, 'p')),
+        send: () async =>
+            list.add(out('(1/2) a..', MessageStatus.pending, 'p')),
         changes: changes,
       );
       await pumpEventQueue();

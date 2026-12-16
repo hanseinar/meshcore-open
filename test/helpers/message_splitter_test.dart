@@ -49,50 +49,36 @@ void main() {
 
   test('prefers a line break near the end of a part', () {
     final text = '${'a' * 30} bb\n${'c' * 30} dd';
-    final result = MessageSplitter.split(
-      text,
-      fits: _bytes(46),
-      maxParts: 5,
-    )!;
+    final result = MessageSplitter.split(text, fits: _bytes(46), maxParts: 5)!;
     expect(result.chunks.first, '${'a' * 30} bb');
   });
 
   test('a word longer than a part is cut, not dropped', () {
     final text = 'x' * 120;
-    final result = MessageSplitter.split(
-      text,
-      fits: _bytes(50),
-      maxParts: 5,
-    )!;
+    final result = MessageSplitter.split(text, fits: _bytes(50), maxParts: 5)!;
     expect(result.chunks.join(), text);
   });
 
   test('never splits a multi-byte character', () {
     final text = 'æøå ' * 40;
-    final result = MessageSplitter.split(
-      text,
-      fits: _bytes(40),
-      maxParts: 20,
-    )!;
-    expect(result.chunks.join(' ').replaceAll(RegExp(r'\s+'), ' '),
-        text.trim());
+    final result = MessageSplitter.split(text, fits: _bytes(40), maxParts: 20)!;
+    expect(
+      result.chunks.join(' ').replaceAll(RegExp(r'\s+'), ' '),
+      text.trim(),
+    );
     for (final part in result.parts) {
       expect(part.contains('�'), isFalse);
     }
   });
 
   test('more than maxParts gives null', () {
-    expect(
-      MessageSplitter.split(words, fits: _bytes(40), maxParts: 2),
-      isNull,
-    );
+    expect(MessageSplitter.split(words, fits: _bytes(40), maxParts: 2), isNull);
   });
 
   test('the first part can get less room', () {
     final result = MessageSplitter.split(
       words,
-      fits: (part, index) =>
-          utf8.encode(part).length <= (index == 0 ? 30 : 60),
+      fits: (part, index) => utf8.encode(part).length <= (index == 0 ? 30 : 60),
       maxParts: 10,
     )!;
     expect(utf8.encode(result.parts.first).length, lessThanOrEqualTo(30));
@@ -101,11 +87,7 @@ void main() {
 
   test('ten or more parts are numbered with two digits that still fit', () {
     final text = List.filled(60, 'ord').join(' ');
-    final result = MessageSplitter.split(
-      text,
-      fits: _bytes(24),
-      maxParts: 30,
-    )!;
+    final result = MessageSplitter.split(text, fits: _bytes(24), maxParts: 30)!;
     final n = result.parts.length;
     expect(n, greaterThanOrEqualTo(10));
     expect(result.parts.last.startsWith('($n/$n) '), isTrue);

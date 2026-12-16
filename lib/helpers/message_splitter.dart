@@ -57,9 +57,7 @@ class MessageSplitter {
   ) {
     if (chunks.length < 2) return null;
     final total = chunks.length;
-    final parts = [
-      for (var i = 0; i < total; i++) number(chunks[i], i, total),
-    ];
+    final parts = [for (var i = 0; i < total; i++) number(chunks[i], i, total)];
     for (var i = 0; i < total; i++) {
       if (!fits(parts[i], i)) return null;
     }

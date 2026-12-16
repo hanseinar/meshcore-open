@@ -379,7 +379,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "cs": [
@@ -765,7 +778,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "de": [
@@ -1148,7 +1174,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "es": [
@@ -1531,7 +1570,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "fr": [
@@ -1914,7 +1966,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "hu": [
@@ -2297,7 +2362,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "it": [
@@ -2680,7 +2758,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "ja": [
@@ -3063,7 +3154,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "ko": [
@@ -3446,7 +3550,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "nl": [
@@ -3829,7 +3946,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "pl": [
@@ -4212,7 +4342,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "pt": [
@@ -4595,7 +4738,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "pt_PT": [
@@ -4978,7 +5134,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "ru": [
@@ -5361,7 +5530,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "sk": [
@@ -5744,7 +5926,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "sl": [
@@ -6127,7 +6322,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "sv": [
@@ -6510,7 +6718,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "uk": [
@@ -6893,7 +7114,20 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ],
 
   "zh": [
@@ -7276,6 +7510,19 @@
     "update_newerBody",
     "update_download",
     "update_localTitle",
-    "update_localBody"
+    "update_localBody",
+    "contacts_groupFilter",
+    "multipart_partsCounter",
+    "multipart_tooLong",
+    "multipart_busy",
+    "multipart_sending",
+    "multipart_sendingDirect",
+    "multipart_waiting",
+    "multipart_done",
+    "multipart_failed",
+    "multipart_cancelled",
+    "multipart_cancel",
+    "multipart_putBack",
+    "multipart_putBackTooltip"
   ]
 }
