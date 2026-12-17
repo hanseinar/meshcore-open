@@ -386,6 +386,19 @@ class AppSettingsScreen extends StatelessWidget {
         ),
         const Divider(height: 1, indent: 16),
         SwitchListTile(
+          key: const ValueKey('combine_message_parts'),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          secondary: const Icon(Icons.merge_type, size: 24),
+          title: Text(context.l10n.appSettings_combineMessageParts),
+          subtitle: Text(context.l10n.appSettings_combineMessagePartsSubtitle),
+          value: settingsService.settings.combineMessageParts,
+          onChanged: settingsService.setCombineMessageParts,
+        ),
+        const Divider(height: 1, indent: 16),
+        SwitchListTile(
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 4,

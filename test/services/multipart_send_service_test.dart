@@ -207,4 +207,22 @@ void main() {
       expect(result, PartOutcome.failed);
     });
   });
+
+  test('a run uses the gap it is given', () async {
+    var now = DateTime(2026, 12, 17);
+    var waited = Duration.zero;
+    await service.run(
+      conversationKey: nextKey(),
+      parts: ['(1/2) a..', '(2/2) b'],
+      chunks: ['a', 'b'],
+      gap: const Duration(seconds: 45),
+      clock: () => now,
+      delay: (d) async {
+        waited += d;
+        now = now.add(d);
+      },
+      sendPart: (_, _) async => PartOutcome.sent,
+    );
+    expect(waited, const Duration(seconds: 45));
+  });
 }

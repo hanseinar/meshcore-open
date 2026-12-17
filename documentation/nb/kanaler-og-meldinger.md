@@ -129,6 +129,8 @@ Over meldingsfeltet står det hvilken del som sendes, eller hvor mange sekunder 
 
 Kommer en del i en direktemelding ikke fram etter alle forsøkene, eller svarer ikke mottakeren innen 5 minutter, stopper sendingen. Det samme skjer om du trykker **Stop sending**. **Put back** legger teksten som ikke ble sendt tilbake i meldingsfeltet, så du kan sende den på nytt.
 
+**Mottak:** LA8DKA-appen viser delene av en lang melding som **én melding**, i riktig rekkefølge etter nummeret, selv om de kom i feil rekkefølge. Delene må komme fra samme avsender innenfor 10 minutter. Mangler en del, står det for eksempel «[part 2 of 4 missing]» på riktig sted, og teksten fylles inn hvis delen kommer senere. Den samlede meldingen vises der siste del kom inn. Hver del er fortsatt lagret for seg, så dette endrer bare visningen. Det gjelder også lange meldinger fra andre som bruker samme nummerering. Andre apper viser delene hver for seg. Slås av under **Settings → App Settings → Messaging → Combine message parts**.
+
 Pausen stilles under **Settings → App Settings → Messaging → Pause between message parts**, fra 5 til 120 sekunder. Over mange hopp kan delene komme i feil rekkefølge eller en del falle ut, fordi hver del finner sin egen vei gjennom nettet. En lengre pause gjør feil rekkefølge sjeldnere, men ingen pause kan garantere rekkefølgen i en kanal. Med 30 sekunder tar en melding på 5 deler minst 2 minutter.
 
 ### Hurtigmeldinger

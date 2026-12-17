@@ -27,6 +27,7 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
+import '../helpers/message_part_combiner.dart';
 import '../helpers/message_search.dart';
 import '../helpers/message_splitter.dart';
 import '../helpers/multipart_outcome.dart';
@@ -680,7 +681,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           ? _buildSearchResults(_loadSearchEntries)
           : Consumer<MeshCoreConnector>(
               builder: (context, connector, child) {
-                final messages = connector.getMessages(widget.contact);
+                final messages = _withPartsCombined(
+                  context,
+                  connector.getMessages(widget.contact),
+                );
                 final newest = messages.isEmpty ? null : messages.last;
                 _holidayWatcher.onNewest(
                   context,
@@ -1047,6 +1051,35 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   }
 
   String get _multipartKey => 'dm:${widget.contact.publicKeyHex}';
+
+  /// The conversation with the numbered parts of long messages shown as one
+  /// message, when the setting is on.
+  List<Message> _withPartsCombined(BuildContext context, List<Message> raw) {
+    final on = context
+        .watch<AppSettingsService>()
+        .settings
+        .combineMessageParts;
+    if (!on) return raw;
+    return MessagePartCombiner.combine<Message>(
+      raw,
+      textOf: (m) => m.text,
+      translatedTextOf: (m) => m.translatedText,
+      senderOf: (m) {
+        if (m.isOutgoing) return 'out';
+        final author = m.fourByteRoomContactKey
+            .map((b) => b.toRadixString(16).padLeft(2, '0'))
+            .join();
+        return 'in:$author';
+      },
+      sentAtOf: (m) => m.timestamp,
+      withText: (anchor, text, translated) => anchor.copyWith(
+        text: text,
+        translatedText: translated,
+        originalText: null,
+      ),
+      missingText: context.l10n.multipart_partMissing,
+    );
+  }
 
   /// The numbered parts of [text], or null when it fits in one message.
   /// Parts get the room left on the last retries, so no retry has to shorten

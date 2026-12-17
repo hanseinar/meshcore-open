@@ -27,4 +27,11 @@ void main() {
       120,
     );
   });
+
+  test('combining message parts is on by default and survives JSON', () {
+    expect(AppSettings().combineMessageParts, isTrue);
+    expect(AppSettings.fromJson(const {}).combineMessageParts, isTrue);
+    final off = AppSettings().copyWith(combineMessageParts: false);
+    expect(AppSettings.fromJson(off.toJson()).combineMessageParts, isFalse);
+  });
 }

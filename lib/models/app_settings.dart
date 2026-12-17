@@ -132,6 +132,10 @@ class AppSettings {
   final int multipartGapSeconds;
 
   static const int defaultMultipartGapSeconds = 30;
+
+  /// Shows the numbered parts of a long message, "(1/3) ...", as one
+  /// message in number order.
+  final bool combineMessageParts;
   static const List<int> multipartGapOptions = [
     5,
     10,
@@ -330,6 +334,7 @@ class AppSettings {
     this.regionOnHopsLine = false,
     this.keepScreenOnInChats = false,
     this.multipartGapSeconds = defaultMultipartGapSeconds,
+    this.combineMessageParts = true,
     this.quickMessages = const [],
     this.showCompressionIndicator = false,
     this.mapCacheBounds,
@@ -437,6 +442,7 @@ class AppSettings {
       'region_on_hops_line': regionOnHopsLine,
       'keep_screen_on_in_chats': keepScreenOnInChats,
       'multipart_gap_seconds': multipartGapSeconds,
+      'combine_message_parts': combineMessageParts,
       'quick_messages': quickMessages,
       'show_compression_indicator': showCompressionIndicator,
       'map_cache_bounds': mapCacheBounds,
@@ -587,6 +593,7 @@ class AppSettings {
                   defaultMultipartGapSeconds)
               .clamp(5, 120)
               .toInt(),
+      combineMessageParts: json['combine_message_parts'] as bool? ?? true,
       quickMessages: [
         if (json['quick_messages'] case final List<dynamic> list)
           for (final item in list)
@@ -781,6 +788,7 @@ class AppSettings {
     bool? regionOnHopsLine,
     bool? keepScreenOnInChats,
     int? multipartGapSeconds,
+    bool? combineMessageParts,
     List<String>? quickMessages,
     bool? showCompressionIndicator,
     Object? mapCacheBounds = _unset,
@@ -873,6 +881,7 @@ class AppSettings {
       regionOnHopsLine: regionOnHopsLine ?? this.regionOnHopsLine,
       keepScreenOnInChats: keepScreenOnInChats ?? this.keepScreenOnInChats,
       multipartGapSeconds: multipartGapSeconds ?? this.multipartGapSeconds,
+      combineMessageParts: combineMessageParts ?? this.combineMessageParts,
       quickMessages: quickMessages ?? this.quickMessages,
       showCompressionIndicator:
           showCompressionIndicator ?? this.showCompressionIndicator,

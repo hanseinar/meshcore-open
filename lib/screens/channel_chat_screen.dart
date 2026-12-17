@@ -25,6 +25,7 @@ import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
 import '../helpers/mention_suggestions.dart';
 import '../helpers/channel_participants.dart';
+import '../helpers/message_part_combiner.dart';
 import '../helpers/message_search.dart';
 import '../helpers/message_splitter.dart';
 import '../widgets/chat_search_results.dart';
@@ -972,8 +973,9 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                       footer: _buildInputBar(),
                       child: Consumer<MeshCoreConnector>(
                         builder: (context, connector, child) {
-                          final messages = connector.getChannelMessages(
-                            widget.channel,
+                          final messages = _withPartsCombined(
+                            context,
+                            connector.getChannelMessages(widget.channel),
                           );
                           // A filtered message must not trigger holiday effects.
                           final newest = connector.latestVisibleChannelMessage(
@@ -2436,6 +2438,52 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
   }
 
   void _onImageStoreChanged() => _imageStoreVersion++;
+
+  List<ChannelMessage>? _partsSource;
+  int _partsSignature = 0;
+  List<ChannelMessage> _partsCombined = const [];
+
+  /// The transcript with the numbered parts of long messages shown as one
+  /// message, when the setting is on. Returns the same list object while
+  /// nothing changed, so the transcript layout stays cached.
+  List<ChannelMessage> _withPartsCombined(
+    BuildContext context,
+    List<ChannelMessage> raw,
+  ) {
+    final on = context
+        .watch<AppSettingsService>()
+        .settings
+        .combineMessageParts;
+    if (!on) return raw;
+    // Messages are replaced in place when they change (repeats, status), so
+    // the signature covers every element, not just the list.
+    final signature = Object.hash(
+      raw.length,
+      Object.hashAll(raw.map(identityHashCode)),
+    );
+    if (identical(raw, _partsSource) && signature == _partsSignature) {
+      return _partsCombined;
+    }
+    final l10n = context.l10n;
+    final combined = MessagePartCombiner.combine<ChannelMessage>(
+      raw,
+      textOf: (m) => m.text,
+      translatedTextOf: (m) => m.translatedText,
+      senderOf: (m) => m.isOutgoing ? '\u0001self' : m.senderName,
+      sentAtOf: (m) => m.timestamp,
+      withText: (anchor, text, translated) => anchor.copyWith(
+        text: text,
+        translatedText: translated,
+        originalText: null,
+      ),
+      missingText: l10n.multipart_partMissing,
+    );
+    // An unchanged list keeps its identity for the layout cache.
+    _partsCombined = identical(combined, raw) ? raw : combined;
+    _partsSource = raw;
+    _partsSignature = signature;
+    return _partsCombined;
+  }
 
   List<ChannelMessage>? _indexSource;
   int _indexSourceLength = -1;
