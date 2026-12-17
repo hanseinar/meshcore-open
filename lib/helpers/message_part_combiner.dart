@@ -140,11 +140,7 @@ class MessagePartCombiner {
 }
 
 class _Group<T> {
-  _Group({
-    required this.total,
-    required this.firstSentAt,
-    required this.own,
-  });
+  _Group({required this.total, required this.firstSentAt, required this.own});
 
   final int total;
   final bool own;

@@ -10178,6 +10178,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String multipart_partMissing(int number, int total) {
-    return '[part $number of $total missing]';
+    return '[part $number of $total not received]';
   }
 }

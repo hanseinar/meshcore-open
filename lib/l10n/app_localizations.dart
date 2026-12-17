@@ -16789,7 +16789,7 @@ abstract class AppLocalizations {
   /// No description provided for @multipart_partMissing.
   ///
   /// In en, this message translates to:
-  /// **'[part {number} of {total} missing]'**
+  /// **'[part {number} of {total} not received]'**
   String multipart_partMissing(int number, int total);
 }
 
