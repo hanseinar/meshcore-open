@@ -16755,6 +16755,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the text that was not sent back in the message field'**
   String get multipart_putBackTooltip;
+
+  /// No description provided for @appSettings_multipartGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause between message parts'**
+  String get appSettings_multipartGap;
+
+  /// No description provided for @appSettings_multipartGapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Long text is sent in numbered parts. Wait this long after each part before the next. Longer pauses make parts less likely to arrive out of order over many hops.'**
+  String get appSettings_multipartGapSubtitle;
+
+  /// No description provided for @appSettings_multipartGapSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String appSettings_multipartGapSeconds(int seconds);
 }
 
 class _AppLocalizationsDelegate

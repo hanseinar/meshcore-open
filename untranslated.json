@@ -392,7 +392,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "cs": [
@@ -791,7 +794,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "de": [
@@ -1187,7 +1193,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "es": [
@@ -1583,7 +1592,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "fr": [
@@ -1979,7 +1991,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "hu": [
@@ -2375,7 +2390,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "it": [
@@ -2771,7 +2789,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "ja": [
@@ -3167,7 +3188,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "ko": [
@@ -3563,7 +3587,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "nl": [
@@ -3959,7 +3986,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "pl": [
@@ -4355,7 +4385,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "pt": [
@@ -4751,7 +4784,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "pt_PT": [
@@ -5147,7 +5183,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "ru": [
@@ -5543,7 +5582,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "sk": [
@@ -5939,7 +5981,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "sl": [
@@ -6335,7 +6380,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "sv": [
@@ -6731,7 +6779,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "uk": [
@@ -7127,7 +7178,10 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ],
 
   "zh": [
@@ -7523,6 +7577,9 @@
     "multipart_cancelled",
     "multipart_cancel",
     "multipart_putBack",
-    "multipart_putBackTooltip"
+    "multipart_putBackTooltip",
+    "appSettings_multipartGap",
+    "appSettings_multipartGapSubtitle",
+    "appSettings_multipartGapSeconds"
   ]
 }

@@ -10116,4 +10116,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get multipart_putBackTooltip =>
       'Put the text that was not sent back in the message field';
+
+  @override
+  String get appSettings_multipartGap => 'Pause between message parts';
+
+  @override
+  String get appSettings_multipartGapSubtitle =>
+      'Long text is sent in numbered parts. Wait this long after each part before the next. Longer pauses make parts less likely to arrive out of order over many hops.';
+
+  @override
+  String appSettings_multipartGapSeconds(int seconds) {
+    return '$seconds s';
+  }
 }
