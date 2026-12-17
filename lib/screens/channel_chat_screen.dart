@@ -2474,6 +2474,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
         originalText: null,
       ),
       missingText: l10n.multipart_partMissing,
+      isOwn: (m) => m.isOutgoing,
     );
     // An unchanged list keeps its identity for the layout cache.
     _partsCombined = identical(combined, raw) ? raw : combined;

@@ -21,6 +21,7 @@ List<_M> _combine(List<_M> messages) => MessagePartCombiner.combine<_M>(
   withText: (anchor, text, translated) =>
       _M(anchor.sender, text, anchor.sentAt, translated: translated),
   missingText: (n, total) => '[part $n of $total missing]',
+  isOwn: (m) => m.sender == 'me',
 );
 
 void main() {
@@ -117,5 +118,13 @@ void main() {
   test('without parts the same list comes back', () {
     final input = [_M('Geir', 'Hei', _t(30))];
     expect(identical(_combine(input), input), isTrue);
+  });
+
+  test('own parts not sent yet get no missing marker', () {
+    final out = _combine([
+      _M('me', '(1/3) En..', _t(31)),
+      _M('me', '(2/3) to..', _t(31, 30)),
+    ]);
+    expect(out.single.text, 'En to');
   });
 }

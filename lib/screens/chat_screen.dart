@@ -1075,6 +1075,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
         originalText: null,
       ),
       missingText: context.l10n.multipart_partMissing,
+      isOwn: (m) => m.isOutgoing,
     );
   }
 

@@ -41,7 +41,9 @@ class MessagePart {
 /// each other, form one message. A part number already in a group starts a
 /// new one, so two long messages in a row stay apart. The parts are put in
 /// number order whatever order they arrived in, and a missing part is shown
-/// by [missingText]. The combined message takes the place of the part that
+/// by [missingText]. Our own messages get no marker: a part we have not
+/// sent yet is still on its way, and the send banner shows how it goes.
+/// The combined message takes the place of the part that
 /// arrived last, so new text shows where new messages do.
 ///
 /// Only the display changes: every part stays stored on its own. A single
@@ -60,6 +62,7 @@ class MessagePartCombiner {
     required DateTime Function(T) sentAtOf,
     required T Function(T anchor, String text, String? translatedText) withText,
     required String Function(int number, int total) missingText,
+    bool Function(T)? isOwn,
   }) {
     final groups = <_Group<T>>[];
     final groupOf = <int, _Group<T>>{};
@@ -79,7 +82,11 @@ class MessagePartCombiner {
         break;
       }
       if (target == null) {
-        target = _Group<T>(total: part.total, firstSentAt: sentAt);
+        target = _Group<T>(
+          total: part.total,
+          firstSentAt: sentAt,
+          own: isOwn?.call(message) ?? false,
+        );
         groups.add(target);
         open.putIfAbsent(key, () => []).add(target);
       }
@@ -105,6 +112,7 @@ class MessagePartCombiner {
       for (var n = 1; n <= group.total; n++) {
         final entry = group.parts[n];
         if (entry == null) {
+          if (group.own) continue;
           final missing = missingText(n, group.total);
           texts.add(missing);
           translations.add(missing);
@@ -132,9 +140,14 @@ class MessagePartCombiner {
 }
 
 class _Group<T> {
-  _Group({required this.total, required this.firstSentAt});
+  _Group({
+    required this.total,
+    required this.firstSentAt,
+    required this.own,
+  });
 
   final int total;
+  final bool own;
   final DateTime firstSentAt;
   final Map<int, ({int index, MessagePart part, T message})> parts = {};
   int lastIndex = -1;

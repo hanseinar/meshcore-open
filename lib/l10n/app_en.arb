@@ -5808,6 +5808,6 @@
   "@appSettings_multipartGapSeconds": {"placeholders": {"seconds": {"type": "int"}}},
   "appSettings_combineMessageParts": "Combine message parts",
   "appSettings_combineMessagePartsSubtitle": "Show parts (1/3), (2/3)… as one message",
-  "multipart_partMissing": "[part {number} of {total} missing]",
+  "multipart_partMissing": "[part {number} of {total} not received]",
   "@multipart_partMissing": {"placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}}
 }
