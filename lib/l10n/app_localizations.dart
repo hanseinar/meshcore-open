@@ -16717,8 +16717,8 @@ abstract class AppLocalizations {
   /// No description provided for @multipart_waiting.
   ///
   /// In en, this message translates to:
-  /// **'Part {next} of {total} in a few seconds'**
-  String multipart_waiting(int next, int total);
+  /// **'Part {next} of {total} in {seconds} s'**
+  String multipart_waiting(int next, int total, int seconds);
 
   /// No description provided for @multipart_done.
   ///

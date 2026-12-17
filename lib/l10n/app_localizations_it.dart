@@ -10129,8 +10129,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String multipart_waiting(int next, int total) {
-    return 'Part $next of $total in a few seconds';
+  String multipart_waiting(int next, int total, int seconds) {
+    return 'Part $next of $total in $seconds s';
   }
 
   @override
