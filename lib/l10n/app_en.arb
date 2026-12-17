@@ -5803,11 +5803,11 @@
   "multipart_putBack": "Put back",
   "multipart_putBackTooltip": "Put the text that was not sent back in the message field",
   "appSettings_multipartGap": "Pause between message parts",
-  "appSettings_multipartGapSubtitle": "Long text is sent in numbered parts. Wait this long after each part before the next. Longer pauses make parts less likely to arrive out of order over many hops.",
+  "appSettings_multipartGapSubtitle": "Wait between the parts of a long message",
   "appSettings_multipartGapSeconds": "{seconds} s",
   "@appSettings_multipartGapSeconds": {"placeholders": {"seconds": {"type": "int"}}},
   "appSettings_combineMessageParts": "Combine message parts",
-  "appSettings_combineMessagePartsSubtitle": "Show a long message sent in numbered parts, (1/3) and so on, as one message in the right order. Each part is still stored on its own.",
+  "appSettings_combineMessagePartsSubtitle": "Show parts (1/3), (2/3)… as one message",
   "multipart_partMissing": "[part {number} of {total} missing]",
   "@multipart_partMissing": {"placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}}
 }
