@@ -53,8 +53,9 @@ class MultipartSendService {
 
   static final MultipartSendService instance = MultipartSendService._();
 
-  /// Shortest time between two parts.
-  static const Duration minGap = Duration(seconds: 10);
+  /// Shortest time between two parts. Long enough for the repeats of the
+  /// previous part to die down over several hops before the next goes out.
+  static const Duration minGap = Duration(seconds: 40);
 
   /// Longest wait for one part's outcome before it counts as failed.
   static const Duration partTimeout = Duration(minutes: 5);

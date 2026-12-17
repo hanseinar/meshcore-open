@@ -33,7 +33,8 @@ void main() {
       },
     );
     expect(sent, ['(1/3) a..', '(2/3) b..', '(3/3) c']);
-    expect(waits, [const Duration(seconds: 7), const Duration(seconds: 7)]);
+    final expected = MultipartSendService.minGap - const Duration(seconds: 3);
+    expect(waits, [expected, expected]);
     for (var i = 1; i < sentAt.length; i++) {
       expect(
         sentAt[i].difference(sentAt[i - 1]),
@@ -53,7 +54,7 @@ void main() {
       clock: () => now,
       delay: (d) async => waits.add(d),
       sendPart: (_, _) async {
-        now = now.add(const Duration(seconds: 40));
+        now = now.add(const Duration(seconds: 60));
         return PartOutcome.delivered;
       },
     );
