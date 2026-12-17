@@ -23,7 +23,11 @@ class MultipartProgress {
     required this.current,
     required this.state,
     required this.remainingText,
+    this.waitLeft,
   });
+
+  /// While waiting: time left before the next part goes out.
+  final Duration? waitLeft;
 
   /// Number of parts.
   final int total;
@@ -44,8 +48,8 @@ class MultipartProgress {
 /// Sends the parts of a long message one at a time, per conversation.
 ///
 /// The next part goes out only when the previous one is handled (delivered
-/// for a direct message, accepted by the radio for a channel) and at least
-/// [minGap] after the previous one was sent, so parts arrive in order and do
+/// for a direct message, accepted by the radio for a channel), and then only
+/// after [minGap] more, so parts arrive in order and do
 /// not crowd the channel. A run lives here, not in a screen, so it goes on
 /// when the chat is closed and shows again when it is opened.
 class MultipartSendService {
@@ -53,7 +57,10 @@ class MultipartSendService {
 
   static final MultipartSendService instance = MultipartSendService._();
 
-  /// Shortest time between two parts. Long enough for the repeats of the
+  static const Duration _tick = Duration(seconds: 1);
+
+  /// Shortest time between two parts, counted from when the previous one
+  /// was accepted by the radio (channels) or delivered (direct messages). Long enough for the repeats of the
   /// previous part to die down over several hops before the next goes out.
   static const Duration minGap = Duration(seconds: 40);
 
@@ -107,7 +114,12 @@ class MultipartSendService {
     final notifier = progressFor(conversationKey);
     _cancelled.remove(conversationKey);
 
-    MultipartProgress set(int current, MultipartState state, [int? stopAt]) {
+    MultipartProgress set(
+      int current,
+      MultipartState state, [
+      int? stopAt,
+      Duration? waitLeft,
+    ]) {
       final remaining = stopAt == null
           ? ''
           : chunks.sublist(stopAt).join(' ').trim();
@@ -116,28 +128,35 @@ class MultipartSendService {
         current: current,
         state: state,
         remainingText: remaining,
+        waitLeft: waitLeft,
       );
       notifier.value = p;
       return p;
     }
 
-    DateTime? lastSentAt;
+    // The gap counts from when the previous part was handled (accepted by
+    // the radio, or delivered), not from when it was handed over: handing
+    // over can itself take seconds.
+    DateTime? lastDoneAt;
     for (var i = 0; i < parts.length; i++) {
       if (_cancelled.remove(conversationKey)) {
         return set(i, MultipartState.cancelled, i);
       }
-      if (lastSentAt != null) {
-        final elapsed = now().difference(lastSentAt);
-        if (elapsed < gap) {
-          set(i, MultipartState.waiting);
-          await wait(gap - elapsed);
+      if (lastDoneAt != null) {
+        // Count down in steps of at most a second, so the banner can show
+        // how long is left.
+        while (true) {
+          final left = gap - now().difference(lastDoneAt);
+          if (left <= Duration.zero) break;
+          set(i, MultipartState.waiting, null, left);
+          await wait(left < _tick ? left : _tick);
           if (_cancelled.remove(conversationKey)) {
             return set(i, MultipartState.cancelled, i);
           }
         }
       }
       set(i + 1, MultipartState.sending);
-      lastSentAt = now();
+      final startedAt = now();
       PartOutcome outcome;
       try {
         outcome = await sendPart(parts[i], i);
@@ -145,6 +164,11 @@ class MultipartSendService {
         debugPrint('Multipart send: part ${i + 1} failed: $e');
         outcome = PartOutcome.failed;
       }
+      lastDoneAt = now();
+      debugPrint(
+        'Multipart send: part ${i + 1}/${parts.length} $outcome, '
+        'handed over at $startedAt, done at $lastDoneAt',
+      );
       if (outcome == PartOutcome.failed) {
         return set(i + 1, MultipartState.failed, i);
       }

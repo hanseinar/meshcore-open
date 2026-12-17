@@ -43,6 +43,7 @@ class MultipartSendBanner extends StatelessWidget {
           MultipartState.waiting => l10n.multipart_waiting(
             progress.current + 1,
             progress.total,
+            ((progress.waitLeft?.inMilliseconds ?? 0) / 1000).ceil(),
           ),
           MultipartState.done => l10n.multipart_done(progress.total),
           MultipartState.failed => l10n.multipart_failed(

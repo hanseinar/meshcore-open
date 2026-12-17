@@ -11,10 +11,11 @@ void main() {
   var key = 0;
   String nextKey() => 'test:${key++}';
 
-  test('parts go out in order with at least the gap between them', () async {
+  test('each part waits the full gap after the previous one is done', () async {
     var now = DateTime(2026, 12, 16, 22);
-    final waits = <Duration>[];
-    final sentAt = <DateTime>[];
+    var waited = Duration.zero;
+    final startedAt = <DateTime>[];
+    final doneAt = <DateTime>[];
     final sent = <String>[];
     final result = await service.run(
       conversationKey: nextKey(),
@@ -22,43 +23,55 @@ void main() {
       chunks: ['a', 'b', 'c'],
       clock: () => now,
       delay: (d) async {
-        waits.add(d);
+        expect(d, lessThanOrEqualTo(const Duration(seconds: 1)));
+        waited += d;
         now = now.add(d);
       },
       sendPart: (part, _) async {
         sent.add(part);
-        sentAt.add(now);
-        now = now.add(const Duration(seconds: 3)); // delivered after 3 s
-        return PartOutcome.delivered;
+        startedAt.add(now);
+        now = now.add(const Duration(seconds: 5)); // radio takes 5 s
+        doneAt.add(now);
+        return PartOutcome.sent;
       },
     );
     expect(sent, ['(1/3) a..', '(2/3) b..', '(3/3) c']);
-    final expected = MultipartSendService.minGap - const Duration(seconds: 3);
-    expect(waits, [expected, expected]);
-    for (var i = 1; i < sentAt.length; i++) {
+    for (var i = 1; i < sent.length; i++) {
       expect(
-        sentAt[i].difference(sentAt[i - 1]),
+        startedAt[i].difference(doneAt[i - 1]),
         greaterThanOrEqualTo(MultipartSendService.minGap),
       );
     }
+    expect(waited, MultipartSendService.minGap * 2);
     expect(result.state, MultipartState.done);
   });
 
-  test('a slow delivery needs no extra wait', () async {
+  test('the banner gets the time left while waiting', () async {
     var now = DateTime(2026, 12, 16, 22);
-    final waits = <Duration>[];
+    final k = nextKey();
+    final left = <Duration>[];
+    final notifier = service.progressFor(k);
+    void listener() {
+      final p = notifier.value;
+      if (p?.state == MultipartState.waiting) left.add(p!.waitLeft!);
+    }
+
+    notifier.addListener(listener);
     await service.run(
-      conversationKey: nextKey(),
+      conversationKey: k,
       parts: ['(1/2) a..', '(2/2) b'],
       chunks: ['a', 'b'],
+      gap: const Duration(seconds: 3),
       clock: () => now,
-      delay: (d) async => waits.add(d),
-      sendPart: (_, _) async {
-        now = now.add(const Duration(seconds: 60));
-        return PartOutcome.delivered;
-      },
+      delay: (d) async => now = now.add(d),
+      sendPart: (_, _) async => PartOutcome.sent,
     );
-    expect(waits, isEmpty);
+    notifier.removeListener(listener);
+    expect(left, [
+      const Duration(seconds: 3),
+      const Duration(seconds: 2),
+      const Duration(seconds: 1),
+    ]);
   });
 
   test('a failed part stops the run and gives back the rest', () async {
@@ -68,6 +81,7 @@ void main() {
       conversationKey: k,
       parts: ['(1/3) a..', '(2/3) b..', '(3/3) c'],
       chunks: ['a', 'b', 'c'],
+      gap: Duration.zero,
       delay: (_) async {},
       sendPart: (_, index) async {
         sent.add(index);
@@ -86,6 +100,7 @@ void main() {
       conversationKey: nextKey(),
       parts: ['(1/2) a..', '(2/2) b'],
       chunks: ['a', 'b'],
+      gap: Duration.zero,
       delay: (_) async {},
       sendPart: (_, _) async => throw StateError('radio gone'),
     );
@@ -100,6 +115,7 @@ void main() {
       conversationKey: k,
       parts: ['(1/3) a..', '(2/3) b..', '(3/3) c'],
       chunks: ['a', 'b', 'c'],
+      gap: Duration.zero,
       delay: (_) async {},
       sendPart: (_, index) async {
         sent.add(index);
@@ -122,6 +138,7 @@ void main() {
       conversationKey: k,
       parts: ['(1/2) a..', '(2/2) b'],
       chunks: ['a', 'b'],
+      gap: Duration.zero,
       delay: (_) async {},
       clock: () => DateTime(2026),
       sendPart: (_, _) async {
