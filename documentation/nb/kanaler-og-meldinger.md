@@ -122,14 +122,14 @@ En melding over nettet har plass til litt under 150 tegn, færre med æ, ø, å 
 - Under feltet står det **Sends as N messages** når teksten blir delt.
 - Hver del starter med nummeret, for eksempel `(1/3)`, og alle deler unntatt den siste slutter med `..`, så mottakeren ser at det kommer mer.
 - Teksten deles mellom ord, og ved linjeskift når det passer. Bare et ord som er lengre enn en hel melding, deles inne i ordet.
-- **Kanaler:** høyst 5 deler. Når radioen har tatt imot en del, venter appen 10 sekunder før neste, så repetisjonene av forrige del er ferdige og delene kommer i riktig rekkefølge. Svarer du på en melding, er det første del som er svaret.
-- **Direktemeldinger:** høyst 10 deler. Neste del sendes først når den forrige er levert, og så 10 sekunder etter det.
+- **Kanaler:** høyst 5 deler. Når radioen har tatt imot en del, venter appen en pause før neste (standard 30 sekunder), så repetisjonene av forrige del er ferdige og delene oftere kommer i riktig rekkefølge. Svarer du på en melding, er det første del som er svaret.
+- **Direktemeldinger:** høyst 10 deler. Neste del sendes først når den forrige er levert, og så pausen etter det.
 
 Over meldingsfeltet står det hvilken del som sendes, eller hvor mange sekunder det er til neste, med en fremdriftslinje og **Stop sending**. Sendingen fortsetter selv om du går ut av samtalen. Mens den pågår, kan du ikke sende andre meldinger i samme samtale.
 
 Kommer en del i en direktemelding ikke fram etter alle forsøkene, eller svarer ikke mottakeren innen 5 minutter, stopper sendingen. Det samme skjer om du trykker **Stop sending**. **Put back** legger teksten som ikke ble sendt tilbake i meldingsfeltet, så du kan sende den på nytt.
 
-En lang melding på 5 deler tar derfor minst 40 sekunder i en kanal. Ventetiden er prøvd ut i praksis, ikke målt.
+Pausen stilles under **Settings → App Settings → Messaging → Pause between message parts**, fra 5 til 120 sekunder. Over mange hopp kan delene komme i feil rekkefølge eller en del falle ut, fordi hver del finner sin egen vei gjennom nettet. En lengre pause gjør feil rekkefølge sjeldnere, men ingen pause kan garantere rekkefølgen i en kanal. Med 30 sekunder tar en melding på 5 deler minst 2 minutter.
 
 ### Hurtigmeldinger
 

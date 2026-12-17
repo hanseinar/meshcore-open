@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../models/app_settings.dart';
+
 /// Result of sending one part.
 enum PartOutcome {
   /// Sent, and for direct messages confirmed delivered.
@@ -59,10 +61,12 @@ class MultipartSendService {
 
   static const Duration _tick = Duration(seconds: 1);
 
-  /// Shortest time between two parts, counted from when the previous one
-  /// was accepted by the radio (channels) or delivered (direct messages). Long enough for the repeats of the
-  /// previous part to die down over several hops before the next goes out.
-  static const Duration minGap = Duration(seconds: 10);
+  /// Default time between two parts, counted from when the previous one
+  /// was accepted by the radio (channels) or delivered (direct messages).
+  /// Screens pass the user's setting (`AppSettings.multipartGapSeconds`).
+  static const Duration minGap = Duration(
+    seconds: AppSettings.defaultMultipartGapSeconds,
+  );
 
   /// Longest wait for one part's outcome before it counts as failed.
   static const Duration partTimeout = Duration(minutes: 5);

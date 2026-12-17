@@ -1155,8 +1155,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       (c) => c.publicKeyHex == contactKey,
       orElse: () => widget.contact,
     );
+    final gapSeconds = context
+        .read<AppSettingsService>()
+        .settings
+        .multipartGapSeconds;
     return MultipartSendService.instance.run(
       conversationKey: _multipartKey,
+      gap: Duration(seconds: gapSeconds),
       parts: split.parts,
       chunks: split.chunks,
       sendPart: (part, _) {

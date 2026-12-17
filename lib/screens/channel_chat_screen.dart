@@ -3174,8 +3174,13 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     final connector = context.read<MeshCoreConnector>();
     final channel = widget.channel;
     final prefix = replyTo == null ? '' : _replyPrefix(replyTo);
+    final gapSeconds = context
+        .read<AppSettingsService>()
+        .settings
+        .multipartGapSeconds;
     return MultipartSendService.instance.run(
       conversationKey: _multipartKey,
+      gap: Duration(seconds: gapSeconds),
       parts: split.parts,
       chunks: split.chunks,
       sendPart: (part, index) async {

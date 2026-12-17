@@ -5801,5 +5801,9 @@
   "@multipart_cancelled": {"placeholders": {"count": {"type": "int"}}},
   "multipart_cancel": "Stop sending",
   "multipart_putBack": "Put back",
-  "multipart_putBackTooltip": "Put the text that was not sent back in the message field"
+  "multipart_putBackTooltip": "Put the text that was not sent back in the message field",
+  "appSettings_multipartGap": "Pause between message parts",
+  "appSettings_multipartGapSubtitle": "Long text is sent in numbered parts. Wait this long after each part before the next. Longer pauses make parts less likely to arrive out of order over many hops.",
+  "appSettings_multipartGapSeconds": "{seconds} s",
+  "@appSettings_multipartGapSeconds": {"placeholders": {"seconds": {"type": "int"}}}
 }

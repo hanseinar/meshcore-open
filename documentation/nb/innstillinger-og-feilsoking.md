@@ -34,6 +34,7 @@ Under **App Settings → Messaging**:
 
 - **Quick messages (N)**: siden med hurtigmeldinger. Se [Hurtigmeldinger](kanaler-og-meldinger.md#hurtigmeldinger).
 - **Keep screen on in chats**: skjermen holdes på mens en samtale er åpen, og slipper når du går ut av den. Av som standard.
+- **Pause between message parts**: hvor lenge appen venter mellom delene av en lang melding, 5 til 120 sekunder. Standard 30 sekunder. Se [Lange meldinger](kanaler-og-meldinger.md#lange-meldinger).
 
 Under **Settings**:
 
