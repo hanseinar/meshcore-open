@@ -10169,10 +10169,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get appSettings_multipartGapSubtitle =>
-      'Long text is sent in numbered parts. Wait this long after each part before the next. Longer pauses make parts less likely to arrive out of order over many hops.';
+      'Wait between the parts of a long message';
 
   @override
   String appSettings_multipartGapSeconds(int seconds) {
     return '$seconds s';
+  }
+
+  @override
+  String get appSettings_combineMessageParts => 'Combine message parts';
+
+  @override
+  String get appSettings_combineMessagePartsSubtitle =>
+      'Show parts (1/3), (2/3)… as one message';
+
+  @override
+  String multipart_partMissing(int number, int total) {
+    return '[part $number of $total missing]';
   }
 }

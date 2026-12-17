@@ -1055,10 +1055,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   /// The conversation with the numbered parts of long messages shown as one
   /// message, when the setting is on.
   List<Message> _withPartsCombined(BuildContext context, List<Message> raw) {
-    final on = context
-        .watch<AppSettingsService>()
-        .settings
-        .combineMessageParts;
+    final on = context.watch<AppSettingsService>().settings.combineMessageParts;
     if (!on) return raw;
     return MessagePartCombiner.combine<Message>(
       raw,

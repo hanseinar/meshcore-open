@@ -26,7 +26,10 @@ class MessagePart {
     if (total < 2 || total > 20 || number < 1 || number > total) return null;
     var body = text.substring(match.end);
     if (number < total && body.endsWith(MessageSplitter.continuation)) {
-      body = body.substring(0, body.length - MessageSplitter.continuation.length);
+      body = body.substring(
+        0,
+        body.length - MessageSplitter.continuation.length,
+      );
     }
     return MessagePart(number: number, total: total, body: body.trim());
   }
@@ -55,8 +58,7 @@ class MessagePartCombiner {
     required String? Function(T) translatedTextOf,
     required String Function(T) senderOf,
     required DateTime Function(T) sentAtOf,
-    required T Function(T anchor, String text, String? translatedText)
-    withText,
+    required T Function(T anchor, String text, String? translatedText) withText,
     required String Function(int number, int total) missingText,
   }) {
     final groups = <_Group<T>>[];

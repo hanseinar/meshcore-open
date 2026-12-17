@@ -395,7 +395,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "cs": [
@@ -797,7 +800,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "de": [
@@ -1196,7 +1202,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "es": [
@@ -1595,7 +1604,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "fr": [
@@ -1994,7 +2006,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "hu": [
@@ -2393,7 +2408,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "it": [
@@ -2792,7 +2810,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "ja": [
@@ -3191,7 +3212,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "ko": [
@@ -3590,7 +3614,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "nl": [
@@ -3989,7 +4016,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "pl": [
@@ -4388,7 +4418,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "pt": [
@@ -4787,7 +4820,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "pt_PT": [
@@ -5186,7 +5222,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "ru": [
@@ -5585,7 +5624,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "sk": [
@@ -5984,7 +6026,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "sl": [
@@ -6383,7 +6428,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "sv": [
@@ -6782,7 +6830,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "uk": [
@@ -7181,7 +7232,10 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ],
 
   "zh": [
@@ -7580,6 +7634,9 @@
     "multipart_putBackTooltip",
     "appSettings_multipartGap",
     "appSettings_multipartGapSubtitle",
-    "appSettings_multipartGapSeconds"
+    "appSettings_multipartGapSeconds",
+    "appSettings_combineMessageParts",
+    "appSettings_combineMessagePartsSubtitle",
+    "multipart_partMissing"
   ]
 }

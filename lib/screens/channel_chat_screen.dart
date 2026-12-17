@@ -2450,10 +2450,7 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
     BuildContext context,
     List<ChannelMessage> raw,
   ) {
-    final on = context
-        .watch<AppSettingsService>()
-        .settings
-        .combineMessageParts;
+    final on = context.watch<AppSettingsService>().settings.combineMessageParts;
     if (!on) return raw;
     // Messages are replaced in place when they change (repeats, status), so
     // the signature covers every element, not just the list.

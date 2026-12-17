@@ -16765,7 +16765,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSettings_multipartGapSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Long text is sent in numbered parts. Wait this long after each part before the next. Longer pauses make parts less likely to arrive out of order over many hops.'**
+  /// **'Wait between the parts of a long message'**
   String get appSettings_multipartGapSubtitle;
 
   /// No description provided for @appSettings_multipartGapSeconds.
@@ -16773,6 +16773,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{seconds} s'**
   String appSettings_multipartGapSeconds(int seconds);
+
+  /// No description provided for @appSettings_combineMessageParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Combine message parts'**
+  String get appSettings_combineMessageParts;
+
+  /// No description provided for @appSettings_combineMessagePartsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show parts (1/3), (2/3)… as one message'**
+  String get appSettings_combineMessagePartsSubtitle;
+
+  /// No description provided for @multipart_partMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'[part {number} of {total} missing]'**
+  String multipart_partMissing(int number, int total);
 }
 
 class _AppLocalizationsDelegate
