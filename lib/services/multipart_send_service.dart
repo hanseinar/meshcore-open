@@ -62,7 +62,7 @@ class MultipartSendService {
   /// Shortest time between two parts, counted from when the previous one
   /// was accepted by the radio (channels) or delivered (direct messages). Long enough for the repeats of the
   /// previous part to die down over several hops before the next goes out.
-  static const Duration minGap = Duration(seconds: 40);
+  static const Duration minGap = Duration(seconds: 10);
 
   /// Longest wait for one part's outcome before it counts as failed.
   static const Duration partTimeout = Duration(minutes: 5);
