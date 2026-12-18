@@ -16791,6 +16791,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'[part {number} of {total} not received]'**
   String multipart_partMissing(int number, int total);
+
+  /// No description provided for @channels_keepHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep hidden'**
+  String get channels_keepHidden;
+
+  /// No description provided for @channels_keepHiddenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays active and notifies, but stays out of the list until you show it again.'**
+  String get channels_keepHiddenHint;
+
+  /// No description provided for @channels_keptHiddenSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} kept hidden. It stays out of the list until you show it again.'**
+  String channels_keptHiddenSnack(String name);
+
+  /// No description provided for @channels_keptHiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept hidden from channel list'**
+  String get channels_keptHiddenLabel;
 }
 
 class _AppLocalizationsDelegate

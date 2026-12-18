@@ -357,11 +357,7 @@ void main() {
   testWidgets('a kept-hidden channel stays hidden when a message arrives', (
     tester,
   ) async {
-    await pumpChannels(
-      tester,
-      hidden: {'#busy': _arrived(1)},
-      kept: {'#busy'},
-    );
+    await pumpChannels(tester, hidden: {'#busy': _arrived(1)}, kept: {'#busy'});
 
     // #busy got a message after it was hidden, but it is kept hidden.
     expect(find.text('#busy'), findsNothing);

@@ -398,7 +398,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "cs": [
@@ -803,7 +807,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "de": [
@@ -1205,7 +1213,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "es": [
@@ -1607,7 +1619,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "fr": [
@@ -2009,7 +2025,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "hu": [
@@ -2411,7 +2431,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "it": [
@@ -2813,7 +2837,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "ja": [
@@ -3215,7 +3243,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "ko": [
@@ -3617,7 +3649,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "nl": [
@@ -4019,7 +4055,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "pl": [
@@ -4421,7 +4461,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "pt": [
@@ -4823,7 +4867,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "pt_PT": [
@@ -5225,7 +5273,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "ru": [
@@ -5627,7 +5679,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "sk": [
@@ -6029,7 +6085,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "sl": [
@@ -6431,7 +6491,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "sv": [
@@ -6833,7 +6897,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "uk": [
@@ -7235,7 +7303,11 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ],
 
   "zh": [
@@ -7637,6 +7709,10 @@
     "appSettings_multipartGapSeconds",
     "appSettings_combineMessageParts",
     "appSettings_combineMessagePartsSubtitle",
-    "multipart_partMissing"
+    "multipart_partMissing",
+    "channels_keepHidden",
+    "channels_keepHiddenHint",
+    "channels_keptHiddenSnack",
+    "channels_keptHiddenLabel"
   ]
 }

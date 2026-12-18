@@ -633,7 +633,10 @@ class AppSettingsService extends ChangeNotifier {
       return;
     }
     await updateSettings(
-      _settings.copyWith(hiddenChannels: const {}, keptHiddenChannels: const []),
+      _settings.copyWith(
+        hiddenChannels: const {},
+        keptHiddenChannels: const [],
+      ),
     );
   }
 

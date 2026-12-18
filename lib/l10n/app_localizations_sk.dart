@@ -10180,4 +10180,19 @@ class AppLocalizationsSk extends AppLocalizations {
   String multipart_partMissing(int number, int total) {
     return '[part $number of $total not received]';
   }
+
+  @override
+  String get channels_keepHidden => 'Keep hidden';
+
+  @override
+  String get channels_keepHiddenHint =>
+      'Stays active and notifies, but stays out of the list until you show it again.';
+
+  @override
+  String channels_keptHiddenSnack(String name) {
+    return '$name kept hidden. It stays out of the list until you show it again.';
+  }
+
+  @override
+  String get channels_keptHiddenLabel => 'Kept hidden from channel list';
 }

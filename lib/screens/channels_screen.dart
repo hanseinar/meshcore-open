@@ -421,9 +421,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
         .getChannelNotificationMode(channel.muteKey);
     final keptHidden =
         hidden &&
-        context.read<AppSettingsService>().isChannelKeptHidden(
-          channel.muteKey,
-        );
+        context.read<AppSettingsService>().isChannelKeptHidden(channel.muteKey);
     final scheme = Theme.of(context).colorScheme;
 
     // Determine icon and colors based on channel type
