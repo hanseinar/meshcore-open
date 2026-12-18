@@ -24,7 +24,7 @@
 | Connected | "Connected to \<device name, USB port or TCP endpoint\>" | Green |
 | Disconnecting | "Disconnecting..." | Orange |
 
-**Need a new node? card** (bottom of the page): Shown only when the remote `_banner.meshcoreopen.org` record turns it on, and not on a screen too short for it (under 480 dp, such as a landscape phone). Tapping it opens the shop link. **Close** hides it on every tab until you leave the page; it shows again the next time you open it.
+**Need a new node? card** (bottom of the page): Not shown in the LA8DKA fork, which does not promote hardware and makes no `_banner` lookup. Upstream: shown only when the remote `_banner.meshcoreopen.org` record turns it on, and not on a screen too short for it (under 480 dp, such as a landscape phone). Tapping it opens the shop link. **Close** hides it on every tab until you leave the page; it shows again the next time you open it.
 
 ## Bluetooth Tab
 

@@ -308,7 +308,9 @@ void main() {
       PrefsManager.reset();
     });
 
-    testWidgets('Close keeps it hidden on every tab until the page closes', (
+    // The LA8DKA fork promotes no hardware: the banner never shows, even
+    // when the remote record turns it on.
+    testWidgets('is never shown, even when the record turns it on', (
       tester,
     ) async {
       await tester.runAsync(PrefsManager.initialize);
@@ -316,24 +318,8 @@ void main() {
       await tester.pumpWidget(_buildTestApp(connector));
 
       await _openConnectScreen(tester);
-      expect(find.text('Need a new node?'), findsOneWidget);
-
-      await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
       expect(find.text('Need a new node?'), findsNothing);
-
-      final tabs = ['TCP', 'Bluetooth'];
-      if (PlatformInfo.supportsUsbSerial) tabs.insert(0, 'USB');
-      for (final tab in tabs) {
-        await tester.tap(find.widgetWithText(Tab, tab));
-        await tester.pumpAndSettle();
-        expect(find.text('Need a new node?'), findsNothing);
-      }
-
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await _openConnectScreen(tester);
-      expect(find.text('Need a new node?'), findsOneWidget);
       await _unmount(tester);
     });
   });
