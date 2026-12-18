@@ -72,6 +72,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   ) => ChannelVisibility.isHidden(
     settings.channelHiddenAt(channel.muteKey),
     connector.latestVisibleChannelMessage(channel)?.receivedAt,
+    keep: settings.isChannelKeptHidden(channel.muteKey),
   );
 
   @override
@@ -418,6 +419,11 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     final notificationMode = context
         .watch<AppSettingsService>()
         .getChannelNotificationMode(channel.muteKey);
+    final keptHidden =
+        hidden &&
+        context.read<AppSettingsService>().isChannelKeptHidden(
+          channel.muteKey,
+        );
     final scheme = Theme.of(context).colorScheme;
 
     // Determine icon and colors based on channel type
@@ -565,10 +571,14 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                       children: [
                         if (hidden) ...[
                           Icon(
-                            Icons.visibility_off_outlined,
+                            keptHidden
+                                ? Icons.lock_outline
+                                : Icons.visibility_off_outlined,
                             size: 16,
                             color: scheme.onSurfaceVariant,
-                            semanticLabel: context.l10n.channels_hiddenLabel,
+                            semanticLabel: keptHidden
+                                ? context.l10n.channels_keptHiddenLabel
+                                : context.l10n.channels_hiddenLabel,
                           ),
                           const SizedBox(width: 4),
                         ],
@@ -818,6 +828,19 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
                   onTap: () {
                     Navigator.pop(sheetContext);
                     hideChannelFromList(parentContext, channel);
+                  },
+                ),
+              if (!parentContext.read<AppSettingsService>().isChannelKeptHidden(
+                channel.muteKey,
+              ))
+                ListTile(
+                  key: const ValueKey('channel_action_keep_hidden'),
+                  leading: const Icon(Icons.lock_outline),
+                  title: Text(sheetContext.l10n.channels_keepHidden),
+                  subtitle: Text(sheetContext.l10n.channels_keepHiddenHint),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    hideChannelFromList(parentContext, channel, keep: true);
                   },
                 ),
               ListTile(

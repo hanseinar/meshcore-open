@@ -64,6 +64,7 @@ Har du mange kanaler du vil ha, men sjelden bruker, kan du skjule dem fra lista.
 
 - **Skjul en kanal**: trykk lenge på kanalen i lista, eller åpne ⋮ inne i kanalen, og velg **Hide from channel list**. Du får en bekreftelse med **Undo**.
 - **Ny melding**: kommer det en melding i en skjult kanal, dukker den opp i lista igjen. Den blir liggende til du skjuler den på nytt. Meldinger som stoppes av meldingsfilteret, henter den ikke fram.
+- **Hold skjult** (*LA8DKA-tillegg*): velg **Keep hidden** i samme meny i stedet. Da blir kanalen liggende skjult selv om det kommer meldinger, til du viser den igjen med **Show in channel list** eller fjerner krysset under **Choose**. Den er fortsatt aktiv og varsler som før. I lista over skjulte kanaler har den et hengelås-ikon i stedet for øyet. Velger du **Hide from channel list** på en kanal som holdes skjult, går den tilbake til å dukke opp ved nye meldinger.
 - **Velg hvilke som er skjult**: under søkefeltet står for eksempel «9 hidden channels» med knappen **Choose**. Den, og **Hidden channels** i ⋮ over kanallista, åpner en liste over alle kanaler med avkryssing. Kryss av de du vil skjule, fjern krysset for de du vil se igjen, og trykk **Apply**. **Cancel** endrer ingenting.
 - **Søk** finner alltid skjulte kanaler.
 - **Vis igjen**: **Show in channel list** viser én kanal igjen, eller fjern krysset i **Hidden channels**.

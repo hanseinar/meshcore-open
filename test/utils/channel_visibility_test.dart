@@ -60,4 +60,17 @@ void main() {
       expect(ChannelVisibility.mergeManualOrder([0, 1], [5, 0]), [0, 1, 5]);
     });
   });
+
+  test('a kept-hidden channel stays hidden whatever arrives', () {
+    final hiddenAt = DateTime(2026, 12, 18, 12);
+    expect(
+      ChannelVisibility.isHidden(
+        hiddenAt,
+        hiddenAt.add(const Duration(hours: 1)),
+        keep: true,
+      ),
+      isTrue,
+    );
+    expect(ChannelVisibility.isHidden(null, null, keep: true), isTrue);
+  });
 }

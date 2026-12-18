@@ -30,4 +30,14 @@ void main() {
     expect(settings.copyWith().hiddenChannels, {'#no': 1});
     expect(settings.copyWith(hiddenChannels: {}).hiddenChannels, isEmpty);
   });
+
+  test('kept-hidden channels survive JSON', () {
+    final settings = AppSettings().copyWith(
+      hiddenChannels: {'#eu': 1},
+      keptHiddenChannels: ['#eu'],
+    );
+    final restored = AppSettings.fromJson(settings.toJson());
+    expect(restored.keptHiddenChannels, ['#eu']);
+    expect(AppSettings.fromJson(const {}).keptHiddenChannels, isEmpty);
+  });
 }

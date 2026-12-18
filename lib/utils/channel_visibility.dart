@@ -3,7 +3,8 @@
 /// A hidden channel stays active on the radio: it receives, stores and
 /// notifies as before. It is only left out of the list until a message
 /// arrives after it was hidden; then it shows again until the user hides it
-/// once more.
+/// once more. A channel the user chose to keep hidden stays hidden whatever
+/// arrives, until the user shows it again.
 class ChannelVisibility {
   ChannelVisibility._();
 
@@ -13,7 +14,12 @@ class ChannelVisibility {
   /// Arrival time, not the sender's clock, decides: sender clocks can be far
   /// off. A message received in the same millisecond as the hide does not
   /// show the channel again.
-  static bool isHidden(DateTime? hiddenAt, DateTime? latestReceivedAt) {
+  static bool isHidden(
+    DateTime? hiddenAt,
+    DateTime? latestReceivedAt, {
+    bool keep = false,
+  }) {
+    if (keep) return true;
     if (hiddenAt == null) return false;
     if (latestReceivedAt == null) return true;
     return !latestReceivedAt.isAfter(hiddenAt);

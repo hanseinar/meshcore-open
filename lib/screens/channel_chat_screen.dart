@@ -624,6 +624,8 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             showChannelNotificationModeSheet(context, muteKey);
           case 'hideFromList':
             hideChannelFromList(context, widget.channel);
+          case 'keepHidden':
+            hideChannelFromList(context, widget.channel, keep: true);
           case 'showInList':
             context.read<AppSettingsService>().unhideChannel(muteKey);
           case 'compression':
@@ -684,12 +686,16 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
             .read<AppSettingsService>()
             .getChannelNotificationMode(muteKey);
         final readOnly = isRadioReadOnly(context.read<MeshCoreConnector>());
+        final keptHidden = context
+            .read<AppSettingsService>()
+            .isChannelKeptHidden(muteKey);
         final hiddenFromList = ChannelVisibility.isHidden(
           context.read<AppSettingsService>().channelHiddenAt(muteKey),
           context
               .read<MeshCoreConnector>()
               .latestVisibleChannelMessage(widget.channel)
               ?.receivedAt,
+          keep: keptHidden,
         );
         return [
           if (_messageFilter case final filter? when filter.settings.enabled)
@@ -722,6 +728,14 @@ class _ChannelChatScreenState extends State<ChannelChatScreen>
                   : context.l10n.channels_hideFromList,
             ),
           ),
+          if (!keptHidden)
+            PopupMenuItem(
+              value: 'keepHidden',
+              child: _menuRow(
+                Icons.lock_outline,
+                context.l10n.channels_keepHidden,
+              ),
+            ),
           PopupMenuItem(
             value: 'compression',
             child: _menuRow(

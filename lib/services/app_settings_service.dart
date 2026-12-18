@@ -586,22 +586,55 @@ class AppSettingsService extends ChangeNotifier {
 
   /// Hides [channelKey] from the channel list until a message arrives after
   /// [at] (default now). The channel stays active and keeps notifying.
-  Future<void> hideChannel(String channelKey, {DateTime? at}) async {
+  ///
+  /// With [keep], it stays hidden when messages arrive, until shown again.
+  /// Without it, a channel that was kept hidden goes back to showing again
+  /// on the next message.
+  Future<void> hideChannel(
+    String channelKey, {
+    DateTime? at,
+    bool keep = false,
+  }) async {
     final updated = Map<String, int>.from(_settings.hiddenChannels)
       ..[channelKey] = (at ?? DateTime.now()).millisecondsSinceEpoch;
-    await updateSettings(_settings.copyWith(hiddenChannels: updated));
+    final kept = _settings.keptHiddenChannels
+        .where((k) => k != channelKey)
+        .toList();
+    if (keep) kept.add(channelKey);
+    await updateSettings(
+      _settings.copyWith(hiddenChannels: updated, keptHiddenChannels: kept),
+    );
   }
 
+  /// Whether [channelKey] stays hidden even when messages arrive.
+  bool isChannelKeptHidden(String channelKey) =>
+      _settings.keptHiddenChannels.contains(channelKey);
+
   Future<void> unhideChannel(String channelKey) async {
-    if (!_settings.hiddenChannels.containsKey(channelKey)) return;
+    if (!_settings.hiddenChannels.containsKey(channelKey) &&
+        !isChannelKeptHidden(channelKey)) {
+      return;
+    }
     final updated = Map<String, int>.from(_settings.hiddenChannels)
       ..remove(channelKey);
-    await updateSettings(_settings.copyWith(hiddenChannels: updated));
+    await updateSettings(
+      _settings.copyWith(
+        hiddenChannels: updated,
+        keptHiddenChannels: _settings.keptHiddenChannels
+            .where((k) => k != channelKey)
+            .toList(),
+      ),
+    );
   }
 
   Future<void> unhideAllChannels() async {
-    if (_settings.hiddenChannels.isEmpty) return;
-    await updateSettings(_settings.copyWith(hiddenChannels: const {}));
+    if (_settings.hiddenChannels.isEmpty &&
+        _settings.keptHiddenChannels.isEmpty) {
+      return;
+    }
+    await updateSettings(
+      _settings.copyWith(hiddenChannels: const {}, keptHiddenChannels: const []),
+    );
   }
 
   Future<void> setTcpServerAddress(String value) async {

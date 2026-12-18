@@ -183,6 +183,7 @@ void main() {
   Future<AppSettingsService> pumpChannels(
     WidgetTester tester, {
     Map<String, DateTime> hidden = const {},
+    Set<String> kept = const {},
   }) async {
     await _seed(
       channelMessages: {
@@ -209,7 +210,11 @@ void main() {
     await tester.runAsync(settings.loadSettings);
     for (final entry in hidden.entries) {
       await tester.runAsync(
-        () => settings.hideChannel(entry.key, at: entry.value),
+        () => settings.hideChannel(
+          entry.key,
+          at: entry.value,
+          keep: kept.contains(entry.key),
+        ),
       );
     }
     final connector = await _connector(tester);
@@ -346,6 +351,61 @@ void main() {
     expect(find.text('#quiet'), findsOneWidget);
     expect(find.text('#normal'), findsOneWidget);
     expect(find.textContaining('hidden channel'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a kept-hidden channel stays hidden when a message arrives', (
+    tester,
+  ) async {
+    await pumpChannels(
+      tester,
+      hidden: {'#busy': _arrived(1)},
+      kept: {'#busy'},
+    );
+
+    // #busy got a message after it was hidden, but it is kept hidden.
+    expect(find.text('#busy'), findsNothing);
+    expect(find.text('1 hidden channel'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Keep hidden from the long-press sheet, then Undo', (
+    tester,
+  ) async {
+    final settings = await pumpChannels(tester);
+
+    await tester.longPress(find.text('#busy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('channel_action_keep_hidden')));
+    await tester.pumpAndSettle();
+
+    expect(settings.isChannelKeptHidden('#busy'), isTrue);
+    expect(find.text('#busy'), findsNothing);
+    expect(find.textContaining('#busy kept hidden.'), findsOneWidget);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(settings.isChannelKeptHidden('#busy'), isFalse);
+    expect(settings.channelHiddenAt('#busy'), isNull);
+    expect(find.text('#busy'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Show in list ends keep hidden', (tester) async {
+    final settings = await pumpChannels(
+      tester,
+      hidden: {'#busy': _arrived(1)},
+      kept: {'#busy'},
+    );
+
+    await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(CheckboxListTile, '#busy'));
+    await tester.tap(find.byKey(const ValueKey('hidden_channels_apply')));
+    await tester.pumpAndSettle();
+
+    expect(settings.isChannelKeptHidden('#busy'), isFalse);
+    expect(find.text('#busy'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

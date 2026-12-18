@@ -219,6 +219,10 @@ class AppSettings {
   /// time they were hidden in milliseconds since the epoch. A channel shows
   /// again once a message arrives after that time.
   final Map<String, int> hiddenChannels;
+
+  /// Hidden channels, by [Channel.muteKey], that stay hidden when messages
+  /// arrive, until the user shows them again.
+  final List<String> keptHiddenChannels;
   final bool mapShowDiscoveryContacts;
   final bool evictDiscoveredContactsEnabled;
   final String tcpServerAddress;
@@ -376,6 +380,7 @@ class AppSettings {
     this.unitSystem = UnitSystem.metric,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
     Map<String, int>? hiddenChannels,
+    List<String>? keptHiddenChannels,
     this.mapShowDiscoveryContacts = true,
     this.evictDiscoveredContactsEnabled = true,
     this.tcpServerAddress = '',
@@ -410,6 +415,7 @@ class AppSettings {
        batteryChemistryByRepeaterId = batteryChemistryByRepeaterId ?? {},
        channelNotificationModes = channelNotificationModes ?? {},
        hiddenChannels = hiddenChannels ?? {},
+       keptHiddenChannels = keptHiddenChannels ?? const [],
        imageCodecDownloadedModels = imageCodecDownloadedModels ?? const [],
        translationDownloadedModels = translationDownloadedModels ?? const [],
        cyr2latProfiles =
@@ -492,6 +498,7 @@ class AppSettings {
         (key, value) => MapEntry(key, value.name),
       ),
       'hidden_channels': hiddenChannels,
+      'kept_hidden_channels': keptHiddenChannels,
       'map_show_discovery_contacts': mapShowDiscoveryContacts,
       'evict_discovered_contacts_enabled': evictDiscoveredContactsEnabled,
       'tcp_server_address': tcpServerAddress,
@@ -678,6 +685,10 @@ class AppSettings {
             if (entry.value case final int hiddenAt)
               entry.key.toString(): hiddenAt,
       },
+      keptHiddenChannels: [
+        if (json['kept_hidden_channels'] case final List<dynamic> kept)
+          for (final key in kept) key.toString(),
+      ],
       mapShowDiscoveryContacts:
           json['map_show_discovery_contacts'] as bool? ?? true,
       evictDiscoveredContactsEnabled:
@@ -830,6 +841,7 @@ class AppSettings {
     UnitSystem? unitSystem,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
     Map<String, int>? hiddenChannels,
+    List<String>? keptHiddenChannels,
     bool? mapShowDiscoveryContacts,
     bool? evictDiscoveredContactsEnabled,
     String? tcpServerAddress,
@@ -948,6 +960,7 @@ class AppSettings {
       channelNotificationModes:
           channelNotificationModes ?? this.channelNotificationModes,
       hiddenChannels: hiddenChannels ?? this.hiddenChannels,
+      keptHiddenChannels: keptHiddenChannels ?? this.keptHiddenChannels,
       mapShowDiscoveryContacts:
           mapShowDiscoveryContacts ?? this.mapShowDiscoveryContacts,
       evictDiscoveredContactsEnabled:

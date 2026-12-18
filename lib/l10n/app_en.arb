@@ -5809,5 +5809,10 @@
   "appSettings_combineMessageParts": "Combine message parts",
   "appSettings_combineMessagePartsSubtitle": "Show parts (1/3), (2/3)… as one message",
   "multipart_partMissing": "[part {number} of {total} not received]",
-  "@multipart_partMissing": {"placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}}
+  "@multipart_partMissing": {"placeholders": {"number": {"type": "int"}, "total": {"type": "int"}}},
+  "channels_keepHidden": "Keep hidden",
+  "channels_keepHiddenHint": "Stays active and notifies, but stays out of the list until you show it again.",
+  "channels_keptHiddenSnack": "{name} kept hidden. It stays out of the list until you show it again.",
+  "@channels_keptHiddenSnack": {"placeholders": {"name": {"type": "String"}}},
+  "channels_keptHiddenLabel": "Kept hidden from channel list"
 }
