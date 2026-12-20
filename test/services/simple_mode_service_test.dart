@@ -36,11 +36,19 @@ Contact _contact(Uint8List key, String name, int type) => Contact(
   lastSeen: DateTime.fromMillisecondsSinceEpoch(1700000000000),
 );
 
-Message _incoming(Uint8List from, String text, int seconds) => Message(
+Message _incoming(
+  Uint8List from,
+  String text,
+  int seconds, {
+  int? receivedSeconds,
+}) => Message(
   senderKey: from,
   text: text,
   timestamp: DateTime.fromMillisecondsSinceEpoch(
     1700000000000 + seconds * 1000,
+  ),
+  receivedAt: DateTime.fromMillisecondsSinceEpoch(
+    1700000000000 + (receivedSeconds ?? seconds) * 1000,
   ),
   isOutgoing: false,
   status: MessageStatus.delivered,
@@ -64,7 +72,8 @@ Future<void> _seedRadio() async {
     _incoming(_aliceKey, 'dinner at five', 2),
   ]);
   await messages.saveMessages(bob.publicKeyHex, [
-    _incoming(_bobKey, 'hello from bob', 3),
+    // Bob's clock is two days ahead, but his message arrived before Alice's.
+    _incoming(_bobKey, 'hello from bob', 172800, receivedSeconds: 1),
   ]);
   await LastRadioStore().save(
     LastRadio(
@@ -238,9 +247,10 @@ void main() {
 
     // Messages from people not on the list, when the adult allows it.
     await tester.runAsync(() => service.setShowUnknown(true));
+    // Newest by arrival, not by the sender's clock.
     expect(service.conversations(connector).map((c) => c.lastText), [
-      'hello from bob',
       'dinner at five',
+      'hello from bob',
     ]);
     expect(
       service.allowsContactNotification(connector, pubKeyToHex(_bobKey)),

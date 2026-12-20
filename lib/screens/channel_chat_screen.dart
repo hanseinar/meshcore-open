@@ -29,7 +29,6 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
-import '../helpers/channel_participants.dart';
 import '../helpers/mention_autocomplete.dart';
 import '../helpers/message_search.dart';
 import '../helpers/message_fit.dart';

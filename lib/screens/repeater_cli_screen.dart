@@ -31,7 +31,8 @@ class RepeaterCliScreen extends StatefulWidget {
     {'labelKey': 'version', 'command': 'ver'},
     {'labelKey': 'clock', 'command': 'clock'},
     {'labelKey': 'clock sync', 'command': 'clock sync'},
-    {'labelKey': 'region denyf *', 'command': 'region denyf *'},
+    // Stops floods without a region on this repeater: asks first.
+    {'labelKey': 'region denyf *', 'command': 'region denyf *', 'confirm': '1'},
     {'labelKey': 'region allowf *', 'command': 'region allowf *'},
   ];
 
@@ -275,7 +276,29 @@ class _RepeaterCliScreenState extends State<RepeaterCliScreen> {
     });
   }
 
-  void _useQuickCommand(String command) {
+  Future<void> _useQuickCommand(String command, {bool confirm = false}) async {
+    if (confirm) {
+      final l10n = context.l10n;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(l10n.repeaterCli_confirmCommandTitle(command)),
+          content: Text(l10n.repeaterCli_denyUnscopedWarning),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              key: const ValueKey('quick_command_confirm'),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(l10n.repeaterCli_sendCommand),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
     _commandController.text = command;
     _sendCommand();
   }
@@ -539,7 +562,10 @@ class _RepeaterCliScreenState extends State<RepeaterCliScreen> {
                       side: BorderSide(color: accent.withValues(alpha: 0.5)),
                       onPressed: _regionLoadActive || !connected
                           ? null
-                          : () => _useQuickCommand(cmd['command']!),
+                          : () => _useQuickCommand(
+                              cmd['command']!,
+                              confirm: cmd['confirm'] == '1',
+                            ),
                     ),
                   );
                 }).toList(),

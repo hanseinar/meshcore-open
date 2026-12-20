@@ -63,6 +63,9 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
     if (!known.contains(item.channel.scope)) return false;
     // A neighbour channel that is not on the radio is a suggestion only.
     if (item.state == WashState.missing && item.neighbour) return false;
+    // Fixing a wrong key replaces it with the public one; a private channel
+    // of the same name would lose its key. The user ticks it on purpose.
+    if (item.state == WashState.wrongKey) return false;
     return true;
   }
 
@@ -185,6 +188,33 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
         content: Text(l10n.channels_waitForSync),
       );
       return;
+    }
+    final newKeys = items
+        .where((i) => i.state == WashState.wrongKey)
+        .map((i) => i.channel.hashtag)
+        .toList();
+    if (newKeys.isNotEmpty) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: Text(l10n.channelCheck_replaceKeysTitle(newKeys.length)),
+          content: Text(
+            l10n.channelCheck_replaceKeysBody(newKeys.join(', ')),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              key: const ValueKey('channel_check_replace_keys'),
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: Text(l10n.channelCheck_replaceKeys),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
     }
     setState(() => _busy = true);
     var fixed = 0;

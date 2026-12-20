@@ -8,4 +8,12 @@ void main() {
         .toList();
     expect(commands, containsAll(['region denyf *', 'region allowf *']));
   });
+
+  test('only region denyf * asks before it is sent', () {
+    final confirmed = RepeaterCliScreen.quickCommands
+        .where((c) => c['confirm'] == '1')
+        .map((c) => c['command'])
+        .toList();
+    expect(confirmed, ['region denyf *']);
+  });
 }

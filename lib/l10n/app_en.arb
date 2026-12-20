@@ -6437,5 +6437,14 @@
   "companionCli_title": "Companion CLI",
   "companionCli_noReply": "No reply received.",
   "companionCli_requiresFirmware": "Requires firmware v1.18+ (ver code 14+)",
-  "settings_companionCliSubtitle": "Run commands on this companion radio"
+  "settings_companionCliSubtitle": "Run commands on this companion radio",
+  "repeaterCli_confirmCommandTitle": "Send {command}?",
+  "@repeaterCli_confirmCommandTitle": {"placeholders": {"command": {"type": "String"}}},
+  "repeaterCli_denyUnscopedWarning": "Floods without a region will no longer pass this repeater until it restarts, or for good if you also send region save. Undo with region allowf *.",
+  "repeaterCli_sendCommand": "Send",
+  "channelCheck_replaceKeysTitle": "{count, plural, =1{Replace 1 channel key?} other{Replace {count} channel keys?}}",
+  "@channelCheck_replaceKeysTitle": {"placeholders": {"count": {"type": "int"}}},
+  "channelCheck_replaceKeysBody": "{channels} get the public key for their name. If one of them is a private channel with its own key, that key is lost and the channel's old messages can no longer be read with it.",
+  "@channelCheck_replaceKeysBody": {"placeholders": {"channels": {"type": "String"}}},
+  "channelCheck_replaceKeys": "Replace keys"
 }

@@ -8728,16 +8728,18 @@ class MeshCoreConnector extends ChangeNotifier {
           pathBytes: contact.pathLength < 0 ? Uint8List(0) : contact.path,
         );
       }
-      if (contact != null) {
-        _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
-      }
       if (!message.isOutgoing) {
         // Senders retry when no ACK comes back; drop the repeated copies.
+        // Before the contact's last-message time, so a dropped copy does not
+        // move the contact up the list.
         final existing =
             _conversations[message.senderKeyHex] ?? const <Message>[];
         if (_directMessageDedup.isRepeat(message, existing)) {
           return;
         }
+      }
+      if (contact != null) {
+        _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
       _addMessage(message.senderKeyHex, message);
       _maybeIncrementContactUnread(message);

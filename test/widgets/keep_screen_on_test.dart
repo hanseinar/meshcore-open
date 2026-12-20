@@ -55,6 +55,30 @@ void main() {
     expect(calls, [true, false]);
   });
 
+  testWidgets('a chat on top of another keeps the lock when it closes', (
+    tester,
+  ) async {
+    await settings.setKeepScreenOnInChats(true);
+    Widget stacked({required bool top}) => ChangeNotifierProvider.value(
+      value: settings,
+      child: MaterialApp(
+        home: Column(
+          children: [
+            const KeepScreenOn(child: Text('channel')),
+            if (top) const KeepScreenOn(child: Text('dm')),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpWidget(stacked(top: true));
+    expect(calls, [true]);
+    // The chat on top closes; the one below is still open.
+    await tester.pumpWidget(stacked(top: false));
+    expect(calls, [true]);
+    await tester.pumpWidget(app(open: false));
+    expect(calls, [true, false]);
+  });
+
   test('the setting is saved and read back', () async {
     await settings.setKeepScreenOnInChats(true);
     final reloaded = AppSettingsService();
