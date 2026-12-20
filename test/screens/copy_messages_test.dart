@@ -55,8 +55,9 @@ const _urlText = 'Check https://example.com/photo.png';
 // during the next test, which then fails on the image error.
 const _png1x1 =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==';
-const _validPng1x1 =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQAAAAABJRU5ErkJggg==';
+// Served for link previews. It used to be a truncated PNG (IDAT CRC cut
+// off), which failed to decode at random points in the run.
+const _validPng1x1 = _png1x1;
 
 (MeshCoreConnector, List<SingleChildWidget>, ReceivedImageStore)? _shared;
 
