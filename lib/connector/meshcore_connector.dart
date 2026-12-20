@@ -784,6 +784,13 @@ class MeshCoreConnector extends ChangeNotifier {
   /// slot map was read or restored).
   bool get channelMapConfirmed => _channelMapConfirmed;
   Stream<Uint8List> get receivedFrames => _receivedFramesController.stream;
+
+  /// Each RESP_CODE_SENT with the command it answers, from the reply queue
+  /// (null when unknown). Lets a listener take only its own command's SENT.
+  Stream<({int? commandCode, Uint8List frame})> get sentReplies =>
+      _sentRepliesController.stream;
+  final StreamController<({int? commandCode, Uint8List frame})>
+  _sentRepliesController = StreamController.broadcast();
   Uint8List? get selfPublicKey => _selfPublicKey;
   String get selfPublicKeyHex => pubKeyToHex(_selfPublicKey ?? Uint8List(0));
 
@@ -7529,6 +7536,9 @@ class MeshCoreConnector extends ChangeNotifier {
     final code = frame[0];
     // debugPrint('RX frame: code=$code len=${frame.length}');
     final completedPendingReply = _pendingGenericAckQueue.completeReply(frame);
+    final repliedCommand = completedPendingReply
+        ? _pendingGenericAckQueue.lastCompletedCommand
+        : null;
 
     switch (code) {
       case respCodeOk:
@@ -7676,7 +7686,8 @@ class MeshCoreConnector extends ChangeNotifier {
         _handleIncomingChannelData(frame);
         break;
       case respCodeSent:
-        _handleMessageSent(frame);
+        _handleMessageSent(frame, repliedCommand);
+        _sentRepliesController.add((commandCode: repliedCommand, frame: frame));
         break;
       case respCodeExportContact:
         break;
@@ -9440,7 +9451,7 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  void _handleMessageSent(Uint8List frame) {
+  void _handleMessageSent(Uint8List frame, [int? commandCode]) {
     // Frame format from C++:
     // [0] = RESP_CODE_SENT
     // [1] = is_flood (1 or 0)
@@ -9459,7 +9470,11 @@ class MeshCoreConnector extends ChangeNotifier {
 
       final retryService = _retryService;
       if (retryService != null &&
-          retryService.updateMessageFromSent(ackHash, timeoutMs)) {
+          retryService.updateMessageFromSent(
+            ackHash,
+            timeoutMs,
+            commandCode: commandCode,
+          )) {
         return;
       }
     } catch (e) {
@@ -10902,6 +10917,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _radioStatsPollTimer?.cancel();
     radioStatsNotifier.dispose();
     _receivedFramesController.close();
+    _sentRepliesController.close();
     _contactsFullController.close();
     _usbManager.dispose();
     _tcpConnector.dispose();

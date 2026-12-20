@@ -33,6 +33,19 @@ void main() {
     expect(queue.length, 0);
   });
 
+  test('a SENT tells which command it answers, in send order', () {
+    final queue = newQueue();
+    queue.track(buildSendStatusRequestFrame(keyA));
+    queue.track(buildSendTextMsgFrame(keyA, 'hi'));
+
+    expect(queue.completeReply(frame([respCodeSent, 0, 0, 0, 0, 0])), isTrue);
+    expect(queue.lastCompletedCommand, cmdSendStatusReq);
+    expect(queue.completeReply(frame([respCodeSent, 0, 0, 0, 0, 0])), isTrue);
+    expect(queue.lastCompletedCommand, cmdSendTxtMsg);
+    expect(queue.completeReply(frame([respCodeSent, 0, 0, 0, 0, 0])), isFalse);
+    expect(queue.lastCompletedCommand, isNull);
+  });
+
   test('specific replies clear their entry so a later ERR is not misread', () {
     final queue = newQueue();
     queue.track(buildGetChannelFrame(0));

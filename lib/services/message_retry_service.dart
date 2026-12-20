@@ -568,7 +568,11 @@ class MessageRetryService extends ChangeNotifier {
     ));
   }
 
-  bool updateMessageFromSent(int ackHash, int timeoutMs) {
+  /// [commandCode] is the command this RESP_CODE_SENT answers, when the
+  /// connector knows it from its reply queue. An unmatched hash is credited
+  /// to a waiting direct message only when that command is SEND_TXT_MSG (or
+  /// unknown), never for a login, status or telemetry request's SENT.
+  bool updateMessageFromSent(int ackHash, int timeoutMs, {int? commandCode}) {
     // Firmware sets expected_ack = 0 for CLI/command sends (TXT_TYPE_CLI_DATA).
     // No ACK will ever be issued for these, so arming a retry timer is wrong.
     if (ackHash == 0) return false;
@@ -605,7 +609,8 @@ class MessageRetryService extends ChangeNotifier {
       }
     }
 
-    if (messageId == null) {
+    if (messageId == null &&
+        (commandCode == null || commandCode == cmdSendTxtMsg)) {
       messageId = _claimSentByOrder(ackHashHex);
       contact = messageId == null ? null : _pendingContacts[messageId];
     }
@@ -655,11 +660,11 @@ class MessageRetryService extends ChangeNotifier {
     return true;
   }
 
-  /// Credits an unmatched RESP_CODE_SENT to the one send still awaiting its
-  /// reply. Only when exactly one recent send waits, so a SENT that belongs to
-  /// another command (login, status request) is never taken when it is
-  /// unclear. The precomputed hash stays ACK-matchable, so firmware that does
-  /// use the app's timestamp is not affected.
+  /// Credits an unmatched RESP_CODE_SENT to the oldest recent send still
+  /// awaiting its reply. The firmware answers commands in order, so with
+  /// several direct messages out (to different contacts) the oldest send is
+  /// the one this SENT answers. The precomputed hash stays ACK-matchable, so
+  /// firmware that does use the app's timestamp is not affected.
   String? _claimSentByOrder(String ackHashHex) {
     final now = DateTime.now();
     _awaitingSent.removeWhere((e) {
@@ -670,7 +675,7 @@ class MessageRetryService extends ChangeNotifier {
           m.status != MessageStatus.pending ||
           now.difference(e.at) > sentByOrderWindow;
     });
-    if (_awaitingSent.length != 1) return null;
+    if (_awaitingSent.isEmpty) return null;
     final entry = _awaitingSent.removeAt(0);
     final message = _pendingMessages[entry.messageId]!;
 
