@@ -67,10 +67,8 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
   List<Community> _communities = [];
   Timer? _searchDebounce;
 
-  /// Shows channels the user has hidden, dimmed, in their usual places.
-
-  /// Whether [channel] is hidden from the list right now: the user hid it
-  /// and no message has arrived since.
+  /// Whether [channel] is hidden from the list right now: the user kept it
+  /// hidden, or hid it and no message has arrived since.
   bool _isHidden(
     Channel channel,
     MeshCoreConnector connector,
