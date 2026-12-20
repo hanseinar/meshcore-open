@@ -6,6 +6,7 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
+import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:provider/provider.dart';
 
 class _FakeConnector extends MeshCoreConnector {
@@ -31,8 +32,15 @@ ChannelMessage _message({required bool outgoing}) => ChannelMessage(
 
 Future<void> _pump(WidgetTester tester, ChannelMessage message) async {
   await tester.pumpWidget(
-    ChangeNotifierProvider<MeshCoreConnector>.value(
-      value: _FakeConnector(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider<MeshCoreConnector>.value(
+          value: _FakeConnector(),
+        ),
+        ChangeNotifierProvider<AppSettingsService>(
+          create: (_) => AppSettingsService(),
+        ),
+      ],
       child: MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

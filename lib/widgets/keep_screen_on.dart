@@ -32,10 +32,9 @@ class _KeepScreenOnState extends State<KeepScreenOn> {
   void _set(bool enable) {
     if (enable == _held) return;
     _held = enable;
-    final before = _holders;
     _holders += enable ? 1 : -1;
     // Only the first holder turns it on and only the last turns it off.
-    if ((before == 0) == enable) {
+    if (_holders == (enable ? 1 : 0)) {
       // A platform without wake lock support only loses the feature.
       KeepScreenOn.toggle(enable).catchError((Object _) {});
     }

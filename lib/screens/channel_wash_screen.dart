@@ -198,9 +198,7 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(l10n.channelCheck_replaceKeysTitle(newKeys.length)),
-          content: Text(
-            l10n.channelCheck_replaceKeysBody(newKeys.join(', ')),
-          ),
+          content: Text(l10n.channelCheck_replaceKeysBody(newKeys.join(', '))),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),

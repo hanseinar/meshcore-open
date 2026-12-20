@@ -2677,6 +2677,168 @@ abstract class AppLocalizations {
   /// **'Show a channel message\'s region on the same line as its hop count instead of below it.'**
   String get appSettings_regionOnHopsLineSubtitle;
 
+  /// No description provided for @channelParticipants_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get channelParticipants_title;
+
+  /// No description provided for @channelParticipants_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 participant} other{{count} participants}}'**
+  String channelParticipants_count(int count);
+
+  /// No description provided for @channelParticipants_description.
+  ///
+  /// In en, this message translates to:
+  /// **'People who have written in this channel, from the messages stored on this device. Tap a name to mention them.'**
+  String get channelParticipants_description;
+
+  /// No description provided for @channelParticipants_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}} · last {time}'**
+  String channelParticipants_summary(int count, String time);
+
+  /// No description provided for @channelParticipants_mention.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention'**
+  String get channelParticipants_mention;
+
+  /// No description provided for @channelParticipants_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has written here yet'**
+  String get channelParticipants_emptyTitle;
+
+  /// No description provided for @channelParticipants_emptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Senders show up here as messages arrive.'**
+  String get channelParticipants_emptySubtitle;
+
+  /// No description provided for @quickMessages_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages'**
+  String get quickMessages_title;
+
+  /// No description provided for @quickMessages_titleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick messages ({count})'**
+  String quickMessages_titleCount(int count);
+
+  /// No description provided for @quickMessages_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made texts to put in the message field from the + menu.'**
+  String get quickMessages_description;
+
+  /// No description provided for @quickMessages_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick message'**
+  String get quickMessages_action;
+
+  /// No description provided for @quickMessages_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add quick message'**
+  String get quickMessages_add;
+
+  /// No description provided for @quickMessages_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit quick messages'**
+  String get quickMessages_edit;
+
+  /// No description provided for @quickMessages_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message text'**
+  String get quickMessages_hint;
+
+  /// No description provided for @quickMessages_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get quickMessages_remove;
+
+  /// No description provided for @quickMessages_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick message removed'**
+  String get quickMessages_removed;
+
+  /// No description provided for @quickMessages_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No quick messages yet'**
+  String get quickMessages_emptyTitle;
+
+  /// No description provided for @quickMessages_emptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add texts you send often, such as \"On my way\" or \"QRV\".'**
+  String get quickMessages_emptySubtitle;
+
+  /// No description provided for @appSettings_keepScreenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen on in chats'**
+  String get appSettings_keepScreenOn;
+
+  /// No description provided for @appSettings_keepScreenOnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The screen stays on while a chat is open.'**
+  String get appSettings_keepScreenOnSubtitle;
+
+  /// No description provided for @windows_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows'**
+  String get windows_section;
+
+  /// No description provided for @windows_closeToTray.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running in the notification area'**
+  String get windows_closeToTray;
+
+  /// No description provided for @windows_closeToTraySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the window keeps the radio connected. Right-click the icon by the clock to quit.'**
+  String get windows_closeToTraySubtitle;
+
+  /// No description provided for @windows_trayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get windows_trayOpen;
+
+  /// No description provided for @windows_trayQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get windows_trayQuit;
+
+  /// No description provided for @windows_stillRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MeshCore Open LA8DKA is still running'**
+  String get windows_stillRunningTitle;
+
+  /// No description provided for @windows_stillRunningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays connected in the notification area. Right-click the icon to quit.'**
+  String get windows_stillRunningBody;
+
   /// No description provided for @appSettings_showCompressionIndicator.
   ///
   /// In en, this message translates to:
@@ -9011,6 +9173,18 @@ abstract class AppLocalizations {
   /// **'View map'**
   String get channelPath_viewMap;
 
+  /// No description provided for @channelPath_copyReversePath.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy reverse path'**
+  String get channelPath_copyReversePath;
+
+  /// No description provided for @channelPath_reversePathCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse path copied: {path}'**
+  String channelPath_reversePathCopied(String path);
+
   /// No description provided for @channelPath_otherObservedPaths.
   ///
   /// In en, this message translates to:
@@ -12209,6 +12383,60 @@ abstract class AppLocalizations {
   /// **'CH {index}'**
   String channels_indexChip(int index);
 
+  /// No description provided for @channels_hideFromList.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide from channel list'**
+  String get channels_hideFromList;
+
+  /// No description provided for @channels_hideFromListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays active and notifies. Shows again when a message arrives.'**
+  String get channels_hideFromListHint;
+
+  /// No description provided for @channels_showInList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in channel list'**
+  String get channels_showInList;
+
+  /// No description provided for @channels_hiddenSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hidden. It shows again when a message arrives.'**
+  String channels_hiddenSnack(String name);
+
+  /// No description provided for @channels_hiddenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hidden channel} other{{count} hidden channels}}'**
+  String channels_hiddenCount(int count);
+
+  /// No description provided for @channels_showHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get channels_showHidden;
+
+  /// No description provided for @channels_hideHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get channels_hideHidden;
+
+  /// No description provided for @channels_hiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from channel list'**
+  String get channels_hiddenLabel;
+
+  /// No description provided for @channels_unhideAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all hidden channels'**
+  String get channels_unhideAll;
+
   /// No description provided for @reaction_unknownSender.
   ///
   /// In en, this message translates to:
@@ -14296,6 +14524,414 @@ abstract class AppLocalizations {
   /// **'Unable to load image'**
   String get messageUrlImageLoadFailed;
 
+  /// No description provided for @map_antennaCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenna Coverage'**
+  String get map_antennaCoverage;
+
+  /// No description provided for @coverage_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenna Coverage'**
+  String get coverage_title;
+
+  /// No description provided for @coverage_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No antenna sites yet'**
+  String get coverage_emptyTitle;
+
+  /// No description provided for @coverage_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press the map or tap a node to add a site'**
+  String get coverage_emptyHint;
+
+  /// No description provided for @coverage_siteName.
+  ///
+  /// In en, this message translates to:
+  /// **'Site {number}'**
+  String coverage_siteName(int number);
+
+  /// No description provided for @coverage_layersHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get coverage_layersHeader;
+
+  /// No description provided for @coverage_layerSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{radius} {radiusUnit} · site {siteHeight} {heightUnit} · receiver {receiverHeight} {heightUnit}'**
+  String coverage_layerSummary(
+    String radius,
+    String radiusUnit,
+    String siteHeight,
+    String receiverHeight,
+    String heightUnit,
+  );
+
+  /// No description provided for @coverage_inSight.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% in line of sight · ground {elevation} {unit}'**
+  String coverage_inSight(String percent, String elevation, String unit);
+
+  /// No description provided for @coverage_loadingTerrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading terrain {loaded} of {total}'**
+  String coverage_loadingTerrain(int loaded, int total);
+
+  /// No description provided for @coverage_calculating.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating line of sight'**
+  String get coverage_calculating;
+
+  /// No description provided for @coverage_notCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when the layer is visible'**
+  String get coverage_notCalculated;
+
+  /// No description provided for @coverage_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Terrain data unavailable. Check the connection and try again.'**
+  String get coverage_failed;
+
+  /// No description provided for @coverage_showLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Show layer'**
+  String get coverage_showLayer;
+
+  /// No description provided for @coverage_hideLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide layer'**
+  String get coverage_hideLayer;
+
+  /// No description provided for @coverage_layerActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer actions'**
+  String get coverage_layerActions;
+
+  /// No description provided for @coverage_menuTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get coverage_menuTooltip;
+
+  /// No description provided for @coverage_layerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer Settings'**
+  String get coverage_layerSettings;
+
+  /// No description provided for @coverage_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get coverage_rename;
+
+  /// No description provided for @coverage_renameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename site'**
+  String get coverage_renameTitle;
+
+  /// No description provided for @coverage_siteNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Site name'**
+  String get coverage_siteNameLabel;
+
+  /// No description provided for @coverage_goToSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to site'**
+  String get coverage_goToSite;
+
+  /// No description provided for @coverage_removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove layer?'**
+  String get coverage_removeTitle;
+
+  /// No description provided for @coverage_removeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is removed from the map.'**
+  String coverage_removeBody(String name);
+
+  /// No description provided for @coverage_removeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all layers'**
+  String get coverage_removeAll;
+
+  /// No description provided for @coverage_removeAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all layers?'**
+  String get coverage_removeAllTitle;
+
+  /// No description provided for @coverage_removeAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All antenna sites are removed from the map.'**
+  String get coverage_removeAllBody;
+
+  /// No description provided for @coverage_radius.
+  ///
+  /// In en, this message translates to:
+  /// **'Radius'**
+  String get coverage_radius;
+
+  /// No description provided for @coverage_radiusValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} {unit}'**
+  String coverage_radiusValue(String value, String unit);
+
+  /// No description provided for @coverage_siteHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Antenna height at site: {value} {unit}'**
+  String coverage_siteHeight(String value, String unit);
+
+  /// No description provided for @coverage_receiverHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving antenna height: {value} {unit}'**
+  String coverage_receiverHeight(String value, String unit);
+
+  /// No description provided for @coverage_heightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Height above ground'**
+  String get coverage_heightHint;
+
+  /// No description provided for @coverage_color.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get coverage_color;
+
+  /// No description provided for @coverage_colorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Color {number}'**
+  String coverage_colorOption(int number);
+
+  /// No description provided for @coverage_attribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.'**
+  String get coverage_attribution;
+
+  /// No description provided for @map_mapType.
+  ///
+  /// In en, this message translates to:
+  /// **'Map type'**
+  String get map_mapType;
+
+  /// No description provided for @channelCheck_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel check'**
+  String get channelCheck_title;
+
+  /// No description provided for @channelCheck_settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels and regions for your area, MeshNO standard'**
+  String get channelCheck_settingsSubtitle;
+
+  /// No description provided for @channelCheck_place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get channelCheck_place;
+
+  /// No description provided for @channelCheck_noPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place to see the channels it should have'**
+  String get channelCheck_noPlace;
+
+  /// No description provided for @channelCheck_placeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{post} {name}'**
+  String channelCheck_placeLabel(String post, String name);
+
+  /// No description provided for @channelCheck_nearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest postcode point, {km} km away'**
+  String channelCheck_nearest(String km);
+
+  /// No description provided for @channelCheck_useNodePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Node position'**
+  String get channelCheck_useNodePosition;
+
+  /// No description provided for @channelCheck_noNodePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'The node has no position'**
+  String get channelCheck_noNodePosition;
+
+  /// No description provided for @channelCheck_postcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Postcode'**
+  String get channelCheck_postcode;
+
+  /// No description provided for @channelCheck_postcodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Four digits'**
+  String get channelCheck_postcodeHint;
+
+  /// No description provided for @channelCheck_postcodeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No channels found for postcode {post}'**
+  String channelCheck_postcodeUnknown(String post);
+
+  /// No description provided for @channelCheck_pickOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get channelCheck_pickOnMap;
+
+  /// No description provided for @channelCheck_tooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'No postcode point within 50 km. The rules cover mainland Norway.'**
+  String get channelCheck_tooFar;
+
+  /// No description provided for @channelCheck_channelsForPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels for this place'**
+  String get channelCheck_channelsForPlace;
+
+  /// No description provided for @channelCheck_otherChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Other channels on the radio'**
+  String get channelCheck_otherChannels;
+
+  /// No description provided for @channelCheck_unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not covered by the rules, left unchanged'**
+  String get channelCheck_unchanged;
+
+  /// No description provided for @channelCheck_stateOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get channelCheck_stateOk;
+
+  /// No description provided for @channelCheck_stateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get channelCheck_stateMissing;
+
+  /// No description provided for @channelCheck_stateWrongRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong region'**
+  String get channelCheck_stateWrongRegion;
+
+  /// No description provided for @channelCheck_stateWrongKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong key'**
+  String get channelCheck_stateWrongKey;
+
+  /// No description provided for @channelCheck_region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region: {region}'**
+  String channelCheck_region(String region);
+
+  /// No description provided for @channelCheck_regionNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {region}'**
+  String channelCheck_regionNow(String region);
+
+  /// No description provided for @channelCheck_regionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get channelCheck_regionNone;
+
+  /// No description provided for @channelCheck_neighbour.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbour area'**
+  String get channelCheck_neighbour;
+
+  /// No description provided for @channelCheck_regionNotFetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Not among the regions fetched from repeaters'**
+  String get channelCheck_regionNotFetched;
+
+  /// No description provided for @channelCheck_fetchRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch regions from repeaters'**
+  String get channelCheck_fetchRegions;
+
+  /// No description provided for @channelCheck_fixSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix selected ({count})'**
+  String channelCheck_fixSelected(int count);
+
+  /// No description provided for @channelCheck_allGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything selected matches the rules'**
+  String get channelCheck_allGood;
+
+  /// No description provided for @channelCheck_fixing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixing channels'**
+  String get channelCheck_fixing;
+
+  /// No description provided for @channelCheck_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed {count} channels'**
+  String channelCheck_fixed(int count);
+
+  /// No description provided for @channelCheck_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: {error}'**
+  String channelCheck_failed(String error);
+
+  /// No description provided for @channelCheck_rulesInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules: {standard}, built {built}'**
+  String channelCheck_rulesInfo(String standard, String built);
+
   /// No description provided for @repeater_accessRegionsTitle.
   ///
   /// In en, this message translates to:
@@ -15045,6 +15681,1266 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
   String get shareContact_info;
+
+  /// No description provided for @simpleMode_connected.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is connected'**
+  String get simpleMode_connected;
+
+  /// No description provided for @simpleMode_connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the radio…'**
+  String get simpleMode_connecting;
+
+  /// No description provided for @simpleMode_hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name}!'**
+  String simpleMode_hello(String name);
+
+  /// No description provided for @simpleMode_messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get simpleMode_messages;
+
+  /// No description provided for @simpleMode_write.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get simpleMode_write;
+
+  /// No description provided for @simpleMode_newCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String simpleMode_newCount(int count);
+
+  /// No description provided for @simpleMode_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get simpleMode_back;
+
+  /// No description provided for @simpleMode_disconnectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is not connected'**
+  String get simpleMode_disconnectedTitle;
+
+  /// No description provided for @simpleMode_disconnectedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the radio is switched on and close to the phone.'**
+  String get simpleMode_disconnectedText;
+
+  /// No description provided for @simpleMode_noRadioText.
+  ///
+  /// In en, this message translates to:
+  /// **'No radio is set up yet. Ask an adult to connect one in Advanced Mode.'**
+  String get simpleMode_noRadioText;
+
+  /// No description provided for @simpleMode_reconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect again'**
+  String get simpleMode_reconnect;
+
+  /// No description provided for @simpleMode_reconnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Try again in a little while.'**
+  String get simpleMode_reconnectFailed;
+
+  /// No description provided for @simpleMode_autoReconnectNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app also tries to connect again by itself.'**
+  String get simpleMode_autoReconnectNote;
+
+  /// No description provided for @simpleMode_inboxEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get simpleMode_inboxEmptyTitle;
+
+  /// No description provided for @simpleMode_inboxEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages show up here.'**
+  String get simpleMode_inboxEmptySubtitle;
+
+  /// No description provided for @simpleMode_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get simpleMode_new;
+
+  /// No description provided for @simpleMode_reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get simpleMode_reply;
+
+  /// No description provided for @simpleMode_groupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (group)'**
+  String simpleMode_groupLabel(String name);
+
+  /// No description provided for @simpleMode_groupFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String simpleMode_groupFrom(String name);
+
+  /// No description provided for @simpleMode_yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get simpleMode_yesterday;
+
+  /// No description provided for @simpleMode_stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String simpleMode_stepOf(int step, int total);
+
+  /// No description provided for @simpleMode_pickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you want to write to?'**
+  String get simpleMode_pickTitle;
+
+  /// No description provided for @simpleMode_groupChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats'**
+  String get simpleMode_groupChats;
+
+  /// No description provided for @simpleMode_findOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Find someone else'**
+  String get simpleMode_findOther;
+
+  /// No description provided for @simpleMode_pickEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody to write to yet. Ask an adult to choose people in Advanced Mode.'**
+  String get simpleMode_pickEmpty;
+
+  /// No description provided for @simpleMode_searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a person'**
+  String get simpleMode_searchTitle;
+
+  /// No description provided for @simpleMode_searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get simpleMode_searchHint;
+
+  /// No description provided for @simpleMode_searchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody found'**
+  String get simpleMode_searchEmpty;
+
+  /// No description provided for @simpleMode_writeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to {name}'**
+  String simpleMode_writeTo(String name);
+
+  /// No description provided for @simpleMode_yourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get simpleMode_yourMessage;
+
+  /// No description provided for @simpleMode_tooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The message is too long'**
+  String get simpleMode_tooLong;
+
+  /// No description provided for @simpleMode_shortHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short messages get through best.'**
+  String get simpleMode_shortHint;
+
+  /// No description provided for @simpleMode_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get simpleMode_send;
+
+  /// No description provided for @simpleMode_cannotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is not connected, so the message can\'t be sent now.'**
+  String get simpleMode_cannotSend;
+
+  /// No description provided for @simpleMode_statusSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get simpleMode_statusSending;
+
+  /// No description provided for @simpleMode_statusSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get simpleMode_statusSent;
+
+  /// No description provided for @simpleMode_statusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get simpleMode_statusDelivered;
+
+  /// No description provided for @simpleMode_statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not arrive'**
+  String get simpleMode_statusFailed;
+
+  /// No description provided for @simpleMode_tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get simpleMode_tryAgain;
+
+  /// No description provided for @simpleMode_legendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the words mean'**
+  String get simpleMode_legendTitle;
+
+  /// No description provided for @simpleMode_legendSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending: wait a little'**
+  String get simpleMode_legendSending;
+
+  /// No description provided for @simpleMode_legendSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent: it has left your radio'**
+  String get simpleMode_legendSent;
+
+  /// No description provided for @simpleMode_legendDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: the person got it'**
+  String get simpleMode_legendDelivered;
+
+  /// No description provided for @simpleMode_legendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not arrive: tap Try again'**
+  String get simpleMode_legendFailed;
+
+  /// No description provided for @simpleMode_legendGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'In group chats it only says Sent. There the app can\'t know who got the message.'**
+  String get simpleMode_legendGroup;
+
+  /// No description provided for @simpleMode_textSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get simpleMode_textSize;
+
+  /// No description provided for @simpleMode_textSizeLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get simpleMode_textSizeLarge;
+
+  /// No description provided for @simpleMode_textSizeLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger'**
+  String get simpleMode_textSizeLarger;
+
+  /// No description provided for @simpleMode_textSizeLargest.
+  ///
+  /// In en, this message translates to:
+  /// **'Largest'**
+  String get simpleMode_textSizeLargest;
+
+  /// No description provided for @simpleMode_textPreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how messages look:'**
+  String get simpleMode_textPreviewLabel;
+
+  /// No description provided for @simpleMode_textPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner at five.'**
+  String get simpleMode_textPreview;
+
+  /// No description provided for @simpleMode_advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get simpleMode_advanced;
+
+  /// No description provided for @simpleMode_advancedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For adults, needs the PIN code'**
+  String get simpleMode_advancedSubtitle;
+
+  /// No description provided for @simpleMode_pinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Mode'**
+  String get simpleMode_pinTitle;
+
+  /// No description provided for @simpleMode_pinText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the PIN code. Only an adult should know it.'**
+  String get simpleMode_pinText;
+
+  /// No description provided for @simpleMode_pinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code. Try again.'**
+  String get simpleMode_pinWrong;
+
+  /// No description provided for @simpleMode_pinDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 6 digits entered'**
+  String simpleMode_pinDigits(int count);
+
+  /// No description provided for @simpleMode_pinDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get simpleMode_pinDelete;
+
+  /// No description provided for @simpleMode_forgotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot the code?'**
+  String get simpleMode_forgotPin;
+
+  /// No description provided for @simpleMode_forgotText.
+  ///
+  /// In en, this message translates to:
+  /// **'An adult can set the PIN code back to 123456.'**
+  String get simpleMode_forgotText;
+
+  /// No description provided for @simpleMode_forgotHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the button below for 10 seconds, until the ring is full.'**
+  String get simpleMode_forgotHold;
+
+  /// No description provided for @simpleMode_holdButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get simpleMode_holdButton;
+
+  /// No description provided for @simpleMode_holdSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} of 10 s'**
+  String simpleMode_holdSeconds(int seconds);
+
+  /// No description provided for @simpleMode_forgotNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages, contacts and the radio are not changed. Only the code is reset.'**
+  String get simpleMode_forgotNote;
+
+  /// No description provided for @simpleMode_pinReset.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN code is 123456 again'**
+  String get simpleMode_pinReset;
+
+  /// No description provided for @simpleMode_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple Mode'**
+  String get simpleMode_title;
+
+  /// No description provided for @simpleMode_settingsRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screens for children and new users'**
+  String get simpleMode_settingsRowSubtitle;
+
+  /// No description provided for @simpleMode_summaryLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in Simple Mode: {contacts} contacts and {groups} group chats. Everything else is hidden.'**
+  String simpleMode_summaryLists(int contacts, int groups);
+
+  /// No description provided for @simpleMode_summarySearchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The user can search for other people.'**
+  String get simpleMode_summarySearchOn;
+
+  /// No description provided for @simpleMode_summarySearchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The user can\'t search for other people.'**
+  String get simpleMode_summarySearchOff;
+
+  /// No description provided for @simpleMode_summaryUnknownOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The user sees messages from people not on the list.'**
+  String get simpleMode_summaryUnknownOn;
+
+  /// No description provided for @simpleMode_summaryUnknownOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The user doesn\'t see messages from people not on the list.'**
+  String get simpleMode_summaryUnknownOff;
+
+  /// No description provided for @simpleMode_summaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is chosen, so the user can\'t write to anyone.'**
+  String get simpleMode_summaryEmpty;
+
+  /// No description provided for @simpleMode_switchToSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Simple Mode'**
+  String get simpleMode_switchToSimple;
+
+  /// No description provided for @simpleMode_switchToSimpleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows only the screens and people chosen here'**
+  String get simpleMode_switchToSimpleSubtitle;
+
+  /// No description provided for @simpleMode_switchConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Simple Mode?'**
+  String get simpleMode_switchConfirmTitle;
+
+  /// No description provided for @simpleMode_switchBackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'To come back: Settings, Advanced, then the PIN code.'**
+  String get simpleMode_switchBackNote;
+
+  /// No description provided for @simpleMode_switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get simpleMode_switch;
+
+  /// No description provided for @simpleMode_whoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Who Can Be Used'**
+  String get simpleMode_whoSection;
+
+  /// No description provided for @simpleMode_contactsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts ({count})'**
+  String simpleMode_contactsRow(int count);
+
+  /// No description provided for @simpleMode_contactsRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People the user can write to and get messages from'**
+  String get simpleMode_contactsRowSubtitle;
+
+  /// No description provided for @simpleMode_channelsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chats ({count})'**
+  String simpleMode_channelsRow(int count);
+
+  /// No description provided for @simpleMode_channelsRowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats the user can read and write in'**
+  String get simpleMode_channelsRowSubtitle;
+
+  /// No description provided for @simpleMode_optionsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get simpleMode_optionsSection;
+
+  /// No description provided for @simpleMode_freeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Search for People'**
+  String get simpleMode_freeSearch;
+
+  /// No description provided for @simpleMode_freeSearchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lets the user find people not on the list. Shows only people, not repeaters or room servers'**
+  String get simpleMode_freeSearchSubtitle;
+
+  /// No description provided for @simpleMode_showUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from Unknown People'**
+  String get simpleMode_showUnknown;
+
+  /// No description provided for @simpleMode_showUnknownSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows direct messages from people not on the list. Off: they can only be read in Advanced Mode'**
+  String get simpleMode_showUnknownSubtitle;
+
+  /// No description provided for @simpleMode_pinSection.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN Code'**
+  String get simpleMode_pinSection;
+
+  /// No description provided for @simpleMode_changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN Code'**
+  String get simpleMode_changePin;
+
+  /// No description provided for @simpleMode_changePinSubtitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Still the default code 123456'**
+  String get simpleMode_changePinSubtitleDefault;
+
+  /// No description provided for @simpleMode_changePinSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A code of your own is set'**
+  String get simpleMode_changePinSubtitle;
+
+  /// No description provided for @simpleMode_noRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a radio first. The lists are saved for each radio.'**
+  String get simpleMode_noRadio;
+
+  /// No description provided for @simpleMode_contactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get simpleMode_contactsTitle;
+
+  /// No description provided for @simpleMode_channelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chats'**
+  String get simpleMode_channelsTitle;
+
+  /// No description provided for @simpleMode_contactsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked people show up in Simple Mode. Only people are listed, not repeaters or room servers.'**
+  String get simpleMode_contactsInfo;
+
+  /// No description provided for @simpleMode_channelsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked group chats show up in Simple Mode.'**
+  String get simpleMode_channelsInfo;
+
+  /// No description provided for @simpleMode_allowedContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Can write to and get messages from'**
+  String get simpleMode_allowedContact;
+
+  /// No description provided for @simpleMode_allowedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Can read and write in the group'**
+  String get simpleMode_allowedChannel;
+
+  /// No description provided for @simpleMode_hiddenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden in Simple Mode'**
+  String get simpleMode_hiddenItem;
+
+  /// No description provided for @simpleMode_contactsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No people in the contact list yet'**
+  String get simpleMode_contactsEmpty;
+
+  /// No description provided for @simpleMode_channelsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No group chats on the radio yet'**
+  String get simpleMode_channelsEmpty;
+
+  /// No description provided for @simpleMode_searchContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get simpleMode_searchContacts;
+
+  /// No description provided for @simpleMode_newPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN code'**
+  String get simpleMode_newPin;
+
+  /// No description provided for @simpleMode_repeatPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the PIN code'**
+  String get simpleMode_repeatPin;
+
+  /// No description provided for @simpleMode_pinRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Six digits. The code only guards against mistakes, it is not real security.'**
+  String get simpleMode_pinRule;
+
+  /// No description provided for @simpleMode_pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The codes are not the same'**
+  String get simpleMode_pinMismatch;
+
+  /// No description provided for @simpleMode_pinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use six digits'**
+  String get simpleMode_pinInvalid;
+
+  /// No description provided for @simpleMode_pinSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN code is changed'**
+  String get simpleMode_pinSaved;
+
+  /// No description provided for @simpleMode_welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get simpleMode_welcomeTitle;
+
+  /// No description provided for @simpleMode_welcomeText.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can be very simple: two big buttons, Messages and Write. An adult chooses who the user can write to.'**
+  String get simpleMode_welcomeText;
+
+  /// No description provided for @simpleMode_welcomeText2.
+  ///
+  /// In en, this message translates to:
+  /// **'The full app is in Advanced Mode, behind a PIN code.'**
+  String get simpleMode_welcomeText2;
+
+  /// No description provided for @simpleMode_setupStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up Simple Mode'**
+  String get simpleMode_setupStart;
+
+  /// No description provided for @simpleMode_useAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Advanced Mode'**
+  String get simpleMode_useAdvanced;
+
+  /// No description provided for @simpleMode_setupConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the radio'**
+  String get simpleMode_setupConnectTitle;
+
+  /// No description provided for @simpleMode_setupConnectText.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on the radio and connect to it. Later the app connects to it by itself.'**
+  String get simpleMode_setupConnectText;
+
+  /// No description provided for @simpleMode_setupConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a Radio'**
+  String get simpleMode_setupConnect;
+
+  /// No description provided for @simpleMode_setupConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {name}'**
+  String simpleMode_setupConnected(String name);
+
+  /// No description provided for @simpleMode_setupChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who can be used'**
+  String get simpleMode_setupChooseTitle;
+
+  /// No description provided for @simpleMode_setupChooseText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the people and group chats the user should see. You can change this later in Advanced Mode.'**
+  String get simpleMode_setupChooseText;
+
+  /// No description provided for @simpleMode_setupDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get simpleMode_setupDoneTitle;
+
+  /// No description provided for @simpleMode_setupPinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.'**
+  String get simpleMode_setupPinNote;
+
+  /// No description provided for @simpleMode_setupFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Simple Mode'**
+  String get simpleMode_setupFinish;
+
+  /// No description provided for @simpleMode_youWrote.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {text}'**
+  String simpleMode_youWrote(String text);
+
+  /// No description provided for @chat_imageSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a Photo'**
+  String get chat_imageSourceTitle;
+
+  /// No description provided for @chat_imageSourceCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get chat_imageSourceCamera;
+
+  /// No description provided for @chat_imageSourceGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chat_imageSourceGallery;
+
+  /// No description provided for @timingTune_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tune delays'**
+  String get timingTune_title;
+
+  /// No description provided for @timingTune_hubSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the delays from the neighbours it hears'**
+  String get timingTune_hubSubtitle;
+
+  /// No description provided for @timingTune_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks which repeaters this one hears and sets its delays to match. Nothing is changed until you confirm.'**
+  String get timingTune_intro;
+
+  /// No description provided for @timingTune_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get timingTune_start;
+
+  /// No description provided for @timingTune_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get timingTune_stop;
+
+  /// No description provided for @timingTune_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get timingTune_close;
+
+  /// No description provided for @timingTune_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get timingTune_apply;
+
+  /// No description provided for @timingTune_tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get timingTune_tryAgain;
+
+  /// No description provided for @timingTune_stepConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Talking to the repeater'**
+  String get timingTune_stepConnect;
+
+  /// No description provided for @timingTune_stepDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking its neighbours to answer'**
+  String get timingTune_stepDiscover;
+
+  /// No description provided for @timingTune_stepTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading which neighbours it hears'**
+  String get timingTune_stepTable;
+
+  /// No description provided for @timingTune_stepCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading its current delays'**
+  String get timingTune_stepCurrent;
+
+  /// No description provided for @timingTune_stepApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the new delays'**
+  String get timingTune_stepApply;
+
+  /// No description provided for @timingTune_waitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a few minutes when the repeater is several hops away.'**
+  String get timingTune_waitNote;
+
+  /// No description provided for @timingTune_left.
+  ///
+  /// In en, this message translates to:
+  /// **'About {time} left'**
+  String timingTune_left(String time);
+
+  /// No description provided for @timingTune_seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String timingTune_seconds(String seconds);
+
+  /// No description provided for @timingTune_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min {seconds} s'**
+  String timingTune_minutes(String minutes, String seconds);
+
+  /// No description provided for @timingTune_okTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All OK'**
+  String get timingTune_okTitle;
+
+  /// No description provided for @timingTune_okBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The delays already match the {count} strong neighbours it hears. Nothing to change.'**
+  String timingTune_okBody(String count);
+
+  /// No description provided for @timingTune_changeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New delays recommended'**
+  String get timingTune_changeTitle;
+
+  /// No description provided for @timingTune_changeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It hears {count} strong neighbours. These delays suit that better.'**
+  String timingTune_changeBody(String count);
+
+  /// No description provided for @timingTune_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get timingTune_now;
+
+  /// No description provided for @timingTune_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get timingTune_new;
+
+  /// No description provided for @timingTune_unknownValue.
+  ///
+  /// In en, this message translates to:
+  /// **'?'**
+  String get timingTune_unknownValue;
+
+  /// No description provided for @timingTune_doneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get timingTune_doneTitle;
+
+  /// No description provided for @timingTune_doneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater has the new delays.'**
+  String get timingTune_doneBody;
+
+  /// No description provided for @timingTune_mismatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed'**
+  String get timingTune_mismatchTitle;
+
+  /// No description provided for @timingTune_mismatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The delays were sent, but the repeater reads back {values}. Try again.'**
+  String timingTune_mismatchBody(String values);
+
+  /// No description provided for @timingTune_failedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not finish'**
+  String get timingTune_failedTitle;
+
+  /// No description provided for @timingTune_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater did not answer. It may be out of reach right now, or the login may have run out. Log in again and try once more.'**
+  String get timingTune_noReply;
+
+  /// No description provided for @timingTune_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The repeater refused: {reply}'**
+  String timingTune_rejected(String reply);
+
+  /// No description provided for @timingTune_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Nothing was changed.'**
+  String get timingTune_stopped;
+
+  /// No description provided for @timingTune_neighboursCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbours: {strong} strong of {count}'**
+  String timingTune_neighboursCount(String strong, String count);
+
+  /// No description provided for @timingTune_strongRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong: heard in the last 4 days with SNR above 0 dB'**
+  String get timingTune_strongRule;
+
+  /// No description provided for @timingTune_neighbourLine.
+  ///
+  /// In en, this message translates to:
+  /// **'SNR {snr} dB, heard {heard} ago'**
+  String timingTune_neighbourLine(String snr, String heard);
+
+  /// No description provided for @timingTune_verdictOld.
+  ///
+  /// In en, this message translates to:
+  /// **'over 4 days ago'**
+  String get timingTune_verdictOld;
+
+  /// No description provided for @timingTune_verdictWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'too weak'**
+  String get timingTune_verdictWeak;
+
+  /// No description provided for @timingTune_verdictOldWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'old and weak'**
+  String get timingTune_verdictOldWeak;
+
+  /// No description provided for @map_moreMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'More maps'**
+  String get map_moreMaps;
+
+  /// No description provided for @losChooseA.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose point A: tap a node, or long-press the map for any spot.'**
+  String get losChooseA;
+
+  /// No description provided for @losChooseB.
+  ///
+  /// In en, this message translates to:
+  /// **'Now choose point B.'**
+  String get losChooseB;
+
+  /// No description provided for @losUseMyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my position'**
+  String get losUseMyPosition;
+
+  /// No description provided for @losClearPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear A and B'**
+  String get losClearPoints;
+
+  /// No description provided for @connStatus_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and signal'**
+  String get connStatus_open;
+
+  /// No description provided for @connStatus_link.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected by'**
+  String get connStatus_link;
+
+  /// No description provided for @connStatus_bluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth'**
+  String get connStatus_bluetooth;
+
+  /// No description provided for @connStatus_usb.
+  ///
+  /// In en, this message translates to:
+  /// **'USB cable'**
+  String get connStatus_usb;
+
+  /// No description provided for @connStatus_tcp.
+  ///
+  /// In en, this message translates to:
+  /// **'WiFi / network'**
+  String get connStatus_tcp;
+
+  /// No description provided for @connStatus_tcpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'WiFi / network to {endpoint}'**
+  String connStatus_tcpTo(String endpoint);
+
+  /// No description provided for @connStatus_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline (saved data)'**
+  String get connStatus_review;
+
+  /// No description provided for @connStatus_battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio battery'**
+  String get connStatus_battery;
+
+  /// No description provided for @connStatus_repeatersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeaters heard directly'**
+  String get connStatus_repeatersTitle;
+
+  /// No description provided for @connStatus_repeatersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The signal bars show the best of these: how well your radio hears the nearest repeater.'**
+  String get connStatus_repeatersHelp;
+
+  /// No description provided for @connStatus_noRepeaters.
+  ///
+  /// In en, this message translates to:
+  /// **'None heard in the last 30 minutes.'**
+  String get connStatus_noRepeaters;
+
+  /// No description provided for @connStatus_secondsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s ago'**
+  String connStatus_secondsAgo(String seconds);
+
+  /// No description provided for @connStatus_minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String connStatus_minutesAgo(String minutes);
+
+  /// No description provided for @connStatus_activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio activity'**
+  String get connStatus_activityTitle;
+
+  /// No description provided for @connStatus_activityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The dot blinks when your radio sends or receives. Open for radio statistics.'**
+  String get connStatus_activityHelp;
+
+  /// No description provided for @connStatus_wifiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio does not report its WiFi signal, so it cannot be shown here.'**
+  String get connStatus_wifiNote;
+
+  /// No description provided for @channels_hiddenChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden channels'**
+  String get channels_hiddenChannels;
+
+  /// No description provided for @channels_hiddenChannelsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.'**
+  String get channels_hiddenChannelsHelp;
+
+  /// No description provided for @channels_chooseHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get channels_chooseHidden;
+
+  /// No description provided for @channels_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get channels_apply;
+
+  /// No description provided for @update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get update_title;
+
+  /// No description provided for @update_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with the newest published build'**
+  String get update_subtitle;
+
+  /// No description provided for @update_checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get update_checking;
+
+  /// No description provided for @update_failedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check'**
+  String get update_failedTitle;
+
+  /// No description provided for @update_failedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from GitHub. Check the internet connection and try again.'**
+  String get update_failedBody;
+
+  /// No description provided for @update_tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get update_tryAgain;
+
+  /// No description provided for @update_upToDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get update_upToDateTitle;
+
+  /// No description provided for @update_upToDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have build {build}, the newest.'**
+  String update_upToDateBody(String build);
+
+  /// No description provided for @update_newerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New version available'**
+  String get update_newerTitle;
+
+  /// No description provided for @update_newerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Build {latest} was published {published}. You have build {installed}.'**
+  String update_newerBody(String latest, String published, String installed);
+
+  /// No description provided for @update_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get update_download;
+
+  /// No description provided for @update_localTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a published build'**
+  String get update_localTitle;
+
+  /// No description provided for @update_localBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app was built outside the release. The newest published build is {latest} ({published}).'**
+  String update_localBody(String latest, String published);
+
+  /// No description provided for @contacts_groupFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Group: {name}'**
+  String contacts_groupFilter(String name);
+
+  /// No description provided for @channels_keepHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep hidden'**
+  String get channels_keepHidden;
+
+  /// No description provided for @channels_keepHiddenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays active and notifies, but stays out of the list until you show it again.'**
+  String get channels_keepHiddenHint;
+
+  /// No description provided for @channels_keptHiddenSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} kept hidden. It stays out of the list until you show it again.'**
+  String channels_keptHiddenSnack(String name);
+
+  /// No description provided for @channels_keptHiddenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept hidden from channel list'**
+  String get channels_keptHiddenLabel;
+
+  /// No description provided for @chat_tooLongForOneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long for one message, {count} in all. Send sends the first part.'**
+  String chat_tooLongForOneMessage(int count);
+
+  /// No description provided for @chat_sendFirstPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the first part, keep the rest'**
+  String get chat_sendFirstPart;
 
   /// Confirmation title when joining a hashtag mentioned in a message. tag does not include #.
   ///
@@ -16513,6 +18409,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Run commands on this companion radio'**
   String get settings_companionCliSubtitle;
+
+  /// No description provided for @repeaterCli_confirmCommandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {command}?'**
+  String repeaterCli_confirmCommandTitle(String command);
+
+  /// No description provided for @repeaterCli_denyUnscopedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Floods without a region will no longer pass this repeater until it restarts, or for good if you also send region save. Undo with region allowf *.'**
+  String get repeaterCli_denyUnscopedWarning;
+
+  /// No description provided for @repeaterCli_sendCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get repeaterCli_sendCommand;
+
+  /// No description provided for @channelCheck_replaceKeysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Replace 1 channel key?} other{Replace {count} channel keys?}}'**
+  String channelCheck_replaceKeysTitle(int count);
+
+  /// No description provided for @channelCheck_replaceKeysBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{channels} get the public key for their name. If one of them is a private channel with its own key, that key is lost and the channel\'s old messages can no longer be read with it.'**
+  String channelCheck_replaceKeysBody(String channels);
+
+  /// No description provided for @channelCheck_replaceKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace keys'**
+  String get channelCheck_replaceKeys;
 }
 
 class _AppLocalizationsDelegate

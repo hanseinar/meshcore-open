@@ -1485,6 +1485,113 @@ class AppLocalizationsCs extends AppLocalizations {
       'Zobrazit region zprávy kanálu na stejném řádku jako počet skoků místo pod ním.';
 
   @override
+  String get channelParticipants_title => 'Participants';
+
+  @override
+  String channelParticipants_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count participants',
+      one: '1 participant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channelParticipants_description =>
+      'People who have written in this channel, from the messages stored on this device. Tap a name to mention them.';
+
+  @override
+  String channelParticipants_summary(int count, String time) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0 · last $time';
+  }
+
+  @override
+  String get channelParticipants_mention => 'Mention';
+
+  @override
+  String get channelParticipants_emptyTitle => 'No one has written here yet';
+
+  @override
+  String get channelParticipants_emptySubtitle =>
+      'Senders show up here as messages arrive.';
+
+  @override
+  String get quickMessages_title => 'Quick messages';
+
+  @override
+  String quickMessages_titleCount(int count) {
+    return 'Quick messages ($count)';
+  }
+
+  @override
+  String get quickMessages_description =>
+      'Ready-made texts to put in the message field from the + menu.';
+
+  @override
+  String get quickMessages_action => 'Quick message';
+
+  @override
+  String get quickMessages_add => 'Add quick message';
+
+  @override
+  String get quickMessages_edit => 'Edit quick messages';
+
+  @override
+  String get quickMessages_hint => 'Message text';
+
+  @override
+  String get quickMessages_remove => 'Remove';
+
+  @override
+  String get quickMessages_removed => 'Quick message removed';
+
+  @override
+  String get quickMessages_emptyTitle => 'No quick messages yet';
+
+  @override
+  String get quickMessages_emptySubtitle =>
+      'Add texts you send often, such as \"On my way\" or \"QRV\".';
+
+  @override
+  String get appSettings_keepScreenOn => 'Keep screen on in chats';
+
+  @override
+  String get appSettings_keepScreenOnSubtitle =>
+      'The screen stays on while a chat is open.';
+
+  @override
+  String get windows_section => 'Windows';
+
+  @override
+  String get windows_closeToTray => 'Keep running in the notification area';
+
+  @override
+  String get windows_closeToTraySubtitle =>
+      'Closing the window keeps the radio connected. Right-click the icon by the clock to quit.';
+
+  @override
+  String get windows_trayOpen => 'Open';
+
+  @override
+  String get windows_trayQuit => 'Quit';
+
+  @override
+  String get windows_stillRunningTitle =>
+      'MeshCore Open LA8DKA is still running';
+
+  @override
+  String get windows_stillRunningBody =>
+      'It stays connected in the notification area. Right-click the icon to quit.';
+
+  @override
   String get appSettings_showCompressionIndicator => 'Indikátor komprese';
 
   @override
@@ -5296,6 +5403,14 @@ class AppLocalizationsCs extends AppLocalizations {
   String get channelPath_viewMap => 'Zobrazit mapu';
 
   @override
+  String get channelPath_copyReversePath => 'Copy reverse path';
+
+  @override
+  String channelPath_reversePathCopied(String path) {
+    return 'Reverse path copied: $path';
+  }
+
+  @override
   String get channelPath_otherObservedPaths => 'Další pozorované cesty';
 
   @override
@@ -7351,6 +7466,44 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get channels_hideFromList => 'Hide from channel list';
+
+  @override
+  String get channels_hideFromListHint =>
+      'Stays active and notifies. Shows again when a message arrives.';
+
+  @override
+  String get channels_showInList => 'Show in channel list';
+
+  @override
+  String channels_hiddenSnack(String name) {
+    return '$name hidden. It shows again when a message arrives.';
+  }
+
+  @override
+  String channels_hiddenCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hidden channels',
+      one: '1 hidden channel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channels_showHidden => 'Show';
+
+  @override
+  String get channels_hideHidden => 'Hide';
+
+  @override
+  String get channels_hiddenLabel => 'Hidden from channel list';
+
+  @override
+  String get channels_unhideAll => 'Show all hidden channels';
+
+  @override
   String get reaction_unknownSender => 'Neznámý';
 
   @override
@@ -8652,6 +8805,258 @@ class AppLocalizationsCs extends AppLocalizations {
   String get messageUrlImageLoadFailed => 'Obrázek se nepodařilo načíst';
 
   @override
+  String get map_antennaCoverage => 'Antenna Coverage';
+
+  @override
+  String get coverage_title => 'Antenna Coverage';
+
+  @override
+  String get coverage_emptyTitle => 'No antenna sites yet';
+
+  @override
+  String get coverage_emptyHint =>
+      'Long-press the map or tap a node to add a site';
+
+  @override
+  String coverage_siteName(int number) {
+    return 'Site $number';
+  }
+
+  @override
+  String get coverage_layersHeader => 'Layers';
+
+  @override
+  String coverage_layerSummary(
+    String radius,
+    String radiusUnit,
+    String siteHeight,
+    String receiverHeight,
+    String heightUnit,
+  ) {
+    return '$radius $radiusUnit · site $siteHeight $heightUnit · receiver $receiverHeight $heightUnit';
+  }
+
+  @override
+  String coverage_inSight(String percent, String elevation, String unit) {
+    return '$percent% in line of sight · ground $elevation $unit';
+  }
+
+  @override
+  String coverage_loadingTerrain(int loaded, int total) {
+    return 'Loading terrain $loaded of $total';
+  }
+
+  @override
+  String get coverage_calculating => 'Calculating line of sight';
+
+  @override
+  String get coverage_notCalculated => 'Shown when the layer is visible';
+
+  @override
+  String get coverage_failed =>
+      'Terrain data unavailable. Check the connection and try again.';
+
+  @override
+  String get coverage_showLayer => 'Show layer';
+
+  @override
+  String get coverage_hideLayer => 'Hide layer';
+
+  @override
+  String get coverage_layerActions => 'Layer actions';
+
+  @override
+  String get coverage_menuTooltip => 'More options';
+
+  @override
+  String get coverage_layerSettings => 'Layer Settings';
+
+  @override
+  String get coverage_rename => 'Rename';
+
+  @override
+  String get coverage_renameTitle => 'Rename site';
+
+  @override
+  String get coverage_siteNameLabel => 'Site name';
+
+  @override
+  String get coverage_goToSite => 'Go to site';
+
+  @override
+  String get coverage_removeTitle => 'Remove layer?';
+
+  @override
+  String coverage_removeBody(String name) {
+    return '$name is removed from the map.';
+  }
+
+  @override
+  String get coverage_removeAll => 'Remove all layers';
+
+  @override
+  String get coverage_removeAllTitle => 'Remove all layers?';
+
+  @override
+  String get coverage_removeAllBody =>
+      'All antenna sites are removed from the map.';
+
+  @override
+  String get coverage_radius => 'Radius';
+
+  @override
+  String coverage_radiusValue(String value, String unit) {
+    return '$value $unit';
+  }
+
+  @override
+  String coverage_siteHeight(String value, String unit) {
+    return 'Antenna height at site: $value $unit';
+  }
+
+  @override
+  String coverage_receiverHeight(String value, String unit) {
+    return 'Receiving antenna height: $value $unit';
+  }
+
+  @override
+  String get coverage_heightHint => 'Height above ground';
+
+  @override
+  String get coverage_color => 'Color';
+
+  @override
+  String coverage_colorOption(int number) {
+    return 'Color $number';
+  }
+
+  @override
+  String get coverage_attribution =>
+      'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.';
+
+  @override
+  String get map_mapType => 'Map type';
+
+  @override
+  String get channelCheck_title => 'Channel check';
+
+  @override
+  String get channelCheck_settingsSubtitle =>
+      'Channels and regions for your area, MeshNO standard';
+
+  @override
+  String get channelCheck_place => 'Place';
+
+  @override
+  String get channelCheck_noPlace =>
+      'Choose a place to see the channels it should have';
+
+  @override
+  String channelCheck_placeLabel(String post, String name) {
+    return '$post $name';
+  }
+
+  @override
+  String channelCheck_nearest(String km) {
+    return 'Nearest postcode point, $km km away';
+  }
+
+  @override
+  String get channelCheck_useNodePosition => 'Node position';
+
+  @override
+  String get channelCheck_noNodePosition => 'The node has no position';
+
+  @override
+  String get channelCheck_postcode => 'Postcode';
+
+  @override
+  String get channelCheck_postcodeHint => 'Four digits';
+
+  @override
+  String channelCheck_postcodeUnknown(String post) {
+    return 'No channels found for postcode $post';
+  }
+
+  @override
+  String get channelCheck_pickOnMap => 'Map';
+
+  @override
+  String get channelCheck_tooFar =>
+      'No postcode point within 50 km. The rules cover mainland Norway.';
+
+  @override
+  String get channelCheck_channelsForPlace => 'Channels for this place';
+
+  @override
+  String get channelCheck_otherChannels => 'Other channels on the radio';
+
+  @override
+  String get channelCheck_unchanged =>
+      'Not covered by the rules, left unchanged';
+
+  @override
+  String get channelCheck_stateOk => 'OK';
+
+  @override
+  String get channelCheck_stateMissing => 'Missing';
+
+  @override
+  String get channelCheck_stateWrongRegion => 'Wrong region';
+
+  @override
+  String get channelCheck_stateWrongKey => 'Wrong key';
+
+  @override
+  String channelCheck_region(String region) {
+    return 'Region: $region';
+  }
+
+  @override
+  String channelCheck_regionNow(String region) {
+    return 'Now: $region';
+  }
+
+  @override
+  String get channelCheck_regionNone => 'none';
+
+  @override
+  String get channelCheck_neighbour => 'Neighbour area';
+
+  @override
+  String get channelCheck_regionNotFetched =>
+      'Not among the regions fetched from repeaters';
+
+  @override
+  String get channelCheck_fetchRegions => 'Fetch regions from repeaters';
+
+  @override
+  String channelCheck_fixSelected(int count) {
+    return 'Fix selected ($count)';
+  }
+
+  @override
+  String get channelCheck_allGood => 'Everything selected matches the rules';
+
+  @override
+  String get channelCheck_fixing => 'Fixing channels';
+
+  @override
+  String channelCheck_fixed(int count) {
+    return 'Fixed $count channels';
+  }
+
+  @override
+  String channelCheck_failed(String error) {
+    return 'Stopped: $error';
+  }
+
+  @override
+  String channelCheck_rulesInfo(String standard, String built) {
+    return 'Rules: $standard, built $built';
+  }
+
+  @override
   String get repeater_accessRegionsTitle => 'Přístup a regiony';
 
   @override
@@ -9122,6 +9527,743 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get shareContact_info =>
       'Abyste si s někým mohli psát přímo, musí vás mít ve svých kontaktech a vy jeho ve svých.';
+
+  @override
+  String get simpleMode_connected => 'The radio is connected';
+
+  @override
+  String get simpleMode_connecting => 'Connecting to the radio…';
+
+  @override
+  String simpleMode_hello(String name) {
+    return 'Hi, $name!';
+  }
+
+  @override
+  String get simpleMode_messages => 'Messages';
+
+  @override
+  String get simpleMode_write => 'Write';
+
+  @override
+  String simpleMode_newCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String get simpleMode_back => 'Back';
+
+  @override
+  String get simpleMode_disconnectedTitle => 'The radio is not connected';
+
+  @override
+  String get simpleMode_disconnectedText =>
+      'Check that the radio is switched on and close to the phone.';
+
+  @override
+  String get simpleMode_noRadioText =>
+      'No radio is set up yet. Ask an adult to connect one in Advanced Mode.';
+
+  @override
+  String get simpleMode_reconnect => 'Connect again';
+
+  @override
+  String get simpleMode_reconnectFailed =>
+      'Could not connect. Try again in a little while.';
+
+  @override
+  String get simpleMode_autoReconnectNote =>
+      'The app also tries to connect again by itself.';
+
+  @override
+  String get simpleMode_inboxEmptyTitle => 'No messages yet';
+
+  @override
+  String get simpleMode_inboxEmptySubtitle => 'New messages show up here.';
+
+  @override
+  String get simpleMode_new => 'New';
+
+  @override
+  String get simpleMode_reply => 'Reply';
+
+  @override
+  String simpleMode_groupLabel(String name) {
+    return '$name (group)';
+  }
+
+  @override
+  String simpleMode_groupFrom(String name) {
+    return 'From $name';
+  }
+
+  @override
+  String get simpleMode_yesterday => 'Yesterday';
+
+  @override
+  String simpleMode_stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get simpleMode_pickTitle => 'Who do you want to write to?';
+
+  @override
+  String get simpleMode_groupChats => 'Group chats';
+
+  @override
+  String get simpleMode_findOther => 'Find someone else';
+
+  @override
+  String get simpleMode_pickEmpty =>
+      'Nobody to write to yet. Ask an adult to choose people in Advanced Mode.';
+
+  @override
+  String get simpleMode_searchTitle => 'Find a person';
+
+  @override
+  String get simpleMode_searchHint => 'Name';
+
+  @override
+  String get simpleMode_searchEmpty => 'Nobody found';
+
+  @override
+  String simpleMode_writeTo(String name) {
+    return 'Write to $name';
+  }
+
+  @override
+  String get simpleMode_yourMessage => 'Your message';
+
+  @override
+  String get simpleMode_tooLong => 'The message is too long';
+
+  @override
+  String get simpleMode_shortHint => 'Short messages get through best.';
+
+  @override
+  String get simpleMode_send => 'Send';
+
+  @override
+  String get simpleMode_cannotSend =>
+      'The radio is not connected, so the message can\'t be sent now.';
+
+  @override
+  String get simpleMode_statusSending => 'Sending';
+
+  @override
+  String get simpleMode_statusSent => 'Sent';
+
+  @override
+  String get simpleMode_statusDelivered => 'Delivered';
+
+  @override
+  String get simpleMode_statusFailed => 'Did not arrive';
+
+  @override
+  String get simpleMode_tryAgain => 'Try again';
+
+  @override
+  String get simpleMode_legendTitle => 'What the words mean';
+
+  @override
+  String get simpleMode_legendSending => 'Sending: wait a little';
+
+  @override
+  String get simpleMode_legendSent => 'Sent: it has left your radio';
+
+  @override
+  String get simpleMode_legendDelivered => 'Delivered: the person got it';
+
+  @override
+  String get simpleMode_legendFailed => 'Did not arrive: tap Try again';
+
+  @override
+  String get simpleMode_legendGroup =>
+      'In group chats it only says Sent. There the app can\'t know who got the message.';
+
+  @override
+  String get simpleMode_textSize => 'Text size';
+
+  @override
+  String get simpleMode_textSizeLarge => 'Large';
+
+  @override
+  String get simpleMode_textSizeLarger => 'Larger';
+
+  @override
+  String get simpleMode_textSizeLargest => 'Largest';
+
+  @override
+  String get simpleMode_textPreviewLabel => 'This is how messages look:';
+
+  @override
+  String get simpleMode_textPreview => 'Dinner at five.';
+
+  @override
+  String get simpleMode_advanced => 'Advanced';
+
+  @override
+  String get simpleMode_advancedSubtitle => 'For adults, needs the PIN code';
+
+  @override
+  String get simpleMode_pinTitle => 'Advanced Mode';
+
+  @override
+  String get simpleMode_pinText =>
+      'Enter the PIN code. Only an adult should know it.';
+
+  @override
+  String get simpleMode_pinWrong => 'Wrong code. Try again.';
+
+  @override
+  String simpleMode_pinDigits(int count) {
+    return '$count of 6 digits entered';
+  }
+
+  @override
+  String get simpleMode_pinDelete => 'Delete';
+
+  @override
+  String get simpleMode_forgotPin => 'Forgot the code?';
+
+  @override
+  String get simpleMode_forgotText =>
+      'An adult can set the PIN code back to 123456.';
+
+  @override
+  String get simpleMode_forgotHold =>
+      'Hold the button below for 10 seconds, until the ring is full.';
+
+  @override
+  String get simpleMode_holdButton => 'Hold';
+
+  @override
+  String simpleMode_holdSeconds(int seconds) {
+    return '$seconds of 10 s';
+  }
+
+  @override
+  String get simpleMode_forgotNote =>
+      'Messages, contacts and the radio are not changed. Only the code is reset.';
+
+  @override
+  String get simpleMode_pinReset => 'The PIN code is 123456 again';
+
+  @override
+  String get simpleMode_title => 'Simple Mode';
+
+  @override
+  String get simpleMode_settingsRowSubtitle =>
+      'Screens for children and new users';
+
+  @override
+  String simpleMode_summaryLists(int contacts, int groups) {
+    return 'Shown in Simple Mode: $contacts contacts and $groups group chats. Everything else is hidden.';
+  }
+
+  @override
+  String get simpleMode_summarySearchOn =>
+      'The user can search for other people.';
+
+  @override
+  String get simpleMode_summarySearchOff =>
+      'The user can\'t search for other people.';
+
+  @override
+  String get simpleMode_summaryUnknownOn =>
+      'The user sees messages from people not on the list.';
+
+  @override
+  String get simpleMode_summaryUnknownOff =>
+      'The user doesn\'t see messages from people not on the list.';
+
+  @override
+  String get simpleMode_summaryEmpty =>
+      'Nobody is chosen, so the user can\'t write to anyone.';
+
+  @override
+  String get simpleMode_switchToSimple => 'Switch to Simple Mode';
+
+  @override
+  String get simpleMode_switchToSimpleSubtitle =>
+      'Shows only the screens and people chosen here';
+
+  @override
+  String get simpleMode_switchConfirmTitle => 'Switch to Simple Mode?';
+
+  @override
+  String get simpleMode_switchBackNote =>
+      'To come back: Settings, Advanced, then the PIN code.';
+
+  @override
+  String get simpleMode_switch => 'Switch';
+
+  @override
+  String get simpleMode_whoSection => 'Who Can Be Used';
+
+  @override
+  String simpleMode_contactsRow(int count) {
+    return 'Contacts ($count)';
+  }
+
+  @override
+  String get simpleMode_contactsRowSubtitle =>
+      'People the user can write to and get messages from';
+
+  @override
+  String simpleMode_channelsRow(int count) {
+    return 'Group Chats ($count)';
+  }
+
+  @override
+  String get simpleMode_channelsRowSubtitle =>
+      'Group chats the user can read and write in';
+
+  @override
+  String get simpleMode_optionsSection => 'Options';
+
+  @override
+  String get simpleMode_freeSearch => 'Free Search for People';
+
+  @override
+  String get simpleMode_freeSearchSubtitle =>
+      'Lets the user find people not on the list. Shows only people, not repeaters or room servers';
+
+  @override
+  String get simpleMode_showUnknown => 'Messages from Unknown People';
+
+  @override
+  String get simpleMode_showUnknownSubtitle =>
+      'Shows direct messages from people not on the list. Off: they can only be read in Advanced Mode';
+
+  @override
+  String get simpleMode_pinSection => 'PIN Code';
+
+  @override
+  String get simpleMode_changePin => 'Change PIN Code';
+
+  @override
+  String get simpleMode_changePinSubtitleDefault =>
+      'Still the default code 123456';
+
+  @override
+  String get simpleMode_changePinSubtitle => 'A code of your own is set';
+
+  @override
+  String get simpleMode_noRadio =>
+      'Connect a radio first. The lists are saved for each radio.';
+
+  @override
+  String get simpleMode_contactsTitle => 'Contacts';
+
+  @override
+  String get simpleMode_channelsTitle => 'Group Chats';
+
+  @override
+  String get simpleMode_contactsInfo =>
+      'Ticked people show up in Simple Mode. Only people are listed, not repeaters or room servers.';
+
+  @override
+  String get simpleMode_channelsInfo =>
+      'Ticked group chats show up in Simple Mode.';
+
+  @override
+  String get simpleMode_allowedContact => 'Can write to and get messages from';
+
+  @override
+  String get simpleMode_allowedChannel => 'Can read and write in the group';
+
+  @override
+  String get simpleMode_hiddenItem => 'Hidden in Simple Mode';
+
+  @override
+  String get simpleMode_contactsEmpty => 'No people in the contact list yet';
+
+  @override
+  String get simpleMode_channelsEmpty => 'No group chats on the radio yet';
+
+  @override
+  String get simpleMode_searchContacts => 'Search';
+
+  @override
+  String get simpleMode_newPin => 'New PIN code';
+
+  @override
+  String get simpleMode_repeatPin => 'Repeat the PIN code';
+
+  @override
+  String get simpleMode_pinRule =>
+      'Six digits. The code only guards against mistakes, it is not real security.';
+
+  @override
+  String get simpleMode_pinMismatch => 'The codes are not the same';
+
+  @override
+  String get simpleMode_pinInvalid => 'Use six digits';
+
+  @override
+  String get simpleMode_pinSaved => 'The PIN code is changed';
+
+  @override
+  String get simpleMode_welcomeTitle => 'Welcome';
+
+  @override
+  String get simpleMode_welcomeText =>
+      'The app can be very simple: two big buttons, Messages and Write. An adult chooses who the user can write to.';
+
+  @override
+  String get simpleMode_welcomeText2 =>
+      'The full app is in Advanced Mode, behind a PIN code.';
+
+  @override
+  String get simpleMode_setupStart => 'Set Up Simple Mode';
+
+  @override
+  String get simpleMode_useAdvanced => 'Use Advanced Mode';
+
+  @override
+  String get simpleMode_setupConnectTitle => 'Connect the radio';
+
+  @override
+  String get simpleMode_setupConnectText =>
+      'Switch on the radio and connect to it. Later the app connects to it by itself.';
+
+  @override
+  String get simpleMode_setupConnect => 'Connect a Radio';
+
+  @override
+  String simpleMode_setupConnected(String name) {
+    return 'Connected to $name';
+  }
+
+  @override
+  String get simpleMode_setupChooseTitle => 'Choose who can be used';
+
+  @override
+  String get simpleMode_setupChooseText =>
+      'Tick the people and group chats the user should see. You can change this later in Advanced Mode.';
+
+  @override
+  String get simpleMode_setupDoneTitle => 'Ready';
+
+  @override
+  String get simpleMode_setupPinNote =>
+      'The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.';
+
+  @override
+  String get simpleMode_setupFinish => 'Start Simple Mode';
+
+  @override
+  String simpleMode_youWrote(String text) {
+    return 'You: $text';
+  }
+
+  @override
+  String get chat_imageSourceTitle => 'Send a Photo';
+
+  @override
+  String get chat_imageSourceCamera => 'Take Photo';
+
+  @override
+  String get chat_imageSourceGallery => 'Choose from Gallery';
+
+  @override
+  String get timingTune_title => 'Tune delays';
+
+  @override
+  String get timingTune_hubSubtitle =>
+      'Set the delays from the neighbours it hears';
+
+  @override
+  String get timingTune_intro =>
+      'Checks which repeaters this one hears and sets its delays to match. Nothing is changed until you confirm.';
+
+  @override
+  String get timingTune_start => 'Start';
+
+  @override
+  String get timingTune_stop => 'Stop';
+
+  @override
+  String get timingTune_close => 'Close';
+
+  @override
+  String get timingTune_apply => 'Apply';
+
+  @override
+  String get timingTune_tryAgain => 'Try again';
+
+  @override
+  String get timingTune_stepConnect => 'Talking to the repeater';
+
+  @override
+  String get timingTune_stepDiscover => 'Asking its neighbours to answer';
+
+  @override
+  String get timingTune_stepTable => 'Reading which neighbours it hears';
+
+  @override
+  String get timingTune_stepCurrent => 'Reading its current delays';
+
+  @override
+  String get timingTune_stepApply => 'Sending the new delays';
+
+  @override
+  String get timingTune_waitNote =>
+      'This can take a few minutes when the repeater is several hops away.';
+
+  @override
+  String timingTune_left(String time) {
+    return 'About $time left';
+  }
+
+  @override
+  String timingTune_seconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String timingTune_minutes(String minutes, String seconds) {
+    return '$minutes min $seconds s';
+  }
+
+  @override
+  String get timingTune_okTitle => 'All OK';
+
+  @override
+  String timingTune_okBody(String count) {
+    return 'The delays already match the $count strong neighbours it hears. Nothing to change.';
+  }
+
+  @override
+  String get timingTune_changeTitle => 'New delays recommended';
+
+  @override
+  String timingTune_changeBody(String count) {
+    return 'It hears $count strong neighbours. These delays suit that better.';
+  }
+
+  @override
+  String get timingTune_now => 'Now';
+
+  @override
+  String get timingTune_new => 'New';
+
+  @override
+  String get timingTune_unknownValue => '?';
+
+  @override
+  String get timingTune_doneTitle => 'Done';
+
+  @override
+  String get timingTune_doneBody => 'The repeater has the new delays.';
+
+  @override
+  String get timingTune_mismatchTitle => 'Not confirmed';
+
+  @override
+  String timingTune_mismatchBody(String values) {
+    return 'The delays were sent, but the repeater reads back $values. Try again.';
+  }
+
+  @override
+  String get timingTune_failedTitle => 'Could not finish';
+
+  @override
+  String get timingTune_noReply =>
+      'The repeater did not answer. It may be out of reach right now, or the login may have run out. Log in again and try once more.';
+
+  @override
+  String timingTune_rejected(String reply) {
+    return 'The repeater refused: $reply';
+  }
+
+  @override
+  String get timingTune_stopped => 'Stopped. Nothing was changed.';
+
+  @override
+  String timingTune_neighboursCount(String strong, String count) {
+    return 'Neighbours: $strong strong of $count';
+  }
+
+  @override
+  String get timingTune_strongRule =>
+      'Strong: heard in the last 4 days with SNR above 0 dB';
+
+  @override
+  String timingTune_neighbourLine(String snr, String heard) {
+    return 'SNR $snr dB, heard $heard ago';
+  }
+
+  @override
+  String get timingTune_verdictOld => 'over 4 days ago';
+
+  @override
+  String get timingTune_verdictWeak => 'too weak';
+
+  @override
+  String get timingTune_verdictOldWeak => 'old and weak';
+
+  @override
+  String get map_moreMaps => 'More maps';
+
+  @override
+  String get losChooseA =>
+      'Choose point A: tap a node, or long-press the map for any spot.';
+
+  @override
+  String get losChooseB => 'Now choose point B.';
+
+  @override
+  String get losUseMyPosition => 'Use my position';
+
+  @override
+  String get losClearPoints => 'Clear A and B';
+
+  @override
+  String get connStatus_open => 'Connection and signal';
+
+  @override
+  String get connStatus_link => 'Connected by';
+
+  @override
+  String get connStatus_bluetooth => 'Bluetooth';
+
+  @override
+  String get connStatus_usb => 'USB cable';
+
+  @override
+  String get connStatus_tcp => 'WiFi / network';
+
+  @override
+  String connStatus_tcpTo(String endpoint) {
+    return 'WiFi / network to $endpoint';
+  }
+
+  @override
+  String get connStatus_review => 'Offline (saved data)';
+
+  @override
+  String get connStatus_battery => 'Radio battery';
+
+  @override
+  String get connStatus_repeatersTitle => 'Repeaters heard directly';
+
+  @override
+  String get connStatus_repeatersHelp =>
+      'The signal bars show the best of these: how well your radio hears the nearest repeater.';
+
+  @override
+  String get connStatus_noRepeaters => 'None heard in the last 30 minutes.';
+
+  @override
+  String connStatus_secondsAgo(String seconds) {
+    return '$seconds s ago';
+  }
+
+  @override
+  String connStatus_minutesAgo(String minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String get connStatus_activityTitle => 'Radio activity';
+
+  @override
+  String get connStatus_activityHelp =>
+      'The dot blinks when your radio sends or receives. Open for radio statistics.';
+
+  @override
+  String get connStatus_wifiNote =>
+      'The radio does not report its WiFi signal, so it cannot be shown here.';
+
+  @override
+  String get channels_hiddenChannels => 'Hidden channels';
+
+  @override
+  String get channels_hiddenChannelsHelp =>
+      'Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.';
+
+  @override
+  String get channels_chooseHidden => 'Choose';
+
+  @override
+  String get channels_apply => 'Apply';
+
+  @override
+  String get update_title => 'Check for updates';
+
+  @override
+  String get update_subtitle => 'Compare with the newest published build';
+
+  @override
+  String get update_checking => 'Checking…';
+
+  @override
+  String get update_failedTitle => 'Could not check';
+
+  @override
+  String get update_failedBody =>
+      'No answer from GitHub. Check the internet connection and try again.';
+
+  @override
+  String get update_tryAgain => 'Try again';
+
+  @override
+  String get update_upToDateTitle => 'Up to date';
+
+  @override
+  String update_upToDateBody(String build) {
+    return 'You have build $build, the newest.';
+  }
+
+  @override
+  String get update_newerTitle => 'New version available';
+
+  @override
+  String update_newerBody(String latest, String published, String installed) {
+    return 'Build $latest was published $published. You have build $installed.';
+  }
+
+  @override
+  String get update_download => 'Download';
+
+  @override
+  String get update_localTitle => 'Not a published build';
+
+  @override
+  String update_localBody(String latest, String published) {
+    return 'This app was built outside the release. The newest published build is $latest ($published).';
+  }
+
+  @override
+  String contacts_groupFilter(String name) {
+    return 'Group: $name';
+  }
+
+  @override
+  String get channels_keepHidden => 'Keep hidden';
+
+  @override
+  String get channels_keepHiddenHint =>
+      'Stays active and notifies, but stays out of the list until you show it again.';
+
+  @override
+  String channels_keptHiddenSnack(String name) {
+    return '$name kept hidden. It stays out of the list until you show it again.';
+  }
+
+  @override
+  String get channels_keptHiddenLabel => 'Kept hidden from channel list';
+
+  @override
+  String chat_tooLongForOneMessage(int count) {
+    return 'Too long for one message, $count in all. Send sends the first part.';
+  }
+
+  @override
+  String get chat_sendFirstPart => 'Send the first part, keep the rest';
 
   @override
   String chat_joinHashtagTitle(String tag) {
@@ -9987,4 +11129,35 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get settings_companionCliSubtitle =>
       'Run commands on this companion radio';
+
+  @override
+  String repeaterCli_confirmCommandTitle(String command) {
+    return 'Send $command?';
+  }
+
+  @override
+  String get repeaterCli_denyUnscopedWarning =>
+      'Floods without a region will no longer pass this repeater until it restarts, or for good if you also send region save. Undo with region allowf *.';
+
+  @override
+  String get repeaterCli_sendCommand => 'Send';
+
+  @override
+  String channelCheck_replaceKeysTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Replace $count channel keys?',
+      one: 'Replace 1 channel key?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String channelCheck_replaceKeysBody(String channels) {
+    return '$channels get the public key for their name. If one of them is a private channel with its own key, that key is lost and the channel\'s old messages can no longer be read with it.';
+  }
+
+  @override
+  String get channelCheck_replaceKeys => 'Replace keys';
 }
