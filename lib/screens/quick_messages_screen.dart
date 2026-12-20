@@ -37,8 +37,7 @@ class _QuickMessagesScreenState extends State<QuickMessagesScreen> {
   void initState() {
     super.initState();
     _settings = context.read<AppSettingsService>();
-    for (final text
-        in _settings.settings.quickMessages) {
+    for (final text in _settings.settings.quickMessages) {
       _rows.add(_Row(_nextId++, text));
     }
   }
