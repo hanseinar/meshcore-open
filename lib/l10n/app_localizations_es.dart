@@ -1481,113 +1481,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Mostrar la región de un mensaje de canal en la misma línea que su número de saltos en lugar de debajo.';
 
   @override
-  String get channelParticipants_title => 'Participants';
-
-  @override
-  String channelParticipants_count(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count participants',
-      one: '1 participant',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get channelParticipants_description =>
-      'People who have written in this channel, from the messages stored on this device. Tap a name to mention them.';
-
-  @override
-  String channelParticipants_summary(int count, String time) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count messages',
-      one: '1 message',
-    );
-    return '$_temp0 · last $time';
-  }
-
-  @override
-  String get channelParticipants_mention => 'Mention';
-
-  @override
-  String get channelParticipants_emptyTitle => 'No one has written here yet';
-
-  @override
-  String get channelParticipants_emptySubtitle =>
-      'Senders show up here as messages arrive.';
-
-  @override
-  String get quickMessages_title => 'Quick messages';
-
-  @override
-  String quickMessages_titleCount(int count) {
-    return 'Quick messages ($count)';
-  }
-
-  @override
-  String get quickMessages_description =>
-      'Ready-made texts to put in the message field from the + menu.';
-
-  @override
-  String get quickMessages_action => 'Quick message';
-
-  @override
-  String get quickMessages_add => 'Add quick message';
-
-  @override
-  String get quickMessages_edit => 'Edit quick messages';
-
-  @override
-  String get quickMessages_hint => 'Message text';
-
-  @override
-  String get quickMessages_remove => 'Remove';
-
-  @override
-  String get quickMessages_removed => 'Quick message removed';
-
-  @override
-  String get quickMessages_emptyTitle => 'No quick messages yet';
-
-  @override
-  String get quickMessages_emptySubtitle =>
-      'Add texts you send often, such as \"On my way\" or \"QRV\".';
-
-  @override
-  String get appSettings_keepScreenOn => 'Keep screen on in chats';
-
-  @override
-  String get appSettings_keepScreenOnSubtitle =>
-      'The screen stays on while a chat is open.';
-
-  @override
-  String get windows_section => 'Windows';
-
-  @override
-  String get windows_closeToTray => 'Keep running in the notification area';
-
-  @override
-  String get windows_closeToTraySubtitle =>
-      'Closing the window keeps the radio connected. Right-click the icon by the clock to quit.';
-
-  @override
-  String get windows_trayOpen => 'Open';
-
-  @override
-  String get windows_trayQuit => 'Quit';
-
-  @override
-  String get windows_stillRunningTitle =>
-      'MeshCore Open LA8DKA is still running';
-
-  @override
-  String get windows_stillRunningBody =>
-      'It stays connected in the notification area. Right-click the icon to quit.';
-
-  @override
   String get appSettings_showCompressionIndicator => 'Indicador de compresión';
 
   @override
@@ -1842,6 +1735,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appSettings_batteryLipoHv => 'LiPo HV (3.0-4.35V)';
 
   @override
+  String get appSettings_batteryLipoCurve => 'LiPo (curva de descarga)';
+
+  @override
+  String get appSettings_batteryFullReference => 'Referencia de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceUnset =>
+      'Sin definir, las lecturas se usan tal como llegan';
+
+  @override
+  String appSettings_batteryFullReferenceValue(int millivolts) {
+    return '$millivolts mV equivalen al 100 %';
+  }
+
+  @override
+  String get appSettings_batteryFullReferenceSet => 'Usar la lectura actual';
+
+  @override
+  String get appSettings_batteryFullReferenceClearTitle =>
+      'Borrar la referencia de carga completa';
+
+  @override
+  String get appSettings_batteryFullReferenceClearConfirm =>
+      '¿Borrar la referencia? Solo se puede tomar una nueva justo después de una carga completa.';
+
+  @override
   String get appSettings_mapDisplay => 'Visualización del mapa';
 
   @override
@@ -1872,6 +1791,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get appSettings_showOnlineLinksSubtitle =>
       'Muestra líneas de conexión entre nodos del mapa en línea';
+
+  @override
+  String get appSettings_useOnlineMapForPaths =>
+      'Usar el mapa en línea para las rutas';
+
+  @override
+  String get appSettings_useOnlineMapForPathsSubtitle =>
+      'Usar la ubicación de los repetidores del mapa en línea al reconstruir las rutas de los mensajes';
 
   @override
   String get appSettings_timeFilter => 'Filtro de tiempo';
@@ -2620,18 +2547,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookmarks_remove => 'Quitar marcador';
 
   @override
-  String get bookmarks_removeConfirmTitle => 'Remove Bookmark';
+  String get bookmarks_removeConfirmTitle => 'Quitar marcador';
 
   @override
   String get bookmarks_removeConfirmMessage =>
-      'Remove this message from your bookmarks?';
+      '¿Quitar este mensaje de sus marcadores?';
 
   @override
-  String get bookmarks_removeSelectedConfirmTitle => 'Remove Bookmarks';
+  String get bookmarks_removeSelectedConfirmTitle => 'Quitar marcadores';
 
   @override
   String bookmarks_removeSelectedConfirmMessage(int count) {
-    return 'Remove $count messages from your bookmarks?';
+    return '¿Quitar $count mensajes de sus marcadores?';
   }
 
   @override
@@ -2777,15 +2704,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chat_resend => 'Reenviar';
 
   @override
-  String get chat_resendSelectedTitle => 'Resend messages?';
+  String get chat_resendSelectedTitle => '¿Reenviar mensajes?';
 
   @override
   String chat_resendSelectedConfirm(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Resend $count selected outgoing messages to this contact?',
-      one: 'Resend 1 selected outgoing message to this contact?',
+      other:
+          '¿Reenviar los $count mensajes salientes seleccionados a este contacto?',
+      one: '¿Reenviar el mensaje saliente seleccionado a este contacto?',
     );
     return '$_temp0';
   }
@@ -3108,7 +3036,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String chat_hopsForced(int count) {
-    return '$count saltos (forzados)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'saltos (forzados)',
+      one: 'salto (forzado)',
+    );
+    return '$count $_temp0';
   }
 
   @override
@@ -3603,39 +3537,40 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get mapCache_cachedTilesLabel => 'Cached tiles';
+  String get mapCache_cachedTilesLabel => 'Teselas almacenadas';
 
   @override
-  String get mapCache_cachedTileSummaryLabel => 'Cached tile summary';
+  String get mapCache_cachedTileSummaryLabel =>
+      'Resumen de teselas almacenadas';
 
   @override
   String mapCache_bulkDownloadDisabledForSource(String source) {
-    return 'Offline bulk downloads are disabled for $source.';
+    return 'Las descargas masivas sin conexión están desactivadas para $source.';
   }
 
   @override
   String mapCache_bulkDownloadDisabledInConfig(String source) {
-    return 'Offline bulk downloads are disabled for $source in this app configuration.';
+    return 'Las descargas masivas sin conexión están desactivadas para $source en esta configuración de la app.';
   }
 
   @override
   String mapCache_summarySource(String source) {
-    return 'Source: $source';
+    return 'Fuente: $source';
   }
 
   @override
   String mapCache_summaryCachedTilesForSource(int count) {
-    return 'Cached tiles for source: $count';
+    return 'Teselas almacenadas de la fuente: $count';
   }
 
   @override
   String mapCache_summaryCachedInSelection(int count) {
-    return 'Cached in selected area/zoom: $count';
+    return 'Almacenadas en el área/zoom seleccionados: $count';
   }
 
   @override
   String mapCache_summaryApproxCacheSize(String size) {
-    return 'Approx cache size: $size';
+    return 'Tamaño aprox. de la caché: $size';
   }
 
   @override
@@ -3645,7 +3580,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String east,
     String west,
   ) {
-    return 'N $north, S $south, E $east, W $west';
+    return 'N $north, S $south, E $east, O $west';
   }
 
   @override
@@ -3726,7 +3661,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get login_savePasswordSubtitle =>
-      'La contraseña se almacenará de forma segura en este dispositivo.';
+      'La contraseña se guardará en este dispositivo';
 
   @override
   String get login_repeaterDescription =>
@@ -5024,6 +4959,97 @@ class AppLocalizationsEs extends AppLocalizations {
   String get telemetry_noData => 'No hay datos de telemetría disponibles.';
 
   @override
+  String get telemetryProfile_title => 'Telemetry labels';
+
+  @override
+  String telemetryProfile_activeLabel(String name) {
+    return 'Labels: $name';
+  }
+
+  @override
+  String telemetryProfile_firmware(String version) {
+    return 'Firmware: $version';
+  }
+
+  @override
+  String get telemetryProfile_firmwareUnknown =>
+      'Firmware not read yet. It is read after an admin login.';
+
+  @override
+  String get telemetryProfile_automatic => 'Automatic';
+
+  @override
+  String telemetryProfile_automaticMatched(String name) {
+    return 'Matches this firmware: $name';
+  }
+
+  @override
+  String get telemetryProfile_automaticNoMatch =>
+      'No profile matches this firmware';
+
+  @override
+  String get telemetryProfile_none => 'None';
+
+  @override
+  String get telemetryProfile_noneSubtitle => 'Plain channel labels';
+
+  @override
+  String get telemetryProfile_empty =>
+      'No label profiles yet: Open file or Paste JSON';
+
+  @override
+  String get telemetryProfile_importFile => 'Open file';
+
+  @override
+  String telemetryProfile_importFailed(String error) {
+    return 'Could not import: $error';
+  }
+
+  @override
+  String get telemetryProfile_exportFile => 'Save file';
+
+  @override
+  String telemetryProfile_saved(String file) {
+    return 'Saved $file';
+  }
+
+  @override
+  String telemetryProfile_saveFailed(String error) {
+    return 'Could not save: $error';
+  }
+
+  @override
+  String get telemetryProfile_import => 'Paste JSON';
+
+  @override
+  String get telemetryProfile_importHint =>
+      'Paste a telemetry label profile (JSON)';
+
+  @override
+  String telemetryProfile_imported(String name) {
+    return 'Imported $name';
+  }
+
+  @override
+  String get telemetryProfile_export => 'Copy JSON';
+
+  @override
+  String telemetryProfile_exported(String name) {
+    return '$name copied as JSON';
+  }
+
+  @override
+  String get telemetryProfile_importedTag => 'Imported';
+
+  @override
+  String get telemetryProfile_remove => 'Remove imported profile';
+
+  @override
+  String telemetry_powerReportedDiffers(String power, String reported) {
+    return '$power (sensor sent $reported W)';
+  }
+
+  @override
   String telemetry_channelTitle(int channel) {
     return 'Canal $channel';
   }
@@ -5225,53 +5251,53 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get neighbors_tabList => 'List';
+  String get neighbors_tabList => 'Lista';
 
   @override
-  String get neighbors_tabMap => 'Map';
+  String get neighbors_tabMap => 'Mapa';
 
   @override
-  String get neighbors_discoverTooltip => 'Send discovery request';
+  String get neighbors_discoverTooltip => 'Enviar solicitud de descubrimiento';
 
   @override
   String get neighbors_discoverySent =>
-      'Discovery request sent to the repeater.';
+      'Solicitud de descubrimiento enviada al repetidor.';
 
   @override
   String neighbors_discoveryFailed(String error) {
-    return 'Discovery failed: $error';
+    return 'Error en el descubrimiento: $error';
   }
 
   @override
-  String get neighbors_eraseTooltip => 'Erase all neighbors';
+  String get neighbors_eraseTooltip => 'Borrar todos los vecinos';
 
   @override
   String get neighbors_eraseConfirm =>
-      'This removes every neighbor from the repeater. They will reappear as adverts are heard.';
+      'Esto elimina todos los vecinos del repetidor. Volverán a aparecer cuando se reciban anuncios.';
 
   @override
-  String get neighbors_erased => 'All neighbors erased.';
+  String get neighbors_erased => 'Se borraron todos los vecinos.';
 
   @override
   String neighbors_eraseFailed(String error) {
-    return 'Failed to erase neighbors: $error';
+    return 'No se pudieron borrar los vecinos: $error';
   }
 
   @override
   String neighbors_fetchedOfTotal(int fetched, int total) {
-    return '$fetched of $total fetched';
+    return '$fetched de $total obtenidos';
   }
 
   @override
-  String get neighbors_retryRemaining => 'Retry remaining';
+  String get neighbors_retryRemaining => 'Reintentar los restantes';
 
   @override
   String get neighbors_mapNoNeighborLocations =>
-      'No neighbors have a location to map.';
+      'Ningún vecino tiene ubicación para mostrar en el mapa.';
 
   @override
   String neighbors_mapHiddenWithoutLocation(int count) {
-    return '$count neighbors without location hidden.';
+    return '$count vecinos sin ubicación ocultos.';
   }
 
   @override
@@ -5279,14 +5305,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get channelPath_viewMap => 'Ver mapa';
-
-  @override
-  String get channelPath_copyReversePath => 'Copy reverse path';
-
-  @override
-  String channelPath_reversePathCopied(String path) {
-    return 'Reverse path copied: $path';
-  }
 
   @override
   String get channelPath_otherObservedPaths => 'Otras rutas observadas';
@@ -5297,6 +5315,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get channelPath_noHopDetails =>
       'Los detalles del paquete no están disponibles.';
+
+  @override
+  String get channelPath_loadingOnlineMap =>
+      'Cargando la ubicación de los repetidores desde el mapa en línea...';
 
   @override
   String get channelPath_messageDetails => 'Detalles del mensaje';
@@ -5820,6 +5842,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get contacts_clipboardEmpty => 'El portapapeles está vacío.';
 
   @override
+  String get contacts_clipboardReadFailed =>
+      'No se pudo leer el portapapeles. Permite el acceso al portapapeles en el navegador y vuelve a intentarlo.';
+
+  @override
   String get contacts_invalidAdvertFormat => 'Formato de anuncio no válido';
 
   @override
@@ -6076,10 +6102,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settings_gpxExportNoContacts => 'No hay contactos para exportar.';
-
-  @override
-  String get settings_gpxExportNotAvailable =>
-      'No compatible con tu dispositivo o sistema operativo';
 
   @override
   String get settings_gpxExportError => 'Hubo un error al exportar.';
@@ -7159,9 +7181,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cámara no compatible con este dispositivo.';
 
   @override
+  String get qr_cameraUnavailableTitle => 'Cámara no disponible';
+
+  @override
+  String get qr_cameraUnavailableDesktop =>
+      'La app no puede usar la cámara en Windows y Linux. Escanea un código QR desde una imagen.';
+
+  @override
   String qr_cameraStartFailed(String details) {
     return 'No se pudo iniciar la cámara.\n$details';
   }
+
+  @override
+  String get qr_flash => 'Flash';
+
+  @override
+  String get qr_switchCamera => 'Cambiar de cámara';
 
   @override
   String imageMessages_downloadFailedWithError(String error) {
@@ -7322,44 +7357,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String channels_indexChip(int index) {
     return 'CH $index';
   }
-
-  @override
-  String get channels_hideFromList => 'Hide from channel list';
-
-  @override
-  String get channels_hideFromListHint =>
-      'Stays active and notifies. Shows again when a message arrives.';
-
-  @override
-  String get channels_showInList => 'Show in channel list';
-
-  @override
-  String channels_hiddenSnack(String name) {
-    return '$name hidden. It shows again when a message arrives.';
-  }
-
-  @override
-  String channels_hiddenCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count hidden channels',
-      one: '1 hidden channel',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get channels_showHidden => 'Show';
-
-  @override
-  String get channels_hideHidden => 'Hide';
-
-  @override
-  String get channels_hiddenLabel => 'Hidden from channel list';
-
-  @override
-  String get channels_unhideAll => 'Show all hidden channels';
 
   @override
   String get reaction_unknownSender => 'Desconocido';
@@ -7624,7 +7621,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String neighbors_durationDays(int days, int hours) {
-    return '${days}d ${hours}h';
+    return '$days d $hours h';
   }
 
   @override
@@ -8660,432 +8657,180 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get messageUrlImageLoadFailed => 'Unable to load image';
+  String get messageUrlImageLoadFailed => 'No se puede cargar la imagen';
 
   @override
-  String get map_antennaCoverage => 'Antenna Coverage';
+  String get repeater_accessRegionsTitle => 'Acceso y regiones';
 
   @override
-  String get coverage_title => 'Antenna Coverage';
+  String get repeater_aclAdd => 'Añadir acompañante';
 
   @override
-  String get coverage_emptyTitle => 'No antenna sites yet';
+  String get repeater_aclAddAction => 'Añadir acompañante';
 
   @override
-  String get coverage_emptyHint =>
-      'Long-press the map or tap a node to add a site';
-
-  @override
-  String coverage_siteName(int number) {
-    return 'Site $number';
-  }
-
-  @override
-  String get coverage_layersHeader => 'Layers';
-
-  @override
-  String coverage_layerSummary(
-    String radius,
-    String radiusUnit,
-    String siteHeight,
-    String receiverHeight,
-    String heightUnit,
-  ) {
-    return '$radius $radiusUnit · site $siteHeight $heightUnit · receiver $receiverHeight $heightUnit';
-  }
-
-  @override
-  String coverage_inSight(String percent, String elevation, String unit) {
-    return '$percent% in line of sight · ground $elevation $unit';
-  }
-
-  @override
-  String coverage_loadingTerrain(int loaded, int total) {
-    return 'Loading terrain $loaded of $total';
-  }
-
-  @override
-  String get coverage_calculating => 'Calculating line of sight';
-
-  @override
-  String get coverage_notCalculated => 'Shown when the layer is visible';
-
-  @override
-  String get coverage_failed =>
-      'Terrain data unavailable. Check the connection and try again.';
-
-  @override
-  String get coverage_showLayer => 'Show layer';
-
-  @override
-  String get coverage_hideLayer => 'Hide layer';
-
-  @override
-  String get coverage_layerActions => 'Layer actions';
-
-  @override
-  String get coverage_menuTooltip => 'More options';
-
-  @override
-  String get coverage_layerSettings => 'Layer Settings';
-
-  @override
-  String get coverage_rename => 'Rename';
-
-  @override
-  String get coverage_renameTitle => 'Rename site';
-
-  @override
-  String get coverage_siteNameLabel => 'Site name';
-
-  @override
-  String get coverage_goToSite => 'Go to site';
-
-  @override
-  String get coverage_removeTitle => 'Remove layer?';
-
-  @override
-  String coverage_removeBody(String name) {
-    return '$name is removed from the map.';
-  }
-
-  @override
-  String get coverage_removeAll => 'Remove all layers';
-
-  @override
-  String get coverage_removeAllTitle => 'Remove all layers?';
-
-  @override
-  String get coverage_removeAllBody =>
-      'All antenna sites are removed from the map.';
-
-  @override
-  String get coverage_radius => 'Radius';
-
-  @override
-  String coverage_radiusValue(String value, String unit) {
-    return '$value $unit';
-  }
-
-  @override
-  String coverage_siteHeight(String value, String unit) {
-    return 'Antenna height at site: $value $unit';
-  }
-
-  @override
-  String coverage_receiverHeight(String value, String unit) {
-    return 'Receiving antenna height: $value $unit';
-  }
-
-  @override
-  String get coverage_heightHint => 'Height above ground';
-
-  @override
-  String get coverage_color => 'Color';
-
-  @override
-  String coverage_colorOption(int number) {
-    return 'Color $number';
-  }
-
-  @override
-  String get coverage_attribution =>
-      'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.';
-
-  @override
-  String get map_mapType => 'Map type';
-
-  @override
-  String get channelCheck_title => 'Channel check';
-
-  @override
-  String get channelCheck_settingsSubtitle =>
-      'Channels and regions for your area, MeshNO standard';
-
-  @override
-  String get channelCheck_place => 'Place';
-
-  @override
-  String get channelCheck_noPlace =>
-      'Choose a place to see the channels it should have';
-
-  @override
-  String channelCheck_placeLabel(String post, String name) {
-    return '$post $name';
-  }
-
-  @override
-  String channelCheck_nearest(String km) {
-    return 'Nearest postcode point, $km km away';
-  }
-
-  @override
-  String get channelCheck_useNodePosition => 'Node position';
-
-  @override
-  String get channelCheck_noNodePosition => 'The node has no position';
-
-  @override
-  String get channelCheck_postcode => 'Postcode';
-
-  @override
-  String get channelCheck_postcodeHint => 'Four digits';
-
-  @override
-  String channelCheck_postcodeUnknown(String post) {
-    return 'No channels found for postcode $post';
-  }
-
-  @override
-  String get channelCheck_pickOnMap => 'Map';
-
-  @override
-  String get channelCheck_tooFar =>
-      'No postcode point within 50 km. The rules cover mainland Norway.';
-
-  @override
-  String get channelCheck_channelsForPlace => 'Channels for this place';
-
-  @override
-  String get channelCheck_otherChannels => 'Other channels on the radio';
-
-  @override
-  String get channelCheck_unchanged =>
-      'Not covered by the rules, left unchanged';
-
-  @override
-  String get channelCheck_stateOk => 'OK';
-
-  @override
-  String get channelCheck_stateMissing => 'Missing';
-
-  @override
-  String get channelCheck_stateWrongRegion => 'Wrong region';
-
-  @override
-  String get channelCheck_stateWrongKey => 'Wrong key';
-
-  @override
-  String channelCheck_region(String region) {
-    return 'Region: $region';
-  }
-
-  @override
-  String channelCheck_regionNow(String region) {
-    return 'Now: $region';
-  }
-
-  @override
-  String get channelCheck_regionNone => 'none';
-
-  @override
-  String get channelCheck_neighbour => 'Neighbour area';
-
-  @override
-  String get channelCheck_regionNotFetched =>
-      'Not among the regions fetched from repeaters';
-
-  @override
-  String get channelCheck_fetchRegions => 'Fetch regions from repeaters';
-
-  @override
-  String channelCheck_fixSelected(int count) {
-    return 'Fix selected ($count)';
-  }
-
-  @override
-  String get channelCheck_allGood => 'Everything selected matches the rules';
-
-  @override
-  String get channelCheck_fixing => 'Fixing channels';
-
-  @override
-  String channelCheck_fixed(int count) {
-    return 'Fixed $count channels';
-  }
-
-  @override
-  String channelCheck_failed(String error) {
-    return 'Stopped: $error';
-  }
-
-  @override
-  String channelCheck_rulesInfo(String standard, String built) {
-    return 'Rules: $standard, built $built';
-  }
-
-  @override
-  String get repeater_accessRegionsTitle => 'Access and regions';
-
-  @override
-  String get repeater_aclAdd => 'Add companion';
-
-  @override
-  String get repeater_aclAddAction => 'Add companion';
-
-  @override
-  String get repeater_aclEmpty => 'No companions in the ACL';
+  String get repeater_aclEmpty => 'No hay acompañantes en la ACL';
 
   @override
   String get repeater_aclInvalidPubkey =>
-      'Enter the full public key (64 hex characters)';
+      'Introduzca la clave pública completa (64 caracteres hexadecimales)';
 
   @override
   String repeater_aclLoadFailed(String error) {
-    return 'Could not load the ACL: $error';
+    return 'No se pudo cargar la ACL: $error';
   }
 
   @override
   String get repeater_aclLoadHint =>
-      'Tap refresh to load the ACL from the repeater';
+      'Toque actualizar para cargar la ACL desde el repetidor';
 
   @override
-  String get repeater_aclManualAdd => 'Add';
+  String get repeater_aclManualAdd => 'Añadir';
 
   @override
-  String get repeater_aclManualEntry => 'Public key';
+  String get repeater_aclManualEntry => 'Clave pública';
 
   @override
   String get repeater_aclManualEntryHelper =>
-      'Full public key in hex (64 characters)';
+      'Clave pública completa en hexadecimal (64 caracteres)';
 
   @override
-  String get repeater_aclNoCompanionsFound => 'No companions found';
+  String get repeater_aclNoCompanionsFound => 'No se encontraron acompañantes';
 
   @override
-  String get repeater_aclRefresh => 'Refresh ACL';
+  String get repeater_aclRefresh => 'Actualizar ACL';
 
   @override
   String repeater_aclRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Eliminar $name';
   }
 
   @override
   String repeater_aclRemoveConfirmMessage(String name) {
-    return 'Remove $name from the ACL?';
+    return '¿Eliminar a $name de la ACL?';
   }
 
   @override
-  String get repeater_aclRemoveConfirmTitle => 'Remove from ACL';
+  String get repeater_aclRemoveConfirmTitle => 'Eliminar de la ACL';
 
   @override
-  String get repeater_aclRemoveTooltip => 'Remove from ACL';
+  String get repeater_aclRemoveTooltip => 'Eliminar de la ACL';
 
   @override
-  String get repeater_aclRole => 'Role';
+  String get repeater_aclRole => 'Rol';
 
   @override
-  String get repeater_aclRoleAdmin => 'Admin';
+  String get repeater_aclRoleAdmin => 'Administrador';
 
   @override
-  String get repeater_aclRoleGuest => 'Guest';
+  String get repeater_aclRoleGuest => 'Invitado';
 
   @override
-  String get repeater_aclRoleReadOnly => 'Read-only';
+  String get repeater_aclRoleReadOnly => 'Solo lectura';
 
   @override
-  String get repeater_aclRoleReadWrite => 'Read-write';
+  String get repeater_aclRoleReadWrite => 'Lectura y escritura';
 
   @override
-  String get repeater_aclScreenTitle => 'Access control list';
+  String get repeater_aclScreenTitle => 'Lista de control de acceso';
 
   @override
-  String get repeater_aclSearch => 'Search companions';
+  String get repeater_aclSearch => 'Buscar acompañantes';
 
   @override
   String get repeater_aclTileSubtitle =>
-      'Companions allowed to log in to this repeater';
+      'Acompañantes autorizados a iniciar sesión en este repetidor';
 
   @override
-  String get repeater_aclTitle => 'Access control';
+  String get repeater_aclTitle => 'Control de acceso';
 
   @override
-  String get repeater_aclUnknownNode => 'Unknown node';
+  String get repeater_aclUnknownNode => 'Nodo desconocido';
 
   @override
-  String get repeater_cliCommandCopied => 'Command copied';
+  String get repeater_cliCommandCopied => 'Comando copiado';
 
   @override
-  String get repeater_cliResendCommand => 'Resend command';
+  String get repeater_cliResendCommand => 'Reenviar comando';
 
   @override
-  String get repeater_regionsAdd => 'Add region';
+  String get repeater_regionsAdd => 'Añadir región';
 
   @override
-  String get repeater_regionsAddAction => 'Add region';
+  String get repeater_regionsAddAction => 'Añadir región';
 
   @override
-  String get repeater_regionsDefault => 'Default region';
+  String get repeater_regionsDefault => 'Región predeterminada';
 
   @override
   String get repeater_regionsDefaultHelper =>
-      'Scope used for this repeater\'s own traffic';
+      'Ámbito usado para el tráfico propio de este repetidor';
 
   @override
-  String get repeater_regionsDefaultNone => 'None';
+  String get repeater_regionsDefaultNone => 'Ninguna';
 
   @override
-  String get repeater_regionsEmpty => 'No regions defined';
+  String get repeater_regionsEmpty => 'No hay regiones definidas';
 
   @override
-  String get repeater_regionsFloodAllowed => 'Flood allowed';
+  String get repeater_regionsFloodAllowed => 'Flood permitido';
 
   @override
-  String get repeater_regionsFloodAllowTooltip => 'Allow flooding';
+  String get repeater_regionsFloodAllowTooltip => 'Permitir flood';
 
   @override
-  String get repeater_regionsFloodDenied => 'Flood denied';
+  String get repeater_regionsFloodDenied => 'Flood denegado';
 
   @override
-  String get repeater_regionsFloodDenyTooltip => 'Deny flooding';
+  String get repeater_regionsFloodDenyTooltip => 'Denegar flood';
 
   @override
-  String get repeater_regionsHome => 'Home region';
+  String get repeater_regionsHome => 'Región de origen';
 
   @override
   String get repeater_regionsHomeHelper =>
-      'Where this repeater sits in the region tree';
+      'Dónde se sitúa este repetidor en el árbol de regiones';
 
   @override
   String repeater_regionsLoadFailed(String error) {
-    return 'Could not load regions: $error';
+    return 'No se pudieron cargar las regiones: $error';
   }
 
   @override
   String get repeater_regionsLoadHint =>
-      'Tap refresh to load regions from the repeater';
+      'Toque actualizar para cargar las regiones desde el repetidor';
 
   @override
-  String get repeater_regionsRefresh => 'Refresh regions';
+  String get repeater_regionsRefresh => 'Actualizar regiones';
 
   @override
   String repeater_regionsRemoveAction(String name) {
-    return 'Remove $name';
+    return 'Eliminar $name';
   }
 
   @override
   String repeater_regionsRemoveConfirmMessage(String name) {
-    return 'Remove $name from the repeater?';
+    return '¿Eliminar $name del repetidor?';
   }
 
   @override
-  String get repeater_regionsRemoveConfirmTitle => 'Remove region';
+  String get repeater_regionsRemoveConfirmTitle => 'Eliminar región';
 
   @override
-  String get repeater_regionsRemoveTooltip => 'Remove region';
+  String get repeater_regionsRemoveTooltip => 'Eliminar región';
 
   @override
-  String get repeater_regionsScreenTitle => 'Repeater regions';
+  String get repeater_regionsScreenTitle => 'Regiones del repetidor';
 
   @override
   String get repeater_regionsTileSubtitle =>
-      'Flood regions and home region for this repeater';
+      'Regiones flood y región de origen de este repetidor';
 
   @override
-  String get repeater_regionsTitle => 'Regions';
+  String get repeater_regionsTitle => 'Regiones';
 
   @override
-  String get repeater_regionsWildcard => 'Unscoped (*)';
+  String get repeater_regionsWildcard => 'Sin ámbito (*)';
 
   @override
   String get repeater_startOta => 'Iniciar OTA';
@@ -9381,739 +9126,866 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para chatear directamente con alguien, esa persona debe tenerte en sus contactos y tú debes tenerla en los tuyos.';
 
   @override
-  String get simpleMode_connected => 'The radio is connected';
-
-  @override
-  String get simpleMode_connecting => 'Connecting to the radio…';
-
-  @override
-  String simpleMode_hello(String name) {
-    return 'Hi, $name!';
+  String chat_joinHashtagTitle(String tag) {
+    return '¿Unirse a #$tag?';
   }
 
   @override
-  String get simpleMode_messages => 'Messages';
+  String get chat_joinHashtagPublicBody =>
+      'Esto añade un canal de hashtag público. Cualquiera puede unirse.';
 
   @override
-  String get simpleMode_write => 'Write';
-
-  @override
-  String simpleMode_newCount(int count) {
-    return '$count new';
+  String chat_joinHashtagCommunityBody(String community) {
+    return 'Esto añade un canal de hashtag de la comunidad $community. Solo los miembros de esa comunidad pueden unirse.';
   }
 
   @override
-  String get simpleMode_back => 'Back';
+  String get chat_joinHashtagAction => 'Unirse';
 
   @override
-  String get simpleMode_disconnectedTitle => 'The radio is not connected';
-
-  @override
-  String get simpleMode_disconnectedText =>
-      'Check that the radio is switched on and close to the phone.';
-
-  @override
-  String get simpleMode_noRadioText =>
-      'No radio is set up yet. Ask an adult to connect one in Advanced Mode.';
-
-  @override
-  String get simpleMode_reconnect => 'Connect again';
-
-  @override
-  String get simpleMode_reconnectFailed =>
-      'Could not connect. Try again in a little while.';
-
-  @override
-  String get simpleMode_autoReconnectNote =>
-      'The app also tries to connect again by itself.';
-
-  @override
-  String get simpleMode_inboxEmptyTitle => 'No messages yet';
-
-  @override
-  String get simpleMode_inboxEmptySubtitle => 'New messages show up here.';
-
-  @override
-  String get simpleMode_new => 'New';
-
-  @override
-  String get simpleMode_reply => 'Reply';
-
-  @override
-  String simpleMode_groupLabel(String name) {
-    return '$name (group)';
+  String chat_joinHashtagFailed(String tag) {
+    return 'No se pudo unir a #$tag';
   }
 
   @override
-  String simpleMode_groupFrom(String name) {
-    return 'From $name';
+  String get mention_suggestions => 'Sugerencias de mención';
+
+  @override
+  String get mention_recent => 'Reciente';
+
+  @override
+  String get repeater_deviceInfoSubtitle =>
+      'Firmware e información del propietario';
+
+  @override
+  String get repeaterInfo_operatorInfo => 'Información del propietario';
+
+  @override
+  String get repeaterInfo_firmwareCopied => 'Versión del firmware copiada';
+
+  @override
+  String repeaterInfo_basedOn(String version) {
+    return 'Based on MeshCore $version';
   }
 
   @override
-  String get simpleMode_yesterday => 'Yesterday';
-
-  @override
-  String simpleMode_stepOf(int step, int total) {
-    return 'Step $step of $total';
+  String repeaterInfo_buildId(String id) {
+    return 'Build $id';
   }
 
   @override
-  String get simpleMode_pickTitle => 'Who do you want to write to?';
+  String get repeaterInfo_operatorInfoCopied =>
+      'Información del propietario copiada';
 
   @override
-  String get simpleMode_groupChats => 'Group chats';
+  String get repeaterInfo_ownerInfoFailed => 'Sin respuesta del repetidor';
 
   @override
-  String get simpleMode_findOther => 'Find someone else';
+  String get repeaterInfo_needsFirmware =>
+      'El firmware de este repetidor no comparte su versión ni la información del propietario. Requiere v1.12 o posterior.';
 
   @override
-  String get simpleMode_pickEmpty =>
-      'Nobody to write to yet. Ask an adult to choose people in Advanced Mode.';
+  String get repeaterInfo_adminDetails => 'Detalles de administrador';
 
   @override
-  String get simpleMode_searchTitle => 'Find a person';
+  String get repeaterInfo_adminDetailsDescription =>
+      'Cada valor se solicita solo al tocarlo';
 
   @override
-  String get simpleMode_searchHint => 'Name';
+  String get repeaterInfo_tapToLoad => 'Toca para cargar';
 
   @override
-  String get simpleMode_searchEmpty => 'Nobody found';
+  String get repeaterInfo_lastReset => 'Último reinicio';
 
   @override
-  String simpleMode_writeTo(String name) {
-    return 'Write to $name';
+  String repeaterInfo_shutdownReason(String reason) {
+    return 'Apagado: $reason';
   }
 
   @override
-  String get simpleMode_yourMessage => 'Your message';
+  String get repeaterInfo_notOnFirmware => 'No disponible en este firmware';
 
   @override
-  String get simpleMode_tooLong => 'The message is too long';
+  String get repeaterInfo_notOnBoard => 'No disponible en esta placa';
 
   @override
-  String get simpleMode_shortHint => 'Short messages get through best.';
+  String get repeaterInfo_power => 'Alimentación';
 
   @override
-  String get simpleMode_send => 'Send';
-
-  @override
-  String get simpleMode_cannotSend =>
-      'The radio is not connected, so the message can\'t be sent now.';
-
-  @override
-  String get simpleMode_statusSending => 'Sending';
-
-  @override
-  String get simpleMode_statusSent => 'Sent';
-
-  @override
-  String get simpleMode_statusDelivered => 'Delivered';
-
-  @override
-  String get simpleMode_statusFailed => 'Did not arrive';
-
-  @override
-  String get simpleMode_tryAgain => 'Try again';
-
-  @override
-  String get simpleMode_legendTitle => 'What the words mean';
-
-  @override
-  String get simpleMode_legendSending => 'Sending: wait a little';
-
-  @override
-  String get simpleMode_legendSent => 'Sent: it has left your radio';
-
-  @override
-  String get simpleMode_legendDelivered => 'Delivered: the person got it';
-
-  @override
-  String get simpleMode_legendFailed => 'Did not arrive: tap Try again';
-
-  @override
-  String get simpleMode_legendGroup =>
-      'In group chats it only says Sent. There the app can\'t know who got the message.';
-
-  @override
-  String get simpleMode_textSize => 'Text size';
-
-  @override
-  String get simpleMode_textSizeLarge => 'Large';
-
-  @override
-  String get simpleMode_textSizeLarger => 'Larger';
-
-  @override
-  String get simpleMode_textSizeLargest => 'Largest';
-
-  @override
-  String get simpleMode_textPreviewLabel => 'This is how messages look:';
-
-  @override
-  String get simpleMode_textPreview => 'Dinner at five.';
-
-  @override
-  String get simpleMode_advanced => 'Advanced';
-
-  @override
-  String get simpleMode_advancedSubtitle => 'For adults, needs the PIN code';
-
-  @override
-  String get simpleMode_pinTitle => 'Advanced Mode';
-
-  @override
-  String get simpleMode_pinText =>
-      'Enter the PIN code. Only an adult should know it.';
-
-  @override
-  String get simpleMode_pinWrong => 'Wrong code. Try again.';
-
-  @override
-  String simpleMode_pinDigits(int count) {
-    return '$count of 6 digits entered';
+  String repeaterInfo_powerUsb(String state) {
+    return 'USB: $state';
   }
 
   @override
-  String get simpleMode_pinDelete => 'Delete';
-
-  @override
-  String get simpleMode_forgotPin => 'Forgot the code?';
-
-  @override
-  String get simpleMode_forgotText =>
-      'An adult can set the PIN code back to 123456.';
-
-  @override
-  String get simpleMode_forgotHold =>
-      'Hold the button below for 10 seconds, until the ring is full.';
-
-  @override
-  String get simpleMode_holdButton => 'Hold';
-
-  @override
-  String simpleMode_holdSeconds(int seconds) {
-    return '$seconds of 10 s';
+  String repeaterInfo_powerSolar(String state) {
+    return 'Solar: $state';
   }
 
   @override
-  String get simpleMode_forgotNote =>
-      'Messages, contacts and the radio are not changed. Only the code is reset.';
-
-  @override
-  String get simpleMode_pinReset => 'The PIN code is 123456 again';
-
-  @override
-  String get simpleMode_title => 'Simple Mode';
-
-  @override
-  String get simpleMode_settingsRowSubtitle =>
-      'Screens for children and new users';
-
-  @override
-  String simpleMode_summaryLists(int contacts, int groups) {
-    return 'Shown in Simple Mode: $contacts contacts and $groups group chats. Everything else is hidden.';
+  String repeaterInfo_powerExternal(String state) {
+    return 'Externa: $state';
   }
 
   @override
-  String get simpleMode_summarySearchOn =>
-      'The user can search for other people.';
-
-  @override
-  String get simpleMode_summarySearchOff =>
-      'The user can\'t search for other people.';
-
-  @override
-  String get simpleMode_summaryUnknownOn =>
-      'The user sees messages from people not on the list.';
-
-  @override
-  String get simpleMode_summaryUnknownOff =>
-      'The user doesn\'t see messages from people not on the list.';
-
-  @override
-  String get simpleMode_summaryEmpty =>
-      'Nobody is chosen, so the user can\'t write to anyone.';
-
-  @override
-  String get simpleMode_switchToSimple => 'Switch to Simple Mode';
-
-  @override
-  String get simpleMode_switchToSimpleSubtitle =>
-      'Shows only the screens and people chosen here';
-
-  @override
-  String get simpleMode_switchConfirmTitle => 'Switch to Simple Mode?';
-
-  @override
-  String get simpleMode_switchBackNote =>
-      'To come back: Settings, Advanced, then the PIN code.';
-
-  @override
-  String get simpleMode_switch => 'Switch';
-
-  @override
-  String get simpleMode_whoSection => 'Who Can Be Used';
-
-  @override
-  String simpleMode_contactsRow(int count) {
-    return 'Contacts ($count)';
+  String repeaterInfo_powerCharger(String state) {
+    return 'Carga: $state';
   }
 
   @override
-  String get simpleMode_contactsRowSubtitle =>
-      'People the user can write to and get messages from';
-
-  @override
-  String simpleMode_channelsRow(int count) {
-    return 'Group Chats ($count)';
+  String repeaterInfo_noReply(String item) {
+    return '$item: sin respuesta';
   }
 
   @override
-  String get simpleMode_channelsRowSubtitle =>
-      'Group chats the user can read and write in';
+  String get common_yes => 'Sí';
 
   @override
-  String get simpleMode_optionsSection => 'Options';
+  String get common_no => 'No';
 
   @override
-  String get simpleMode_freeSearch => 'Free Search for People';
+  String get repeaterInfo_operatorInfoNotSet => 'No definida';
 
   @override
-  String get simpleMode_freeSearchSubtitle =>
-      'Lets the user find people not on the list. Shows only people, not repeaters or room servers';
+  String get mcoimg_drawAction => 'Dibujar imagen (MCOimg)';
 
   @override
-  String get simpleMode_showUnknown => 'Messages from Unknown People';
+  String get mcoimg_received => 'Imagen recibida';
 
   @override
-  String get simpleMode_showUnknownSubtitle =>
-      'Shows direct messages from people not on the list. Off: they can only be read in Advanced Mode';
+  String get mcoimg_cannotSend => 'La imagen MCOimg no cabe en un solo paquete';
 
   @override
-  String get simpleMode_pinSection => 'PIN Code';
+  String get mcoimg_saved => 'Imagen guardada';
 
   @override
-  String get simpleMode_changePin => 'Change PIN Code';
+  String get mcoimg_startTitle => 'Enviar un dibujo';
 
   @override
-  String get simpleMode_changePinSubtitleDefault =>
-      'Still the default code 123456';
+  String get mcoimg_drawNew => 'Dibujar un nuevo MCOimg';
 
   @override
-  String get simpleMode_changePinSubtitle => 'A code of your own is set';
+  String get mcoimg_drawShapes => 'Dibujar con formas y texto';
 
   @override
-  String get simpleMode_noRadio =>
-      'Connect a radio first. The lists are saved for each radio.';
+  String get mcoimg_importPicture => 'Importar una foto';
 
   @override
-  String get simpleMode_contactsTitle => 'Contacts';
+  String get mcoimg_couldNotReadImage => 'No se pudo leer esa imagen';
 
   @override
-  String get simpleMode_channelsTitle => 'Group Chats';
-
-  @override
-  String get simpleMode_contactsInfo =>
-      'Ticked people show up in Simple Mode. Only people are listed, not repeaters or room servers.';
-
-  @override
-  String get simpleMode_channelsInfo =>
-      'Ticked group chats show up in Simple Mode.';
-
-  @override
-  String get simpleMode_allowedContact => 'Can write to and get messages from';
-
-  @override
-  String get simpleMode_allowedChannel => 'Can read and write in the group';
-
-  @override
-  String get simpleMode_hiddenItem => 'Hidden in Simple Mode';
-
-  @override
-  String get simpleMode_contactsEmpty => 'No people in the contact list yet';
-
-  @override
-  String get simpleMode_channelsEmpty => 'No group chats on the radio yet';
-
-  @override
-  String get simpleMode_searchContacts => 'Search';
-
-  @override
-  String get simpleMode_newPin => 'New PIN code';
-
-  @override
-  String get simpleMode_repeatPin => 'Repeat the PIN code';
-
-  @override
-  String get simpleMode_pinRule =>
-      'Six digits. The code only guards against mistakes, it is not real security.';
-
-  @override
-  String get simpleMode_pinMismatch => 'The codes are not the same';
-
-  @override
-  String get simpleMode_pinInvalid => 'Use six digits';
-
-  @override
-  String get simpleMode_pinSaved => 'The PIN code is changed';
-
-  @override
-  String get simpleMode_welcomeTitle => 'Welcome';
-
-  @override
-  String get simpleMode_welcomeText =>
-      'The app can be very simple: two big buttons, Messages and Write. An adult chooses who the user can write to.';
-
-  @override
-  String get simpleMode_welcomeText2 =>
-      'The full app is in Advanced Mode, behind a PIN code.';
-
-  @override
-  String get simpleMode_setupStart => 'Set Up Simple Mode';
-
-  @override
-  String get simpleMode_useAdvanced => 'Use Advanced Mode';
-
-  @override
-  String get simpleMode_setupConnectTitle => 'Connect the radio';
-
-  @override
-  String get simpleMode_setupConnectText =>
-      'Switch on the radio and connect to it. Later the app connects to it by itself.';
-
-  @override
-  String get simpleMode_setupConnect => 'Connect a Radio';
-
-  @override
-  String simpleMode_setupConnected(String name) {
-    return 'Connected to $name';
+  String mcoimg_versionSizeChoice(String version, int bytes) {
+    return '$version ($bytes B)';
   }
 
   @override
-  String get simpleMode_setupChooseTitle => 'Choose who can be used';
+  String get mcoimg_importTitle => 'Importar imagen';
 
   @override
-  String get simpleMode_setupChooseText =>
-      'Tick the people and group chats the user should see. You can change this later in Advanced Mode.';
+  String get mcoimg_size => 'Tamaño';
 
   @override
-  String get simpleMode_setupDoneTitle => 'Ready';
+  String get mcoimg_palette => 'Paleta';
 
   @override
-  String get simpleMode_setupPinNote =>
-      'The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.';
+  String get mcoimg_paletteMonochrome => 'Monocromo';
 
   @override
-  String get simpleMode_setupFinish => 'Start Simple Mode';
-
-  @override
-  String simpleMode_youWrote(String text) {
-    return 'You: $text';
+  String mcoimg_paletteMaster(int colors) {
+    return 'Master $colors';
   }
 
   @override
-  String get chat_imageSourceTitle => 'Send a Photo';
+  String get mcoimg_dither => 'Tramado';
 
   @override
-  String get chat_imageSourceCamera => 'Take Photo';
-
-  @override
-  String get chat_imageSourceGallery => 'Choose from Gallery';
-
-  @override
-  String get timingTune_title => 'Tune delays';
-
-  @override
-  String get timingTune_hubSubtitle =>
-      'Set the delays from the neighbours it hears';
-
-  @override
-  String get timingTune_intro =>
-      'Checks which repeaters this one hears and sets its delays to match. Nothing is changed until you confirm.';
-
-  @override
-  String get timingTune_start => 'Start';
-
-  @override
-  String get timingTune_stop => 'Stop';
-
-  @override
-  String get timingTune_close => 'Close';
-
-  @override
-  String get timingTune_apply => 'Apply';
-
-  @override
-  String get timingTune_tryAgain => 'Try again';
-
-  @override
-  String get timingTune_stepConnect => 'Talking to the repeater';
-
-  @override
-  String get timingTune_stepDiscover => 'Asking its neighbours to answer';
-
-  @override
-  String get timingTune_stepTable => 'Reading which neighbours it hears';
-
-  @override
-  String get timingTune_stepCurrent => 'Reading its current delays';
-
-  @override
-  String get timingTune_stepApply => 'Sending the new delays';
-
-  @override
-  String get timingTune_waitNote =>
-      'This can take a few minutes when the repeater is several hops away.';
-
-  @override
-  String timingTune_left(String time) {
-    return 'About $time left';
+  String mcoimg_dimensions(int width, int height) {
+    return '$width × $height';
   }
 
   @override
-  String timingTune_seconds(String seconds) {
-    return '$seconds s';
+  String mcoimg_usingProfileToFit(String profile, int width, int height) {
+    return 'Usando $profile, $width × $height, para que quepa en un paquete';
   }
 
   @override
-  String timingTune_minutes(String minutes, String seconds) {
-    return '$minutes min $seconds s';
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bytes · 1 paquete';
   }
 
   @override
-  String get timingTune_okTitle => 'All OK';
-
-  @override
-  String timingTune_okBody(String count) {
-    return 'The delays already match the $count strong neighbours it hears. Nothing to change.';
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  ) {
+    return '$version · $transport\n$bytes / $budget bytes · 1 paquete · NO CABE';
   }
 
   @override
-  String get timingTune_changeTitle => 'New delays recommended';
+  String get mcoimg_useInEditor => 'Usar en el editor';
 
   @override
-  String timingTune_changeBody(String count) {
-    return 'It hears $count strong neighbours. These delays suit that better.';
+  String get mcoimg_transportChannelData => 'Datos de canal';
+
+  @override
+  String get mcoimg_transportChannelText => 'Texto de canal';
+
+  @override
+  String get mcoimg_transportDirectMessage => 'Mensaje directo';
+
+  @override
+  String get mcoimg_sendTitle => 'Enviar MCOimg';
+
+  @override
+  String mcoimg_formatLabel(String version) {
+    return 'MCOimg $version';
   }
 
   @override
-  String get timingTune_now => 'Now';
-
-  @override
-  String get timingTune_new => 'New';
-
-  @override
-  String get timingTune_unknownValue => '?';
-
-  @override
-  String get timingTune_doneTitle => 'Done';
-
-  @override
-  String get timingTune_doneBody => 'The repeater has the new delays.';
-
-  @override
-  String get timingTune_mismatchTitle => 'Not confirmed';
-
-  @override
-  String timingTune_mismatchBody(String values) {
-    return 'The delays were sent, but the repeater reads back $values. Try again.';
+  String mcoimg_bytesUsed(int bytes, int budget) {
+    return '$bytes / $budget bytes';
   }
 
   @override
-  String get timingTune_failedTitle => 'Could not finish';
+  String get mcoimg_airtime => 'Tiempo de emisión';
 
   @override
-  String get timingTune_noReply =>
-      'The repeater did not answer. It may be out of reach right now, or the login may have run out. Log in again and try once more.';
+  String get mcoimg_airtimeUnknown => 'desconocido';
 
   @override
-  String timingTune_rejected(String reply) {
-    return 'The repeater refused: $reply';
+  String get mcoimg_conversionWarning =>
+      'Esta codificación convierte el dibujo; los colores o la posibilidad de editarlo pueden cambiar.';
+
+  @override
+  String get mcoimg_doesNotFit => 'No cabe';
+
+  @override
+  String get mcoimg_saveAsPng => 'Guardar como PNG';
+
+  @override
+  String get mcoimg_copyPayload => 'Copiar carga útil';
+
+  @override
+  String get mcoimg_payloadCopied => 'Carga útil de la imagen copiada';
+
+  @override
+  String get mcoimg_unsupportedFormat => 'Formato de imagen no compatible';
+
+  @override
+  String get mcoimg_decodeFailed => 'No se pudo mostrar esta imagen';
+
+  @override
+  String get mcoimg_editorTitle => 'Dibujar MCOimg';
+
+  @override
+  String get mcoimg_textTitle => 'Texto';
+
+  @override
+  String get mcoimg_textHint => 'Texto a dibujar';
+
+  @override
+  String get mcoimg_canvasSize => 'Tamaño del lienzo';
+
+  @override
+  String get mcoimg_previewAndSend => 'Vista previa y envío';
+
+  @override
+  String get mcoimg_toolPencil => 'Lápiz';
+
+  @override
+  String get mcoimg_toolEraser => 'Borrador';
+
+  @override
+  String get mcoimg_toolFill => 'Relleno';
+
+  @override
+  String get mcoimg_toolPickColor => 'Elegir color';
+
+  @override
+  String get mcoimg_toolDot => 'Punto';
+
+  @override
+  String get mcoimg_toolLine => 'Línea';
+
+  @override
+  String get mcoimg_toolRectangle => 'Rectángulo';
+
+  @override
+  String get mcoimg_toolEllipse => 'Elipse';
+
+  @override
+  String get mcoimg_redo => 'Rehacer';
+
+  @override
+  String mcoimg_bytesOver(int bytes) {
+    return '$bytes bytes de más';
   }
 
   @override
-  String get timingTune_stopped => 'Stopped. Nothing was changed.';
+  String get mcoimg_airtimeOnePacket =>
+      'Tiempo de emisión estimado (1 paquete, esta radio)';
 
   @override
-  String timingTune_neighboursCount(String strong, String count) {
-    return 'Neighbours: $strong strong of $count';
+  String get mcoimg_encoding => 'Codificando…';
+
+  @override
+  String get mcoimg_compressingFurther =>
+      'Buscando una codificación más pequeña. Puede enviar ahora.';
+
+  @override
+  String get mcoimg_senderNameUnknown =>
+      'El envío estará disponible cuando se conozca el nombre de la radio.';
+
+  @override
+  String get mcoimg_radioDisconnected =>
+      'Conecte una radio para enviar esta imagen.';
+
+  @override
+  String get mcoimg_previewFailed =>
+      'Esta codificación no se decodificó correctamente, por lo que no se puede enviar.';
+
+  @override
+  String get mcoimg_encodeFailed =>
+      'Este dibujo no se puede codificar. Pruebe con menos colores o menos texto.';
+
+  @override
+  String get mcoimg_flattenToV3 =>
+      'Aplanar a v3 (no editable, el texto se convierte en píxeles)';
+
+  @override
+  String get mcoimg_flattenWarning =>
+      'Las líneas, formas y textos se convierten en píxeles. Los receptores no podrán editarlos.';
+
+  @override
+  String get mcoimg_keepEditing => 'Seguir editando';
+
+  @override
+  String get mcoimg_sendFailed =>
+      'La imagen no se envió. Su dibujo se conserva.';
+
+  @override
+  String get mcoimg_sendUnconfirmed =>
+      'La radio no confirmó la imagen, así que puede que no se haya enviado. Su dibujo se conserva.';
+
+  @override
+  String get mcoimg_sendNoLongerFits =>
+      'La imagen ya no cabe en un paquete. Su dibujo se conserva.';
+
+  @override
+  String get mcoimg_sendConnectionChanged =>
+      'La conexión cambió. Revise la vista previa y envíe de nuevo.';
+
+  @override
+  String get mcoimg_imagePreview => 'Imagen';
+
+  @override
+  String mcoimg_snr(String snr) {
+    return 'SNR $snr dB';
   }
 
   @override
-  String get timingTune_strongRule =>
-      'Strong: heard in the last 4 days with SNR above 0 dB';
+  String get mcoimg_unsupportedTokenText => 'Texto original';
 
   @override
-  String timingTune_neighbourLine(String snr, String heard) {
-    return 'SNR $snr dB, heard $heard ago';
+  String get mcoimg_sendFailedRow => 'No enviada';
+
+  @override
+  String get mcoimg_sendUnconfirmedRow => 'Sin confirmar';
+
+  @override
+  String get mcoimg_toolSelect => 'Seleccionar y mover';
+
+  @override
+  String get mcoimg_toolPan => 'Mover vista';
+
+  @override
+  String get mcoimg_toolPath => 'Trazado';
+
+  @override
+  String get mcoimg_toolWave => 'Curva';
+
+  @override
+  String get mcoimg_strokeColor => 'Color de línea';
+
+  @override
+  String get mcoimg_fillColor => 'Color de relleno';
+
+  @override
+  String get mcoimg_noFill => 'Sin relleno';
+
+  @override
+  String mcoimg_strokeWidthValue(int width) {
+    return 'Grosor de línea $width';
   }
 
   @override
-  String get timingTune_verdictOld => 'over 4 days ago';
+  String get mcoimg_thinner => 'Línea más fina';
 
   @override
-  String get timingTune_verdictWeak => 'too weak';
+  String get mcoimg_thicker => 'Línea más gruesa';
 
   @override
-  String get timingTune_verdictOldWeak => 'old and weak';
+  String get mcoimg_closedShape => 'Forma cerrada';
 
   @override
-  String get map_moreMaps => 'More maps';
+  String get mcoimg_finishPath => 'Terminar trazado';
 
   @override
-  String get losChooseA =>
-      'Choose point A: tap a node, or long-press the map for any spot.';
+  String get mcoimg_layers => 'Capas';
 
   @override
-  String get losChooseB => 'Now choose point B.';
+  String get mcoimg_pixelLayer => 'Capa de píxeles';
 
   @override
-  String get losUseMyPosition => 'Use my position';
-
-  @override
-  String get losClearPoints => 'Clear A and B';
-
-  @override
-  String get connStatus_open => 'Connection and signal';
-
-  @override
-  String get connStatus_link => 'Connected by';
-
-  @override
-  String get connStatus_bluetooth => 'Bluetooth';
-
-  @override
-  String get connStatus_usb => 'USB cable';
-
-  @override
-  String get connStatus_tcp => 'WiFi / network';
-
-  @override
-  String connStatus_tcpTo(String endpoint) {
-    return 'WiFi / network to $endpoint';
+  String mcoimg_layerText(String text) {
+    return 'Texto: $text';
   }
 
   @override
-  String get connStatus_review => 'Offline (saved data)';
+  String get mcoimg_layerGroup => 'Grupo';
 
   @override
-  String get connStatus_battery => 'Radio battery';
+  String get mcoimg_bringForward => 'Traer adelante';
 
   @override
-  String get connStatus_repeatersTitle => 'Repeaters heard directly';
+  String get mcoimg_sendBackward => 'Enviar atrás';
 
   @override
-  String get connStatus_repeatersHelp =>
-      'The signal bars show the best of these: how well your radio hears the nearest repeater.';
+  String get mcoimg_showLayer => 'Mostrar capa';
 
   @override
-  String get connStatus_noRepeaters => 'None heard in the last 30 minutes.';
+  String get mcoimg_hideLayer => 'Ocultar capa';
 
   @override
-  String connStatus_secondsAgo(String seconds) {
-    return '$seconds s ago';
+  String get mcoimg_hiddenNotSent =>
+      'Las capas ocultas se quedan aquí pero no se envían.';
+
+  @override
+  String get mcoimg_applyStyle => 'Usar colores y grosor actuales';
+
+  @override
+  String get mcoimg_editText => 'Editar texto';
+
+  @override
+  String get mcoimg_deeperCurve => 'Curva más marcada';
+
+  @override
+  String get mcoimg_shallowerCurve => 'Curva más suave';
+
+  @override
+  String get mcoimg_flipCurve => 'Invertir curva';
+
+  @override
+  String get mcoimg_zoomIn => 'Acercar';
+
+  @override
+  String get mcoimg_zoomOut => 'Alejar';
+
+  @override
+  String get mcoimg_fitToView => 'Ajustar a la vista';
+
+  @override
+  String get mcoimg_pixelGrid => 'Cuadrícula de píxeles';
+
+  @override
+  String get mcoimg_customSize => 'Tamaño personalizado';
+
+  @override
+  String get mcoimg_width => 'Ancho';
+
+  @override
+  String get mcoimg_height => 'Alto';
+
+  @override
+  String get mcoimg_sizeRange => '1 a 256';
+
+  @override
+  String get mcoimg_apply => 'Aplicar';
+
+  @override
+  String get mcoimg_pixelPresets => 'Dibujo en píxeles';
+
+  @override
+  String get mcoimg_vectorPresets => 'Formas y texto';
+
+  @override
+  String mcoimg_paletteGrayscale(int colors) {
+    return 'Escala de grises $colors';
   }
 
   @override
-  String connStatus_minutesAgo(String minutes) {
-    return '$minutes min ago';
+  String mcoimg_paletteDynamic(int colors) {
+    return 'Gama amplia $colors';
   }
 
   @override
-  String get connStatus_activityTitle => 'Radio activity';
+  String get mcoimg_paletteCurrent => 'Paleta actual';
 
   @override
-  String get connStatus_activityHelp =>
-      'The dot blinks when your radio sends or receives. Open for radio statistics.';
+  String get mcoimg_paletteRemapNote =>
+      'Los colores ya dibujados pasan al color más cercano de la nueva paleta.';
 
   @override
-  String get connStatus_wifiNote =>
-      'The radio does not report its WiFi signal, so it cannot be shown here.';
+  String get mcoimg_customColor => 'Color personalizado';
 
   @override
-  String get channels_hiddenChannels => 'Hidden channels';
+  String get mcoimg_customColorRequested => 'Solicitado';
 
   @override
-  String get channels_hiddenChannelsHelp =>
-      'Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.';
+  String get mcoimg_customColorNearest => 'Más cercano en la paleta';
 
   @override
-  String get channels_chooseHidden => 'Choose';
+  String get mcoimg_red => 'Rojo';
 
   @override
-  String get channels_apply => 'Apply';
+  String get mcoimg_green => 'Verde';
 
   @override
-  String get update_title => 'Check for updates';
+  String get mcoimg_blue => 'Azul';
 
   @override
-  String get update_subtitle => 'Compare with the newest published build';
+  String get mcoimg_useColor => 'Usar color';
 
   @override
-  String get update_checking => 'Checking…';
-
-  @override
-  String get update_failedTitle => 'Could not check';
-
-  @override
-  String get update_failedBody =>
-      'No answer from GitHub. Check the internet connection and try again.';
-
-  @override
-  String get update_tryAgain => 'Try again';
-
-  @override
-  String get update_upToDateTitle => 'Up to date';
-
-  @override
-  String update_upToDateBody(String build) {
-    return 'You have build $build, the newest.';
+  String mcoimg_colorSwatch(String hex) {
+    return 'Color $hex';
   }
 
   @override
-  String get update_newerTitle => 'New version available';
+  String get mcoimg_transparent => 'Transparente';
 
   @override
-  String update_newerBody(String latest, String published, String installed) {
-    return 'Build $latest was published $published. You have build $installed.';
+  String get mcoimg_clearTitle => '¿Borrar el lienzo?';
+
+  @override
+  String get mcoimg_clearMessage => 'Se eliminará todo lo que dibujó.';
+
+  @override
+  String get mcoimg_discardTitle => '¿Descartar este dibujo?';
+
+  @override
+  String get mcoimg_discardMessage => 'Se perderán los cambios de este dibujo.';
+
+  @override
+  String get mcoimg_discard => 'Descartar';
+
+  @override
+  String get mcoimg_tooManyColors =>
+      'Este dibujo ya usa 64 colores. Elija un color que ya use.';
+
+  @override
+  String get mcoimg_noTransparentColor =>
+      'Todos los colores de esta paleta están en la imagen, así que no queda ninguno libre para marcar la transparencia.';
+
+  @override
+  String get mcoimg_transparencyDropped =>
+      'Esta paleta no tiene un color libre para la transparencia, así que las partes transparentes ahora son blancas.';
+
+  @override
+  String get mcoimg_textUnsupported =>
+      'Este texto tiene caracteres que no se pueden enviar.';
+
+  @override
+  String mcoimg_fontSize(int size) {
+    return 'Tamaño del texto $size';
   }
 
   @override
-  String get update_download => 'Download';
+  String get mcoimg_textBoxFullWidth => 'El cuadro llega al borde derecho';
 
   @override
-  String get update_localTitle => 'Not a published build';
-
-  @override
-  String update_localBody(String latest, String published) {
-    return 'This app was built outside the release. The newest published build is $latest ($published).';
+  String mcoimg_textBoxWidth(int width) {
+    return 'Ancho del cuadro $width';
   }
 
   @override
-  String contacts_groupFilter(String name) {
-    return 'Group: $name';
+  String get mcoimg_alignLeft => 'Izquierda';
+
+  @override
+  String get mcoimg_alignCenter => 'Centro';
+
+  @override
+  String get mcoimg_alignRight => 'Derecha';
+
+  @override
+  String get mcoimg_sizePending => 'Midiendo tamaño…';
+
+  @override
+  String mcoimg_sizeFits(String version, int bytes, int budget) {
+    return 'MCOimg $version · $bytes / $budget bytes · cabe';
   }
 
   @override
-  String get channels_keepHidden => 'Keep hidden';
-
-  @override
-  String get channels_keepHiddenHint =>
-      'Stays active and notifies, but stays out of the list until you show it again.';
-
-  @override
-  String channels_keptHiddenSnack(String name) {
-    return '$name kept hidden. It stays out of the list until you show it again.';
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over) {
+    return 'MCOimg $version · $bytes / $budget bytes · $over de más';
   }
 
   @override
-  String get channels_keptHiddenLabel => 'Kept hidden from channel list';
-
-  @override
-  String chat_tooLongForOneMessage(int count) {
-    return 'Too long for one message, $count in all. Send sends the first part.';
+  String mcoimg_canvasLabel(int width, int height) {
+    return 'Lienzo de dibujo, $width × $height';
   }
 
   @override
-  String get chat_sendFirstPart => 'Send the first part, keep the rest';
+  String get mcoimg_moreOptions => 'Más opciones';
+
+  @override
+  String get mcoimg_textSheetTitle => 'Texto';
+
+  @override
+  String get mcoimg_importTooLarge =>
+      'Esa foto es demasiado grande para importarla';
+
+  @override
+  String get mcoimg_importCrop => 'Recortar';
+
+  @override
+  String get mcoimg_cropAspectOriginal => 'Original';
+
+  @override
+  String get mcoimg_cropAspectSquare => 'Cuadrado';
+
+  @override
+  String get mcoimg_cropAspectFree => 'Libre';
+
+  @override
+  String get mcoimg_cropReset => 'Restablecer recorte';
+
+  @override
+  String get mcoimg_cropAreaLabel =>
+      'Área de recorte. Arrástrela para moverla, o arrastre una esquina para cambiar su tamaño.';
+
+  @override
+  String get mcoimg_importPreview => 'Vista previa';
+
+  @override
+  String get mcoimg_importOriginal => 'Original';
+
+  @override
+  String get mcoimg_importResult => 'Como se envía';
+
+  @override
+  String get mcoimg_importQuality => 'Tamaño y colores';
+
+  @override
+  String get mcoimg_scaling => 'Escalado';
+
+  @override
+  String get mcoimg_scalingPixelArt => 'Pixel art';
+
+  @override
+  String get mcoimg_scalingPhoto => 'Foto';
+
+  @override
+  String get mcoimg_scalingHelp =>
+      'Pixel art mantiene los bordes nítidos y los colores exactos. Foto mezcla los píxeles vecinos para un sombreado más suave.';
+
+  @override
+  String mcoimg_paletteColors(int count) {
+    return '$count colores';
+  }
+
+  @override
+  String mcoimg_paletteGrays(int count) {
+    return '$count tonos de gris';
+  }
+
+  @override
+  String mcoimg_paletteExtended(int count) {
+    return '$count colores, conjunto ampliado';
+  }
+
+  @override
+  String get mcoimg_paletteExact =>
+      'Esta paleta tiene todos los colores de la imagen.';
+
+  @override
+  String get mcoimg_transparency => 'Transparencia';
+
+  @override
+  String get mcoimg_transparencyHelp =>
+      'Los píxeles MCOimg son totalmente transparentes o sólidos. Los píxeles parcialmente transparentes pasan a ser transparentes o se mezclan con un color de fondo.';
+
+  @override
+  String get mcoimg_transparencyKeep => 'Mantener transparente';
+
+  @override
+  String get mcoimg_transparencyFill => 'Rellenar fondo';
+
+  @override
+  String mcoimg_transparencyThreshold(int percent) {
+    return 'Transparente por debajo del $percent % de opacidad';
+  }
+
+  @override
+  String get mcoimg_backgroundColor => 'Color de fondo';
+
+  @override
+  String get mcoimg_colorWhite => 'Blanco';
+
+  @override
+  String get mcoimg_colorLightGray => 'Gris claro';
+
+  @override
+  String get mcoimg_colorDarkGray => 'Gris oscuro';
+
+  @override
+  String get mcoimg_colorBlack => 'Negro';
+
+  @override
+  String get mcoimg_colorRed => 'Rojo';
+
+  @override
+  String get mcoimg_colorGreen => 'Verde';
+
+  @override
+  String get mcoimg_colorBlue => 'Azul';
+
+  @override
+  String get mcoimg_colorYellow => 'Amarillo';
+
+  @override
+  String get mcoimg_bytesLabel => 'Bytes';
+
+  @override
+  String get mcoimg_format => 'Formato';
+
+  @override
+  String mcoimg_formatValue(String version, String transport) {
+    return 'MCOimg $version · $transport';
+  }
+
+  @override
+  String get mcoimg_updatingPreview => 'Actualizando vista previa…';
+
+  @override
+  String get mcoimg_tryHarder => 'Buscar más';
+
+  @override
+  String get mcoimg_tryHarderHelp =>
+      'Busca durante más tiempo una codificación más pequeña. Puede tardar un poco.';
+
+  @override
+  String get mcoimg_tryingHarder => 'Buscando más…';
+
+  @override
+  String get mcoimg_tooBigTitle => 'Demasiado grande para enviarla tal cual';
+
+  @override
+  String mcoimg_tooBigBody(int over) {
+    return 'Supera en $over bytes el límite de un paquete. Aún puede abrirla en el editor para simplificarla, o elegir un tamaño o una paleta más pequeños.';
+  }
+
+  @override
+  String get mcoimg_sendAsPhoto => 'Enviar como foto';
+
+  @override
+  String get mcoimg_optimizeToFit => 'Optimizar para que quepa';
+
+  @override
+  String get mcoimg_optimizeToFitHelp =>
+      'El dibujo no cabe en un paquete. Elija una versión que sí quepa. No cambia nada hasta que elija una.';
+
+  @override
+  String get mcoimg_optimizeToFitCurrent => 'Actual';
+
+  @override
+  String get mcoimg_fitExactPalette => 'Mismos colores, paleta más pequeña';
+
+  @override
+  String mcoimg_fitPalette(String palette) {
+    return 'Menos colores: $palette';
+  }
+
+  @override
+  String mcoimg_fitSize(int width, int height) {
+    return 'Más pequeño: $width × $height';
+  }
+
+  @override
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette) {
+    return '$width × $height, $palette';
+  }
+
+  @override
+  String get mcoimg_fitNone =>
+      'Ninguna versión más pequeña cabe. Simplifique el dibujo o use menos colores.';
+
+  @override
+  String get mcoimg_fitSearching => 'Buscando versiones que quepan…';
+
+  @override
+  String get mcoimg_useThisVersion => 'Usar esta versión';
+
+  @override
+  String mcoimg_sizeBody(String version, int bytes) {
+    return 'MCOimg $version · $bytes bytes';
+  }
+
+  @override
+  String chess_noticeStarted(String name, String opponent) {
+    return '$name empezó una partida de ajedrez con $opponent';
+  }
+
+  @override
+  String chess_noticePlayed(String name, String move) {
+    return '$name jugó $move';
+  }
+
+  @override
+  String chess_noticeResigned(String name) {
+    return '$name abandonó';
+  }
+
+  @override
+  String get chess_noticeWatch => 'Ver';
+
+  @override
+  String get appSettings_gameNotices => 'Avisos de partidas en los canales';
+
+  @override
+  String get appSettings_gameNoticesSubtitle =>
+      'Muestra las partidas de ajedrez en el chat del canal. Puedes ocultarlas en un canal desde su menú. Ocultarlas no detiene la partida.';
+
+  @override
+  String get channels_gameNotices => 'Avisos de partidas';
+
+  @override
+  String get channels_gameNoticesShown => 'Visibles en este canal';
+
+  @override
+  String get channels_gameNoticesHidden => 'Ocultos en este canal';
+
+  @override
+  String get channels_gameNoticesDefault => 'Según el ajuste de la aplicación';
+
+  @override
+  String get chess_moveConfirmTitle => '¿Jugar esta jugada?';
+
+  @override
+  String chess_moveConfirmBody(String move) {
+    return '¿Seguro que quieres jugar $move?';
+  }
+
+  @override
+  String get chess_moveConfirmPlay => 'Jugar';
+
+  @override
+  String get companionCli_title => 'Companion CLI';
+
+  @override
+  String get companionCli_noReply => 'No reply received.';
+
+  @override
+  String get companionCli_requiresFirmware =>
+      'Requires firmware v1.18+ (ver code 14+)';
+
+  @override
+  String get settings_companionCliSubtitle =>
+      'Run commands on this companion radio';
 }

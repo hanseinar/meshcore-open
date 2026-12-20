@@ -19,23 +19,9 @@ String localeTag(Locale locale) {
   return '${locale.languageCode}_$country';
 }
 
-/// The language used when none of the device languages is translated.
-const Locale fallbackLocale = Locale('en');
-
-/// Picks the app language from the device's preferred languages.
+/// Picks the app language from the system's preferred languages.
 ///
-/// Flutter's default resolution falls back to the first supported locale
-/// (Bulgarian) when no device language is translated, for example on a
-/// Norwegian phone. This returns English in that case and otherwise defers
-/// to [basicLocaleListResolution].
-Locale resolveAppLocale(
-  List<Locale>? preferredLocales,
-  Iterable<Locale> supportedLocales,
-) {
-  final preferred = preferredLocales ?? const <Locale>[];
-  final hasLanguageMatch = preferred.any(
-    (p) => supportedLocales.any((s) => s.languageCode == p.languageCode),
-  );
-  if (!hasLanguageMatch) return fallbackLocale;
-  return basicLocaleListResolution(preferred, supportedLocales);
-}
+/// Flutter's own fallback is the first supported locale (bg), so English is
+/// put first for system languages the app does not support.
+Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) =>
+    basicLocaleListResolution(preferred, [const Locale('en'), ...supported]);

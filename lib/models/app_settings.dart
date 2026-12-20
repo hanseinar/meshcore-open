@@ -191,6 +191,7 @@ class AppSettings {
   final bool appDebugLogEnabled;
   final Map<String, String> batteryChemistryByDeviceId;
   final Map<String, String> batteryChemistryByRepeaterId;
+  final Map<String, int> batteryFullMvByDeviceId;
   final UnitSystem unitSystem;
   final Map<String, ChannelNotificationMode> channelNotificationModes;
 
@@ -202,6 +203,13 @@ class AppSettings {
   /// Hidden channels, by [Channel.muteKey], that stay hidden when messages
   /// arrive, until the user shows them again.
   final List<String> keptHiddenChannels;
+
+  /// Default for chess cards in a channel chat. A channel can override it.
+  final bool showChannelGameNotices;
+
+  /// Per-channel override of [showChannelGameNotices], keyed by the channel's
+  /// storage id. A missing key follows the default.
+  final Map<String, bool> channelGameNoticeOverrides;
   final bool mapShowDiscoveryContacts;
   final bool evictDiscoveredContactsEnabled;
   final String tcpServerAddress;
@@ -354,10 +362,13 @@ class AppSettings {
     this.appDebugLogEnabled = false,
     Map<String, String>? batteryChemistryByDeviceId,
     Map<String, String>? batteryChemistryByRepeaterId,
+    Map<String, int>? batteryFullMvByDeviceId,
     this.unitSystem = UnitSystem.metric,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
     Map<String, int>? hiddenChannels,
     List<String>? keptHiddenChannels,
+    this.showChannelGameNotices = true,
+    Map<String, bool>? channelGameNoticeOverrides,
     this.mapShowDiscoveryContacts = true,
     this.evictDiscoveredContactsEnabled = true,
     this.tcpServerAddress = '',
@@ -390,9 +401,11 @@ class AppSettings {
     String? selectedCyr2latProfileId,
   }) : batteryChemistryByDeviceId = batteryChemistryByDeviceId ?? {},
        batteryChemistryByRepeaterId = batteryChemistryByRepeaterId ?? {},
+       batteryFullMvByDeviceId = batteryFullMvByDeviceId ?? {},
        channelNotificationModes = channelNotificationModes ?? {},
        hiddenChannels = hiddenChannels ?? {},
        keptHiddenChannels = keptHiddenChannels ?? const [],
+       channelGameNoticeOverrides = channelGameNoticeOverrides ?? {},
        imageCodecDownloadedModels = imageCodecDownloadedModels ?? const [],
        translationDownloadedModels = translationDownloadedModels ?? const [],
        cyr2latProfiles =
@@ -405,6 +418,13 @@ class AppSettings {
              ),
            ],
        selectedCyr2latProfileId = selectedCyr2latProfileId ?? 'default';
+
+  /// Whether [storageId]'s channel chat shows chess cards. A channel with no
+  /// storage id, and one with no override, follows the app default.
+  bool showGameNoticesFor(String? storageId) {
+    if (storageId == null) return showChannelGameNotices;
+    return channelGameNoticeOverrides[storageId] ?? showChannelGameNotices;
+  }
 
   Map<String, dynamic> toJson() {
     return {
@@ -463,6 +483,7 @@ class AppSettings {
       'app_debug_log_enabled': appDebugLogEnabled,
       'battery_chemistry_by_device_id': batteryChemistryByDeviceId,
       'battery_chemistry_by_repeater_id': batteryChemistryByRepeaterId,
+      'battery_full_mv_by_device_id': batteryFullMvByDeviceId,
       'unit_system': unitSystem.value,
       // Written for older builds that only read the muted set.
       'muted_channels': [
@@ -474,6 +495,8 @@ class AppSettings {
       ),
       'hidden_channels': hiddenChannels,
       'kept_hidden_channels': keptHiddenChannels,
+      'show_channel_game_notices': showChannelGameNotices,
+      'channel_game_notice_overrides': channelGameNoticeOverrides,
       'map_show_discovery_contacts': mapShowDiscoveryContacts,
       'evict_discovered_contacts_enabled': evictDiscoveredContactsEnabled,
       'tcp_server_address': tcpServerAddress,
@@ -641,6 +664,11 @@ class AppSettings {
             (key, value) => MapEntry(key.toString(), value.toString()),
           ) ??
           {},
+      batteryFullMvByDeviceId:
+          (json['battery_full_mv_by_device_id'] as Map?)?.map(
+            (key, value) => MapEntry(key.toString(), (value as num).toInt()),
+          ) ??
+          {},
       batteryChemistryByRepeaterId:
           (json['battery_chemistry_by_repeater_id'] as Map?)?.map(
             (key, value) => MapEntry(key.toString(), value.toString()),
@@ -658,6 +686,13 @@ class AppSettings {
         if (json['kept_hidden_channels'] case final List<dynamic> kept)
           for (final key in kept) key.toString(),
       ],
+      showChannelGameNotices:
+          json['show_channel_game_notices'] as bool? ?? true,
+      channelGameNoticeOverrides:
+          (json['channel_game_notice_overrides'] as Map?)?.map(
+            (key, value) => MapEntry(key.toString(), value == true),
+          ) ??
+          {},
       mapShowDiscoveryContacts:
           json['map_show_discovery_contacts'] as bool? ?? true,
       evictDiscoveredContactsEnabled:
@@ -805,10 +840,13 @@ class AppSettings {
     bool? appDebugLogEnabled,
     Map<String, String>? batteryChemistryByDeviceId,
     Map<String, String>? batteryChemistryByRepeaterId,
+    Map<String, int>? batteryFullMvByDeviceId,
     UnitSystem? unitSystem,
     Map<String, ChannelNotificationMode>? channelNotificationModes,
     Map<String, int>? hiddenChannels,
     List<String>? keptHiddenChannels,
+    bool? showChannelGameNotices,
+    Map<String, bool>? channelGameNoticeOverrides,
     bool? mapShowDiscoveryContacts,
     bool? evictDiscoveredContactsEnabled,
     String? tcpServerAddress,
@@ -921,11 +959,17 @@ class AppSettings {
           batteryChemistryByDeviceId ?? this.batteryChemistryByDeviceId,
       batteryChemistryByRepeaterId:
           batteryChemistryByRepeaterId ?? this.batteryChemistryByRepeaterId,
+      batteryFullMvByDeviceId:
+          batteryFullMvByDeviceId ?? this.batteryFullMvByDeviceId,
       unitSystem: unitSystem ?? this.unitSystem,
       channelNotificationModes:
           channelNotificationModes ?? this.channelNotificationModes,
       hiddenChannels: hiddenChannels ?? this.hiddenChannels,
       keptHiddenChannels: keptHiddenChannels ?? this.keptHiddenChannels,
+      showChannelGameNotices:
+          showChannelGameNotices ?? this.showChannelGameNotices,
+      channelGameNoticeOverrides:
+          channelGameNoticeOverrides ?? this.channelGameNoticeOverrides,
       mapShowDiscoveryContacts:
           mapShowDiscoveryContacts ?? this.mapShowDiscoveryContacts,
       evictDiscoveredContactsEnabled:

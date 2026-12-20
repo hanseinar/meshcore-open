@@ -2677,168 +2677,6 @@ abstract class AppLocalizations {
   /// **'Show a channel message\'s region on the same line as its hop count instead of below it.'**
   String get appSettings_regionOnHopsLineSubtitle;
 
-  /// No description provided for @channelParticipants_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Participants'**
-  String get channelParticipants_title;
-
-  /// No description provided for @channelParticipants_count.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 participant} other{{count} participants}}'**
-  String channelParticipants_count(int count);
-
-  /// No description provided for @channelParticipants_description.
-  ///
-  /// In en, this message translates to:
-  /// **'People who have written in this channel, from the messages stored on this device. Tap a name to mention them.'**
-  String get channelParticipants_description;
-
-  /// No description provided for @channelParticipants_summary.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 message} other{{count} messages}} · last {time}'**
-  String channelParticipants_summary(int count, String time);
-
-  /// No description provided for @channelParticipants_mention.
-  ///
-  /// In en, this message translates to:
-  /// **'Mention'**
-  String get channelParticipants_mention;
-
-  /// No description provided for @channelParticipants_emptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No one has written here yet'**
-  String get channelParticipants_emptyTitle;
-
-  /// No description provided for @channelParticipants_emptySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Senders show up here as messages arrive.'**
-  String get channelParticipants_emptySubtitle;
-
-  /// No description provided for @quickMessages_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick messages'**
-  String get quickMessages_title;
-
-  /// No description provided for @quickMessages_titleCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick messages ({count})'**
-  String quickMessages_titleCount(int count);
-
-  /// No description provided for @quickMessages_description.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready-made texts to put in the message field from the + menu.'**
-  String get quickMessages_description;
-
-  /// No description provided for @quickMessages_action.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick message'**
-  String get quickMessages_action;
-
-  /// No description provided for @quickMessages_add.
-  ///
-  /// In en, this message translates to:
-  /// **'Add quick message'**
-  String get quickMessages_add;
-
-  /// No description provided for @quickMessages_edit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit quick messages'**
-  String get quickMessages_edit;
-
-  /// No description provided for @quickMessages_hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Message text'**
-  String get quickMessages_hint;
-
-  /// No description provided for @quickMessages_remove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get quickMessages_remove;
-
-  /// No description provided for @quickMessages_removed.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick message removed'**
-  String get quickMessages_removed;
-
-  /// No description provided for @quickMessages_emptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No quick messages yet'**
-  String get quickMessages_emptyTitle;
-
-  /// No description provided for @quickMessages_emptySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add texts you send often, such as \"On my way\" or \"QRV\".'**
-  String get quickMessages_emptySubtitle;
-
-  /// No description provided for @appSettings_keepScreenOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep screen on in chats'**
-  String get appSettings_keepScreenOn;
-
-  /// No description provided for @appSettings_keepScreenOnSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The screen stays on while a chat is open.'**
-  String get appSettings_keepScreenOnSubtitle;
-
-  /// No description provided for @windows_section.
-  ///
-  /// In en, this message translates to:
-  /// **'Windows'**
-  String get windows_section;
-
-  /// No description provided for @windows_closeToTray.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep running in the notification area'**
-  String get windows_closeToTray;
-
-  /// No description provided for @windows_closeToTraySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Closing the window keeps the radio connected. Right-click the icon by the clock to quit.'**
-  String get windows_closeToTraySubtitle;
-
-  /// No description provided for @windows_trayOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get windows_trayOpen;
-
-  /// No description provided for @windows_trayQuit.
-  ///
-  /// In en, this message translates to:
-  /// **'Quit'**
-  String get windows_trayQuit;
-
-  /// No description provided for @windows_stillRunningTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'MeshCore Open LA8DKA is still running'**
-  String get windows_stillRunningTitle;
-
-  /// No description provided for @windows_stillRunningBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It stays connected in the notification area. Right-click the icon to quit.'**
-  String get windows_stillRunningBody;
-
   /// No description provided for @appSettings_showCompressionIndicator.
   ///
   /// In en, this message translates to:
@@ -3253,6 +3091,48 @@ abstract class AppLocalizations {
   /// **'LiPo HV (3.0-4.35V)'**
   String get appSettings_batteryLipoHv;
 
+  /// No description provided for @appSettings_batteryLipoCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'LiPo (discharge curve)'**
+  String get appSettings_batteryLipoCurve;
+
+  /// No description provided for @appSettings_batteryFullReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Charge Reference'**
+  String get appSettings_batteryFullReference;
+
+  /// No description provided for @appSettings_batteryFullReferenceUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set, readings are used as reported'**
+  String get appSettings_batteryFullReferenceUnset;
+
+  /// No description provided for @appSettings_batteryFullReferenceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{millivolts} mV counts as 100%'**
+  String appSettings_batteryFullReferenceValue(int millivolts);
+
+  /// No description provided for @appSettings_batteryFullReferenceSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current reading'**
+  String get appSettings_batteryFullReferenceSet;
+
+  /// No description provided for @appSettings_batteryFullReferenceClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear full charge reference'**
+  String get appSettings_batteryFullReferenceClearTitle;
+
+  /// No description provided for @appSettings_batteryFullReferenceClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the full charge reference? A new one can only be taken right after a full charge.'**
+  String get appSettings_batteryFullReferenceClearConfirm;
+
   /// No description provided for @appSettings_mapDisplay.
   ///
   /// In en, this message translates to:
@@ -3306,6 +3186,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Display connection lines between nodes from the online map'**
   String get appSettings_showOnlineLinksSubtitle;
+
+  /// No description provided for @appSettings_useOnlineMapForPaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Online Map for Paths'**
+  String get appSettings_useOnlineMapForPaths;
+
+  /// No description provided for @appSettings_useOnlineMapForPathsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use repeater locations from the online map when reconstructing message paths'**
+  String get appSettings_useOnlineMapForPathsSubtitle;
 
   /// No description provided for @appSettings_timeFilter.
   ///
@@ -5338,7 +5230,7 @@ abstract class AppLocalizations {
   /// No description provided for @chat_hopsForced.
   ///
   /// In en, this message translates to:
-  /// **'{count} hops (forced)'**
+  /// **'{count} {count, plural, =1{hop} other{hops}} (forced)'**
   String chat_hopsForced(int count);
 
   /// No description provided for @chat_floodAuto.
@@ -6417,7 +6309,7 @@ abstract class AppLocalizations {
   /// No description provided for @login_savePasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Password will be stored securely on this device'**
+  /// **'Password will be saved on this device'**
   String get login_savePasswordSubtitle;
 
   /// No description provided for @login_repeaterDescription.
@@ -8567,6 +8459,144 @@ abstract class AppLocalizations {
   /// **'No telemetry data available.'**
   String get telemetry_noData;
 
+  /// Title of the sheet (and tooltip of the button) for choosing a telemetry label profile
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry labels'**
+  String get telemetryProfile_title;
+
+  /// Under the contact name on the telemetry screen when a label profile is in use
+  ///
+  /// In en, this message translates to:
+  /// **'Labels: {name}'**
+  String telemetryProfile_activeLabel(String name);
+
+  /// Cached 'ver' reply of the repeater
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware: {version}'**
+  String telemetryProfile_firmware(String version);
+
+  /// No cached 'ver' reply
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware not read yet. It is read after an admin login.'**
+  String get telemetryProfile_firmwareUnknown;
+
+  /// Pick the profile by firmware version
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get telemetryProfile_automatic;
+
+  /// Automatic option subtitle when a profile matches
+  ///
+  /// In en, this message translates to:
+  /// **'Matches this firmware: {name}'**
+  String telemetryProfile_automaticMatched(String name);
+
+  /// Automatic option subtitle when nothing matches
+  ///
+  /// In en, this message translates to:
+  /// **'No profile matches this firmware'**
+  String get telemetryProfile_automaticNoMatch;
+
+  /// Show telemetry without a label profile
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get telemetryProfile_none;
+
+  /// Subtitle of the None option
+  ///
+  /// In en, this message translates to:
+  /// **'Plain channel labels'**
+  String get telemetryProfile_noneSubtitle;
+
+  /// Label sheet when no profile has been imported; no profiles are built into the app
+  ///
+  /// In en, this message translates to:
+  /// **'No label profiles yet: Open file or Paste JSON'**
+  String get telemetryProfile_empty;
+
+  /// Imports a telemetry label profile from a .json file
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get telemetryProfile_importFile;
+
+  /// A picked profile file was not valid
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import: {error}'**
+  String telemetryProfile_importFailed(String error);
+
+  /// Saves or shares the active label profile as a .json file
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get telemetryProfile_exportFile;
+
+  /// After saving or sharing a profile file
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {file}'**
+  String telemetryProfile_saved(String file);
+
+  /// Saving a profile file failed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save: {error}'**
+  String telemetryProfile_saveFailed(String error);
+
+  /// Button and dialog title: import a telemetry label profile from pasted JSON text
+  ///
+  /// In en, this message translates to:
+  /// **'Paste JSON'**
+  String get telemetryProfile_import;
+
+  /// Hint in the import box
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a telemetry label profile (JSON)'**
+  String get telemetryProfile_importHint;
+
+  /// After a profile import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name}'**
+  String telemetryProfile_imported(String name);
+
+  /// Copies the contact's active label profile as JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Copy JSON'**
+  String get telemetryProfile_export;
+
+  /// After copying a profile
+  ///
+  /// In en, this message translates to:
+  /// **'{name} copied as JSON'**
+  String telemetryProfile_exported(String name);
+
+  /// Tag on a profile the user imported
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get telemetryProfile_importedTag;
+
+  /// Tooltip of the delete button on an imported profile
+  ///
+  /// In en, this message translates to:
+  /// **'Remove imported profile'**
+  String get telemetryProfile_remove;
+
+  /// Power from V×I, plus the sensor's whole-watt LPP value when the two don't agree.
+  ///
+  /// In en, this message translates to:
+  /// **'{power} (sensor sent {reported} W)'**
+  String telemetry_powerReportedDiffers(String power, String reported);
+
   /// No description provided for @telemetry_channelTitle.
   ///
   /// In en, this message translates to:
@@ -8981,18 +9011,6 @@ abstract class AppLocalizations {
   /// **'View map'**
   String get channelPath_viewMap;
 
-  /// No description provided for @channelPath_copyReversePath.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy reverse path'**
-  String get channelPath_copyReversePath;
-
-  /// No description provided for @channelPath_reversePathCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Reverse path copied: {path}'**
-  String channelPath_reversePathCopied(String path);
-
   /// No description provided for @channelPath_otherObservedPaths.
   ///
   /// In en, this message translates to:
@@ -9010,6 +9028,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hop details are not provided for this packet.'**
   String get channelPath_noHopDetails;
+
+  /// No description provided for @channelPath_loadingOnlineMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading repeater locations from the online map...'**
+  String get channelPath_loadingOnlineMap;
 
   /// No description provided for @channelPath_messageDetails.
   ///
@@ -9859,6 +9883,12 @@ abstract class AppLocalizations {
   /// **'Clipboard is empty.'**
   String get contacts_clipboardEmpty;
 
+  /// Snackbar on Add Contact when Add Contact from Clipboard cannot read the clipboard. Mostly web: the browser refused the read (permission denied or not given). Also shown in the rare case Windows cannot open the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the clipboard. Allow clipboard access in the browser and try again.'**
+  String get contacts_clipboardReadFailed;
+
   /// No description provided for @contacts_invalidAdvertFormat.
   ///
   /// In en, this message translates to:
@@ -10246,12 +10276,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No contacts to export.'**
   String get settings_gpxExportNoContacts;
-
-  /// No description provided for @settings_gpxExportNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Not supported on your device/OS'**
-  String get settings_gpxExportNotAvailable;
 
   /// No description provided for @settings_gpxExportError.
   ///
@@ -11933,11 +11957,35 @@ abstract class AppLocalizations {
   /// **'Camera not supported on this device.'**
   String get qr_cameraUnsupported;
 
+  /// No description provided for @qr_cameraUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera not available'**
+  String get qr_cameraUnavailableTitle;
+
+  /// No description provided for @qr_cameraUnavailableDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'The app can\'t use the camera on Windows and Linux. Scan a QR code from a picture instead.'**
+  String get qr_cameraUnavailableDesktop;
+
   /// No description provided for @qr_cameraStartFailed.
   ///
   /// In en, this message translates to:
   /// **'Failed to start camera.\n{details}'**
   String qr_cameraStartFailed(String details);
+
+  /// QR scanner: tooltip and screen-reader name of the camera flash (torch) button
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get qr_flash;
+
+  /// QR scanner: tooltip and screen-reader name of the button that switches between the front and back camera
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get qr_switchCamera;
 
   /// No description provided for @imageMessages_downloadFailedWithError.
   ///
@@ -12160,60 +12208,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'CH {index}'**
   String channels_indexChip(int index);
-
-  /// No description provided for @channels_hideFromList.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide from channel list'**
-  String get channels_hideFromList;
-
-  /// No description provided for @channels_hideFromListHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Stays active and notifies. Shows again when a message arrives.'**
-  String get channels_hideFromListHint;
-
-  /// No description provided for @channels_showInList.
-  ///
-  /// In en, this message translates to:
-  /// **'Show in channel list'**
-  String get channels_showInList;
-
-  /// No description provided for @channels_hiddenSnack.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} hidden. It shows again when a message arrives.'**
-  String channels_hiddenSnack(String name);
-
-  /// No description provided for @channels_hiddenCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 hidden channel} other{{count} hidden channels}}'**
-  String channels_hiddenCount(int count);
-
-  /// No description provided for @channels_showHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Show'**
-  String get channels_showHidden;
-
-  /// No description provided for @channels_hideHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide'**
-  String get channels_hideHidden;
-
-  /// No description provided for @channels_hiddenLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Hidden from channel list'**
-  String get channels_hiddenLabel;
-
-  /// No description provided for @channels_unhideAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all hidden channels'**
-  String get channels_unhideAll;
 
   /// No description provided for @reaction_unknownSender.
   ///
@@ -14302,414 +14296,6 @@ abstract class AppLocalizations {
   /// **'Unable to load image'**
   String get messageUrlImageLoadFailed;
 
-  /// No description provided for @map_antennaCoverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Antenna Coverage'**
-  String get map_antennaCoverage;
-
-  /// No description provided for @coverage_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Antenna Coverage'**
-  String get coverage_title;
-
-  /// No description provided for @coverage_emptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No antenna sites yet'**
-  String get coverage_emptyTitle;
-
-  /// No description provided for @coverage_emptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Long-press the map or tap a node to add a site'**
-  String get coverage_emptyHint;
-
-  /// No description provided for @coverage_siteName.
-  ///
-  /// In en, this message translates to:
-  /// **'Site {number}'**
-  String coverage_siteName(int number);
-
-  /// No description provided for @coverage_layersHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Layers'**
-  String get coverage_layersHeader;
-
-  /// No description provided for @coverage_layerSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{radius} {radiusUnit} · site {siteHeight} {heightUnit} · receiver {receiverHeight} {heightUnit}'**
-  String coverage_layerSummary(
-    String radius,
-    String radiusUnit,
-    String siteHeight,
-    String receiverHeight,
-    String heightUnit,
-  );
-
-  /// No description provided for @coverage_inSight.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% in line of sight · ground {elevation} {unit}'**
-  String coverage_inSight(String percent, String elevation, String unit);
-
-  /// No description provided for @coverage_loadingTerrain.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading terrain {loaded} of {total}'**
-  String coverage_loadingTerrain(int loaded, int total);
-
-  /// No description provided for @coverage_calculating.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculating line of sight'**
-  String get coverage_calculating;
-
-  /// No description provided for @coverage_notCalculated.
-  ///
-  /// In en, this message translates to:
-  /// **'Shown when the layer is visible'**
-  String get coverage_notCalculated;
-
-  /// No description provided for @coverage_failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Terrain data unavailable. Check the connection and try again.'**
-  String get coverage_failed;
-
-  /// No description provided for @coverage_showLayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Show layer'**
-  String get coverage_showLayer;
-
-  /// No description provided for @coverage_hideLayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide layer'**
-  String get coverage_hideLayer;
-
-  /// No description provided for @coverage_layerActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Layer actions'**
-  String get coverage_layerActions;
-
-  /// No description provided for @coverage_menuTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'More options'**
-  String get coverage_menuTooltip;
-
-  /// No description provided for @coverage_layerSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Layer Settings'**
-  String get coverage_layerSettings;
-
-  /// No description provided for @coverage_rename.
-  ///
-  /// In en, this message translates to:
-  /// **'Rename'**
-  String get coverage_rename;
-
-  /// No description provided for @coverage_renameTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rename site'**
-  String get coverage_renameTitle;
-
-  /// No description provided for @coverage_siteNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Site name'**
-  String get coverage_siteNameLabel;
-
-  /// No description provided for @coverage_goToSite.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to site'**
-  String get coverage_goToSite;
-
-  /// No description provided for @coverage_removeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove layer?'**
-  String get coverage_removeTitle;
-
-  /// No description provided for @coverage_removeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} is removed from the map.'**
-  String coverage_removeBody(String name);
-
-  /// No description provided for @coverage_removeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove all layers'**
-  String get coverage_removeAll;
-
-  /// No description provided for @coverage_removeAllTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove all layers?'**
-  String get coverage_removeAllTitle;
-
-  /// No description provided for @coverage_removeAllBody.
-  ///
-  /// In en, this message translates to:
-  /// **'All antenna sites are removed from the map.'**
-  String get coverage_removeAllBody;
-
-  /// No description provided for @coverage_radius.
-  ///
-  /// In en, this message translates to:
-  /// **'Radius'**
-  String get coverage_radius;
-
-  /// No description provided for @coverage_radiusValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} {unit}'**
-  String coverage_radiusValue(String value, String unit);
-
-  /// No description provided for @coverage_siteHeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Antenna height at site: {value} {unit}'**
-  String coverage_siteHeight(String value, String unit);
-
-  /// No description provided for @coverage_receiverHeight.
-  ///
-  /// In en, this message translates to:
-  /// **'Receiving antenna height: {value} {unit}'**
-  String coverage_receiverHeight(String value, String unit);
-
-  /// No description provided for @coverage_heightHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Height above ground'**
-  String get coverage_heightHint;
-
-  /// No description provided for @coverage_color.
-  ///
-  /// In en, this message translates to:
-  /// **'Color'**
-  String get coverage_color;
-
-  /// No description provided for @coverage_colorOption.
-  ///
-  /// In en, this message translates to:
-  /// **'Color {number}'**
-  String coverage_colorOption(int number);
-
-  /// No description provided for @coverage_attribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Terrain: Mapzen terrain tiles, Kartverket (Norway). Bare terrain: trees and buildings are not included.'**
-  String get coverage_attribution;
-
-  /// No description provided for @map_mapType.
-  ///
-  /// In en, this message translates to:
-  /// **'Map type'**
-  String get map_mapType;
-
-  /// No description provided for @channelCheck_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel check'**
-  String get channelCheck_title;
-
-  /// No description provided for @channelCheck_settingsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Channels and regions for your area, MeshNO standard'**
-  String get channelCheck_settingsSubtitle;
-
-  /// No description provided for @channelCheck_place.
-  ///
-  /// In en, this message translates to:
-  /// **'Place'**
-  String get channelCheck_place;
-
-  /// No description provided for @channelCheck_noPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a place to see the channels it should have'**
-  String get channelCheck_noPlace;
-
-  /// No description provided for @channelCheck_placeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{post} {name}'**
-  String channelCheck_placeLabel(String post, String name);
-
-  /// No description provided for @channelCheck_nearest.
-  ///
-  /// In en, this message translates to:
-  /// **'Nearest postcode point, {km} km away'**
-  String channelCheck_nearest(String km);
-
-  /// No description provided for @channelCheck_useNodePosition.
-  ///
-  /// In en, this message translates to:
-  /// **'Node position'**
-  String get channelCheck_useNodePosition;
-
-  /// No description provided for @channelCheck_noNodePosition.
-  ///
-  /// In en, this message translates to:
-  /// **'The node has no position'**
-  String get channelCheck_noNodePosition;
-
-  /// No description provided for @channelCheck_postcode.
-  ///
-  /// In en, this message translates to:
-  /// **'Postcode'**
-  String get channelCheck_postcode;
-
-  /// No description provided for @channelCheck_postcodeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Four digits'**
-  String get channelCheck_postcodeHint;
-
-  /// No description provided for @channelCheck_postcodeUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'No channels found for postcode {post}'**
-  String channelCheck_postcodeUnknown(String post);
-
-  /// No description provided for @channelCheck_pickOnMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Map'**
-  String get channelCheck_pickOnMap;
-
-  /// No description provided for @channelCheck_tooFar.
-  ///
-  /// In en, this message translates to:
-  /// **'No postcode point within 50 km. The rules cover mainland Norway.'**
-  String get channelCheck_tooFar;
-
-  /// No description provided for @channelCheck_channelsForPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Channels for this place'**
-  String get channelCheck_channelsForPlace;
-
-  /// No description provided for @channelCheck_otherChannels.
-  ///
-  /// In en, this message translates to:
-  /// **'Other channels on the radio'**
-  String get channelCheck_otherChannels;
-
-  /// No description provided for @channelCheck_unchanged.
-  ///
-  /// In en, this message translates to:
-  /// **'Not covered by the rules, left unchanged'**
-  String get channelCheck_unchanged;
-
-  /// No description provided for @channelCheck_stateOk.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get channelCheck_stateOk;
-
-  /// No description provided for @channelCheck_stateMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Missing'**
-  String get channelCheck_stateMissing;
-
-  /// No description provided for @channelCheck_stateWrongRegion.
-  ///
-  /// In en, this message translates to:
-  /// **'Wrong region'**
-  String get channelCheck_stateWrongRegion;
-
-  /// No description provided for @channelCheck_stateWrongKey.
-  ///
-  /// In en, this message translates to:
-  /// **'Wrong key'**
-  String get channelCheck_stateWrongKey;
-
-  /// No description provided for @channelCheck_region.
-  ///
-  /// In en, this message translates to:
-  /// **'Region: {region}'**
-  String channelCheck_region(String region);
-
-  /// No description provided for @channelCheck_regionNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Now: {region}'**
-  String channelCheck_regionNow(String region);
-
-  /// No description provided for @channelCheck_regionNone.
-  ///
-  /// In en, this message translates to:
-  /// **'none'**
-  String get channelCheck_regionNone;
-
-  /// No description provided for @channelCheck_neighbour.
-  ///
-  /// In en, this message translates to:
-  /// **'Neighbour area'**
-  String get channelCheck_neighbour;
-
-  /// No description provided for @channelCheck_regionNotFetched.
-  ///
-  /// In en, this message translates to:
-  /// **'Not among the regions fetched from repeaters'**
-  String get channelCheck_regionNotFetched;
-
-  /// No description provided for @channelCheck_fetchRegions.
-  ///
-  /// In en, this message translates to:
-  /// **'Fetch regions from repeaters'**
-  String get channelCheck_fetchRegions;
-
-  /// No description provided for @channelCheck_fixSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'Fix selected ({count})'**
-  String channelCheck_fixSelected(int count);
-
-  /// No description provided for @channelCheck_allGood.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything selected matches the rules'**
-  String get channelCheck_allGood;
-
-  /// No description provided for @channelCheck_fixing.
-  ///
-  /// In en, this message translates to:
-  /// **'Fixing channels'**
-  String get channelCheck_fixing;
-
-  /// No description provided for @channelCheck_fixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Fixed {count} channels'**
-  String channelCheck_fixed(int count);
-
-  /// No description provided for @channelCheck_failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Stopped: {error}'**
-  String channelCheck_failed(String error);
-
-  /// No description provided for @channelCheck_rulesInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Rules: {standard}, built {built}'**
-  String channelCheck_rulesInfo(String standard, String built);
-
   /// No description provided for @repeater_accessRegionsTitle.
   ///
   /// In en, this message translates to:
@@ -15460,1265 +15046,1473 @@ abstract class AppLocalizations {
   /// **'To chat directly with someone, they must have you in their contacts and you must have them in yours.'**
   String get shareContact_info;
 
-  /// No description provided for @simpleMode_connected.
+  /// Confirmation title when joining a hashtag mentioned in a message. tag does not include #.
   ///
   /// In en, this message translates to:
-  /// **'The radio is connected'**
-  String get simpleMode_connected;
+  /// **'Join #{tag}?'**
+  String chat_joinHashtagTitle(String tag);
 
-  /// No description provided for @simpleMode_connecting.
+  /// Confirmation body when the hashtag will be a public channel
   ///
   /// In en, this message translates to:
-  /// **'Connecting to the radio…'**
-  String get simpleMode_connecting;
+  /// **'This adds a public hashtag channel. Anyone can join it.'**
+  String get chat_joinHashtagPublicBody;
 
-  /// No description provided for @simpleMode_hello.
+  /// Confirmation body when the hashtag will be a community channel
   ///
   /// In en, this message translates to:
-  /// **'Hi, {name}!'**
-  String simpleMode_hello(String name);
+  /// **'This adds a community hashtag channel for {community}. Only members of that community can join.'**
+  String chat_joinHashtagCommunityBody(String community);
 
-  /// No description provided for @simpleMode_messages.
+  /// Confirms joining the hashtag channel
   ///
   /// In en, this message translates to:
-  /// **'Messages'**
-  String get simpleMode_messages;
+  /// **'Join'**
+  String get chat_joinHashtagAction;
 
-  /// No description provided for @simpleMode_write.
+  /// Snackbar when adding the hashtag channel fails. tag does not include #.
   ///
   /// In en, this message translates to:
-  /// **'Write'**
-  String get simpleMode_write;
+  /// **'Couldn\'t join #{tag}'**
+  String chat_joinHashtagFailed(String tag);
 
-  /// No description provided for @simpleMode_newCount.
+  /// Accessibility label for the nickname list above the message composer
   ///
   /// In en, this message translates to:
-  /// **'{count} new'**
-  String simpleMode_newCount(int count);
+  /// **'Mention suggestions'**
+  String get mention_suggestions;
 
-  /// No description provided for @simpleMode_back.
+  /// Subtitle on a mention suggestion for someone who recently posted in this chat
   ///
   /// In en, this message translates to:
-  /// **'Back'**
-  String get simpleMode_back;
+  /// **'Recent'**
+  String get mention_recent;
 
-  /// No description provided for @simpleMode_disconnectedTitle.
+  /// No description provided for @repeater_deviceInfoSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'The radio is not connected'**
-  String get simpleMode_disconnectedTitle;
+  /// **'Firmware and operator info'**
+  String get repeater_deviceInfoSubtitle;
 
-  /// No description provided for @simpleMode_disconnectedText.
+  /// No description provided for @repeaterInfo_operatorInfo.
   ///
   /// In en, this message translates to:
-  /// **'Check that the radio is switched on and close to the phone.'**
-  String get simpleMode_disconnectedText;
+  /// **'Operator Info'**
+  String get repeaterInfo_operatorInfo;
 
-  /// No description provided for @simpleMode_noRadioText.
+  /// No description provided for @repeaterInfo_firmwareCopied.
   ///
   /// In en, this message translates to:
-  /// **'No radio is set up yet. Ask an adult to connect one in Advanced Mode.'**
-  String get simpleMode_noRadioText;
+  /// **'Firmware version copied'**
+  String get repeaterInfo_firmwareCopied;
 
-  /// No description provided for @simpleMode_reconnect.
+  /// Under a forked firmware's version: the stock MeshCore version it is built on
   ///
   /// In en, this message translates to:
-  /// **'Connect again'**
-  String get simpleMode_reconnect;
+  /// **'Based on MeshCore {version}'**
+  String repeaterInfo_basedOn(String version);
 
-  /// No description provided for @simpleMode_reconnectFailed.
+  /// Under the build date: a forked firmware's build hash
   ///
   /// In en, this message translates to:
-  /// **'Could not connect. Try again in a little while.'**
-  String get simpleMode_reconnectFailed;
+  /// **'Build {id}'**
+  String repeaterInfo_buildId(String id);
 
-  /// No description provided for @simpleMode_autoReconnectNote.
+  /// No description provided for @repeaterInfo_operatorInfoCopied.
   ///
   /// In en, this message translates to:
-  /// **'The app also tries to connect again by itself.'**
-  String get simpleMode_autoReconnectNote;
+  /// **'Operator info copied'**
+  String get repeaterInfo_operatorInfoCopied;
 
-  /// No description provided for @simpleMode_inboxEmptyTitle.
+  /// No description provided for @repeaterInfo_ownerInfoFailed.
   ///
   /// In en, this message translates to:
-  /// **'No messages yet'**
-  String get simpleMode_inboxEmptyTitle;
+  /// **'No reply from the repeater'**
+  String get repeaterInfo_ownerInfoFailed;
 
-  /// No description provided for @simpleMode_inboxEmptySubtitle.
+  /// No description provided for @repeaterInfo_needsFirmware.
   ///
   /// In en, this message translates to:
-  /// **'New messages show up here.'**
-  String get simpleMode_inboxEmptySubtitle;
+  /// **'This repeater\'s firmware doesn\'t share its version or operator info. It needs v1.12 or newer.'**
+  String get repeaterInfo_needsFirmware;
 
-  /// No description provided for @simpleMode_new.
+  /// No description provided for @repeaterInfo_adminDetails.
   ///
   /// In en, this message translates to:
-  /// **'New'**
-  String get simpleMode_new;
+  /// **'Admin Details'**
+  String get repeaterInfo_adminDetails;
 
-  /// No description provided for @simpleMode_reply.
+  /// No description provided for @repeaterInfo_adminDetailsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Reply'**
-  String get simpleMode_reply;
+  /// **'Asked only when you tap one'**
+  String get repeaterInfo_adminDetailsDescription;
 
-  /// No description provided for @simpleMode_groupLabel.
+  /// No description provided for @repeaterInfo_tapToLoad.
   ///
   /// In en, this message translates to:
-  /// **'{name} (group)'**
-  String simpleMode_groupLabel(String name);
+  /// **'Tap to load'**
+  String get repeaterInfo_tapToLoad;
 
-  /// No description provided for @simpleMode_groupFrom.
+  /// No description provided for @repeaterInfo_lastReset.
   ///
   /// In en, this message translates to:
-  /// **'From {name}'**
-  String simpleMode_groupFrom(String name);
+  /// **'Last Reset'**
+  String get repeaterInfo_lastReset;
 
-  /// No description provided for @simpleMode_yesterday.
+  /// No description provided for @repeaterInfo_shutdownReason.
   ///
   /// In en, this message translates to:
-  /// **'Yesterday'**
-  String get simpleMode_yesterday;
+  /// **'Shutdown: {reason}'**
+  String repeaterInfo_shutdownReason(String reason);
 
-  /// No description provided for @simpleMode_stepOf.
+  /// No description provided for @repeaterInfo_notOnFirmware.
   ///
   /// In en, this message translates to:
-  /// **'Step {step} of {total}'**
-  String simpleMode_stepOf(int step, int total);
+  /// **'Not on this firmware'**
+  String get repeaterInfo_notOnFirmware;
 
-  /// No description provided for @simpleMode_pickTitle.
+  /// No description provided for @repeaterInfo_notOnBoard.
   ///
   /// In en, this message translates to:
-  /// **'Who do you want to write to?'**
-  String get simpleMode_pickTitle;
+  /// **'Not available on this board'**
+  String get repeaterInfo_notOnBoard;
 
-  /// No description provided for @simpleMode_groupChats.
+  /// The repeater's power supply: USB, solar, external power and charger
   ///
   /// In en, this message translates to:
-  /// **'Group chats'**
-  String get simpleMode_groupChats;
+  /// **'Power'**
+  String get repeaterInfo_power;
 
-  /// No description provided for @simpleMode_findOther.
+  /// No description provided for @repeaterInfo_powerUsb.
   ///
   /// In en, this message translates to:
-  /// **'Find someone else'**
-  String get simpleMode_findOther;
+  /// **'USB: {state}'**
+  String repeaterInfo_powerUsb(String state);
 
-  /// No description provided for @simpleMode_pickEmpty.
+  /// No description provided for @repeaterInfo_powerSolar.
   ///
   /// In en, this message translates to:
-  /// **'Nobody to write to yet. Ask an adult to choose people in Advanced Mode.'**
-  String get simpleMode_pickEmpty;
+  /// **'Solar: {state}'**
+  String repeaterInfo_powerSolar(String state);
 
-  /// No description provided for @simpleMode_searchTitle.
+  /// External power supply
   ///
   /// In en, this message translates to:
-  /// **'Find a person'**
-  String get simpleMode_searchTitle;
+  /// **'External: {state}'**
+  String repeaterInfo_powerExternal(String state);
 
-  /// No description provided for @simpleMode_searchHint.
+  /// Whether the battery is charging
   ///
   /// In en, this message translates to:
-  /// **'Name'**
-  String get simpleMode_searchHint;
+  /// **'Charging: {state}'**
+  String repeaterInfo_powerCharger(String state);
 
-  /// No description provided for @simpleMode_searchEmpty.
+  /// No description provided for @repeaterInfo_noReply.
   ///
   /// In en, this message translates to:
-  /// **'Nobody found'**
-  String get simpleMode_searchEmpty;
+  /// **'{item}: no reply'**
+  String repeaterInfo_noReply(String item);
 
-  /// No description provided for @simpleMode_writeTo.
+  /// No description provided for @common_yes.
   ///
   /// In en, this message translates to:
-  /// **'Write to {name}'**
-  String simpleMode_writeTo(String name);
+  /// **'Yes'**
+  String get common_yes;
 
-  /// No description provided for @simpleMode_yourMessage.
+  /// No description provided for @common_no.
   ///
   /// In en, this message translates to:
-  /// **'Your message'**
-  String get simpleMode_yourMessage;
+  /// **'No'**
+  String get common_no;
 
-  /// No description provided for @simpleMode_tooLong.
+  /// Value of the Operator Info cell when the node's owner never set any
   ///
   /// In en, this message translates to:
-  /// **'The message is too long'**
-  String get simpleMode_tooLong;
+  /// **'Not set'**
+  String get repeaterInfo_operatorInfoNotSet;
 
-  /// No description provided for @simpleMode_shortHint.
+  /// Composer action that opens the MCOimg drawing editor
   ///
   /// In en, this message translates to:
-  /// **'Short messages get through best.'**
-  String get simpleMode_shortHint;
+  /// **'Draw image (MCOimg)'**
+  String get mcoimg_drawAction;
 
-  /// No description provided for @simpleMode_send.
+  /// Notification summary for a received MCOimg image
   ///
   /// In en, this message translates to:
-  /// **'Send'**
-  String get simpleMode_send;
+  /// **'Image received'**
+  String get mcoimg_received;
 
-  /// No description provided for @simpleMode_cannotSend.
+  /// Shown when an MCOimg image is too large to send
   ///
   /// In en, this message translates to:
-  /// **'The radio is not connected, so the message can\'t be sent now.'**
-  String get simpleMode_cannotSend;
+  /// **'MCOimg does not fit in one packet'**
+  String get mcoimg_cannotSend;
 
-  /// No description provided for @simpleMode_statusSending.
+  /// Confirmation after saving an MCOimg image as PNG
   ///
   /// In en, this message translates to:
-  /// **'Sending'**
-  String get simpleMode_statusSending;
+  /// **'Image saved'**
+  String get mcoimg_saved;
 
-  /// No description provided for @simpleMode_statusSent.
+  /// No description provided for @mcoimg_startTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sent'**
-  String get simpleMode_statusSent;
+  /// **'Send a drawing'**
+  String get mcoimg_startTitle;
 
-  /// No description provided for @simpleMode_statusDelivered.
+  /// Option to start a blank MCOimg drawing
   ///
   /// In en, this message translates to:
-  /// **'Delivered'**
-  String get simpleMode_statusDelivered;
+  /// **'Draw a new MCOimg'**
+  String get mcoimg_drawNew;
 
-  /// No description provided for @simpleMode_statusFailed.
+  /// No description provided for @mcoimg_drawShapes.
   ///
   /// In en, this message translates to:
-  /// **'Did not arrive'**
-  String get simpleMode_statusFailed;
+  /// **'Draw with shapes and text'**
+  String get mcoimg_drawShapes;
 
-  /// No description provided for @simpleMode_tryAgain.
+  /// Option to import a picture as an MCOimg
   ///
   /// In en, this message translates to:
-  /// **'Try again'**
-  String get simpleMode_tryAgain;
+  /// **'Import a picture'**
+  String get mcoimg_importPicture;
 
-  /// No description provided for @simpleMode_legendTitle.
+  /// Shown when a picked image cannot be decoded
   ///
   /// In en, this message translates to:
-  /// **'What the words mean'**
-  String get simpleMode_legendTitle;
+  /// **'Could not read that image'**
+  String get mcoimg_couldNotReadImage;
 
-  /// No description provided for @simpleMode_legendSending.
+  /// Encoding choice label: format version and byte size
   ///
   /// In en, this message translates to:
-  /// **'Sending: wait a little'**
-  String get simpleMode_legendSending;
+  /// **'{version} ({bytes}B)'**
+  String mcoimg_versionSizeChoice(String version, int bytes);
 
-  /// No description provided for @simpleMode_legendSent.
+  /// Import dialog title
   ///
   /// In en, this message translates to:
-  /// **'Sent: it has left your radio'**
-  String get simpleMode_legendSent;
+  /// **'Import image'**
+  String get mcoimg_importTitle;
 
-  /// No description provided for @simpleMode_legendDelivered.
+  /// Label for image dimensions or byte size
   ///
   /// In en, this message translates to:
-  /// **'Delivered: the person got it'**
-  String get simpleMode_legendDelivered;
+  /// **'Size'**
+  String get mcoimg_size;
 
-  /// No description provided for @simpleMode_legendFailed.
+  /// Label for the color palette
   ///
   /// In en, this message translates to:
-  /// **'Did not arrive: tap Try again'**
-  String get simpleMode_legendFailed;
+  /// **'Palette'**
+  String get mcoimg_palette;
 
-  /// No description provided for @simpleMode_legendGroup.
+  /// Monochrome palette option
   ///
   /// In en, this message translates to:
-  /// **'In group chats it only says Sent. There the app can\'t know who got the message.'**
-  String get simpleMode_legendGroup;
+  /// **'Monochrome'**
+  String get mcoimg_paletteMonochrome;
 
-  /// No description provided for @simpleMode_textSize.
+  /// Master palette option with color count
   ///
   /// In en, this message translates to:
-  /// **'Text size'**
-  String get simpleMode_textSize;
+  /// **'Master {colors}'**
+  String mcoimg_paletteMaster(int colors);
 
-  /// No description provided for @simpleMode_textSizeLarge.
+  /// Dithering switch label
   ///
   /// In en, this message translates to:
-  /// **'Large'**
-  String get simpleMode_textSizeLarge;
+  /// **'Dither'**
+  String get mcoimg_dither;
 
-  /// No description provided for @simpleMode_textSizeLarger.
+  /// Image dimensions
   ///
   /// In en, this message translates to:
-  /// **'Larger'**
-  String get simpleMode_textSizeLarger;
+  /// **'{width} × {height}'**
+  String mcoimg_dimensions(int width, int height);
 
-  /// No description provided for @simpleMode_textSizeLargest.
+  /// Note that the palette or size was reduced to fit one packet
   ///
   /// In en, this message translates to:
-  /// **'Largest'**
-  String get simpleMode_textSizeLargest;
+  /// **'Using {profile}, {width} × {height} to fit one packet'**
+  String mcoimg_usingProfileToFit(String profile, int width, int height);
 
-  /// No description provided for @simpleMode_textPreviewLabel.
+  /// Encoding summary in the import dialog
   ///
   /// In en, this message translates to:
-  /// **'This is how messages look:'**
-  String get simpleMode_textPreviewLabel;
+  /// **'{version} · {transport}\n{bytes} / {budget} bytes · 1 packet'**
+  String mcoimg_encodingSummary(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  );
 
-  /// No description provided for @simpleMode_textPreview.
+  /// Encoding summary when the image is too large
   ///
   /// In en, this message translates to:
-  /// **'Dinner at five.'**
-  String get simpleMode_textPreview;
+  /// **'{version} · {transport}\n{bytes} / {budget} bytes · 1 packet · DOES NOT FIT'**
+  String mcoimg_encodingSummaryDoesNotFit(
+    String version,
+    String transport,
+    int bytes,
+    int budget,
+  );
 
-  /// No description provided for @simpleMode_advanced.
+  /// Accept the imported image and open it in the editor
   ///
   /// In en, this message translates to:
-  /// **'Advanced'**
-  String get simpleMode_advanced;
+  /// **'Use in editor'**
+  String get mcoimg_useInEditor;
 
-  /// No description provided for @simpleMode_advancedSubtitle.
+  /// Transport label for binary channel messages
   ///
   /// In en, this message translates to:
-  /// **'For adults, needs the PIN code'**
-  String get simpleMode_advancedSubtitle;
+  /// **'Channel data'**
+  String get mcoimg_transportChannelData;
 
-  /// No description provided for @simpleMode_pinTitle.
+  /// Transport label for text channel messages
   ///
   /// In en, this message translates to:
-  /// **'Advanced Mode'**
-  String get simpleMode_pinTitle;
+  /// **'Channel text'**
+  String get mcoimg_transportChannelText;
 
-  /// No description provided for @simpleMode_pinText.
+  /// Transport label for direct messages
   ///
   /// In en, this message translates to:
-  /// **'Enter the PIN code. Only an adult should know it.'**
-  String get simpleMode_pinText;
+  /// **'Direct message'**
+  String get mcoimg_transportDirectMessage;
 
-  /// No description provided for @simpleMode_pinWrong.
+  /// Title of the send preview sheet
   ///
   /// In en, this message translates to:
-  /// **'Wrong code. Try again.'**
-  String get simpleMode_pinWrong;
+  /// **'Send MCOimg'**
+  String get mcoimg_sendTitle;
 
-  /// No description provided for @simpleMode_pinDigits.
+  /// Format row label
   ///
   /// In en, this message translates to:
-  /// **'{count} of 6 digits entered'**
-  String simpleMode_pinDigits(int count);
+  /// **'MCOimg {version}'**
+  String mcoimg_formatLabel(String version);
 
-  /// No description provided for @simpleMode_pinDelete.
+  /// Byte usage of the encoded image
   ///
   /// In en, this message translates to:
-  /// **'Delete'**
-  String get simpleMode_pinDelete;
+  /// **'{bytes} / {budget} bytes'**
+  String mcoimg_bytesUsed(int bytes, int budget);
 
-  /// No description provided for @simpleMode_forgotPin.
+  /// Estimated radio airtime label
   ///
   /// In en, this message translates to:
-  /// **'Forgot the code?'**
-  String get simpleMode_forgotPin;
+  /// **'Airtime'**
+  String get mcoimg_airtime;
 
-  /// No description provided for @simpleMode_forgotText.
+  /// Shown when airtime cannot be estimated
   ///
   /// In en, this message translates to:
-  /// **'An adult can set the PIN code back to 123456.'**
-  String get simpleMode_forgotText;
+  /// **'unknown'**
+  String get mcoimg_airtimeUnknown;
 
-  /// No description provided for @simpleMode_forgotHold.
+  /// Warning shown when the chosen encoding is not equivalent to the drawing
   ///
   /// In en, this message translates to:
-  /// **'Hold the button below for 10 seconds, until the ring is full.'**
-  String get simpleMode_forgotHold;
+  /// **'This encoding converts the drawing; colors or editability may change.'**
+  String get mcoimg_conversionWarning;
 
-  /// No description provided for @simpleMode_holdButton.
+  /// Send button label when the image is too large
   ///
   /// In en, this message translates to:
-  /// **'Hold'**
-  String get simpleMode_holdButton;
+  /// **'Does not fit'**
+  String get mcoimg_doesNotFit;
 
-  /// No description provided for @simpleMode_holdSeconds.
+  /// Tooltip for saving an image as PNG
   ///
   /// In en, this message translates to:
-  /// **'{seconds} of 10 s'**
-  String simpleMode_holdSeconds(int seconds);
+  /// **'Save as PNG'**
+  String get mcoimg_saveAsPng;
 
-  /// No description provided for @simpleMode_forgotNote.
+  /// Tooltip for copying the raw image payload
   ///
   /// In en, this message translates to:
-  /// **'Messages, contacts and the radio are not changed. Only the code is reset.'**
-  String get simpleMode_forgotNote;
+  /// **'Copy payload'**
+  String get mcoimg_copyPayload;
 
-  /// No description provided for @simpleMode_pinReset.
+  /// Confirmation after copying the payload
   ///
   /// In en, this message translates to:
-  /// **'The PIN code is 123456 again'**
-  String get simpleMode_pinReset;
+  /// **'Image payload copied'**
+  String get mcoimg_payloadCopied;
 
-  /// No description provided for @simpleMode_title.
+  /// Placeholder for an image format that cannot be shown
   ///
   /// In en, this message translates to:
-  /// **'Simple Mode'**
-  String get simpleMode_title;
+  /// **'Unsupported image format'**
+  String get mcoimg_unsupportedFormat;
 
-  /// No description provided for @simpleMode_settingsRowSubtitle.
+  /// Placeholder for a received image whose decoding timed out or failed; a Retry button follows
   ///
   /// In en, this message translates to:
-  /// **'Screens for children and new users'**
-  String get simpleMode_settingsRowSubtitle;
+  /// **'Couldn\'t show this image'**
+  String get mcoimg_decodeFailed;
 
-  /// No description provided for @simpleMode_summaryLists.
+  /// Title of the drawing editor
   ///
   /// In en, this message translates to:
-  /// **'Shown in Simple Mode: {contacts} contacts and {groups} group chats. Everything else is hidden.'**
-  String simpleMode_summaryLists(int contacts, int groups);
+  /// **'Draw MCOimg'**
+  String get mcoimg_editorTitle;
 
-  /// No description provided for @simpleMode_summarySearchOn.
+  /// Title of the text prompt and the text tool
   ///
   /// In en, this message translates to:
-  /// **'The user can search for other people.'**
-  String get simpleMode_summarySearchOn;
+  /// **'Text'**
+  String get mcoimg_textTitle;
 
-  /// No description provided for @simpleMode_summarySearchOff.
+  /// Hint in the text prompt
   ///
   /// In en, this message translates to:
-  /// **'The user can\'t search for other people.'**
-  String get simpleMode_summarySearchOff;
+  /// **'Text to draw'**
+  String get mcoimg_textHint;
 
-  /// No description provided for @simpleMode_summaryUnknownOn.
+  /// Canvas size menu item and dialog title
   ///
   /// In en, this message translates to:
-  /// **'The user sees messages from people not on the list.'**
-  String get simpleMode_summaryUnknownOn;
+  /// **'Canvas size'**
+  String get mcoimg_canvasSize;
 
-  /// No description provided for @simpleMode_summaryUnknownOff.
+  /// Button that opens the send preview
   ///
   /// In en, this message translates to:
-  /// **'The user doesn\'t see messages from people not on the list.'**
-  String get simpleMode_summaryUnknownOff;
+  /// **'Preview & send'**
+  String get mcoimg_previewAndSend;
 
-  /// No description provided for @simpleMode_summaryEmpty.
+  /// Pencil tool
   ///
   /// In en, this message translates to:
-  /// **'Nobody is chosen, so the user can\'t write to anyone.'**
-  String get simpleMode_summaryEmpty;
+  /// **'Pencil'**
+  String get mcoimg_toolPencil;
 
-  /// No description provided for @simpleMode_switchToSimple.
+  /// Eraser tool
   ///
   /// In en, this message translates to:
-  /// **'Switch to Simple Mode'**
-  String get simpleMode_switchToSimple;
+  /// **'Eraser'**
+  String get mcoimg_toolEraser;
 
-  /// No description provided for @simpleMode_switchToSimpleSubtitle.
+  /// Fill tool
   ///
   /// In en, this message translates to:
-  /// **'Shows only the screens and people chosen here'**
-  String get simpleMode_switchToSimpleSubtitle;
+  /// **'Fill'**
+  String get mcoimg_toolFill;
 
-  /// No description provided for @simpleMode_switchConfirmTitle.
+  /// Color picker tool
   ///
   /// In en, this message translates to:
-  /// **'Switch to Simple Mode?'**
-  String get simpleMode_switchConfirmTitle;
+  /// **'Pick color'**
+  String get mcoimg_toolPickColor;
 
-  /// No description provided for @simpleMode_switchBackNote.
+  /// Dot tool
   ///
   /// In en, this message translates to:
-  /// **'To come back: Settings, Advanced, then the PIN code.'**
-  String get simpleMode_switchBackNote;
+  /// **'Dot'**
+  String get mcoimg_toolDot;
 
-  /// No description provided for @simpleMode_switch.
+  /// Line tool
   ///
   /// In en, this message translates to:
-  /// **'Switch'**
-  String get simpleMode_switch;
+  /// **'Line'**
+  String get mcoimg_toolLine;
 
-  /// No description provided for @simpleMode_whoSection.
+  /// Rectangle tool
   ///
   /// In en, this message translates to:
-  /// **'Who Can Be Used'**
-  String get simpleMode_whoSection;
+  /// **'Rectangle'**
+  String get mcoimg_toolRectangle;
 
-  /// No description provided for @simpleMode_contactsRow.
+  /// Ellipse tool
   ///
   /// In en, this message translates to:
-  /// **'Contacts ({count})'**
-  String simpleMode_contactsRow(int count);
+  /// **'Ellipse'**
+  String get mcoimg_toolEllipse;
 
-  /// No description provided for @simpleMode_contactsRowSubtitle.
+  /// Redo action tooltip
   ///
   /// In en, this message translates to:
-  /// **'People the user can write to and get messages from'**
-  String get simpleMode_contactsRowSubtitle;
+  /// **'Redo'**
+  String get mcoimg_redo;
 
-  /// No description provided for @simpleMode_channelsRow.
+  /// How many bytes an image is over its one-packet budget
   ///
   /// In en, this message translates to:
-  /// **'Group Chats ({count})'**
-  String simpleMode_channelsRow(int count);
+  /// **'{bytes} bytes over'**
+  String mcoimg_bytesOver(int bytes);
 
-  /// No description provided for @simpleMode_channelsRowSubtitle.
+  /// Label for the local one-packet airtime estimate of an image
   ///
   /// In en, this message translates to:
-  /// **'Group chats the user can read and write in'**
-  String get simpleMode_channelsRowSubtitle;
+  /// **'Estimated airtime (1 packet, this radio)'**
+  String get mcoimg_airtimeOnePacket;
 
-  /// No description provided for @simpleMode_optionsSection.
+  /// Shown while the image send preview is being encoded
   ///
   /// In en, this message translates to:
-  /// **'Options'**
-  String get simpleMode_optionsSection;
+  /// **'Encoding…'**
+  String get mcoimg_encoding;
 
-  /// No description provided for @simpleMode_freeSearch.
+  /// Send preview: a slower, stronger compression is running in the background while the current result can already be sent
   ///
   /// In en, this message translates to:
-  /// **'Free Search for People'**
-  String get simpleMode_freeSearch;
+  /// **'Looking for a smaller encoding. You can send now.'**
+  String get mcoimg_compressingFurther;
 
-  /// No description provided for @simpleMode_freeSearchSubtitle.
+  /// Why image Send is disabled while the radio name is unknown
   ///
   /// In en, this message translates to:
-  /// **'Lets the user find people not on the list. Shows only people, not repeaters or room servers'**
-  String get simpleMode_freeSearchSubtitle;
+  /// **'Send is available once the radio\'s name is known.'**
+  String get mcoimg_senderNameUnknown;
 
-  /// No description provided for @simpleMode_showUnknown.
+  /// Why image Send is disabled while disconnected
   ///
   /// In en, this message translates to:
-  /// **'Messages from Unknown People'**
-  String get simpleMode_showUnknown;
+  /// **'Connect a radio to send this image.'**
+  String get mcoimg_radioDisconnected;
 
-  /// No description provided for @simpleMode_showUnknownSubtitle.
+  /// Why image Send is disabled when the encoded image fails its decode check
   ///
   /// In en, this message translates to:
-  /// **'Shows direct messages from people not on the list. Off: they can only be read in Advanced Mode'**
-  String get simpleMode_showUnknownSubtitle;
+  /// **'This encoding didn\'t decode back correctly, so it can\'t be sent.'**
+  String get mcoimg_previewFailed;
 
-  /// No description provided for @simpleMode_pinSection.
+  /// Shown when no image encoding could be made from the drawing
   ///
   /// In en, this message translates to:
-  /// **'PIN Code'**
-  String get simpleMode_pinSection;
+  /// **'This drawing can\'t be encoded. Try fewer colors or less text.'**
+  String get mcoimg_encodeFailed;
 
-  /// No description provided for @simpleMode_changePin.
+  /// Explicit choice to send a drawing with lines, shapes or text as a flattened v3 raster
   ///
   /// In en, this message translates to:
-  /// **'Change PIN Code'**
-  String get simpleMode_changePin;
+  /// **'Flatten to v3 (not editable, text becomes pixels)'**
+  String get mcoimg_flattenToV3;
 
-  /// No description provided for @simpleMode_changePinSubtitleDefault.
+  /// Warning under the flattened v3 image choice
   ///
   /// In en, this message translates to:
-  /// **'Still the default code 123456'**
-  String get simpleMode_changePinSubtitleDefault;
+  /// **'Lines, shapes and text become pixels. Receivers can\'t edit them.'**
+  String get mcoimg_flattenWarning;
 
-  /// No description provided for @simpleMode_changePinSubtitle.
+  /// Button that closes the image send preview and returns to the editor
   ///
   /// In en, this message translates to:
-  /// **'A code of your own is set'**
-  String get simpleMode_changePinSubtitle;
+  /// **'Keep editing'**
+  String get mcoimg_keepEditing;
 
-  /// No description provided for @simpleMode_noRadio.
+  /// Snackbar when sending an image failed
   ///
   /// In en, this message translates to:
-  /// **'Connect a radio first. The lists are saved for each radio.'**
-  String get simpleMode_noRadio;
+  /// **'The image wasn\'t sent. Your drawing is kept.'**
+  String get mcoimg_sendFailed;
 
-  /// No description provided for @simpleMode_contactsTitle.
+  /// Snackbar when the radio did not confirm an image send in time
   ///
   /// In en, this message translates to:
-  /// **'Contacts'**
-  String get simpleMode_contactsTitle;
+  /// **'The radio didn\'t confirm the image, so it may not have been sent. Your drawing is kept.'**
+  String get mcoimg_sendUnconfirmed;
 
-  /// No description provided for @simpleMode_channelsTitle.
+  /// Snackbar when an image no longer fits its packet at send time
   ///
   /// In en, this message translates to:
-  /// **'Group Chats'**
-  String get simpleMode_channelsTitle;
+  /// **'The image no longer fits one packet. Your drawing is kept.'**
+  String get mcoimg_sendNoLongerFits;
 
-  /// No description provided for @simpleMode_contactsInfo.
+  /// Snackbar when the radio connection or transport changed before an image was sent
   ///
   /// In en, this message translates to:
-  /// **'Ticked people show up in Simple Mode. Only people are listed, not repeaters or room servers.'**
-  String get simpleMode_contactsInfo;
+  /// **'The connection changed. Check the preview and send again.'**
+  String get mcoimg_sendConnectionChanged;
 
-  /// No description provided for @simpleMode_channelsInfo.
+  /// Channel list preview and viewer title for an MCOimg image message
   ///
   /// In en, this message translates to:
-  /// **'Ticked group chats show up in Simple Mode.'**
-  String get simpleMode_channelsInfo;
+  /// **'Image'**
+  String get mcoimg_imagePreview;
 
-  /// No description provided for @simpleMode_allowedContact.
+  /// Signal-to-noise ratio of a received image packet
   ///
   /// In en, this message translates to:
-  /// **'Can write to and get messages from'**
-  String get simpleMode_allowedContact;
+  /// **'SNR {snr} dB'**
+  String mcoimg_snr(String snr);
 
-  /// No description provided for @simpleMode_allowedChannel.
+  /// Label above the original text of an image message this app cannot show
   ///
   /// In en, this message translates to:
-  /// **'Can read and write in the group'**
-  String get simpleMode_allowedChannel;
+  /// **'Original text'**
+  String get mcoimg_unsupportedTokenText;
 
-  /// No description provided for @simpleMode_hiddenItem.
+  /// Shown on an outgoing image whose send failed
   ///
   /// In en, this message translates to:
-  /// **'Hidden in Simple Mode'**
-  String get simpleMode_hiddenItem;
+  /// **'Not sent'**
+  String get mcoimg_sendFailedRow;
 
-  /// No description provided for @simpleMode_contactsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No people in the contact list yet'**
-  String get simpleMode_contactsEmpty;
-
-  /// No description provided for @simpleMode_channelsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No group chats on the radio yet'**
-  String get simpleMode_channelsEmpty;
-
-  /// No description provided for @simpleMode_searchContacts.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get simpleMode_searchContacts;
-
-  /// No description provided for @simpleMode_newPin.
-  ///
-  /// In en, this message translates to:
-  /// **'New PIN code'**
-  String get simpleMode_newPin;
-
-  /// No description provided for @simpleMode_repeatPin.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat the PIN code'**
-  String get simpleMode_repeatPin;
-
-  /// No description provided for @simpleMode_pinRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Six digits. The code only guards against mistakes, it is not real security.'**
-  String get simpleMode_pinRule;
-
-  /// No description provided for @simpleMode_pinMismatch.
-  ///
-  /// In en, this message translates to:
-  /// **'The codes are not the same'**
-  String get simpleMode_pinMismatch;
-
-  /// No description provided for @simpleMode_pinInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Use six digits'**
-  String get simpleMode_pinInvalid;
-
-  /// No description provided for @simpleMode_pinSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'The PIN code is changed'**
-  String get simpleMode_pinSaved;
-
-  /// No description provided for @simpleMode_welcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome'**
-  String get simpleMode_welcomeTitle;
-
-  /// No description provided for @simpleMode_welcomeText.
-  ///
-  /// In en, this message translates to:
-  /// **'The app can be very simple: two big buttons, Messages and Write. An adult chooses who the user can write to.'**
-  String get simpleMode_welcomeText;
-
-  /// No description provided for @simpleMode_welcomeText2.
-  ///
-  /// In en, this message translates to:
-  /// **'The full app is in Advanced Mode, behind a PIN code.'**
-  String get simpleMode_welcomeText2;
-
-  /// No description provided for @simpleMode_setupStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Set Up Simple Mode'**
-  String get simpleMode_setupStart;
-
-  /// No description provided for @simpleMode_useAdvanced.
-  ///
-  /// In en, this message translates to:
-  /// **'Use Advanced Mode'**
-  String get simpleMode_useAdvanced;
-
-  /// No description provided for @simpleMode_setupConnectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect the radio'**
-  String get simpleMode_setupConnectTitle;
-
-  /// No description provided for @simpleMode_setupConnectText.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch on the radio and connect to it. Later the app connects to it by itself.'**
-  String get simpleMode_setupConnectText;
-
-  /// No description provided for @simpleMode_setupConnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect a Radio'**
-  String get simpleMode_setupConnect;
-
-  /// No description provided for @simpleMode_setupConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected to {name}'**
-  String simpleMode_setupConnected(String name);
-
-  /// No description provided for @simpleMode_setupChooseTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose who can be used'**
-  String get simpleMode_setupChooseTitle;
-
-  /// No description provided for @simpleMode_setupChooseText.
-  ///
-  /// In en, this message translates to:
-  /// **'Tick the people and group chats the user should see. You can change this later in Advanced Mode.'**
-  String get simpleMode_setupChooseText;
-
-  /// No description provided for @simpleMode_setupDoneTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready'**
-  String get simpleMode_setupDoneTitle;
-
-  /// No description provided for @simpleMode_setupPinNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The PIN code for Advanced Mode is 123456. You can change it in Advanced Mode under Settings, Simple Mode.'**
-  String get simpleMode_setupPinNote;
-
-  /// No description provided for @simpleMode_setupFinish.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Simple Mode'**
-  String get simpleMode_setupFinish;
-
-  /// No description provided for @simpleMode_youWrote.
-  ///
-  /// In en, this message translates to:
-  /// **'You: {text}'**
-  String simpleMode_youWrote(String text);
-
-  /// No description provided for @chat_imageSourceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Send a Photo'**
-  String get chat_imageSourceTitle;
-
-  /// No description provided for @chat_imageSourceCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Take Photo'**
-  String get chat_imageSourceCamera;
-
-  /// No description provided for @chat_imageSourceGallery.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from Gallery'**
-  String get chat_imageSourceGallery;
-
-  /// No description provided for @timingTune_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Tune delays'**
-  String get timingTune_title;
-
-  /// No description provided for @timingTune_hubSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Set the delays from the neighbours it hears'**
-  String get timingTune_hubSubtitle;
-
-  /// No description provided for @timingTune_intro.
-  ///
-  /// In en, this message translates to:
-  /// **'Checks which repeaters this one hears and sets its delays to match. Nothing is changed until you confirm.'**
-  String get timingTune_intro;
-
-  /// No description provided for @timingTune_start.
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get timingTune_start;
-
-  /// No description provided for @timingTune_stop.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop'**
-  String get timingTune_stop;
-
-  /// No description provided for @timingTune_close.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get timingTune_close;
-
-  /// No description provided for @timingTune_apply.
-  ///
-  /// In en, this message translates to:
-  /// **'Apply'**
-  String get timingTune_apply;
-
-  /// No description provided for @timingTune_tryAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get timingTune_tryAgain;
-
-  /// No description provided for @timingTune_stepConnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Talking to the repeater'**
-  String get timingTune_stepConnect;
-
-  /// No description provided for @timingTune_stepDiscover.
-  ///
-  /// In en, this message translates to:
-  /// **'Asking its neighbours to answer'**
-  String get timingTune_stepDiscover;
-
-  /// No description provided for @timingTune_stepTable.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading which neighbours it hears'**
-  String get timingTune_stepTable;
-
-  /// No description provided for @timingTune_stepCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading its current delays'**
-  String get timingTune_stepCurrent;
-
-  /// No description provided for @timingTune_stepApply.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending the new delays'**
-  String get timingTune_stepApply;
-
-  /// No description provided for @timingTune_waitNote.
-  ///
-  /// In en, this message translates to:
-  /// **'This can take a few minutes when the repeater is several hops away.'**
-  String get timingTune_waitNote;
-
-  /// No description provided for @timingTune_left.
-  ///
-  /// In en, this message translates to:
-  /// **'About {time} left'**
-  String timingTune_left(String time);
-
-  /// No description provided for @timingTune_seconds.
-  ///
-  /// In en, this message translates to:
-  /// **'{seconds} s'**
-  String timingTune_seconds(String seconds);
-
-  /// No description provided for @timingTune_minutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes} min {seconds} s'**
-  String timingTune_minutes(String minutes, String seconds);
-
-  /// No description provided for @timingTune_okTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'All OK'**
-  String get timingTune_okTitle;
-
-  /// No description provided for @timingTune_okBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The delays already match the {count} strong neighbours it hears. Nothing to change.'**
-  String timingTune_okBody(String count);
-
-  /// No description provided for @timingTune_changeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New delays recommended'**
-  String get timingTune_changeTitle;
-
-  /// No description provided for @timingTune_changeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It hears {count} strong neighbours. These delays suit that better.'**
-  String timingTune_changeBody(String count);
-
-  /// No description provided for @timingTune_now.
-  ///
-  /// In en, this message translates to:
-  /// **'Now'**
-  String get timingTune_now;
-
-  /// No description provided for @timingTune_new.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get timingTune_new;
-
-  /// No description provided for @timingTune_unknownValue.
-  ///
-  /// In en, this message translates to:
-  /// **'?'**
-  String get timingTune_unknownValue;
-
-  /// No description provided for @timingTune_doneTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get timingTune_doneTitle;
-
-  /// No description provided for @timingTune_doneBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The repeater has the new delays.'**
-  String get timingTune_doneBody;
-
-  /// No description provided for @timingTune_mismatchTitle.
+  /// Under an image the radio did not confirm sending; it may or may not have gone out
   ///
   /// In en, this message translates to:
   /// **'Not confirmed'**
-  String get timingTune_mismatchTitle;
+  String get mcoimg_sendUnconfirmedRow;
 
-  /// No description provided for @timingTune_mismatchBody.
+  /// Editor tool that selects and moves shapes
   ///
   /// In en, this message translates to:
-  /// **'The delays were sent, but the repeater reads back {values}. Try again.'**
-  String timingTune_mismatchBody(String values);
+  /// **'Select and move'**
+  String get mcoimg_toolSelect;
 
-  /// No description provided for @timingTune_failedTitle.
+  /// Editor tool that pans the zoomed canvas
   ///
   /// In en, this message translates to:
-  /// **'Could not finish'**
-  String get timingTune_failedTitle;
+  /// **'Move view'**
+  String get mcoimg_toolPan;
 
-  /// No description provided for @timingTune_noReply.
+  /// Editor tool that draws a polyline by tapping its corners
   ///
   /// In en, this message translates to:
-  /// **'The repeater did not answer. It may be out of reach right now, or the login may have run out. Log in again and try once more.'**
-  String get timingTune_noReply;
+  /// **'Path'**
+  String get mcoimg_toolPath;
 
-  /// No description provided for @timingTune_rejected.
+  /// Editor tool that draws a curved line
   ///
   /// In en, this message translates to:
-  /// **'The repeater refused: {reply}'**
-  String timingTune_rejected(String reply);
+  /// **'Curve'**
+  String get mcoimg_toolWave;
 
-  /// No description provided for @timingTune_stopped.
+  /// Style button for the outline color of new shapes; also the pencil color
   ///
   /// In en, this message translates to:
-  /// **'Stopped. Nothing was changed.'**
-  String get timingTune_stopped;
+  /// **'Line color'**
+  String get mcoimg_strokeColor;
 
-  /// No description provided for @timingTune_neighboursCount.
+  /// Style button for the inside color of new shapes
   ///
   /// In en, this message translates to:
-  /// **'Neighbours: {strong} strong of {count}'**
-  String timingTune_neighboursCount(String strong, String count);
+  /// **'Fill color'**
+  String get mcoimg_fillColor;
 
-  /// No description provided for @timingTune_strongRule.
+  /// Fill choice that leaves the inside of a shape empty
   ///
   /// In en, this message translates to:
-  /// **'Strong: heard in the last 4 days with SNR above 0 dB'**
-  String get timingTune_strongRule;
+  /// **'No fill'**
+  String get mcoimg_noFill;
 
-  /// No description provided for @timingTune_neighbourLine.
+  /// Current outline width of new shapes
   ///
   /// In en, this message translates to:
-  /// **'SNR {snr} dB, heard {heard} ago'**
-  String timingTune_neighbourLine(String snr, String heard);
+  /// **'Line width {width}'**
+  String mcoimg_strokeWidthValue(int width);
 
-  /// No description provided for @timingTune_verdictOld.
+  /// Button that makes the line width smaller
   ///
   /// In en, this message translates to:
-  /// **'over 4 days ago'**
-  String get timingTune_verdictOld;
+  /// **'Thinner line'**
+  String get mcoimg_thinner;
 
-  /// No description provided for @timingTune_verdictWeak.
+  /// Button that makes the line width larger
   ///
   /// In en, this message translates to:
-  /// **'too weak'**
-  String get timingTune_verdictWeak;
+  /// **'Thicker line'**
+  String get mcoimg_thicker;
 
-  /// No description provided for @timingTune_verdictOldWeak.
+  /// Option that joins the last corner of a path or curve back to the first
   ///
   /// In en, this message translates to:
-  /// **'old and weak'**
-  String get timingTune_verdictOldWeak;
+  /// **'Closed shape'**
+  String get mcoimg_closedShape;
 
-  /// No description provided for @map_moreMaps.
+  /// Button that ends the path being drawn
   ///
   /// In en, this message translates to:
-  /// **'More maps'**
-  String get map_moreMaps;
+  /// **'Finish path'**
+  String get mcoimg_finishPath;
 
-  /// No description provided for @losChooseA.
+  /// Title of the editor layers panel
   ///
   /// In en, this message translates to:
-  /// **'Choose point A: tap a node, or long-press the map for any spot.'**
-  String get losChooseA;
+  /// **'Layers'**
+  String get mcoimg_layers;
 
-  /// No description provided for @losChooseB.
+  /// Name of the raster layer in the layers panel
   ///
   /// In en, this message translates to:
-  /// **'Now choose point B.'**
-  String get losChooseB;
+  /// **'Pixel layer'**
+  String get mcoimg_pixelLayer;
 
-  /// No description provided for @losUseMyPosition.
+  /// Name of a text layer in the layers panel
   ///
   /// In en, this message translates to:
-  /// **'Use my position'**
-  String get losUseMyPosition;
+  /// **'Text: {text}'**
+  String mcoimg_layerText(String text);
 
-  /// No description provided for @losClearPoints.
+  /// Name of a group of shapes in the layers panel
   ///
   /// In en, this message translates to:
-  /// **'Clear A and B'**
-  String get losClearPoints;
+  /// **'Group'**
+  String get mcoimg_layerGroup;
 
-  /// No description provided for @connStatus_open.
+  /// Moves the selected layer one step up
   ///
   /// In en, this message translates to:
-  /// **'Connection and signal'**
-  String get connStatus_open;
+  /// **'Bring forward'**
+  String get mcoimg_bringForward;
 
-  /// No description provided for @connStatus_link.
+  /// Moves the selected layer one step down
   ///
   /// In en, this message translates to:
-  /// **'Connected by'**
-  String get connStatus_link;
+  /// **'Send backward'**
+  String get mcoimg_sendBackward;
 
-  /// No description provided for @connStatus_bluetooth.
+  /// Makes a hidden layer visible
   ///
   /// In en, this message translates to:
-  /// **'Bluetooth'**
-  String get connStatus_bluetooth;
+  /// **'Show layer'**
+  String get mcoimg_showLayer;
 
-  /// No description provided for @connStatus_usb.
+  /// Hides a layer; hidden layers are not sent
   ///
   /// In en, this message translates to:
-  /// **'USB cable'**
-  String get connStatus_usb;
+  /// **'Hide layer'**
+  String get mcoimg_hideLayer;
 
-  /// No description provided for @connStatus_tcp.
+  /// Note in the layers panel
   ///
   /// In en, this message translates to:
-  /// **'WiFi / network'**
-  String get connStatus_tcp;
+  /// **'Hidden layers stay here but are not sent.'**
+  String get mcoimg_hiddenNotSent;
 
-  /// No description provided for @connStatus_tcpTo.
+  /// Applies the current line color, fill and width to the selected shape
   ///
   /// In en, this message translates to:
-  /// **'WiFi / network to {endpoint}'**
-  String connStatus_tcpTo(String endpoint);
+  /// **'Use current colors and width'**
+  String get mcoimg_applyStyle;
 
-  /// No description provided for @connStatus_review.
+  /// Edits the selected text
   ///
   /// In en, this message translates to:
-  /// **'Offline (saved data)'**
-  String get connStatus_review;
+  /// **'Edit text'**
+  String get mcoimg_editText;
 
-  /// No description provided for @connStatus_battery.
+  /// Makes the selected curve bend more
   ///
   /// In en, this message translates to:
-  /// **'Radio battery'**
-  String get connStatus_battery;
+  /// **'Deeper curve'**
+  String get mcoimg_deeperCurve;
 
-  /// No description provided for @connStatus_repeatersTitle.
+  /// Makes the selected curve bend less
   ///
   /// In en, this message translates to:
-  /// **'Repeaters heard directly'**
-  String get connStatus_repeatersTitle;
+  /// **'Shallower curve'**
+  String get mcoimg_shallowerCurve;
 
-  /// No description provided for @connStatus_repeatersHelp.
+  /// Bends the selected curve to the other side
   ///
   /// In en, this message translates to:
-  /// **'The signal bars show the best of these: how well your radio hears the nearest repeater.'**
-  String get connStatus_repeatersHelp;
+  /// **'Flip curve'**
+  String get mcoimg_flipCurve;
 
-  /// No description provided for @connStatus_noRepeaters.
+  /// Editor zoom button
   ///
   /// In en, this message translates to:
-  /// **'None heard in the last 30 minutes.'**
-  String get connStatus_noRepeaters;
+  /// **'Zoom in'**
+  String get mcoimg_zoomIn;
 
-  /// No description provided for @connStatus_secondsAgo.
+  /// Editor zoom button
   ///
   /// In en, this message translates to:
-  /// **'{seconds} s ago'**
-  String connStatus_secondsAgo(String seconds);
+  /// **'Zoom out'**
+  String get mcoimg_zoomOut;
 
-  /// No description provided for @connStatus_minutesAgo.
+  /// Shows the whole canvas
   ///
   /// In en, this message translates to:
-  /// **'{minutes} min ago'**
-  String connStatus_minutesAgo(String minutes);
+  /// **'Fit to view'**
+  String get mcoimg_fitToView;
 
-  /// No description provided for @connStatus_activityTitle.
+  /// Shows or hides grid lines between pixels
   ///
   /// In en, this message translates to:
-  /// **'Radio activity'**
-  String get connStatus_activityTitle;
+  /// **'Pixel grid'**
+  String get mcoimg_pixelGrid;
 
-  /// No description provided for @connStatus_activityHelp.
+  /// Heading for entering any canvas width and height
   ///
   /// In en, this message translates to:
-  /// **'The dot blinks when your radio sends or receives. Open for radio statistics.'**
-  String get connStatus_activityHelp;
+  /// **'Custom size'**
+  String get mcoimg_customSize;
 
-  /// No description provided for @connStatus_wifiNote.
+  /// Canvas width field
   ///
   /// In en, this message translates to:
-  /// **'The radio does not report its WiFi signal, so it cannot be shown here.'**
-  String get connStatus_wifiNote;
+  /// **'Width'**
+  String get mcoimg_width;
 
-  /// No description provided for @channels_hiddenChannels.
+  /// Canvas height field
   ///
   /// In en, this message translates to:
-  /// **'Hidden channels'**
-  String get channels_hiddenChannels;
+  /// **'Height'**
+  String get mcoimg_height;
 
-  /// No description provided for @channels_hiddenChannelsHelp.
+  /// Allowed range for a canvas width or height
   ///
   /// In en, this message translates to:
-  /// **'Ticked channels are left out of the list. A hidden channel comes back when a message arrives in it.'**
-  String get channels_hiddenChannelsHelp;
+  /// **'1 to 256'**
+  String get mcoimg_sizeRange;
 
-  /// No description provided for @channels_chooseHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose'**
-  String get channels_chooseHidden;
-
-  /// No description provided for @channels_apply.
+  /// Applies the entered canvas size
   ///
   /// In en, this message translates to:
   /// **'Apply'**
-  String get channels_apply;
+  String get mcoimg_apply;
 
-  /// No description provided for @update_title.
+  /// Heading for small canvas sizes suited to pixel art
   ///
   /// In en, this message translates to:
-  /// **'Check for updates'**
-  String get update_title;
+  /// **'Pixel drawing'**
+  String get mcoimg_pixelPresets;
 
-  /// No description provided for @update_subtitle.
+  /// Heading for large canvas sizes suited to shapes and text
   ///
   /// In en, this message translates to:
-  /// **'Compare with the newest published build'**
-  String get update_subtitle;
+  /// **'Shapes and text'**
+  String get mcoimg_vectorPresets;
 
-  /// No description provided for @update_checking.
+  /// Grayscale palette with this many shades
   ///
   /// In en, this message translates to:
-  /// **'Checking…'**
-  String get update_checking;
+  /// **'Grayscale {colors}'**
+  String mcoimg_paletteGrayscale(int colors);
 
-  /// No description provided for @update_failedTitle.
+  /// Palette picked from a wide range of colors, with this many colors
   ///
   /// In en, this message translates to:
-  /// **'Could not check'**
-  String get update_failedTitle;
+  /// **'Wide range {colors}'**
+  String mcoimg_paletteDynamic(int colors);
 
-  /// No description provided for @update_failedBody.
+  /// Marks the palette the drawing uses
   ///
   /// In en, this message translates to:
-  /// **'No answer from GitHub. Check the internet connection and try again.'**
-  String get update_failedBody;
+  /// **'Current palette'**
+  String get mcoimg_paletteCurrent;
 
-  /// No description provided for @update_tryAgain.
+  /// Note in the palette picker
   ///
   /// In en, this message translates to:
-  /// **'Try again'**
-  String get update_tryAgain;
+  /// **'Colors already drawn change to the nearest color in the new palette.'**
+  String get mcoimg_paletteRemapNote;
 
-  /// No description provided for @update_upToDateTitle.
+  /// Opens the custom color picker
   ///
   /// In en, this message translates to:
-  /// **'Up to date'**
-  String get update_upToDateTitle;
+  /// **'Custom color'**
+  String get mcoimg_customColor;
 
-  /// No description provided for @update_upToDateBody.
+  /// Label of the color the user mixed
   ///
   /// In en, this message translates to:
-  /// **'You have build {build}, the newest.'**
-  String update_upToDateBody(String build);
+  /// **'Requested'**
+  String get mcoimg_customColorRequested;
 
-  /// No description provided for @update_newerTitle.
+  /// Label of the palette color that will be used
   ///
   /// In en, this message translates to:
-  /// **'New version available'**
-  String get update_newerTitle;
+  /// **'Nearest in palette'**
+  String get mcoimg_customColorNearest;
 
-  /// No description provided for @update_newerBody.
+  /// Red slider
   ///
   /// In en, this message translates to:
-  /// **'Build {latest} was published {published}. You have build {installed}.'**
-  String update_newerBody(String latest, String published, String installed);
+  /// **'Red'**
+  String get mcoimg_red;
 
-  /// No description provided for @update_download.
+  /// Green slider
   ///
   /// In en, this message translates to:
-  /// **'Download'**
-  String get update_download;
+  /// **'Green'**
+  String get mcoimg_green;
 
-  /// No description provided for @update_localTitle.
+  /// Blue slider
   ///
   /// In en, this message translates to:
-  /// **'Not a published build'**
-  String get update_localTitle;
+  /// **'Blue'**
+  String get mcoimg_blue;
 
-  /// No description provided for @update_localBody.
+  /// Picks the nearest palette color
   ///
   /// In en, this message translates to:
-  /// **'This app was built outside the release. The newest published build is {latest} ({published}).'**
-  String update_localBody(String latest, String published);
+  /// **'Use color'**
+  String get mcoimg_useColor;
 
-  /// No description provided for @contacts_groupFilter.
+  /// Screen-reader label of a color swatch
   ///
   /// In en, this message translates to:
-  /// **'Group: {name}'**
-  String contacts_groupFilter(String name);
+  /// **'Color {hex}'**
+  String mcoimg_colorSwatch(String hex);
 
-  /// No description provided for @channels_keepHidden.
+  /// Label of the transparent color
   ///
   /// In en, this message translates to:
-  /// **'Keep hidden'**
-  String get channels_keepHidden;
+  /// **'Transparent'**
+  String get mcoimg_transparent;
 
-  /// No description provided for @channels_keepHiddenHint.
+  /// Title of the clear canvas confirmation
   ///
   /// In en, this message translates to:
-  /// **'Stays active and notifies, but stays out of the list until you show it again.'**
-  String get channels_keepHiddenHint;
+  /// **'Clear the canvas?'**
+  String get mcoimg_clearTitle;
 
-  /// No description provided for @channels_keptHiddenSnack.
+  /// Body of the clear canvas confirmation
   ///
   /// In en, this message translates to:
-  /// **'{name} kept hidden. It stays out of the list until you show it again.'**
-  String channels_keptHiddenSnack(String name);
+  /// **'Everything you drew will be removed.'**
+  String get mcoimg_clearMessage;
 
-  /// No description provided for @channels_keptHiddenLabel.
+  /// Title of the leave-editor confirmation
   ///
   /// In en, this message translates to:
-  /// **'Kept hidden from channel list'**
-  String get channels_keptHiddenLabel;
+  /// **'Discard this drawing?'**
+  String get mcoimg_discardTitle;
 
-  /// No description provided for @chat_tooLongForOneMessage.
+  /// Body of the leave-editor confirmation
   ///
   /// In en, this message translates to:
-  /// **'Too long for one message, {count} in all. Send sends the first part.'**
-  String chat_tooLongForOneMessage(int count);
+  /// **'Your changes to this drawing will be lost.'**
+  String get mcoimg_discardMessage;
 
-  /// No description provided for @chat_sendFirstPart.
+  /// Leaves the editor without keeping the drawing
   ///
   /// In en, this message translates to:
-  /// **'Send the first part, keep the rest'**
-  String get chat_sendFirstPart;
+  /// **'Discard'**
+  String get mcoimg_discard;
+
+  /// Shown when a drawing with shapes or text would go over 64 colors
+  ///
+  /// In en, this message translates to:
+  /// **'This drawing already uses 64 colors. Pick a color it already uses.'**
+  String get mcoimg_tooManyColors;
+
+  /// Shown when the eraser cannot reserve a transparent color
+  ///
+  /// In en, this message translates to:
+  /// **'Every color of this palette is in the picture, so none is left to mark as transparent.'**
+  String get mcoimg_noTransparentColor;
+
+  /// Shown when a palette change has to fill transparent pixels because the new palette has no free color
+  ///
+  /// In en, this message translates to:
+  /// **'This palette has no color to spare for transparency, so see-through parts are now white.'**
+  String get mcoimg_transparencyDropped;
+
+  /// Error under the text field when MCOtxt cannot encode the text
+  ///
+  /// In en, this message translates to:
+  /// **'This text has characters that can\'t be sent.'**
+  String get mcoimg_textUnsupported;
+
+  /// Current text size in canvas cells
+  ///
+  /// In en, this message translates to:
+  /// **'Text size {size}'**
+  String mcoimg_fontSize(int size);
+
+  /// Option that makes the text box run to the right edge of the canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Box reaches the right edge'**
+  String get mcoimg_textBoxFullWidth;
+
+  /// Width of the text box in canvas cells
+  ///
+  /// In en, this message translates to:
+  /// **'Box width {width}'**
+  String mcoimg_textBoxWidth(int width);
+
+  /// Text alignment
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get mcoimg_alignLeft;
+
+  /// Text alignment
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get mcoimg_alignCenter;
+
+  /// Text alignment
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get mcoimg_alignRight;
+
+  /// Shown while the drawing's encoded size is being measured
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring size…'**
+  String get mcoimg_sizePending;
+
+  /// Live encoded size of the drawing when it fits one packet
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {bytes} / {budget} bytes · fits'**
+  String mcoimg_sizeFits(String version, int bytes, int budget);
+
+  /// Live encoded size of the drawing when it is too large
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {bytes} / {budget} bytes · {over} over'**
+  String mcoimg_sizeOver(String version, int bytes, int budget, int over);
+
+  /// Screen-reader label of the editor canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing canvas, {width} × {height}'**
+  String mcoimg_canvasLabel(int width, int height);
+
+  /// Editor overflow menu
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get mcoimg_moreOptions;
+
+  /// Title of the add or edit text sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get mcoimg_textSheetTitle;
+
+  /// Snackbar when an imported picture is over the file size or pixel limit
+  ///
+  /// In en, this message translates to:
+  /// **'That picture is too large to import'**
+  String get mcoimg_importTooLarge;
+
+  /// Section header for the crop controls in the import screen
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get mcoimg_importCrop;
+
+  /// Crop aspect ratio option: same shape as the picture
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get mcoimg_cropAspectOriginal;
+
+  /// Crop aspect ratio option: 1:1
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get mcoimg_cropAspectSquare;
+
+  /// Crop aspect ratio option: any shape
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get mcoimg_cropAspectFree;
+
+  /// Button that selects the whole picture again
+  ///
+  /// In en, this message translates to:
+  /// **'Reset crop'**
+  String get mcoimg_cropReset;
+
+  /// Screen reader label for the crop rectangle
+  ///
+  /// In en, this message translates to:
+  /// **'Crop area. Drag to move it, or drag a corner to resize it.'**
+  String get mcoimg_cropAreaLabel;
+
+  /// Section header for the original and result previews
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get mcoimg_importPreview;
+
+  /// Caption under the original picture
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get mcoimg_importOriginal;
+
+  /// Caption under the decoded MCOimg result
+  ///
+  /// In en, this message translates to:
+  /// **'As sent'**
+  String get mcoimg_importResult;
+
+  /// Section header for size, palette and scaling controls
+  ///
+  /// In en, this message translates to:
+  /// **'Size and colors'**
+  String get mcoimg_importQuality;
+
+  /// Label for the pixel art / photo scaling choice
+  ///
+  /// In en, this message translates to:
+  /// **'Scaling'**
+  String get mcoimg_scaling;
+
+  /// Scaling option that keeps hard edges
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel art'**
+  String get mcoimg_scalingPixelArt;
+
+  /// Scaling option that blends pixels smoothly
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get mcoimg_scalingPhoto;
+
+  /// Explains the scaling options
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel art keeps hard edges and exact colors. Photo blends neighboring pixels for smoother shading.'**
+  String get mcoimg_scalingHelp;
+
+  /// Palette name: standard color palette
+  ///
+  /// In en, this message translates to:
+  /// **'{count} colors'**
+  String mcoimg_paletteColors(int count);
+
+  /// Palette name: grayscale palette
+  ///
+  /// In en, this message translates to:
+  /// **'{count} shades of gray'**
+  String mcoimg_paletteGrays(int count);
+
+  /// Palette name: color set taken from the 512-color table
+  ///
+  /// In en, this message translates to:
+  /// **'{count} colors, extended set'**
+  String mcoimg_paletteExtended(int count);
+
+  /// Note under the palette when no color changes
+  ///
+  /// In en, this message translates to:
+  /// **'This palette has every color in the picture.'**
+  String get mcoimg_paletteExact;
+
+  /// Section header for transparency controls
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency'**
+  String get mcoimg_transparency;
+
+  /// Explains how partial transparency is handled
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg pixels are either fully see-through or solid. Partly see-through pixels become transparent or are blended onto a background color.'**
+  String get mcoimg_transparencyHelp;
+
+  /// Transparency option: keep see-through pixels
+  ///
+  /// In en, this message translates to:
+  /// **'Keep transparent'**
+  String get mcoimg_transparencyKeep;
+
+  /// Transparency option: blend onto a background color
+  ///
+  /// In en, this message translates to:
+  /// **'Fill background'**
+  String get mcoimg_transparencyFill;
+
+  /// Slider title for the transparency threshold
+  ///
+  /// In en, this message translates to:
+  /// **'Transparent below {percent}% opacity'**
+  String mcoimg_transparencyThreshold(int percent);
+
+  /// Label for the background color swatches
+  ///
+  /// In en, this message translates to:
+  /// **'Background color'**
+  String get mcoimg_backgroundColor;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get mcoimg_colorWhite;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Light gray'**
+  String get mcoimg_colorLightGray;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Dark gray'**
+  String get mcoimg_colorDarkGray;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get mcoimg_colorBlack;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get mcoimg_colorRed;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get mcoimg_colorGreen;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get mcoimg_colorBlue;
+
+  /// Color name
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get mcoimg_colorYellow;
+
+  /// Label for the encoded size in bytes
+  ///
+  /// In en, this message translates to:
+  /// **'Bytes'**
+  String get mcoimg_bytesLabel;
+
+  /// Label for the MCOimg version and transport
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get mcoimg_format;
+
+  /// Version and transport, e.g. MCOimg v3 · Channel data
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {transport}'**
+  String mcoimg_formatValue(String version, String transport);
+
+  /// Shown while the preview is being recalculated
+  ///
+  /// In en, this message translates to:
+  /// **'Updating preview…'**
+  String get mcoimg_updatingPreview;
+
+  /// Button that runs a slower search for a smaller encoding
+  ///
+  /// In en, this message translates to:
+  /// **'Try harder'**
+  String get mcoimg_tryHarder;
+
+  /// Explains the Try harder button
+  ///
+  /// In en, this message translates to:
+  /// **'Searches longer for a smaller encoding. This can take a while.'**
+  String get mcoimg_tryHarderHelp;
+
+  /// Shown while the slower search runs
+  ///
+  /// In en, this message translates to:
+  /// **'Trying harder…'**
+  String get mcoimg_tryingHarder;
+
+  /// Title of the notice when the image does not fit one packet
+  ///
+  /// In en, this message translates to:
+  /// **'Too big to send as is'**
+  String get mcoimg_tooBigTitle;
+
+  /// Explains what to do when the image does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'It is {over} bytes over the one-packet limit. You can still open it in the editor and simplify it, or pick a smaller size or palette.'**
+  String mcoimg_tooBigBody(int over);
+
+  /// Button that switches to the photo image sender
+  ///
+  /// In en, this message translates to:
+  /// **'Send as a photo instead'**
+  String get mcoimg_sendAsPhoto;
+
+  /// Title and button for finding a version of the drawing that fits one packet
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize to fit'**
+  String get mcoimg_optimizeToFit;
+
+  /// Explains the Optimize to fit screen
+  ///
+  /// In en, this message translates to:
+  /// **'The drawing does not fit in one packet. Pick a version that does. Nothing changes until you choose one.'**
+  String get mcoimg_optimizeToFitHelp;
+
+  /// Caption under the current drawing
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get mcoimg_optimizeToFitCurrent;
+
+  /// Alternative that keeps every color
+  ///
+  /// In en, this message translates to:
+  /// **'Same colors, smaller palette'**
+  String get mcoimg_fitExactPalette;
+
+  /// Alternative with a smaller palette
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer colors: {palette}'**
+  String mcoimg_fitPalette(String palette);
+
+  /// Alternative with a smaller canvas
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller: {width} × {height}'**
+  String mcoimg_fitSize(int width, int height);
+
+  /// Alternative with a smaller canvas and palette
+  ///
+  /// In en, this message translates to:
+  /// **'{width} × {height}, {palette}'**
+  String mcoimg_fitSizeAndPalette(int width, int height, String palette);
+
+  /// Shown when no alternative fits
+  ///
+  /// In en, this message translates to:
+  /// **'No smaller version fits. Simplify the drawing or use fewer colors.'**
+  String get mcoimg_fitNone;
+
+  /// Shown while alternatives are calculated
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for versions that fit…'**
+  String get mcoimg_fitSearching;
+
+  /// Button that applies the chosen alternative
+  ///
+  /// In en, this message translates to:
+  /// **'Use this version'**
+  String get mcoimg_useThisVersion;
+
+  /// Live encoded size of the drawing when the transport is not known yet
+  ///
+  /// In en, this message translates to:
+  /// **'MCOimg {version} · {bytes} bytes'**
+  String mcoimg_sizeBody(String version, int bytes);
+
+  /// Channel notice when a chess game begins
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a chess game with {opponent}'**
+  String chess_noticeStarted(String name, String opponent);
+
+  /// Channel notice for the latest chess move
+  ///
+  /// In en, this message translates to:
+  /// **'{name} played {move}'**
+  String chess_noticePlayed(String name, String move);
+
+  /// Channel notice when a player resigns
+  ///
+  /// In en, this message translates to:
+  /// **'{name} resigned'**
+  String chess_noticeResigned(String name);
+
+  /// Button that opens a chess game to watch
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get chess_noticeWatch;
+
+  /// Settings switch for chess notices in channel chats
+  ///
+  /// In en, this message translates to:
+  /// **'Game notices in channels'**
+  String get appSettings_gameNotices;
+
+  /// Explains the chess notice switch and that hiding notices does not stop the game
+  ///
+  /// In en, this message translates to:
+  /// **'Show chess games in the channel chat. Hide them for one channel from its menu. Hiding them does not stop the game.'**
+  String get appSettings_gameNoticesSubtitle;
+
+  /// Channel menu item that shows or hides chess notices
+  ///
+  /// In en, this message translates to:
+  /// **'Game notices'**
+  String get channels_gameNotices;
+
+  /// This channel shows chess notices, overriding the app default
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in this channel'**
+  String get channels_gameNoticesShown;
+
+  /// This channel hides chess notices, overriding the app default
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden in this channel'**
+  String get channels_gameNoticesHidden;
+
+  /// This channel follows the app default for chess notices
+  ///
+  /// In en, this message translates to:
+  /// **'Using the app default'**
+  String get channels_gameNoticesDefault;
+
+  /// Title of the dialog shown before a chess move is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Play this move?'**
+  String get chess_moveConfirmTitle;
+
+  /// Asks the player to confirm the chosen chess move
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to play {move}?'**
+  String chess_moveConfirmBody(String move);
+
+  /// Confirms and sends the chosen chess move
+  ///
+  /// In en, this message translates to:
+  /// **'Play move'**
+  String get chess_moveConfirmPlay;
+
+  /// No description provided for @companionCli_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Companion CLI'**
+  String get companionCli_title;
+
+  /// No description provided for @companionCli_noReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply received.'**
+  String get companionCli_noReply;
+
+  /// No description provided for @companionCli_requiresFirmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Requires firmware v1.18+ (ver code 14+)'**
+  String get companionCli_requiresFirmware;
+
+  /// No description provided for @settings_companionCliSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Run commands on this companion radio'**
+  String get settings_companionCliSubtitle;
 }
 
 class _AppLocalizationsDelegate

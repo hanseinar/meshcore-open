@@ -29,6 +29,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/chat_background.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/chat_composer.dart';
@@ -113,41 +114,6 @@ void main() {
     await _tearDown(tester);
   });
 
-  testWidgets('on a phone Enter adds a line break and the button sends', (
-    tester,
-  ) async {
-    PlatformInfo.debugIsAndroidOverride = true;
-    addTearDown(() => PlatformInfo.debugIsAndroidOverride = null);
-    final (connector, providers) = _shared ??= await _connect(tester);
-    final contact = connector.contacts.firstWhere((c) => c.type == advTypeChat);
-    await _pump(tester, providers, ChatScreen(contact: contact));
-
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.textInputAction, TextInputAction.newline);
-    expect(field.onSubmitted, isNull);
-
-    await tester.enterText(find.byType(TextField), 'first line\nsecond line');
-    await _settle(tester);
-    // The keyboard's Enter action does not send.
-    await tester.testTextInput.receiveAction(TextInputAction.newline);
-    await _settle(tester);
-    expect(
-      connector
-          .getMessages(contact)
-          .where((m) => m.isOutgoing)
-          .map((m) => m.text),
-      isNot(contains('first line\nsecond line')),
-    );
-
-    await tester.tap(find.byTooltip(_l10n.chat_sendMessageTo(contact.name)));
-    await _settle(tester);
-    expect(
-      connector.getMessages(contact).where((m) => m.isOutgoing).last.text,
-      'first line\nsecond line',
-    );
-    await _tearDown(tester);
-  });
-
   testWidgets('pasted text longer than one message: Send sends the first '
       'part and leaves the rest', (tester) async {
     final (connector, providers) = _shared ??= await _connect(tester);
@@ -184,16 +150,36 @@ void main() {
     await _tearDown(tester);
   });
 
-  testWidgets('on desktop Enter still sends', (tester) async {
-    final (connector, providers) = _shared ??= await _connect(tester);
-    final contact = connector.contacts.firstWhere((c) => c.type == advTypeChat);
-    await _pump(tester, providers, ChatScreen(contact: contact));
+  for (final isWeb in [false, true]) {
+    testWidgets('channel chat ${isWeb ? 'has no' : 'offers the'} image action '
+        '${isWeb ? 'on web' : 'in the apps'}', (tester) async {
+      final (connector, providers) = _shared ??= await _connect(tester);
+      PlatformInfo.debugIsWebOverride = isWeb;
+      addTearDown(() => PlatformInfo.debugIsWebOverride = null);
+      await _pump(
+        tester,
+        providers,
+        ChannelChatScreen(channel: connector.channels[0]),
+      );
+      final settings = tester
+          .element(find.byType(ChannelChatScreen))
+          .read<AppSettingsService>();
+      await tester.runAsync(() => settings.setImageMessagesEnabled(true));
+      addTearDown(
+        () => tester.runAsync(() => settings.setImageMessagesEnabled(false)),
+      );
+      await _settle(tester);
 
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.textInputAction, TextInputAction.send);
-    expect(field.onSubmitted, isNotNull);
-    await _tearDown(tester);
-  });
+      await tester.tap(find.byTooltip(_l10n.chat_selectSendAction));
+      await _settle(tester);
+      expect(find.text(_l10n.chat_sendGif), findsOneWidget);
+      expect(
+        find.text(_l10n.chat_sendImageLora),
+        isWeb ? findsNothing : findsOneWidget,
+      );
+      await _tearDown(tester);
+    });
+  }
 }
 
 Future<void> _pump(

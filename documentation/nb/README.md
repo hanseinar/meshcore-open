@@ -22,10 +22,8 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Kanalsjekk: sjekker #kanaler og regioner mot MeshNO-reglene for stedet ditt, og retter feil | Settings → Channel check | [Kanaler og meldinger](kanaler-og-meldinger.md#kanalsjekk) |
 | Skjule kanaler fra lista, eller velge alle skjulte med avkryssing; de er fortsatt aktive og dukker opp ved ny melding | Langt trykk på en kanal, ⋮ i kanalen, eller ⋮ over kanallista → Hidden channels | [Kanaler og meldinger](kanaler-og-meldinger.md#skjule-kanaler) |
 | Deltakerliste for en kanal | ⋮ i kanalen → Participants | [Kanaler og meldinger](kanaler-og-meldinger.md#deltakere-i-en-kanal) |
-| Navneforslag når du skriver @ i en kanal | Meldingsfeltet i en kanal | [Kanaler og meldinger](kanaler-og-meldinger.md#navneforslag-når-du-skriver-) |
 | Ta bilde med kameraet eller velge fra galleriet når du sender bilde | Bildeknappen i en kanal | [Innstillinger](innstillinger-og-feilsoking.md) |
 | Hurtigmeldinger | + i meldingsfeltet → Quick message | [Kanaler og meldinger](kanaler-og-meldinger.md#hurtigmeldinger) |
-| Enter gir linjeskift; meldingen sendes med send-knappen | Meldingsfeltet | [Kanaler og meldinger](kanaler-og-meldinger.md#meldingsfeltet) |
 | Kopiere ruten baklengs (reverse path) | Rutevisningen for en melding | [Kanaler og meldinger](kanaler-og-meldinger.md#rute-og-reverse-path) |
 | Dekningskart med flere lag, opp til 150 km | Kart → ⋮ → Antenna Coverage | [Kart og dekning](kart-og-dekning.md#dekningskart) |
 | Topografisk kart og satellittbilder med rask bytting | Kartknappen øverst på kartene | [Kart og dekning](kart-og-dekning.md#kartvalg) |
@@ -33,7 +31,6 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Se om det finnes en nyere versjon, med lenke til nedlasting | Settings → About → Check for updates | [Innstillinger](innstillinger-og-feilsoking.md#se-etter-ny-versjon) |
 | Ett trykk på batteri og signal i topplinjen forklarer tilkobling, batteri, nærmeste repeatere og radioaktivitet | Topplinjen | [Innstillinger](innstillinger-og-feilsoking.md#topplinjen) |
 | Hold skjermen på i samtaler | App Settings → Messaging | [Innstillinger](innstillinger-og-feilsoking.md#innstillinger-fra-la8dka-utgaven) |
-| Engelsk når telefonens språk ikke finnes i appen | Automatisk | [Innstillinger](innstillinger-og-feilsoking.md#språk) |
 | Enkel modus for barn og nye brukere, avansert modus bak PIN-kode | Settings → Simple Mode | [Enkel modus](enkel-modus.md) |
 | Finjustere ventetidene på en repeater etter naboene den hører (som MeshNO), også flere hopp unna | Manage Repeater → Tune delays | [Repeatere](repeatere.md#finjustere-ventetidene) |
 
