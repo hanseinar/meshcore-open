@@ -81,7 +81,7 @@ A terminal-style interface for sending commands directly to the repeater.
 
 ### What the User Sees
 
-- **Quick-command bar** (horizontal scroll): Shortcut buttons for 9 common commands (advert, get name, get radio, get tx, discover.neighbors, neighbors, ver, clock, clock sync)
+- **Quick-command bar** (horizontal scroll): Shortcut buttons for 11 common commands (advert, get name, get radio, get tx, discover.neighbors, neighbors, ver, clock, clock sync, and in the LA8DKA fork `region denyf *` and `region allowf *`). The region buttons block or allow floods without a region scope; the change lasts until the repeater restarts unless you also send `region save`.
 - **Command history list**: Sent commands in primary color, responses in secondary color
 - **Input bar**: Up/down history arrows, monospace text field with `> ` prefix, send button
 

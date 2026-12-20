@@ -17,6 +17,23 @@ import '../widgets/routing_sheet.dart';
 import '../helpers/snack_bar_builder.dart';
 
 class RepeaterCliScreen extends StatefulWidget {
+  /// The chips above the output. Region commands use the command itself as
+  /// label; they change the repeater until it restarts, unless followed by
+  /// `region save`.
+  static const List<Map<String, String>> quickCommands = [
+    {'labelKey': 'advertise', 'command': 'advert'},
+    {'labelKey': 'getName', 'command': 'get name'},
+    {'labelKey': 'getRadio', 'command': 'get radio'},
+    {'labelKey': 'getTx', 'command': 'get tx'},
+    {'labelKey': 'discovery', 'command': 'discover.neighbors'},
+    {'labelKey': 'neighbors', 'command': 'neighbors'},
+    {'labelKey': 'version', 'command': 'ver'},
+    {'labelKey': 'clock', 'command': 'clock'},
+    {'labelKey': 'clock sync', 'command': 'clock sync'},
+    {'labelKey': 'region denyf *', 'command': 'region denyf *'},
+    {'labelKey': 'region allowf *', 'command': 'region allowf *'},
+  ];
+
   final Contact repeater;
   final String password;
 
@@ -41,17 +58,8 @@ class _RepeaterCliScreenState extends State<RepeaterCliScreen> {
   bool _regionLoadActive = false;
   static final RegExp _regionLoadPattern = RegExp(r'^region +load( |$)');
 
-  late final List<Map<String, String>> _quickCommands = [
-    {'labelKey': 'advertise', 'command': 'advert'},
-    {'labelKey': 'getName', 'command': 'get name'},
-    {'labelKey': 'getRadio', 'command': 'get radio'},
-    {'labelKey': 'getTx', 'command': 'get tx'},
-    {'labelKey': 'discovery', 'command': 'discover.neighbors'},
-    {'labelKey': 'neighbors', 'command': 'neighbors'},
-    {'labelKey': 'version', 'command': 'ver'},
-    {'labelKey': 'clock', 'command': 'clock'},
-    {'labelKey': 'clock sync', 'command': 'clock sync'},
-  ];
+  List<Map<String, String>> get _quickCommands =>
+      RepeaterCliScreen.quickCommands;
 
   @override
   void initState() {
