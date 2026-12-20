@@ -299,7 +299,8 @@ class SimpleModeService extends ChangeNotifier {
   }
 
   /// The conversations Simple Mode shows that have messages, the one with
-  /// the newest message first. Sent and received messages both count, so a
+  /// the newest message first, by when it arrived here (a sender's clock can
+  /// be far off). Sent and received messages both count, so a
   /// reply lands in the same conversation as the message it answers.
   List<SimpleConversationSummary> conversations(MeshCoreConnector connector) {
     final list = <SimpleConversationSummary>[];
@@ -310,14 +311,14 @@ class SimpleModeService extends ChangeNotifier {
           .where((m) => !m.isCli && m.text.trim().isNotEmpty);
       if (messages.isEmpty) continue;
       final last = messages.reduce(
-        (a, b) => b.timestamp.isBefore(a.timestamp) ? a : b,
+        (a, b) => b.receivedAt.isBefore(a.receivedAt) ? a : b,
       );
       list.add(
         SimpleConversationSummary(
           contact: contact,
           lastText: last.text,
           lastOutgoing: last.isOutgoing,
-          time: last.timestamp,
+          time: last.receivedAt,
           unread: connector.getUnreadCountForContact(contact),
         ),
       );
@@ -328,7 +329,7 @@ class SimpleModeService extends ChangeNotifier {
           .where((m) => !m.isFiltered && m.text.trim().isNotEmpty);
       if (messages.isEmpty) continue;
       final last = messages.reduce(
-        (a, b) => b.timestamp.isBefore(a.timestamp) ? a : b,
+        (a, b) => b.receivedAt.isBefore(a.receivedAt) ? a : b,
       );
       list.add(
         SimpleConversationSummary(
@@ -336,7 +337,7 @@ class SimpleModeService extends ChangeNotifier {
           lastText: last.text,
           lastOutgoing: last.isOutgoing,
           lastSender: last.isOutgoing ? null : last.senderName,
-          time: last.timestamp,
+          time: last.receivedAt,
           unread: connector.getUnreadCountForChannel(channel),
         ),
       );

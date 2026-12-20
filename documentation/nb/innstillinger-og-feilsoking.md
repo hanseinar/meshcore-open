@@ -41,7 +41,7 @@ Under **Settings**:
 
 ### Språk
 
-Appen har ikke norsk språk. Når telefonen står på et språk appen ikke har, for eksempel norsk, bruker LA8DKA-utgaven **engelsk**. Den opprinnelige MeshCore Open valgte da det første språket i lista, bulgarsk. Språket kan også velges under **App Settings → Appearance**.
+Appen har ikke norsk språk. Når telefonen står på et språk appen ikke har, for eksempel norsk, bruker appen **engelsk**. Språket kan også velges under **App Settings → Appearance**.
 
 ## Nyttige innstillinger fra MeshCore Open
 

@@ -6,8 +6,8 @@ import '../screens/quick_messages_screen.dart';
 import '../services/app_settings_service.dart';
 import 'mesh_ui.dart';
 
-/// Shows the quick messages and puts the chosen one in [controller], ready
-/// to edit or send. "Edit quick messages" closes the sheet and opens the
+/// Shows the quick messages and puts the chosen one in [controller] at the
+/// cursor, ready to edit or send; text already in the field stays. "Edit quick messages" closes the sheet and opens the
 /// page that manages them.
 Future<void> showQuickMessageSheet(
   BuildContext context,
@@ -21,10 +21,7 @@ Future<void> showQuickMessageSheet(
   );
   if (picked == null || !context.mounted) return;
   if (picked.text case final text?) {
-    controller.value = TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
+    controller.value = insertQuickMessage(controller.value, text);
     focusNode?.requestFocus();
   } else {
     await Navigator.of(
@@ -89,4 +86,25 @@ class _QuickMessageSheet extends StatelessWidget {
       ],
     );
   }
+}
+
+/// [value] with [text] inserted at the cursor (replacing a selection), with
+/// a space between it and words on either side. An empty field gets just
+/// [text]; without a cursor it goes at the end.
+TextEditingValue insertQuickMessage(TextEditingValue value, String text) {
+  final current = value.text;
+  final selection = value.selection;
+  final start = selection.isValid ? selection.start : current.length;
+  final end = selection.isValid ? selection.end : current.length;
+  final before = current.substring(0, start);
+  final after = current.substring(end);
+  final lead = before.isEmpty || RegExp(r'\s$').hasMatch(before) ? '' : ' ';
+  final trail = after.isEmpty || RegExp(r'^\s').hasMatch(after) ? '' : ' ';
+  final inserted = '$lead$text$trail';
+  return TextEditingValue(
+    text: '$before$inserted$after',
+    selection: TextSelection.collapsed(
+      offset: before.length + lead.length + text.length,
+    ),
+  );
 }

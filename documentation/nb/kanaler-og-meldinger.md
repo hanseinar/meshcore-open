@@ -84,14 +84,11 @@ Trykker du på et navn, lukkes lista og `@[navn] ` settes inn først i meldingsf
 
 ## Navneforslag når du skriver @
 
-*LA8DKA-tillegg.*
+Skriver du `@` først i et ord, kommer en kort liste med navn over feltet, både i kanaler og i direktemeldinger. Skriv noen bokstaver for å snevre inn. Trykker du på et navn, blir `@navn` byttet ut med `@[navn] `, slik at mottakeren får det som en omtale.
 
-Skriver du `@` i meldingsfeltet i en kanal, kommer en rad med navn over feltet. Skriv noen bokstaver for å snevre inn. Trykker du på et navn, blir `@navn` byttet ut med `@[navn] `, slik at mottakeren får det som en omtale.
-
-- `@` må stå først i meldingen eller etter et mellomrom. En e-postadresse gir ingen forslag.
-- Først kommer de som har skrevet i kanalen nylig, deretter resten av kanalens historikk på telefonen, og til slutt personer i kontaktlista. Repeatere og romservere er ikke med, og heller ikke ditt eget navn.
-- Navn som begynner med bokstavene du har skrevet, står før navn som bare inneholder dem. Store og små bokstaver regnes likt.
-- Høyst seks navn vises om gangen.
+- I en kanal kommer de som har skrevet der nylig først, deretter kontaktene. I en direktemelding kommer kontakten du skriver med først.
+- Søket tåler skrivefeil, slik som kontaktsøket.
+- Mellomrom, Esc eller å flytte markøren bort lukker lista.
 
 I denne appen får den du nevner varsel også når kanalen står på **Mentions only**. Om andre MeshCore-apper gjør det samme, er usikkert.
 
@@ -110,7 +107,7 @@ Til høyre i feltet er to knapper:
 
 Meldingsfeltet nederst i samtalen vokser til fem linjer. Den runde knappen til høyre viser **+** når feltet er tomt, og **send** når du har skrevet noe.
 
-*LA8DKA-tillegg:* Enter på tastaturet gir **linjeskift**. Meldingen sendes med den runde send-knappen. Om andre apper viser linjeskiftet som linjeskift, er ikke testet.
+På Android gir Enter på tastaturet **linjeskift**, og meldingen sendes med den runde send-knappen. Med et fysisk tastatur (PC, nettleser, iPhone og iPad) sender Enter, og Shift+Enter gir linjeskift.
 
 **+** åpner en meny med blant annet **Quick message**, **Send GIF**, **Share my location** og **Share contact**.
 

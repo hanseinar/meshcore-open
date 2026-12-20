@@ -138,6 +138,12 @@ class PendingCommandReplies {
 
   int get length => _queue.length;
 
+  /// The command the last [completeReply] call completed, or null when it
+  /// completed none. Read right after the call: it tells which command a
+  /// RESP_CODE_SENT answers.
+  int? get lastCompletedCommand => _lastCompletedCommand;
+  int? _lastCompletedCommand;
+
   PendingCommandReply? track(
     Uint8List data, {
     String? channelSendQueueId,
@@ -180,6 +186,7 @@ class PendingCommandReplies {
 
   /// Completes the oldest command whose success reply is [frame]'s code.
   bool completeReply(Uint8List frame) {
+    _lastCompletedCommand = null;
     if (frame.isEmpty) return false;
     _pruneStale();
     final code = frame[0];
@@ -206,7 +213,9 @@ class PendingCommandReplies {
           (p.matchKey == null || listEquals(p.matchKey, key)),
     );
     if (index < 0) return false;
-    _queue.removeAt(index).completer?.complete();
+    final pending = _queue.removeAt(index);
+    _lastCompletedCommand = pending.commandCode;
+    pending.completer?.complete();
     return true;
   }
 

@@ -33,6 +33,7 @@ import '../widgets/mesh_ui.dart';
 import '../widgets/notification_hint_card.dart';
 import '../widgets/quick_switch_bar.dart';
 import '../widgets/repeater_login_dialog.dart';
+import '../widgets/right_click_menu_area.dart';
 import '../widgets/room_login_dialog.dart';
 import '../widgets/sync_progress_overlay.dart';
 import '../widgets/unread_badge.dart';
@@ -1665,8 +1666,10 @@ class _ContactTile extends StatelessWidget {
     final emoji = firstEmoji(contact.name);
     final isChat = contact.type == advTypeChat;
 
-    return GestureDetector(
-      onSecondaryTapUp: PlatformInfo.isDesktop ? (_) => onLongPress() : null,
+    final tile = GestureDetector(
+      onSecondaryTapUp: PlatformInfo.usesDesktopInput
+          ? (_) => onLongPress()
+          : null,
       child: MeshCard(
         onTap: onTap,
         onLongPress: onLongPress,
@@ -1815,6 +1818,7 @@ class _ContactTile extends StatelessWidget {
         ),
       ),
     );
+    return RightClickMenuArea(child: tile);
   }
 }
 

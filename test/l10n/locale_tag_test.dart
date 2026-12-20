@@ -1,66 +1,91 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/l10n/locale_tag.dart';
 
-const _supported = AppLocalizations.supportedLocales;
-const _english = Locale('en');
-const _norwegian = Locale('nb', 'NO');
-
-Locale _resolve(List<Locale>? preferred) {
-  return resolveAppLocale(preferred, _supported);
-}
-
-Widget _app() {
-  return WidgetsApp(
-    color: const Color(0xFF000000),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: _supported,
-    localeListResolutionCallback: resolveAppLocale,
-    builder: _emptyBuilder,
-  );
-}
-
-Widget _emptyBuilder(BuildContext context, Widget? child) {
-  return const SizedBox.shrink();
-}
-
 void main() {
-  test('untranslated device language falls back to English', () {
-    expect(_resolve(const [_norwegian]), _english);
-  });
-
-  test('no device languages falls back to English', () {
-    expect(_resolve(null), _english);
-    expect(_resolve(const []), _english);
-  });
-
-  test('never falls back to the first supported locale', () {
-    expect(_supported.first, isNot(_english));
-    expect(_resolve(const [Locale('fi', 'FI')]), _english);
-  });
-
-  test('a translated device language is used', () {
-    expect(_resolve(const [Locale('sv', 'SE')]), const Locale('sv'));
-  });
-
-  test('a later translated device language is used', () {
-    const preferred = [_norwegian, Locale('de', 'DE')];
-    expect(_resolve(preferred), const Locale('de'));
-  });
-
-  test('a regional variant is kept', () {
-    expect(_resolve(const [Locale('pt', 'PT')]), const Locale('pt', 'PT'));
-  });
-
-  testWidgets('app shows English on an untranslated device', (tester) async {
-    tester.platformDispatcher.localesTestValue = const [_norwegian];
+  // Same localization setup as MeshCoreApp in lib/main.dart.
+  Future<Locale> resolvedLocale(
+    WidgetTester tester,
+    List<Locale> system, {
+    String? saved,
+  }) async {
+    tester.platformDispatcher.localesTestValue = system;
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-
-    await tester.pumpWidget(_app());
+    late Locale locale;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: saved == null ? null : localeFromTag(saved),
+        localeListResolutionCallback: resolveAppLocale,
+        home: Builder(
+          builder: (context) {
+            locale = Localizations.localeOf(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
+    return locale;
+  }
 
-    final context = tester.element(find.byType(SizedBox));
-    expect(Localizations.localeOf(context), _english);
+  testWidgets('an unsupported system language falls back to English', (
+    tester,
+  ) async {
+    expect(
+      await resolvedLocale(tester, const [Locale('el', 'GR')]),
+      const Locale('en'),
+    );
+  });
+
+  testWidgets('a supported system language is kept', (tester) async {
+    expect(
+      await resolvedLocale(tester, const [Locale('de', 'DE')]),
+      const Locale('de'),
+    );
+  });
+
+  testWidgets('the first supported preferred language wins', (tester) async {
+    expect(
+      await resolvedLocale(tester, const [Locale('el', 'GR'), Locale('de')]),
+      const Locale('de'),
+    );
+  });
+
+  testWidgets('Portuguese regions resolve as before', (tester) async {
+    expect(
+      await resolvedLocale(tester, const [Locale('pt', 'PT')]),
+      const Locale('pt', 'PT'),
+    );
+    expect(
+      await resolvedLocale(tester, const [Locale('pt', 'BR')]),
+      const Locale('pt'),
+    );
+  });
+
+  testWidgets('a saved language wins over the system language', (tester) async {
+    expect(
+      await resolvedLocale(tester, const [Locale('el', 'GR')], saved: 'de'),
+      const Locale('de'),
+    );
+    expect(
+      await resolvedLocale(tester, const [Locale('de')], saved: 'pt_PT'),
+      const Locale('pt', 'PT'),
+    );
+  });
+
+  test('no system languages falls back to English', () {
+    expect(
+      resolveAppLocale(const [], AppLocalizations.supportedLocales),
+      const Locale('en'),
+    );
   });
 }

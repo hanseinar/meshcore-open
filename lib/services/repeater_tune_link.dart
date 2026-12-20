@@ -66,6 +66,7 @@ class ConnectorTuneLink implements RepeaterTuneLink {
       _fallback = repeater,
       _commands = RepeaterCommandService(_connector) {
     _frames = _connector.receivedFrames.listen(_onFrame);
+    _sent = _connector.sentReplies.listen(_onSent);
   }
 
   static const int prefixLength = 4;
@@ -77,6 +78,7 @@ class ConnectorTuneLink implements RepeaterTuneLink {
   final Contact _fallback;
   final RepeaterCommandService _commands;
   StreamSubscription<Uint8List>? _frames;
+  StreamSubscription<({int? commandCode, Uint8List frame})>? _sent;
   _PendingReply<Uint8List>? _table;
 
   /// Tags of earlier tries of the page being read, and a reply to one of
@@ -126,6 +128,23 @@ class ConnectorTuneLink implements RepeaterTuneLink {
     return true;
   }
 
+  /// The neighbour table request's SENT carries the tag its reply will have.
+  /// Only a SENT for a binary request is taken, so a direct message or a
+  /// status request sent meanwhile cannot hand the table the wrong tag.
+  void _onSent(({int? commandCode, Uint8List frame}) reply) {
+    if (reply.commandCode != null && reply.commandCode != cmdSendBinaryReq) {
+      return;
+    }
+    final frame = reply.frame;
+    final pending = _table;
+    if (pending == null || !pending.awaitingSent || frame.length < 10) return;
+    final view = ByteData.sublistView(frame);
+    pending.sent(
+      Uint8List.fromList(frame.sublist(2, 6)),
+      view.getUint32(6, Endian.little),
+    );
+  }
+
   void _onFrame(Uint8List frame) {
     if (frame.isEmpty) return;
     switch (frame[0]) {
@@ -135,18 +154,6 @@ class ConnectorTuneLink implements RepeaterTuneLink {
           final parsed = parseContactMessageText(frame);
           if (parsed == null || !_fromRepeater(parsed.senderPrefix)) return;
           _commands.handleResponse(_repeater, parsed.text);
-        }
-      case respCodeSent:
-        {
-          final pending = _table;
-          if (pending == null || !pending.awaitingSent || frame.length < 10) {
-            return;
-          }
-          final view = ByteData.sublistView(frame);
-          pending.sent(
-            Uint8List.fromList(frame.sublist(2, 6)),
-            view.getUint32(6, Endian.little),
-          );
         }
       case pushCodeBinaryResponse:
         {
@@ -275,6 +282,7 @@ class ConnectorTuneLink implements RepeaterTuneLink {
 
   void dispose() {
     _frames?.cancel();
+    _sent?.cancel();
     _table?.abort();
     _status?.abort();
     _commands.dispose();

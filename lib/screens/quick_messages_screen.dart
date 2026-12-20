@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -13,7 +15,8 @@ import '../widgets/mesh_ui.dart';
 const int kQuickMessageMaxLength = 100;
 
 /// App Settings → Messaging → Quick messages: the texts the composer's
-/// "Quick message" action can insert. Saved on each change (app-only).
+/// "Quick message" action can insert. Saved shortly after typing stops, on
+/// add, remove and undo, and when the page closes (app-only).
 class QuickMessagesScreen extends StatefulWidget {
   const QuickMessagesScreen({super.key});
 
@@ -27,18 +30,28 @@ class _QuickMessagesScreenState extends State<QuickMessagesScreen> {
   /// Removed rows, kept for Undo and disposed with the page.
   final List<_Row> _removed = [];
   int _nextId = 0;
+  late final AppSettingsService _settings;
+  Timer? _saveTimer;
 
   @override
   void initState() {
     super.initState();
-    for (final text
-        in context.read<AppSettingsService>().settings.quickMessages) {
+    _settings = context.read<AppSettingsService>();
+    for (final text in _settings.settings.quickMessages) {
       _rows.add(_Row(_nextId++, text));
     }
   }
 
   @override
   void dispose() {
+    if (_saveTimer?.isActive ?? false) {
+      // Settings listeners rebuild widgets, which is not allowed while the
+      // tree is being torn down, so the last save runs just after.
+      final texts = [for (final row in _rows) row.controller.text];
+      final settings = _settings;
+      scheduleMicrotask(() => settings.setQuickMessages(texts));
+    }
+    _saveTimer?.cancel();
     for (final row in [..._rows, ..._removed]) {
       row.dispose();
     }
@@ -46,9 +59,14 @@ class _QuickMessagesScreenState extends State<QuickMessagesScreen> {
   }
 
   void _save() {
-    context.read<AppSettingsService>().setQuickMessages([
-      for (final row in _rows) row.controller.text,
-    ]);
+    _saveTimer?.cancel();
+    _settings.setQuickMessages([for (final row in _rows) row.controller.text]);
+  }
+
+  /// Saves once typing pauses, instead of writing settings on every key.
+  void _saveSoon() {
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 600), _save);
   }
 
   void _add() {
@@ -134,7 +152,7 @@ class _QuickMessagesScreenState extends State<QuickMessagesScreen> {
                                     decoration: InputDecoration(
                                       hintText: l10n.quickMessages_hint,
                                     ),
-                                    onChanged: (_) => _save(),
+                                    onChanged: (_) => _saveSoon(),
                                   ),
                                 ),
                                 IconButton(

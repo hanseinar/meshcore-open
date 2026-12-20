@@ -39,10 +39,19 @@ import '../services/image_chunk_transport.dart'
         dataTypeAeicImage,
         kImageReassemblyTtl,
         outPathUnknown,
+        ParsedChannelData,
+        parseChannelDataFrame,
         parseImageChunkHeader,
         respCodeChannelDataRecv,
         senderPrefixFromKey;
 import '../services/direct_message_dedup.dart';
+import '../services/mcoimg/mcoimg_incoming.dart';
+import '../services/mcoimg/mcoimg_transport.dart'
+    show
+        McoimgChannelDispatch,
+        decodeMcoimgEnvelope,
+        isMcoimgChannelDataType,
+        mcoimgAppDataType;
 import '../services/image_codec_service.dart';
 import '../services/received_image_store.dart';
 import '../services/message_filter/message_filter_service.dart';
@@ -59,6 +68,7 @@ import 'meshcore_connector_usb.dart';
 import 'meshcore_connector_tcp.dart';
 import '../storage/bookmark_store.dart';
 import '../storage/channel_message_store.dart';
+import '../storage/history_archive.dart';
 import '../storage/channel_order_store.dart';
 import '../storage/channel_settings_store.dart';
 import '../storage/channel_region_store.dart';
@@ -238,7 +248,6 @@ class MeshCoreConnector extends ChangeNotifier {
   // Bumped by every BLE connect attempt so a superseded attempt can tell it
   // no longer owns the connector.
   int _bleConnectGeneration = 0;
-  Timer? _webLinkCheckTimer;
 
   /// Non-null while [disconnect] is tearing the transport down. Connect paths
   /// join it so a teardown cannot finish after a new connection and reset the
@@ -401,6 +410,14 @@ class MeshCoreConnector extends ChangeNotifier {
   ReceivedImageStore? _receivedImageStore;
   void Function(ImageChunkOutcome outcome)? _onImageChunk;
   void Function(int senderPrefix)? _onImageSenderPrefix;
+
+  /// Stores an incoming MCOimg image; returns true when it was new (not an
+  /// echo or a malformed body).
+  bool Function(McoimgIncomingChannelData data)? _onMcoimgChannelData;
+
+  /// Removes the MCOimg images kept for a channel; called when the channel
+  /// is deleted and when its chat is cleared.
+  Future<void> Function(String channelId)? _onChannelStorageCleared;
   DateTime _lastRadioRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastContactMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
   DateTime _lastChannelMsgRxTime = DateTime.fromMillisecondsSinceEpoch(0);
@@ -497,10 +514,19 @@ class MeshCoreConnector extends ChangeNotifier {
   static const Duration _commandAckTimeout = Duration(seconds: 5);
   Map<String, String>? _currentCustomVars;
 
+  /// The connected radio sent its custom variables on this link. Until then
+  /// [currentCustomVars] is null, so screens never show the previous radio's.
+  bool _customVarsReceivedThisLink = false;
+
   /// Maps repeater pubkey-prefix hex (12 hex chars = first 6 bytes) → the
   /// repeater's RTC clock at the moment of the most recent successful login.
   /// Reported by firmware in the login-success push frame at byte offset 8.
   final Map<String, DateTime> _repeaterLoginClocks = {};
+
+  /// Same key → the phone time of the most recent successful login and the
+  /// node's firmware level from that reply (byte 13), null when the reply
+  /// is too short to hold it.
+  final Map<String, ({DateTime at, int? firmwareLevel})> _repeaterLogins = {};
 
   // Channel syncing state (sequential pattern)
   bool _isSyncingChannels = false;
@@ -758,6 +784,13 @@ class MeshCoreConnector extends ChangeNotifier {
   /// slot map was read or restored).
   bool get channelMapConfirmed => _channelMapConfirmed;
   Stream<Uint8List> get receivedFrames => _receivedFramesController.stream;
+
+  /// Each RESP_CODE_SENT with the command it answers, from the reply queue
+  /// (null when unknown). Lets a listener take only its own command's SENT.
+  Stream<({int? commandCode, Uint8List frame})> get sentReplies =>
+      _sentRepliesController.stream;
+  final StreamController<({int? commandCode, Uint8List frame})>
+  _sentRepliesController = StreamController.broadcast();
   Uint8List? get selfPublicKey => _selfPublicKey;
   String get selfPublicKeyHex => pubKeyToHex(_selfPublicKey ?? Uint8List(0));
 
@@ -845,6 +878,10 @@ class MeshCoreConnector extends ChangeNotifier {
   /// CMD_GET/SET_DEFAULT_FLOOD_SCOPE exist from ver code 11 (v1.15.0).
   bool get supportsDefaultFloodScope => (_firmwareVerCode ?? 0) >= 11;
 
+  /// CMD_RUN_CLI_COMMAND / RESP_CODE_CLI_REPLY exist from ver code 14 (v1.18+).
+  bool get supportsCompanionCli => (_firmwareVerCode ?? 0) >= 14;
+  Future<void> _companionCliChain = Future<void>.value();
+
   /// CMD_SET_FLOOD_SCOPE `[54,1]` (send unscoped, overriding the radio's
   /// default scope) exists from ver code 12.
   bool get supportsExplicitUnscopedFlood => (_firmwareVerCode ?? 0) >= 12;
@@ -881,12 +918,20 @@ class MeshCoreConnector extends ChangeNotifier {
     return _repeaterLoginClocks[prefix];
   }
 
+  /// The most recent successful login to this repeater or room, looked up
+  /// by the contact's full public key.
+  ({DateTime at, int? firmwareLevel})? repeaterLogin(Uint8List publicKey) {
+    if (publicKey.length < 6) return null;
+    return _repeaterLogins[pubKeyToHex(publicKey.sublist(0, 6))];
+  }
+
   void rememberNonRepeatRadioState(MeshCoreRadioStateSnapshot snapshot) {
     _rememberedNonRepeatRadioState = snapshot;
   }
 
   int? get firmwareVerCode => _firmwareVerCode;
-  Map<String, String>? get currentCustomVars => _currentCustomVars;
+  Map<String, String>? get currentCustomVars =>
+      _customVarsReceivedThisLink ? _currentCustomVars : null;
   int? get batteryMillivolts => _batteryMillivolts;
   int? get storageUsedKb => _storageUsedKb;
   int? get storageTotalKb => _storageTotalKb;
@@ -930,6 +975,7 @@ class MeshCoreConnector extends ChangeNotifier {
       : estimateBatteryPercentFromMillivolts(
           _batteryMillivolts!,
           _batteryChemistryForDevice(),
+          fullMv: _batteryFullMvForDevice(),
         );
   RepeaterBatterySnapshot? getRepeaterBatterySnapshot(String contactKeyHex) =>
       _repeaterBatterySnapshots[contactKeyHex];
@@ -1028,6 +1074,12 @@ class MeshCoreConnector extends ChangeNotifier {
         _telemetryFixesDuringSync[c.publicKeyHex] = c;
       }
     }
+  }
+
+  int? _batteryFullMvForDevice() {
+    final deviceId = batteryDeviceKey;
+    if (deviceId == null || _appSettingsService == null) return null;
+    return _appSettingsService!.batteryFullMvForDevice(deviceId);
   }
 
   String _batteryChemistryForDevice() {
@@ -1134,6 +1186,7 @@ class MeshCoreConnector extends ChangeNotifier {
         generation == _messageHistoryGeneration &&
         scope == _messageStore.publicKeyHex;
     final page = await _readSettledPage(
+      writeKey: _conversationWriteKey(contactKeyHex),
       current: current,
       window: () => _conversations[contactKeyHex] ?? const <Message>[],
       archived: () => _messageStore.archivedCount(contactKeyHex),
@@ -1175,11 +1228,13 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  /// Reads a stored page once queued writes have landed, and again whenever
-  /// the in-memory [window] or the [archived] count moved during the read.
+  /// Reads a stored page once writes for its history have landed, and again
+  /// whenever the in-memory [window] or [archived] count moved, or a trim
+  /// removed stored entries, during the read.
   /// Returns null when [current] turns false, or when [older] history is
   /// requested and none is archived.
   Future<P?> _readSettledPage<M, P>({
+    required String writeKey,
     required bool Function() current,
     required List<M> Function() window,
     required int? Function() archived,
@@ -1187,14 +1242,17 @@ class MeshCoreConnector extends ChangeNotifier {
     bool older = false,
   }) async {
     while (true) {
-      await _coalescedWrites.flush();
+      await _coalescedWrites.flushKey(writeKey);
       if (!current()) return null;
       final archivedBefore = archived();
       if (older && archivedBefore == 0) return null;
+      final trims = HistoryArchive.trims;
       final snapshot = List<M>.of(window());
       final page = await read(archivedBefore, snapshot);
       if (!current()) return null;
-      if (listEquals(snapshot, window()) && archivedBefore == archived()) {
+      if (listEquals(snapshot, window()) &&
+          archivedBefore == archived() &&
+          trims == HistoryArchive.trims) {
         return page;
       }
     }
@@ -1240,6 +1298,7 @@ class MeshCoreConnector extends ChangeNotifier {
         generation == _messageHistoryGeneration &&
         scope == _messageStore.publicKeyHex;
     final page = await _readSettledPage(
+      writeKey: _conversationWriteKey(contactKeyHex),
       current: current,
       window: () => _conversations[contactKeyHex] ?? const <Message>[],
       archived: () => _messageStore.archivedCount(contactKeyHex),
@@ -1686,10 +1745,15 @@ class MeshCoreConnector extends ChangeNotifier {
 
   int _canonicalSlot(int slot) => _canonicalSlotIn(_slotChannelIds, slot);
 
+  static String _channelWriteKey(String channelId) => 'channel:$channelId';
+
+  static String _conversationWriteKey(String contactKeyHex) =>
+      'conversation:$contactKeyHex';
+
   Future<void> _saveChannelMessages(int slot, List<ChannelMessage> messages) {
     final id = _channelIdForSlot(slot);
     if (id == null) return Future<void>.value();
-    _coalescedWrites.cancel('channel:$id');
+    _coalescedWrites.cancel(_channelWriteKey(id));
     return _channelMessageStore.saveChannelMessages(id, messages);
   }
 
@@ -1699,7 +1763,7 @@ class MeshCoreConnector extends ChangeNotifier {
   void _scheduleChannelSave(int slot) {
     final id = _channelIdForSlot(slot);
     if (id == null) return;
-    _coalescedWrites.schedule('channel:$id', () {
+    _coalescedWrites.schedule(_channelWriteKey(id), () {
       final currentSlot = _slotForChannelId(id);
       final messages = currentSlot == null
           ? null
@@ -1712,7 +1776,7 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Queues a save of the conversation with [contactKeyHex]; skipped when the
   /// conversation is gone by the time it runs.
   void _scheduleConversationSave(String contactKeyHex) {
-    _coalescedWrites.schedule('conversation:$contactKeyHex', () {
+    _coalescedWrites.schedule(_conversationWriteKey(contactKeyHex), () {
       final messages = _conversations[contactKeyHex];
       if (messages == null) return Future<void>.value();
       return _messageStore.saveMessages(contactKeyHex, messages);
@@ -1765,8 +1829,8 @@ class MeshCoreConnector extends ChangeNotifier {
     return _cachedChannelsUnreadTotal;
   }
 
-  /// Recalculates both cached unread totals from scratch.
-  /// Called when unread state is first loaded.
+  /// Recalculates both cached unread totals from scratch, e.g. when unread
+  /// state is loaded or cleared.
   void _recalculateCachedUnreadTotals() {
     _recalculateCachedContactsUnreadTotal();
     _recalculateCachedChannelsUnreadTotal();
@@ -2028,10 +2092,15 @@ class MeshCoreConnector extends ChangeNotifier {
   /// (notification shade, watch, or Android Auto).
   Future<void> handleNotificationReply(NotificationReply reply) async {
     if (reply.action == NotificationReplyAction.mute) {
-      await _appSettingsService?.setChannelNotificationMode(
-        _channelDisplayName(reply.channelIndex!),
-        ChannelNotificationMode.muted,
-      );
+      // Unknown slot (list cleared or not loaded yet): no name to mute by, and
+      // "Channel N" would mute any unnamed channel in this slot, on any radio.
+      final channel = _findChannelByIndex(reply.channelIndex!);
+      if (channel != null) {
+        await _appSettingsService?.setChannelNotificationMode(
+          channel.muteKey,
+          ChannelNotificationMode.muted,
+        );
+      }
       await _notificationService.clearChannelNotification(
         reply.channelIndex!,
         getTotalUnreadCount(),
@@ -2329,6 +2398,7 @@ class MeshCoreConnector extends ChangeNotifier {
       if (!current()) return;
     } else {
       final page = await _readSettledPage(
+        writeKey: _channelWriteKey(channelId),
         current: current,
         window: () =>
             _channelMessages[channelIndex] ?? const <ChannelMessage>[],
@@ -2382,6 +2452,7 @@ class MeshCoreConnector extends ChangeNotifier {
         scope == _channelMessageStore.publicKeyHex &&
         _slotChannelIds[slot] == channelId;
     final page = await _readSettledPage(
+      writeKey: _channelWriteKey(channelId),
       current: current,
       window: () => _channelMessages[slot] ?? const <ChannelMessage>[],
       archived: () => _channelMessageStore.archivedCount(channelId),
@@ -2446,6 +2517,8 @@ class MeshCoreConnector extends ChangeNotifier {
     MessageFilterService? messageFilterService,
     void Function(ImageChunkOutcome outcome)? onImageChunk,
     void Function(int senderPrefix)? onImageSenderPrefix,
+    bool Function(McoimgIncomingChannelData data)? onMcoimgChannelData,
+    Future<void> Function(String channelId)? onChannelStorageCleared,
   }) {
     _retryService = retryService;
     _pathHistoryService = pathHistoryService;
@@ -2462,6 +2535,8 @@ class MeshCoreConnector extends ChangeNotifier {
     _receivedImageStore = receivedImageStore;
     _onImageChunk = onImageChunk;
     _onImageSenderPrefix = onImageSenderPrefix;
+    _onMcoimgChannelData = onMcoimgChannelData;
+    _onChannelStorageCleared = onChannelStorageCleared;
     _bleDebugLogService = bleDebugLogService;
     _appDebugLogService = appDebugLogService;
     _backgroundService = backgroundService;
@@ -3992,8 +4067,14 @@ class MeshCoreConnector extends ChangeNotifier {
           'service discovery failure: $error',
           tag: 'BLE Connect',
         );
-        if (PlatformInfo.isWeb &&
-            error.toString().contains('GATT Server is disconnected')) {
+        // Once the drop has been reported, flutter_blue_plus fails the call
+        // with its own "device is disconnected" error instead of the
+        // browser's.
+        final linkDropped =
+            _isWebLinkLostError(error) ||
+            (error is FlutterBluePlusException &&
+                error.code == FbpErrorCode.deviceIsDisconnected.index);
+        if (PlatformInfo.isWeb && linkDropped) {
           // Chrome Web Bluetooth intermittently disconnects between connect()
           // and service discovery; retry once to recover that transient state.
           _appDebugLogService?.warn(
@@ -4001,6 +4082,12 @@ class MeshCoreConnector extends ChangeNotifier {
             tag: 'BLE Connect',
           );
           await Future<void>.delayed(const Duration(milliseconds: 300));
+          // The user's own disconnect also ends discovery this way.
+          if (connectGeneration != _bleConnectGeneration ||
+              _manualDisconnect ||
+              !identical(_device, device)) {
+            rethrow;
+          }
           await device
               .connect(
                 timeout: const Duration(seconds: 15),
@@ -4078,7 +4165,6 @@ class MeshCoreConnector extends ChangeNotifier {
       _notifySubscription = _txCharacteristic!.onValueReceived.listen(
         _handleFrame,
       );
-      if (PlatformInfo.isWeb) _scheduleWebLinkCheck();
 
       _setState(MeshCoreConnectionState.connected);
       if (_shouldGateInitialChannelSync) {
@@ -4391,6 +4477,7 @@ class MeshCoreConnector extends ChangeNotifier {
 
   void _resetConnectionHandshakeState() {
     _selfPublicKey = null;
+    _customVarsReceivedThisLink = false;
     // Partially received images belong to the previous session's sender prefix.
     _imageTransport?.reassembler.clear();
     _selfName = null;
@@ -4725,6 +4812,9 @@ class MeshCoreConnector extends ChangeNotifier {
 
     _activeTransport = MeshCoreTransportType.bluetooth;
     if (wasReviewMode) {
+      // Notifications name a channel slot or contact key; a review one left
+      // behind would act on the real radio loaded next.
+      await _notificationService.cancelAll();
       // Write the debounced unread counts now so they cannot land after the
       // review data has been deleted.
       await _unreadStore.flush();
@@ -4844,7 +4934,7 @@ class MeshCoreConnector extends ChangeNotifier {
     });
   }
 
-  /// Web Bluetooth reports a lost link only through failing calls.
+  /// How Web Bluetooth calls fail once the browser has dropped the link.
   bool _isWebLinkLostError(Object error) =>
       error.toString().contains('GATT Server is disconnected');
 
@@ -4863,34 +4953,6 @@ class MeshCoreConnector extends ChangeNotifier {
         enable: true,
       ),
     );
-  }
-
-  /// Web only: the plugin reports no link loss (flutter_blue_plus issue
-  /// #1352). Starting notifications that are already on is answered by the
-  /// browser without radio traffic while the link is up, and fails at once
-  /// when it is gone.
-  void _scheduleWebLinkCheck() {
-    _webLinkCheckTimer = Timer(const Duration(seconds: 5), () async {
-      final tx = _txCharacteristic;
-      if (tx == null || !isConnected) return;
-      try {
-        await _startWebNotifications(tx);
-      } catch (error) {
-        if (!identical(tx, _txCharacteristic) || !isConnected) return;
-        if (_isWebLinkLostError(error)) {
-          _appDebugLogService?.warn('Link lost: $error', tag: 'BLE Connect');
-          _handleDisconnection();
-          return;
-        }
-        _appDebugLogService?.warn(
-          'Link check failed: $error',
-          tag: 'BLE Connect',
-        );
-      }
-      if (identical(tx, _txCharacteristic) && isConnected) {
-        _scheduleWebLinkCheck();
-      }
-    });
   }
 
   void _logTimerSendError(Object error) {
@@ -6197,6 +6259,23 @@ class MeshCoreConnector extends ChangeNotifier {
     return sent;
   }
 
+  /// Sends one MCOimg application payload as a single GRP_DATA packet on
+  /// [channelIndex] using the registered MCO Advanced data type `0x0120`.
+  ///
+  /// The command ACK only means the radio queued the packet; GRP_DATA is never
+  /// acknowledged end to end. Exactly one packet is emitted — no fragmentation,
+  /// parity or marker message.
+  Future<bool> sendMcoimgChannelData({
+    required int channelIndex,
+    required Uint8List payload,
+  }) {
+    return sendChannelData(
+      channelIndex: channelIndex,
+      dataType: mcoimgAppDataType,
+      payload: payload,
+    );
+  }
+
   Future<bool> _transmitImageBlobs(
     List<Uint8List> blobs, {
     required int channelIndex,
@@ -6906,6 +6985,45 @@ class MeshCoreConnector extends ChangeNotifier {
     await sendFrame(buildRebootFrame());
   }
 
+  /// Run a command on the connected companion radio's local CLI.
+  /// Commands are serialized so concurrent calls cannot steal each other's reply.
+  Future<String> runCompanionCliCommand(
+    String command, {
+    bool expectReply = true,
+  }) {
+    if (!isConnected) throw const RadioNotConnectedException();
+    if (!supportsCompanionCli) {
+      throw UnsupportedError('Companion CLI requires firmware version code 14');
+    }
+    final run = _companionCliChain.then((_) async {
+      final frame = buildRunCliCommandFrame(command);
+      if (!expectReply) {
+        await sendFrame(frame);
+        return '';
+      }
+      final completer = Completer<String>();
+      final subscription = receivedFrames.listen((incoming) {
+        if (incoming.isEmpty ||
+            incoming[0] != respCodeCliReply ||
+            completer.isCompleted) {
+          return;
+        }
+        final payload = incoming.length > 1 ? incoming.sublist(1) : <int>[];
+        final end = payload.indexOf(0);
+        final bytes = end >= 0 ? payload.sublist(0, end) : payload;
+        completer.complete(utf8.decode(bytes, allowMalformed: true));
+      });
+      try {
+        await sendFrame(frame);
+        return await completer.future.timeout(const Duration(seconds: 5));
+      } finally {
+        await subscription.cancel();
+      }
+    });
+    _companionCliChain = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
   Future<void> setTelemetryModeBase(
     int base,
     int location,
@@ -7201,7 +7319,7 @@ class MeshCoreConnector extends ChangeNotifier {
     for (final frame in frames) {
       if (frame[0] != respCodeChannelDataRecv) {
         _handleIncomingChannelMessage(frame);
-      } else if (_appSettingsService?.settings.imageMessagesEnabled ?? false) {
+      } else {
         _handleIncomingChannelData(frame);
       }
     }
@@ -7397,11 +7515,12 @@ class MeshCoreConnector extends ChangeNotifier {
   /// Removes everything persisted for [channelId]: messages, settings,
   /// region, images and its place in the channel order.
   Future<void> _clearChannelStorage(String channelId) async {
-    _coalescedWrites.cancel('channel:$channelId');
+    _coalescedWrites.cancel(_channelWriteKey(channelId));
     await _channelMessageStore.clearChannelMessages(channelId);
     await _channelSettingsStore.clearChannel(channelId);
     await _channelRegionStore.clearRegion(channelId);
     await _receivedImageStore?.deleteImagesForChannelId(channelId);
+    await _onChannelStorageCleared?.call(channelId);
     if (_channelOrder.remove(channelId)) {
       await _channelOrderStore.saveChannelOrder(_channelOrder);
     }
@@ -7417,6 +7536,9 @@ class MeshCoreConnector extends ChangeNotifier {
     final code = frame[0];
     // debugPrint('RX frame: code=$code len=${frame.length}');
     final completedPendingReply = _pendingGenericAckQueue.completeReply(frame);
+    final repliedCommand = completedPendingReply
+        ? _pendingGenericAckQueue.lastCompletedCommand
+        : null;
 
     switch (code) {
       case respCodeOk:
@@ -7500,6 +7622,9 @@ class MeshCoreConnector extends ChangeNotifier {
         _defaultFloodScopeKey = scope?.key;
         notifyListeners();
         break;
+      case respCodeCliReply:
+        // Local companion CLI consumers receive this through receivedFrames.
+        break;
       case respCodeEndOfContacts:
         debugPrint('Got END_OF_CONTACTS');
         _isLoadingContacts = false;
@@ -7554,17 +7679,15 @@ class MeshCoreConnector extends ChangeNotifier {
         if (_isSyncingQueuedMessages) {
           _handleQueuedMessageReceived();
         }
-        // Advance the sync state machine ALWAYS (above), but only reassemble
-        // when the feature is actually on. Without this the "disabled" feature
-        // still reassembles, persists and displays received images: the store
-        // keeps them and channel_chat_screen renders every stored entry, so a
-        // user who never enabled image messages would see them appear.
-        if (_appSettingsService?.settings.imageMessagesEnabled ?? false) {
-          _handleIncomingChannelData(frame);
-        }
+        // Advance the sync state machine ALWAYS (above). Dispatch is
+        // type-specific inside _handleIncomingChannelData: MCOimg is decoded
+        // whenever it arrives; AEIC keeps its own imageMessagesEnabled gate so a
+        // user who never enabled AEIC image messages does not receive them.
+        _handleIncomingChannelData(frame);
         break;
       case respCodeSent:
-        _handleMessageSent(frame);
+        _handleMessageSent(frame, repliedCommand);
+        _sentRepliesController.add((commandCode: repliedCommand, frame: frame));
         break;
       case respCodeExportContact:
         break;
@@ -8616,16 +8739,18 @@ class MeshCoreConnector extends ChangeNotifier {
           pathBytes: contact.pathLength < 0 ? Uint8List(0) : contact.path,
         );
       }
-      if (contact != null) {
-        _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
-      }
       if (!message.isOutgoing) {
         // Senders retry when no ACK comes back; drop the repeated copies.
+        // Before the contact's last-message time, so a dropped copy does not
+        // move the contact up the list.
         final existing =
             _conversations[message.senderKeyHex] ?? const <Message>[];
         if (_directMessageDedup.isRepeat(message, existing)) {
           return;
         }
+      }
+      if (contact != null) {
+        _updateContactLastMessageAt(contact.publicKeyHex, message.timestamp);
       }
       _addMessage(message.senderKeyHex, message);
       _maybeIncrementContactUnread(message);
@@ -8908,7 +9033,11 @@ class MeshCoreConnector extends ChangeNotifier {
     final isStructuredPayload =
         trimmed.startsWith('g:') ||
         trimmed.startsWith('m:') ||
-        trimmed.startsWith('V1|');
+        trimmed.startsWith('V1|') ||
+        // MCOimg text tokens are opaque Base91 and must reach the radio byte
+        // for byte; SMAZ/Cyr2Lat would corrupt them.
+        trimmed.startsWith('im3:') ||
+        trimmed.startsWith('im4:');
     if (!isStructuredPayload) {
       if (isContactSmazEnabled(contact.publicKeyHex)) {
         final encoded = Smaz.encodeIfSmaller(text);
@@ -8943,7 +9072,12 @@ class MeshCoreConnector extends ChangeNotifier {
   ) {
     final trimmed = text.trim();
     final isStructuredPayload =
-        trimmed.startsWith('g:') || trimmed.startsWith('m:');
+        trimmed.startsWith('g:') ||
+        trimmed.startsWith('m:') ||
+        // MCOimg text tokens are opaque Base91 and must reach the radio byte
+        // for byte; SMAZ/Cyr2Lat would corrupt them.
+        trimmed.startsWith('im3:') ||
+        trimmed.startsWith('im4:');
     if (!isStructuredPayload) {
       if (isChannelSmazEnabled(channelIndex)) {
         final encoded = Smaz.encodeIfSmaller(text);
@@ -9045,17 +9179,92 @@ class MeshCoreConnector extends ChangeNotifier {
     ).hasMatch(text);
   }
 
-  /// Handles RESP_CODE_CHANNEL_DATA_RECV (GRP_DATA). Frames whose dataType is
-  /// not 0xAE1C — or that arrive before an [ImageChunkTransport] is installed —
-  /// are ignored without disturbing any other behaviour.
+  /// Handles RESP_CODE_CHANNEL_DATA_RECV (GRP_DATA). The frame is parsed once
+  /// and dispatched by application data type: MCOimg `0x0120` is handled
+  /// whenever the envelope decodes, independent of the AEIC model; AEIC
+  /// `0xAE1C` keeps its existing `imageMessagesEnabled` gate; anything else is
+  /// ignored without disturbing other behaviour.
   void _handleIncomingChannelData(Uint8List frame) {
     // Anchor the post-RX backoff for our own next channel send, exactly as
     // _handleIncomingChannelMessage does.
     _lastChannelMsgRxTime = DateTime.now();
+    final parsed = parseChannelDataFrame(frame);
+    if (parsed == null) return;
+    if (isMcoimgChannelDataType(parsed.dataType)) {
+      _handleIncomingMcoimgChannelData(parsed);
+      return;
+    }
+    if (parsed.dataType != dataTypeAeicImage) return;
+    // Web: the AEIC image model is too big for a browser (image-messages.md).
+    // MCOimg is pure Dart and is handled above regardless of platform.
+    if (PlatformInfo.isWeb) return;
+    if (!(_appSettingsService?.settings.imageMessagesEnabled ?? false)) return;
     final outcome = _imageTransport?.handleFrame(frame);
     if (outcome == null) return; // Not an AEIC image chunk.
     _onImageChunk?.call(outcome);
     notifyListeners();
+  }
+
+  /// Decodes the MCO Advanced envelope from a parsed response-27 frame and
+  /// forwards image payloads to [onMcoimgChannelData]. Non-image subtypes
+  /// (MCMP/MCOtxt/unknown) are left alone.
+  void _handleIncomingMcoimgChannelData(ParsedChannelData parsed) {
+    final envelope = decodeMcoimgEnvelope(parsed.payload);
+    if (envelope == null) return;
+    switch (envelope.dispatch) {
+      case McoimgChannelDispatch.imageV3:
+      case McoimgChannelDispatch.imageV4:
+      case McoimgChannelDispatch.unsupportedImageVersion:
+        break;
+      case McoimgChannelDispatch.notApplicable:
+      case McoimgChannelDispatch.notAnImage:
+        return;
+    }
+    // Channel data is held back until the slot map is confirmed (see
+    // _handleFrame), so the slot is trustworthy here. A slot with no channel
+    // has nowhere to show the image, as for channel text.
+    final channelId = channelIdForSlot(parsed.channelIndex);
+    if (channelId == null) return;
+    final incoming = McoimgIncomingChannelData(
+      channelIndex: parsed.channelIndex,
+      channelId: channelId,
+      snrRaw: parsed.snrRaw,
+      pathLenByte: parsed.pathLenByte,
+      senderName: envelope.senderName,
+      envelope: envelope,
+      receivedAt: DateTime.now(),
+    );
+    final isNew = _onMcoimgChannelData?.call(incoming) ?? false;
+    if (isNew &&
+        !isMcoimgImageHidden(parsed.channelIndex, envelope.senderName)) {
+      // The same unread and notification decisions as channel text (mute,
+      // mentions-only, active channel), without adding a text message to the
+      // channel history: the image lives in the MCOimg store.
+      final message = ChannelMessage(
+        senderKey: null,
+        senderName: envelope.senderName,
+        text: NotificationService.binaryImageText,
+        timestamp: incoming.receivedAt,
+        receivedAt: incoming.receivedAt,
+        isOutgoing: false,
+        status: ChannelMessageStatus.sent,
+        channelIndex: parsed.channelIndex,
+      );
+      _maybeIncrementChannelUnread(message, isNew: true);
+      _maybeNotifyChannelMessage(message);
+    }
+    notifyListeners();
+  }
+
+  /// Whether the message filter hides MCOimg images from [senderName] on
+  /// [channelIndex]. Only sender rules apply to images (the claimed envelope
+  /// name, which is not authenticated).
+  bool isMcoimgImageHidden(int channelIndex, String senderName) {
+    return _messageFilterService?.senderRuleVerdict(
+          channelId: _messageFilterChannelIdForSlot(channelIndex),
+          sender: senderName,
+        ) !=
+        null;
   }
 
   void _handleIncomingChannelMessage(Uint8List frame) async {
@@ -9242,7 +9451,7 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  void _handleMessageSent(Uint8List frame) {
+  void _handleMessageSent(Uint8List frame, [int? commandCode]) {
     // Frame format from C++:
     // [0] = RESP_CODE_SENT
     // [1] = is_flood (1 or 0)
@@ -9261,7 +9470,11 @@ class MeshCoreConnector extends ChangeNotifier {
 
       final retryService = _retryService;
       if (retryService != null &&
-          retryService.updateMessageFromSent(ackHash, timeoutMs)) {
+          retryService.updateMessageFromSent(
+            ackHash,
+            timeoutMs,
+            commandCode: commandCode,
+          )) {
         return;
       }
     } catch (e) {
@@ -9410,6 +9623,19 @@ class MeshCoreConnector extends ChangeNotifier {
     final channel = Channel.fromFrame(frame);
     if (channel == null) return;
     _unconfirmedChannelSlots.remove(channel.index);
+    // Notifications carry only the slot, so one for the slot's old channel
+    // would open, reply to, mark read or mute the new one until the sync
+    // applies the map. An empty map may not be loaded yet; _applyChannelMap
+    // clears those then.
+    if (_slotChannelIds.isNotEmpty &&
+        _slotChannelIds[channel.index] != channel.storageId) {
+      unawaited(
+        _notificationService.clearChannelNotification(
+          channel.index,
+          getTotalUnreadCount(),
+        ),
+      );
+    }
 
     debugPrint(
       '[ChannelSync] Received channel ${channel.index}: ${channel.isEmpty ? "empty" : channel.name}',
@@ -10282,8 +10508,6 @@ class MeshCoreConnector extends ChangeNotifier {
     _defaultFloodScopeKey = null;
     _stopBatteryPolling();
     _stopGpsLocationPolling();
-    _webLinkCheckTimer?.cancel();
-    _webLinkCheckTimer = null;
     _stopRadioStatsPolling();
     _latestRadioStats = null;
     radioStatsNotifier.value = null;
@@ -10297,6 +10521,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _pendingRepeaterAcks.clear();
 
     _selfPublicKey = null;
+    _customVarsReceivedThisLink = false;
     _awaitingSelfInfo = false;
     _selfInfoRetryTimer?.cancel();
     _selfInfoRetryTimer = null;
@@ -10456,7 +10681,10 @@ class MeshCoreConnector extends ChangeNotifier {
       // Nothing to show offline (for example after a review-only session).
       _channels.clear();
       _cachedChannels = [];
+      _contactUnreadCount.clear();
+      _recalculateCachedUnreadTotals();
       notifyListeners();
+      syncAppBadge();
       return;
     }
     await _loadOfflineState(keyHex);
@@ -10479,6 +10707,8 @@ class MeshCoreConnector extends ChangeNotifier {
     // reloads from storage.
     _messageStateOwnerKey = keyHex;
     _channels.clear();
+    _cachedChannels = [];
+    _recalculateCachedChannelsUnreadTotal();
     try {
       await loadContactCache();
       if (superseded()) return;
@@ -10493,6 +10723,7 @@ class MeshCoreConnector extends ChangeNotifier {
         ..addAll(_cachedChannels);
       _applyChannelOrder();
       _recalculateCachedChannelsUnreadTotal();
+      syncAppBadge();
       for (final contact in List<Contact>.of(_contacts)) {
         await _loadMessagesForContact(contact.publicKeyHex);
         if (superseded()) return;
@@ -10575,15 +10806,21 @@ class MeshCoreConnector extends ChangeNotifier {
     return result;
   }
 
-  /// Parse PUSH_CODE_LOGIN_SUCCESS (0x85) frame and stash the repeater's
-  /// reported clock. Frame layout (firmware companion_radio/MyMesh.cpp:678+):
+  /// Parse PUSH_CODE_LOGIN_SUCCESS (0x85) frame: note the login and the
+  /// node's firmware level, and stash the repeater's reported clock. Frame
+  /// layout (firmware companion_radio/MyMesh.cpp:678+):
   ///   [0]=0x85, [1]=permissions, [2..7]=pubkey prefix (6 bytes),
   ///   [8..11]=repeater RTC unix seconds (LE), [12]=ACL perms, [13]=fw level
-  /// The timestamp is only present in the v7+ "new login response" — older
-  /// firmware emits a shorter frame that we silently skip.
+  /// The timestamp is only present in the "new login response" and the
+  /// level from companion v1.9.0; older firmware emits a shorter frame.
   void _handleLoginSuccess(Uint8List frame) {
-    if (frame.length < 12) return;
+    if (frame.length < 8) return;
     final prefix = pubKeyToHex(frame.sublist(2, 8));
+    _repeaterLogins[prefix] = (
+      at: DateTime.now(),
+      firmwareLevel: frame.length >= 14 ? frame[13] : null,
+    );
+    if (frame.length < 12) return;
     final ts = ByteData.sublistView(frame, 8, 12).getUint32(0, Endian.little);
     if (ts == 0) return;
     _repeaterLoginClocks[prefix] = DateTime.fromMillisecondsSinceEpoch(
@@ -10597,6 +10834,7 @@ class MeshCoreConnector extends ChangeNotifier {
     final buf = BufferReader(frame.sublist(1));
     try {
       _currentCustomVars = _parseKeyValueString(buf.readCString());
+      _customVarsReceivedThisLink = true;
       // Reflect current GPS state in the polling timer (handles initial
       // device state on connect as well as external CLI/USB toggles).
       if (_currentCustomVars?['gps'] == '1') {
@@ -10676,10 +10914,10 @@ class MeshCoreConnector extends ChangeNotifier {
     _reconnectTimer?.cancel();
     _batteryPollTimer?.cancel();
     _gpsLocationPollTimer?.cancel();
-    _webLinkCheckTimer?.cancel();
     _radioStatsPollTimer?.cancel();
     radioStatsNotifier.dispose();
     _receivedFramesController.close();
+    _sentRepliesController.close();
     _contactsFullController.close();
     _usbManager.dispose();
     _tcpConnector.dispose();
@@ -11251,6 +11489,8 @@ class MeshCoreConnector extends ChangeNotifier {
     final channelId = _channelIdForSlot(channelIndex);
     if (channelId != null) {
       unawaited(_channelMessageStore.clearChannelMessages(channelId));
+      // Binary images live in their own store, not the message list.
+      unawaited(_onChannelStorageCleared?.call(channelId));
     }
     markChannelRead(channelIndex);
     notifyListeners();

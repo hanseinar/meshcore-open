@@ -5,10 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers/gif_helper.dart';
+import '../helpers/mention_autocomplete.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../theme/mesh_theme.dart';
-import '../utils/platform_info.dart';
 import '../utils/radio_guard.dart';
 import 'byte_count_input.dart';
 import 'chat_background.dart';
@@ -19,6 +19,7 @@ import 'mesh_ui.dart';
 import 'message_bubble_frame.dart';
 import 'message_translation_button.dart';
 import '../theme/theme_icons.dart';
+import 'mention_suggestions.dart';
 
 /// One entry of the composer's "+" menu.
 @immutable
@@ -141,6 +142,10 @@ class ChatComposer extends StatelessWidget {
   /// Shown inside the top of the bubble, usually a [ChatComposerQuote].
   final Widget? replyPreview;
 
+  /// Nicknames offered when the field has an `@query` at the caret. Null
+  /// disables suggestions. Recent names should come first; the host ranks them.
+  final List<MentionCandidate> Function()? mentionCandidates;
+
   /// Marks the compose bubble (and the offline bar's bubble).
   static const bubbleKey = ValueKey('chat-composer-bubble');
 
@@ -163,6 +168,7 @@ class ChatComposer extends StatelessWidget {
     this.replyPreview,
     this.messageCountOf,
     this.inputLimitBytes,
+    this.mentionCandidates,
   });
 
   Future<void> _openActionMenu(BuildContext buttonContext) async {
@@ -209,76 +215,87 @@ class ChatComposer extends StatelessWidget {
         );
     final scheme = Theme.of(context).colorScheme;
     final replyPreview = this.replyPreview;
-    final bubble = DecoratedBox(
-      key: ChatComposer.bubbleKey,
-      decoration: BoxDecoration(
-        color: composerBubbleColor(context),
-        borderRadius: BorderRadius.circular(kComposerBubbleRadius),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (replyPreview != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(6, 6, 6, 0),
-              child: replyPreview,
-            ),
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: controller,
-            builder: (context, value, _) {
-              final gifId = GifHelper.parseGif(value.text);
-              if (gifId != null) {
-                return _buildGifPreview(context, gifId, scheme);
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) => _buildTextField(
-                        context,
-                        scheme,
-                        constraints.maxHeight,
+    return MentionSuggestionHost(
+      controller: controller,
+      focusNode: focusNode,
+      maxBytes: maxBytes,
+      encoder: encoder,
+      candidates: mentionCandidates,
+      builder: (context, suggestions, acceptSelected) {
+        final bubble = DecoratedBox(
+          key: ChatComposer.bubbleKey,
+          decoration: BoxDecoration(
+            color: composerBubbleColor(context),
+            borderRadius: BorderRadius.circular(kComposerBubbleRadius),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (replyPreview != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 6, 6, 0),
+                  child: replyPreview,
+                ),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: controller,
+                builder: (context, value, _) {
+                  final gifId = GifHelper.parseGif(value.text);
+                  if (gifId != null) {
+                    return _buildGifPreview(context, gifId, scheme);
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) => _buildTextField(
+                            context,
+                            scheme,
+                            constraints.maxHeight,
+                            acceptSelected,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  if (translation.$1)
-                    MessageTranslationButton(
-                      enabled: translation.$2,
-                      languageCode: translation.$3,
-                      onPressed: () => showComposerTranslationOptions(context),
-                    ),
-                ],
-              );
-            },
+                      if (translation.$1)
+                        MessageTranslationButton(
+                          enabled: translation.$2,
+                          languageCode: translation.$3,
+                          onPressed: () =>
+                              showComposerTranslationOptions(context),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-    return _ComposerPanel(
-      header: header,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Expanded(child: bubble),
-          const SizedBox(width: 4),
-          ValueListenableBuilder<TextEditingValue>(
-            valueListenable: controller,
-            builder: (context, value, _) => _ComposerRoundButton(
-              hasText: value.text.trim().isNotEmpty,
-              messagesLeft: messageCountOf?.call(value.text) ?? 1,
-              sendTooltip: sendTooltip,
-              actionsTooltip: context.l10n.chat_selectSendAction,
-              onSend: () {
-                HapticFeedback.lightImpact();
-                onSend();
-              },
-              onOpenActions: _openActionMenu,
-            ),
+        );
+        return _ComposerPanel(
+          header: [...header, ?suggestions],
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(child: bubble),
+              const SizedBox(width: 4),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: controller,
+                builder: (context, value, _) => _ComposerRoundButton(
+                  hasText: value.text.trim().isNotEmpty,
+                  messagesLeft: messageCountOf?.call(value.text) ?? 1,
+                  sendTooltip: sendTooltip,
+                  actionsTooltip: context.l10n.chat_selectSendAction,
+                  onSend: () {
+                    HapticFeedback.lightImpact();
+                    onSend();
+                  },
+                  onOpenActions: _openActionMenu,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -331,15 +348,13 @@ class ChatComposer extends StatelessWidget {
     );
   }
 
-  /// Whether the keyboard's Enter key adds a line break instead of sending.
-  static bool get _enterAddsLineBreak => PlatformInfo.isMobile;
-
   /// [maxHeight] is the room the chat leaves the composer: above the
   /// keyboard, since the screen's body resizes for it.
   Widget _buildTextField(
     BuildContext context,
     ColorScheme scheme,
     double maxHeight,
+    bool Function() acceptSelected,
   ) {
     // Five lines, or fewer when large text and a short window leave little
     // room, so the field takes no more than about a quarter of the chat.
@@ -359,12 +374,29 @@ class ChatComposer extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       hintText: context.l10n.chat_typeMessage,
-      // On phones the keyboard's Enter key adds a line break and the send
-      // button sends. On desktop and web, Enter sends as before.
-      textInputAction: _enterAddsLineBreak
-          ? TextInputAction.newline
-          : TextInputAction.send,
-      onSubmitted: _enterAddsLineBreak ? null : (_) => onSend(),
+      onSubmitted: (_) {
+        // Hardware Enter runs the send action with or without Shift (web,
+        // desktop apps, iOS), so Shift+Enter adds a new line here instead.
+        if (HardwareKeyboard.instance.isShiftPressed) {
+          Actions.invoke(
+            focusNode.context!,
+            ReplaceTextIntent(
+              controller.value.copyWith(
+                selection: TextSelection.collapsed(
+                  offset: controller.selection.end,
+                ),
+              ),
+              '\n',
+              controller.selection,
+              SelectionChangedCause.keyboard,
+            ),
+          );
+          focusNode.requestFocus();
+          return;
+        }
+        if (acceptSelected()) return;
+        onSend();
+      },
       encoder: encoder,
       maxLines: maxLines,
       counterOnlyNearLimit: true,

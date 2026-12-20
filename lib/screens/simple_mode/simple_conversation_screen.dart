@@ -137,12 +137,34 @@ class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
         ChannelMessageStatus.failed => _Status.failed,
       };
 
-  Future<void> _tryAgain(String text) async {
-    final contact = widget.contact;
-    if (contact != null) {
-      await _connector.sendMessage(contact, text);
-    } else {
-      await _connector.sendChannelMessage(widget.channel!, text);
+  /// Messages being sent again, so a second tap does not send another copy.
+  final Set<String> _retrying = {};
+
+  /// Sends a failed message again in place of the failed one, so the thread
+  /// keeps one bubble per message.
+  Future<void> _tryAgain(String messageId) async {
+    if (!_retrying.add(messageId)) return;
+    try {
+      final contact = widget.contact;
+      if (contact != null) {
+        final failed = _connector
+            .getMessages(contact)
+            .where((m) => m.messageId == messageId)
+            .firstOrNull;
+        if (failed != null) await _connector.resendMessage(contact, failed);
+      } else {
+        final channel = widget.channel!;
+        final failed = _connector
+            .getChannelMessages(channel)
+            .where((m) => m.messageId == messageId)
+            .firstOrNull;
+        if (failed != null && _connector.isConnected) {
+          await _connector.deleteChannelMessage(failed);
+          await _connector.resendChannelMessage(channel, failed);
+        }
+      }
+    } finally {
+      _retrying.remove(messageId);
     }
   }
 
@@ -212,7 +234,7 @@ class _SimpleConversationScreenState extends State<SimpleConversationScreen> {
             child: _BubbleView(
               bubble: bubble,
               canRetry: connector.isConnected,
-              onTryAgain: () => unawaited(_tryAgain(bubble.text)),
+              onTryAgain: () => unawaited(_tryAgain(bubble.id)),
             ),
           ),
       ],

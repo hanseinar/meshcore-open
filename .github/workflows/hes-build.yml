@@ -21,7 +21,9 @@ on:
 
 concurrency:
   group: hes-build-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a hes run: it deletes and recreates the releases, and a run
+  # cancelled in between would leave the in-app update check without one.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/hes' }}
 
 env:
   # The app ID keeps its first name ("hes"): changing it would make Android
@@ -65,6 +67,9 @@ jobs:
   # have not touched (test/screens/export_test.dart). Test results are read
   # per run instead.
   apk:
+    # Publish only what passed the tests: the app offers this build as an
+    # update.
+    needs: test
     if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
     permissions:
@@ -147,6 +152,9 @@ jobs:
   # MeshCore Open: own exe name, own data folder (%APPDATA%\<CompanyName>\
   # <ProductName>) and its own notification identity.
   windows:
+    # Publish only what passed the tests: the app offers this build as an
+    # update.
+    needs: test
     if: github.ref == 'refs/heads/hes'
     runs-on: windows-latest
     permissions:
@@ -169,11 +177,21 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
 
-      # windows/ carries the fork's name in git (exe, window title, version
-      # resource: the data folder). Only the notification identity, in shared
-      # Dart code, is changed here.
+      # windows/ keeps upstream's names in git, so upstream's app-name test
+      # and merges stay clean. The fork's exe, window title, version resource
+      # (which decides the data folder) and notification identity are set
+      # here.
       - name: Rename app for the fork
         run: |
+          sed -i "s/set(BINARY_NAME \"meshcore_open\")/set(BINARY_NAME \"${HES_WIN_EXE}\")/" windows/CMakeLists.txt
+          sed -i "s/window.Create(L\"MeshCore Open\"/window.Create(L\"${HES_APP_LABEL}\"/" windows/runner/main.cpp
+          sed -i \
+            -e "s/\"CompanyName\", \"com.meshcore\"/\"CompanyName\", \"${HES_WIN_COMPANY}\"/" \
+            -e "s/\"FileDescription\", \"MeshCore Open\"/\"FileDescription\", \"${HES_APP_LABEL}\"/" \
+            -e "s/\"InternalName\", \"meshcore_open\"/\"InternalName\", \"${HES_WIN_EXE}\"/" \
+            -e "s/\"OriginalFilename\", \"meshcore_open.exe\"/\"OriginalFilename\", \"${HES_WIN_EXE}.exe\"/" \
+            -e "s/\"ProductName\", \"meshcore_open\"/\"ProductName\", \"${HES_APP_LABEL}\"/" \
+            windows/runner/Runner.rc
           sed -i \
             -e "s/appName: 'MeshCore Open',/appName: '${HES_APP_LABEL}',/" \
             -e "s/appUserModelId: 'org.meshcore.open.app',/appUserModelId: '${HES_WIN_AUMID}',/" \
@@ -365,6 +383,9 @@ jobs:
         run: exit 1
 
   web:
+    # Publish only what passed the tests: the app offers this build as an
+    # update.
+    needs: test
     if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
     permissions:

@@ -22,13 +22,22 @@ class KeepScreenOn extends StatefulWidget {
 }
 
 class _KeepScreenOnState extends State<KeepScreenOn> {
+  /// Chats that hold the lock now. The lock is global, and chats can be
+  /// stacked (a notification opens one on top of another), so it stays on
+  /// until the last holder lets go.
+  static int _holders = 0;
+
   bool _held = false;
 
   void _set(bool enable) {
     if (enable == _held) return;
     _held = enable;
-    // A platform without wake lock support only loses the feature.
-    KeepScreenOn.toggle(enable).catchError((Object _) {});
+    _holders += enable ? 1 : -1;
+    // Only the first holder turns it on and only the last turns it off.
+    if (_holders == (enable ? 1 : 0)) {
+      // A platform without wake lock support only loses the feature.
+      KeepScreenOn.toggle(enable).catchError((Object _) {});
+    }
   }
 
   @override
