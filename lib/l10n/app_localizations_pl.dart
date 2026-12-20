@@ -7559,16 +7559,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get channels_showHidden => 'Show';
-
-  @override
-  String get channels_hideHidden => 'Hide';
-
-  @override
   String get channels_hiddenLabel => 'Hidden from channel list';
-
-  @override
-  String get channels_unhideAll => 'Show all hidden channels';
 
   @override
   String get reaction_unknownSender => 'Nieznany';
@@ -9658,19 +9649,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get simpleMode_inboxEmptySubtitle => 'New messages show up here.';
 
   @override
-  String get simpleMode_new => 'New';
-
-  @override
   String get simpleMode_reply => 'Reply';
 
   @override
   String simpleMode_groupLabel(String name) {
     return '$name (group)';
-  }
-
-  @override
-  String simpleMode_groupFrom(String name) {
-    return 'From $name';
   }
 
   @override

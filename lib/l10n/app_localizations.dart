@@ -12413,29 +12413,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 hidden channel} other{{count} hidden channels}}'**
   String channels_hiddenCount(int count);
 
-  /// No description provided for @channels_showHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Show'**
-  String get channels_showHidden;
-
-  /// No description provided for @channels_hideHidden.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide'**
-  String get channels_hideHidden;
-
   /// No description provided for @channels_hiddenLabel.
   ///
   /// In en, this message translates to:
   /// **'Hidden from channel list'**
   String get channels_hiddenLabel;
-
-  /// No description provided for @channels_unhideAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all hidden channels'**
-  String get channels_unhideAll;
 
   /// No description provided for @reaction_unknownSender.
   ///
@@ -15772,12 +15754,6 @@ abstract class AppLocalizations {
   /// **'New messages show up here.'**
   String get simpleMode_inboxEmptySubtitle;
 
-  /// No description provided for @simpleMode_new.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get simpleMode_new;
-
   /// No description provided for @simpleMode_reply.
   ///
   /// In en, this message translates to:
@@ -15789,12 +15765,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} (group)'**
   String simpleMode_groupLabel(String name);
-
-  /// No description provided for @simpleMode_groupFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From {name}'**
-  String simpleMode_groupFrom(String name);
 
   /// No description provided for @simpleMode_yesterday.
   ///

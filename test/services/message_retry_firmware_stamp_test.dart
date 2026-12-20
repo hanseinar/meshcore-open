@@ -78,25 +78,28 @@ void main() {
     expect(service.updateMessageFromSent(0x0BADF00D, 0), isFalse);
   });
 
-  test('after an order-matched SENT, the precomputed hash still delivers', () async {
-    await service.sendMessageWithRetry(contact: _contact(), text: 'hello');
-    await pumpEventQueue();
-    service.updateMessageFromSent(firmwareHash, 0);
+  test(
+    'after an order-matched SENT, the precomputed hash still delivers',
+    () async {
+      await service.sendMessageWithRetry(contact: _contact(), text: 'hello');
+      await pumpEventQueue();
+      service.updateMessageFromSent(firmwareHash, 0);
 
-    final timestamp =
-        latest.values.single.timestamp.millisecondsSinceEpoch ~/ 1000;
-    service.handleAckReceived(
-      MessageRetryService.computeExpectedAckHash(
-        timestamp,
-        0,
-        'hello',
-        selfKey,
-      ),
-      500,
-    );
+      final timestamp =
+          latest.values.single.timestamp.millisecondsSinceEpoch ~/ 1000;
+      service.handleAckReceived(
+        MessageRetryService.computeExpectedAckHash(
+          timestamp,
+          0,
+          'hello',
+          selfKey,
+        ),
+        500,
+      );
 
-    expect(latest.values.single.status, MessageStatus.delivered);
-  });
+      expect(latest.values.single.status, MessageStatus.delivered);
+    },
+  );
 
   int precomputed(Message m, String text) =>
       MessageRetryService.computeExpectedAckHash(
@@ -154,7 +157,11 @@ void main() {
     expect(latest.values.single.status, MessageStatus.pending);
     // The message's own SENT is still taken afterwards.
     expect(
-      service.updateMessageFromSent(firmwareHash, 0, commandCode: cmdSendTxtMsg),
+      service.updateMessageFromSent(
+        firmwareHash,
+        0,
+        commandCode: cmdSendTxtMsg,
+      ),
       isTrue,
     );
   });
