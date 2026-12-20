@@ -41,14 +41,12 @@ class MessageOverflowController extends TextEditingController {
     final composing = withComposing && value.isComposingRangeValid
         ? value.composing
         : TextRange.empty;
-    final cuts =
-        <int>{
-            0,
-            split,
-            text.length,
-            if (composing.isValid) ...[composing.start, composing.end],
-          }.where((i) => i >= 0 && i <= text.length).toList()
-          ..sort();
+    final cuts = <int>{
+      0,
+      split,
+      text.length,
+      if (composing.isValid) ...[composing.start, composing.end],
+    }.where((i) => i >= 0 && i <= text.length).toList()..sort();
     final children = <TextSpan>[];
     for (var i = 0; i + 1 < cuts.length; i++) {
       final a = cuts[i];

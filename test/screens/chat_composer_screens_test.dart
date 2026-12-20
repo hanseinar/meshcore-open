@@ -159,16 +159,23 @@ void main() {
     await tester.enterText(find.byType(TextField), pasted);
     await _settle(tester);
     // Nothing was cut off on the way in.
-    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
-        pasted);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      pasted,
+    );
     expect(find.textContaining('Too long for one message'), findsOneWidget);
 
     await tester.tap(find.byTooltip(_l10n.chat_sendFirstPart));
     await _settle(tester);
-    final sent =
-        connector.getMessages(contact).where((m) => m.isOutgoing).last.text;
-    final rest =
-        tester.widget<TextField>(find.byType(TextField)).controller!.text;
+    final sent = connector
+        .getMessages(contact)
+        .where((m) => m.isOutgoing)
+        .last
+        .text;
+    final rest = tester
+        .widget<TextField>(find.byType(TextField))
+        .controller!
+        .text;
     expect(sent, isNotEmpty);
     expect(rest, isNotEmpty);
     // Cut between words, and no text lost.

@@ -9715,89 +9715,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String multipart_partsCounter(int count) {
-    return 'Sends as $count messages';
-  }
-
-  @override
-  String multipart_tooLong(int max) {
-    return 'Too long: at most $max messages here.';
-  }
-
-  @override
-  String get multipart_busy => 'Wait until the long message has been sent.';
-
-  @override
-  String multipart_sending(int current, int total) {
-    return 'Sending part $current of $total';
-  }
-
-  @override
-  String multipart_sendingDirect(int current, int total) {
-    return 'Sending part $current of $total, waiting for delivery';
-  }
-
-  @override
-  String multipart_waiting(int next, int total, int seconds) {
-    return 'Part $next of $total in $seconds s';
-  }
-
-  @override
-  String multipart_done(int total) {
-    return 'All $total parts sent';
-  }
-
-  @override
-  String multipart_failed(int current, int total) {
-    return 'Part $current of $total did not get through. The rest was not sent.';
-  }
-
-  @override
-  String multipart_cancelled(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count parts were',
-      one: '1 part was',
-    );
-    return 'Stopped. $_temp0 not sent.';
-  }
-
-  @override
-  String get multipart_cancel => 'Stop sending';
-
-  @override
-  String get multipart_putBack => 'Put back';
-
-  @override
-  String get multipart_putBackTooltip =>
-      'Put the text that was not sent back in the message field';
-
-  @override
-  String get appSettings_multipartGap => 'Pause between message parts';
-
-  @override
-  String get appSettings_multipartGapSubtitle =>
-      'Wait between the parts of a long message';
-
-  @override
-  String appSettings_multipartGapSeconds(int seconds) {
-    return '$seconds s';
-  }
-
-  @override
-  String get appSettings_combineMessageParts => 'Combine message parts';
-
-  @override
-  String get appSettings_combineMessagePartsSubtitle =>
-      'Show parts (1/3), (2/3)… as one message';
-
-  @override
-  String multipart_partMissing(int number, int total) {
-    return '[part $number of $total not received]';
-  }
-
-  @override
   String get channels_keepHidden => 'Keep hidden';
 
   @override
@@ -9811,4 +9728,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get channels_keptHiddenLabel => 'Kept hidden from channel list';
+
+  @override
+  String chat_tooLongForOneMessage(int count) {
+    return 'Too long for one message, $count in all. Send sends the first part.';
+  }
+
+  @override
+  String get chat_sendFirstPart => 'Send the first part, keep the rest';
 }

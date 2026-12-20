@@ -16684,114 +16684,6 @@ abstract class AppLocalizations {
   /// **'Group: {name}'**
   String contacts_groupFilter(String name);
 
-  /// No description provided for @multipart_partsCounter.
-  ///
-  /// In en, this message translates to:
-  /// **'Sends as {count} messages'**
-  String multipart_partsCounter(int count);
-
-  /// No description provided for @multipart_tooLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Too long: at most {max} messages here.'**
-  String multipart_tooLong(int max);
-
-  /// No description provided for @multipart_busy.
-  ///
-  /// In en, this message translates to:
-  /// **'Wait until the long message has been sent.'**
-  String get multipart_busy;
-
-  /// No description provided for @multipart_sending.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending part {current} of {total}'**
-  String multipart_sending(int current, int total);
-
-  /// No description provided for @multipart_sendingDirect.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending part {current} of {total}, waiting for delivery'**
-  String multipart_sendingDirect(int current, int total);
-
-  /// No description provided for @multipart_waiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Part {next} of {total} in {seconds} s'**
-  String multipart_waiting(int next, int total, int seconds);
-
-  /// No description provided for @multipart_done.
-  ///
-  /// In en, this message translates to:
-  /// **'All {total} parts sent'**
-  String multipart_done(int total);
-
-  /// No description provided for @multipart_failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Part {current} of {total} did not get through. The rest was not sent.'**
-  String multipart_failed(int current, int total);
-
-  /// No description provided for @multipart_cancelled.
-  ///
-  /// In en, this message translates to:
-  /// **'Stopped. {count, plural, =1{1 part was} other{{count} parts were}} not sent.'**
-  String multipart_cancelled(int count);
-
-  /// No description provided for @multipart_cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop sending'**
-  String get multipart_cancel;
-
-  /// No description provided for @multipart_putBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Put back'**
-  String get multipart_putBack;
-
-  /// No description provided for @multipart_putBackTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Put the text that was not sent back in the message field'**
-  String get multipart_putBackTooltip;
-
-  /// No description provided for @appSettings_multipartGap.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause between message parts'**
-  String get appSettings_multipartGap;
-
-  /// No description provided for @appSettings_multipartGapSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Wait between the parts of a long message'**
-  String get appSettings_multipartGapSubtitle;
-
-  /// No description provided for @appSettings_multipartGapSeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'{seconds} s'**
-  String appSettings_multipartGapSeconds(int seconds);
-
-  /// No description provided for @appSettings_combineMessageParts.
-  ///
-  /// In en, this message translates to:
-  /// **'Combine message parts'**
-  String get appSettings_combineMessageParts;
-
-  /// No description provided for @appSettings_combineMessagePartsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Show parts (1/3), (2/3)… as one message'**
-  String get appSettings_combineMessagePartsSubtitle;
-
-  /// No description provided for @multipart_partMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'[part {number} of {total} not received]'**
-  String multipart_partMissing(int number, int total);
-
   /// No description provided for @channels_keepHidden.
   ///
   /// In en, this message translates to:
@@ -16815,6 +16707,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kept hidden from channel list'**
   String get channels_keptHiddenLabel;
+
+  /// No description provided for @chat_tooLongForOneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long for one message, {count} in all. Send sends the first part.'**
+  String chat_tooLongForOneMessage(int count);
+
+  /// No description provided for @chat_sendFirstPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the first part, keep the rest'**
+  String get chat_sendFirstPart;
 }
 
 class _AppLocalizationsDelegate

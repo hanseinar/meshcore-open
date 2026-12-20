@@ -941,8 +941,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       // part that fits and leaves the rest in the field.
       maxBytes: maxContactMessageBytes(),
       inputLimitBytes: maxContactMessageBytes() * kMessageDraftMaxMessages,
-      messageCountOf: (text) =>
-          MessageFit.messageCount(text, (part) => _fitsOneMessage(connector, part)),
+      messageCountOf: (text) => MessageFit.messageCount(
+        text,
+        (part) => _fitsOneMessage(connector, part),
+      ),
       onSend: () => _sendMessage(connector),
       sendTooltip: context.l10n.chat_sendMessageTo(
         _resolveContact(connector).name,
