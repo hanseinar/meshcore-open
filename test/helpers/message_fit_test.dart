@@ -23,8 +23,7 @@ void main() {
   });
 
   test('a line break near the end is preferred', () {
-    final text = '${'a' * 14} bb
-cc ${'d' * 20}';
+    final text = '${'a' * 14} bb\ncc ${'d' * 20}';
     final end = MessageFit.firstMessageEnd(text, _bytes(22));
     expect(text.substring(0, end), '${'a' * 14} bb');
   });
