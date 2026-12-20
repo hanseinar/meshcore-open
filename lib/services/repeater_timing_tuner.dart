@@ -265,7 +265,6 @@ class TuneCount {
   final int strong;
   final int rounds;
   final bool discovered;
-  final bool skipped;
   final int? uptimeSecs;
   final TimingValues proposed;
   final double? currentTx;
@@ -277,7 +276,6 @@ class TuneCount {
     required this.strong,
     required this.rounds,
     required this.discovered,
-    required this.skipped,
     required this.uptimeSecs,
     required this.proposed,
     required this.currentTx,
@@ -343,7 +341,6 @@ class RepeaterTimingTuner extends ChangeNotifier {
   bool lostLastRound = false;
 
   bool _stop = false;
-  bool _skip = false;
   bool _running = false;
 
   bool get running => _running;
@@ -387,12 +384,6 @@ class RepeaterTimingTuner extends ChangeNotifier {
 
   void stop() {
     _stop = true;
-    notifyListeners();
-  }
-
-  /// Ends discovery after the round in progress.
-  void skipDiscovery() {
-    _skip = true;
     notifyListeners();
   }
 
@@ -451,7 +442,6 @@ class RepeaterTimingTuner extends ChangeNotifier {
     step = TuneStep.quiet;
     for (var left = discoveryQuiet.inSeconds; left > 0; left--) {
       _check();
-      if (_skip) break;
       quietLeftSecs = left;
       notifyListeners();
       await _sleep(const Duration(seconds: 1));
@@ -491,7 +481,6 @@ class RepeaterTimingTuner extends ChangeNotifier {
     if (_running) throw StateError('Tuning already running');
     _running = true;
     _stop = false;
-    _skip = false;
     round = 0;
     heard = 0;
     requestsDone = 0;
@@ -571,7 +560,7 @@ class RepeaterTimingTuner extends ChangeNotifier {
           seen.addAll(table.map((n) => n.prefixHex));
           final fresh = seen.length > before;
           notifyListeners();
-          if (_skip || !continueDiscovery(round, foundNew: fresh)) break;
+          if (!continueDiscovery(round, foundNew: fresh)) break;
           if (round >= discoveryMinRounds) requestsPlanned += 2;
         }
       } else {
@@ -613,7 +602,6 @@ class RepeaterTimingTuner extends ChangeNotifier {
         strong: strong,
         rounds: round,
         discovered: discover,
-        skipped: _skip,
         uptimeSecs: uptime,
         proposed: proposed,
         currentTx: current[0],
