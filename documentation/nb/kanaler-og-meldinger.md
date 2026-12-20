@@ -118,21 +118,16 @@ Meldingsfeltet nederst i samtalen vokser til fem linjer. Den runde knappen til h
 
 *LA8DKA-tillegg.*
 
-En melding over nettet har plass til litt under 150 tegn, færre med æ, ø, å og emoji. Er teksten lengre, deler appen den i flere meldinger når du trykker send. Du kan skrive eller lime inn hele teksten på én gang.
+En melding over nettet har plass til litt under 150 tegn, færre med æ, ø, å og emoji, og færre i kanaler med et langt navn eller når du svarer på en melding. Appen deler ikke opp teksten selv og sender ingenting uten at du trykker.
 
-- Under feltet står det **Sends as N messages** når teksten blir delt.
-- Hver del starter med nummeret, for eksempel `(1/3)`, og alle deler unntatt den siste slutter med `..`, så mottakeren ser at det kommer mer.
-- Teksten deles mellom ord, og ved linjeskift når det passer. Bare et ord som er lengre enn en hel melding, deles inne i ordet.
-- **Kanaler:** høyst 5 deler. Når radioen har tatt imot en del, venter appen en pause før neste (standard 30 sekunder), så repetisjonene av forrige del er ferdige og delene oftere kommer i riktig rekkefølge. Svarer du på en melding, er det første del som er svaret.
-- **Direktemeldinger:** høyst 10 deler. Neste del sendes først når den forrige er levert, og så pausen etter det.
+- Du kan skrive eller lime inn mer enn én melding. Ingenting kuttes bort.
+- Er teksten for lang, står det under feltet for eksempel «Too long for one message, 4 in all. Send sends the first part.». Teksten som ikke får plass i første melding, får farget bakgrunn i feltet.
+- Send-knappen får et tall som viser hvor mange meldinger teksten blir. Trykker du, sendes det som får plass, kuttet mellom to ord (ved et linjeskift når det passer), som en helt vanlig melding.
+- Resten blir liggende i feltet. Du ser om meldingen kom fram, kan rette i resten, og trykker send igjen når du er klar.
 
-Over meldingsfeltet står det hvilken del som sendes, eller hvor mange sekunder det er til neste, med en fremdriftslinje og **Stop sending**. Sendingen fortsetter selv om du går ut av samtalen. Mens den pågår, kan du ikke sende andre meldinger i samme samtale.
+Mottakerne ser vanlige meldinger uten nummerering. Vil du nummerere, skriver du det selv.
 
-Kommer en del i en direktemelding ikke fram etter alle forsøkene, eller svarer ikke mottakeren innen 5 minutter, stopper sendingen. Det samme skjer om du trykker **Stop sending**. **Put back** legger teksten som ikke ble sendt tilbake i meldingsfeltet, så du kan sende den på nytt.
-
-**Mottak:** LA8DKA-appen viser delene av en lang melding som **én melding**, i riktig rekkefølge etter nummeret, selv om de kom i feil rekkefølge. Delene må komme fra samme avsender innenfor 10 minutter. Mangler en del, står det for eksempel «[part 2 of 4 not received]» på riktig sted, og teksten fylles inn hvis delen kommer senere. I dine egne meldinger vises ingen slik merknad mens delene sendes, der viser feltet over meldingsfeltet hvor langt sendingen har kommet. Den samlede meldingen vises der siste del kom inn. Hver del er fortsatt lagret for seg, så dette endrer bare visningen. Det gjelder også lange meldinger fra andre som bruker samme nummerering. Andre apper viser delene hver for seg. Slås av under **Settings → App Settings → Messaging → Combine message parts**.
-
-Pausen stilles under **Settings → App Settings → Messaging → Pause between message parts**, fra 5 til 120 sekunder. Over mange hopp kan delene komme i feil rekkefølge eller en del falle ut, fordi hver del finner sin egen vei gjennom nettet. En lengre pause gjør feil rekkefølge sjeldnere, men ingen pause kan garantere rekkefølgen i en kanal. Med 30 sekunder tar en melding på 5 deler minst 2 minutter.
+Tidligere versjoner sendte lange meldinger automatisk i nummererte deler med pause imellom, og satte delene sammen hos mottakeren. Det er tatt bort: i kanaler finnes det ingen bekreftelse på levering, så deler kunne falle ut eller komme i feil rekkefølge over mange hopp, og andre rakk å svare midt i.
 
 ### Hurtigmeldinger
 

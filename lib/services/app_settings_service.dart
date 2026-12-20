@@ -154,16 +154,6 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(keepScreenOnInChats: value));
   }
 
-  Future<void> setCombineMessageParts(bool value) async {
-    await updateSettings(_settings.copyWith(combineMessageParts: value));
-  }
-
-  Future<void> setMultipartGapSeconds(int seconds) async {
-    await updateSettings(
-      _settings.copyWith(multipartGapSeconds: seconds.clamp(5, 120).toInt()),
-    );
-  }
-
   Future<void> setShowCompressionIndicator(bool value) async {
     await updateSettings(_settings.copyWith(showCompressionIndicator: value));
   }

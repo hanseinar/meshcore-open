@@ -123,9 +123,14 @@ class ChatComposer extends StatelessWidget {
   final VoidCallback onSend;
   final String sendTooltip;
 
-  /// Replaces the byte counter, for example with the number of messages a
-  /// long text is split into. Null keeps the byte counter.
-  final String? Function(String text)? counterLabelBuilder;
+  /// How many messages the text needs when each send takes the part that
+  /// fits (see `MessageFit`). When it gives more than 1, the field accepts
+  /// text up to [inputLimitBytes], the counter says so, and the send button
+  /// becomes "Send first part". Null keeps one message as the hard limit.
+  final int Function(String text)? messageCountOf;
+
+  /// Most bytes the field accepts when [messageCountOf] is set.
+  final int? inputLimitBytes;
 
   /// Builds the "+" menu entries when it is opened, so they reflect the
   /// current state (e.g. whether the radio has a position).
@@ -156,7 +161,8 @@ class ChatComposer extends StatelessWidget {
     this.encoder,
     this.header = const [],
     this.replyPreview,
-    this.counterLabelBuilder,
+    this.messageCountOf,
+    this.inputLimitBytes,
   });
 
   Future<void> _openActionMenu(BuildContext buttonContext) async {
@@ -261,6 +267,7 @@ class ChatComposer extends StatelessWidget {
             valueListenable: controller,
             builder: (context, value, _) => _ComposerRoundButton(
               hasText: value.text.trim().isNotEmpty,
+              messagesLeft: messageCountOf?.call(value.text) ?? 1,
               sendTooltip: sendTooltip,
               actionsTooltip: context.l10n.chat_selectSendAction,
               onSend: () {
@@ -361,7 +368,15 @@ class ChatComposer extends StatelessWidget {
       encoder: encoder,
       maxLines: maxLines,
       counterOnlyNearLimit: true,
-      counterLabelBuilder: counterLabelBuilder,
+      inputLimitBytes: messageCountOf == null ? null : inputLimitBytes,
+      counterLabelBuilder: messageCountOf == null
+          ? null
+          : (text) {
+              final count = messageCountOf!(text);
+              return count > 1
+                  ? context.l10n.chat_tooLongForOneMessage(count)
+                  : null;
+            },
       decoration: InputDecoration(
         hintText: context.l10n.chat_typeMessage,
         hintStyle: TextStyle(color: scheme.onSurfaceVariant),
@@ -382,6 +397,10 @@ class ChatComposer extends StatelessWidget {
 /// empty, Send once there is text. Drawn at 44dp in a 48dp touch target.
 class _ComposerRoundButton extends StatelessWidget {
   final bool hasText;
+
+  /// Messages the text needs; above 1 the button sends the first part and
+  /// shows the count.
+  final int messagesLeft;
   final String sendTooltip;
   final String actionsTooltip;
   final VoidCallback onSend;
@@ -389,6 +408,7 @@ class _ComposerRoundButton extends StatelessWidget {
 
   const _ComposerRoundButton({
     required this.hasText,
+    this.messagesLeft = 1,
     required this.sendTooltip,
     required this.actionsTooltip,
     required this.onSend,
@@ -412,9 +432,18 @@ class _ComposerRoundButton extends StatelessWidget {
         );
     final Widget button = hasText
         ? IconButton.filled(
-            key: const ValueKey('composer-send'),
-            icon: const ThemedIcon(ThemeIconSlot.send, size: 22),
-            tooltip: sendTooltip,
+            key: ValueKey(
+              messagesLeft > 1 ? 'composer-send-first-part' : 'composer-send',
+            ),
+            icon: messagesLeft > 1
+                ? Badge(
+                    label: Text('$messagesLeft'),
+                    child: const ThemedIcon(ThemeIconSlot.send, size: 22),
+                  )
+                : const ThemedIcon(ThemeIconSlot.send, size: 22),
+            tooltip: messagesLeft > 1
+                ? context.l10n.chat_sendFirstPart
+                : sendTooltip,
             style: style(scheme.primary, scheme.onPrimary),
             onPressed: onSend,
           )

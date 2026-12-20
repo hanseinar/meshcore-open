@@ -127,27 +127,6 @@ class AppSettings {
   /// Keeps the screen on while a chat is open.
   final bool keepScreenOnInChats;
 
-  /// Seconds to wait after one part of a long message is sent (channels) or
-  /// delivered (direct messages) before the next part goes out.
-  final int multipartGapSeconds;
-
-  static const int defaultMultipartGapSeconds = 30;
-
-  /// Shows the numbered parts of a long message, "(1/3) ...", as one
-  /// message in number order.
-  final bool combineMessageParts;
-  static const List<int> multipartGapOptions = [
-    5,
-    10,
-    15,
-    20,
-    30,
-    45,
-    60,
-    90,
-    120,
-  ];
-
   /// Ready-made texts the composer can insert ("Quick message").
   final List<String> quickMessages;
   final bool showCompressionIndicator;
@@ -337,8 +316,6 @@ class AppSettings {
     this.enableMessageTracing = false,
     this.regionOnHopsLine = false,
     this.keepScreenOnInChats = false,
-    this.multipartGapSeconds = defaultMultipartGapSeconds,
-    this.combineMessageParts = true,
     this.quickMessages = const [],
     this.showCompressionIndicator = false,
     this.mapCacheBounds,
@@ -447,8 +424,6 @@ class AppSettings {
       'enable_message_tracing': enableMessageTracing,
       'region_on_hops_line': regionOnHopsLine,
       'keep_screen_on_in_chats': keepScreenOnInChats,
-      'multipart_gap_seconds': multipartGapSeconds,
-      'combine_message_parts': combineMessageParts,
       'quick_messages': quickMessages,
       'show_compression_indicator': showCompressionIndicator,
       'map_cache_bounds': mapCacheBounds,
@@ -595,12 +570,6 @@ class AppSettings {
       enableMessageTracing: json['enable_message_tracing'] as bool? ?? false,
       regionOnHopsLine: json['region_on_hops_line'] as bool? ?? false,
       keepScreenOnInChats: json['keep_screen_on_in_chats'] as bool? ?? false,
-      multipartGapSeconds:
-          ((json['multipart_gap_seconds'] as num?)?.toInt() ??
-                  defaultMultipartGapSeconds)
-              .clamp(5, 120)
-              .toInt(),
-      combineMessageParts: json['combine_message_parts'] as bool? ?? true,
       quickMessages: [
         if (json['quick_messages'] case final List<dynamic> list)
           for (final item in list)
@@ -798,8 +767,6 @@ class AppSettings {
     bool? enableMessageTracing,
     bool? regionOnHopsLine,
     bool? keepScreenOnInChats,
-    int? multipartGapSeconds,
-    bool? combineMessageParts,
     List<String>? quickMessages,
     bool? showCompressionIndicator,
     Object? mapCacheBounds = _unset,
@@ -892,8 +859,6 @@ class AppSettings {
       enableMessageTracing: enableMessageTracing ?? this.enableMessageTracing,
       regionOnHopsLine: regionOnHopsLine ?? this.regionOnHopsLine,
       keepScreenOnInChats: keepScreenOnInChats ?? this.keepScreenOnInChats,
-      multipartGapSeconds: multipartGapSeconds ?? this.multipartGapSeconds,
-      combineMessageParts: combineMessageParts ?? this.combineMessageParts,
       quickMessages: quickMessages ?? this.quickMessages,
       showCompressionIndicator:
           showCompressionIndicator ?? this.showCompressionIndicator,

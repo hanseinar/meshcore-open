@@ -148,6 +148,35 @@ void main() {
     await _tearDown(tester);
   });
 
+  testWidgets('pasted text longer than one message: Send sends the first '
+      'part and leaves the rest', (tester) async {
+    final (connector, providers) = _shared ??= await _connect(tester);
+    final contact = connector.contacts.firstWhere((c) => c.type == advTypeChat);
+    await _pump(tester, providers, ChatScreen(contact: contact));
+
+    final words = List.generate(80, (i) => 'ord$i');
+    final pasted = words.join(' ');
+    await tester.enterText(find.byType(TextField), pasted);
+    await _settle(tester);
+    // Nothing was cut off on the way in.
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        pasted);
+    expect(find.textContaining('Too long for one message'), findsOneWidget);
+
+    await tester.tap(find.byTooltip(_l10n.chat_sendFirstPart));
+    await _settle(tester);
+    final sent =
+        connector.getMessages(contact).where((m) => m.isOutgoing).last.text;
+    final rest =
+        tester.widget<TextField>(find.byType(TextField)).controller!.text;
+    expect(sent, isNotEmpty);
+    expect(rest, isNotEmpty);
+    // Cut between words, and no text lost.
+    expect('$sent $rest', pasted);
+    expect(words, contains(sent.split(' ').last));
+    await _tearDown(tester);
+  });
+
   testWidgets('on desktop Enter still sends', (tester) async {
     final (connector, providers) = _shared ??= await _connect(tester);
     final contact = connector.contacts.firstWhere((c) => c.type == advTypeChat);

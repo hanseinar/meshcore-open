@@ -74,6 +74,11 @@ class ByteCountedTextField extends StatelessWidget {
   /// the counter shows whatever the byte usage; null keeps the byte counter.
   final String? Function(String text)? counterLabelBuilder;
 
+  /// Most bytes the field accepts, when that is more than [maxBytes]: text
+  /// past [maxBytes] is then allowed (and counted against [maxBytes]) up to
+  /// this. Null keeps [maxBytes] as the hard limit.
+  final int? inputLimitBytes;
+
   const ByteCountedTextField({
     super.key,
     required this.maxBytes,
@@ -95,6 +100,7 @@ class ByteCountedTextField extends StatelessWidget {
     this.maxLines,
     this.counterOnlyNearLimit = false,
     this.counterLabelBuilder,
+    this.inputLimitBytes,
   });
 
   @override
@@ -157,7 +163,7 @@ class ByteCountedTextField extends StatelessWidget {
               inputFormatters: [
                 ...extraFormatters,
                 Utf8LengthLimitingTextInputFormatter(
-                  maxBytes,
+                  inputLimitBytes ?? maxBytes,
                   encoder: encoder,
                 ),
               ],

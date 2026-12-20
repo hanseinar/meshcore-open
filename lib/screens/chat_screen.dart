@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -27,10 +26,8 @@ import '../helpers/gif_helper.dart';
 import '../helpers/ipfs_link_attach_flow.dart';
 import '../helpers/contact_share_message.dart';
 import '../helpers/marker_message.dart';
-import '../helpers/message_part_combiner.dart';
 import '../helpers/message_search.dart';
-import '../helpers/message_splitter.dart';
-import '../helpers/multipart_outcome.dart';
+import '../helpers/message_fit.dart';
 import '../widgets/chat_search_results.dart';
 import '../models/channel_message.dart';
 import '../models/bookmarked_message.dart';
@@ -39,7 +36,6 @@ import '../l10n/contact_localization.dart';
 import '../models/message.dart';
 import '../services/app_settings_service.dart';
 import '../services/chat_text_scale_service.dart';
-import '../services/multipart_send_service.dart';
 import '../services/path_history_service.dart';
 import '../services/translation_service.dart';
 import '../widgets/chat_composer.dart';
@@ -48,7 +44,7 @@ import '../widgets/quick_message_sheet.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/chat_zoom_wrapper.dart';
 import '../widgets/message_bubble_frame.dart';
-import '../widgets/multipart_send_banner.dart';
+import '../widgets/message_overflow_controller.dart';
 import '../widgets/reaction_chips.dart';
 import '../widgets/chat_day_separator.dart';
 import 'bookmarks_screen.dart';
@@ -103,7 +99,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
   final _holidayWatcher = HolidayTriggerWatcher();
   final _messageAreaKey = GlobalKey();
-  final _textController = TextEditingController();
+  final _textController = MessageOverflowController();
   final _scrollController = ChatScrollController();
   final _scrollAnchor = ChatScrollAnchor();
   String? _newestRowId;
@@ -168,6 +164,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _textFieldFocusNode.addListener(_onTextFieldFocusChange);
+    final fitConnector = context.read<MeshCoreConnector>();
+    _textController.firstMessageEndOf = (text) => MessageFit.firstMessageEnd(
+      text,
+      (part) => _fitsOneMessage(fitConnector, part),
+    );
     _scrollController.onScrollNearTop = _loadOlderMessages;
     _scrollController.showJumpToBottom.addListener(_clearDividerAtBottom);
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -681,10 +682,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           ? _buildSearchResults(_loadSearchEntries)
           : Consumer<MeshCoreConnector>(
               builder: (context, connector, child) {
-                final messages = _withPartsCombined(
-                  context,
-                  connector.getMessages(widget.contact),
-                );
+                final messages = connector.getMessages(widget.contact);
                 final newest = messages.isEmpty ? null : messages.last;
                 _holidayWatcher.onNewest(
                   context,
@@ -939,21 +937,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       encoder: useEncoder
           ? (text) => connector.prepareContactOutboundText(widget.contact, text)
           : null,
-      // Long text is split into numbered messages when sent.
-      maxBytes: maxContactMessageBytes() * MultipartSendService.maxDirectParts,
-      counterLabelBuilder: (text) {
-        final parts = _splitIfLong(connector, text.trim());
-        return parts == null
-            ? null
-            : context.l10n.multipart_partsCounter(parts.parts.length);
-      },
-      header: [
-        MultipartSendBanner(
-          conversationKey: _multipartKey,
-          direct: true,
-          onPutBack: _putBackText,
-        ),
-      ],
+      // Text longer than one message may be typed or pasted; Send takes the
+      // part that fits and leaves the rest in the field.
+      maxBytes: maxContactMessageBytes(),
+      inputLimitBytes: maxContactMessageBytes() * kMessageDraftMaxMessages,
+      messageCountOf: (text) =>
+          MessageFit.messageCount(text, (part) => _fitsOneMessage(connector, part)),
       onSend: () => _sendMessage(connector),
       sendTooltip: context.l10n.chat_sendMessageTo(
         _resolveContact(connector).name,
@@ -1050,73 +1039,31 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     return _sendGuard.runExclusive(() => _sendMessageInner(connector));
   }
 
-  String get _multipartKey => 'dm:${widget.contact.publicKeyHex}';
-
-  /// The conversation with the numbered parts of long messages shown as one
-  /// message, when the setting is on.
-  List<Message> _withPartsCombined(BuildContext context, List<Message> raw) {
-    final on = context.watch<AppSettingsService>().settings.combineMessageParts;
-    if (!on) return raw;
-    return MessagePartCombiner.combine<Message>(
-      raw,
-      textOf: (m) => m.text,
-      translatedTextOf: (m) => m.translatedText,
-      senderOf: (m) {
-        if (m.isOutgoing) return 'out';
-        final author = m.fourByteRoomContactKey
-            .map((b) => b.toRadixString(16).padLeft(2, '0'))
-            .join();
-        return 'in:$author';
-      },
-      sentAtOf: (m) => m.timestamp,
-      withText: (anchor, text, translated) => anchor.copyWith(
-        text: text,
-        translatedText: translated,
-        originalText: null,
-      ),
-      missingText: context.l10n.multipart_partMissing,
-      isOwn: (m) => m.isOutgoing,
-    );
-  }
-
-  /// The numbered parts of [text], or null when it fits in one message.
-  /// Parts get the room left on the last retries, so no retry has to shorten
-  /// them.
-  SplitResult? _splitIfLong(MeshCoreConnector connector, String text) {
-    if (text.isEmpty) return null;
-    final contact = _resolveContact(connector);
-    int bytes(String t) =>
-        utf8.encode(connector.prepareContactOutboundText(contact, t)).length;
-    if (bytes(text) <= maxContactMessageBytes()) return null;
-    final budget = math.min(
-      maxContactMessageBytes(),
-      maxTextPayloadBytesAfterFullLengthAttempts,
-    );
-    return MessageSplitter.split(
-      text,
-      maxParts: MultipartSendService.maxDirectParts,
-      fits: (part, _) => bytes(part) <= budget,
-    );
-  }
-
-  void _putBackText(String text) {
-    final current = _textController.text.trim();
-    _textController.text = current.isEmpty ? text : '$text\n$current';
-    _textFieldFocusNode.requestFocus();
-  }
+  /// Whether [text] fits in one direct message to this contact, after the
+  /// contact's compression.
+  bool _fitsOneMessage(MeshCoreConnector connector, String text) =>
+      utf8
+          .encode(
+            connector.prepareContactOutboundText(
+              _resolveContact(connector),
+              text,
+            ),
+          )
+          .length <=
+      maxContactMessageBytes();
 
   Future<void> _sendMessageInner(MeshCoreConnector connector) async {
-    final text = _textController.text.trim();
+    // Text longer than one message: send the part that fits, keep the rest.
+    final draft = _textController.text;
+    final end = MessageFit.firstMessageEnd(
+      draft,
+      (part) => _fitsOneMessage(connector, part),
+    );
+    final text = draft.substring(0, end).trim();
+    final rest = draft.substring(end).trim();
     if (text.isEmpty) return;
     // Before anything clears the text box: offline the draft must stay.
     if (!ensureRadioConnected(context)) return;
-    if (MultipartSendService.instance.isActive(_multipartKey)) {
-      showDismissibleSnackBar(
-        context,
-        content: Text(context.l10n.multipart_busy),
-      );
-      return;
-    }
     if (!_sendGuard.checkCooldown(context)) return;
 
     final translation = await translateOutgoingText(context, text);
@@ -1131,22 +1078,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       outgoingText,
     );
     if (utf8.encode(outboundText).length > maxBytes) {
-      final split = _splitIfLong(connector, outgoingText.trim());
-      if (split == null) {
-        showDismissibleSnackBar(
-          context,
-          content: Text(
-            context.l10n.multipart_tooLong(MultipartSendService.maxDirectParts),
-          ),
-        );
-        return;
-      }
-      if (_textController.text.trim() == text) {
-        _textController.clear();
-      }
-      _textFieldFocusNode.requestFocus();
-      _sendGuard.markDispatched();
-      unawaited(_sendParts(connector, split));
+      showDismissibleSnackBar(
+        context,
+        content: Text(context.l10n.chat_messageTooLong(maxBytes)),
+      );
       return;
     }
 
@@ -1162,9 +1097,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     }
     // end transform
 
-    // Keep anything the user typed while translation was running.
-    if (_textController.text.trim() == text) {
-      _textController.clear();
+    // Leave the rest of a long draft in the field, and keep anything the
+    // user typed while translation was running.
+    if (_textController.text == draft) {
+      _textController.value = TextEditingValue(
+        text: rest,
+        selection: TextSelection.collapsed(offset: rest.length),
+      );
     }
     _textFieldFocusNode.requestFocus();
     connector.sendMessage(
@@ -1176,40 +1115,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
     // Only a dispatched send starts the cooldown.
     _sendGuard.markDispatched();
-  }
-
-  /// Sends the parts one at a time, each when the previous one is delivered.
-  /// Uses the connector, not this screen, so it goes on if the chat closes.
-  Future<void> _sendParts(MeshCoreConnector connector, SplitResult split) {
-    final contactKey = widget.contact.publicKeyHex;
-    Contact contactNow() => connector.contacts.firstWhere(
-      (c) => c.publicKeyHex == contactKey,
-      orElse: () => widget.contact,
-    );
-    final gapSeconds = context
-        .read<AppSettingsService>()
-        .settings
-        .multipartGapSeconds;
-    return MultipartSendService.instance.run(
-      conversationKey: _multipartKey,
-      gap: Duration(seconds: gapSeconds),
-      parts: split.parts,
-      chunks: split.chunks,
-      sendPart: (part, _) {
-        final contact = contactNow();
-        var outgoing = part;
-        try {
-          if (connector.isContactCyr2LatEnabled(contactKey)) {
-            outgoing = Cyr2Lat.encode(outgoing);
-          }
-        } catch (_) {}
-        return sendDirectPartAndWait(
-          messages: () => connector.getMessages(contactNow()),
-          send: () => connector.sendMessage(contact, outgoing),
-          changes: connector,
-        );
-      },
-    );
   }
 
   Future<void> _confirmClearChat(

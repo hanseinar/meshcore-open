@@ -281,16 +281,6 @@ class AppSettingsScreen extends StatelessWidget {
     );
   }
 
-  /// The listed pause closest to [seconds], so a stored value that is not
-  /// in the list still shows.
-  static int _gapOption(int seconds) {
-    var best = AppSettings.multipartGapOptions.first;
-    for (final o in AppSettings.multipartGapOptions) {
-      if ((o - seconds).abs() < (best - seconds).abs()) best = o;
-    }
-    return best;
-  }
-
   Widget _buildMessagingContent(
     BuildContext context,
     AppSettingsService settingsService,
@@ -358,44 +348,6 @@ class AppSettingsScreen extends StatelessWidget {
           subtitle: Text(context.l10n.appSettings_keepScreenOnSubtitle),
           value: settingsService.settings.keepScreenOnInChats,
           onChanged: settingsService.setKeepScreenOnInChats,
-        ),
-        const Divider(height: 1, indent: 16),
-        ListTile(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4,
-          ),
-          leading: const Icon(Icons.timer_outlined, size: 24),
-          title: Text(context.l10n.appSettings_multipartGap),
-          subtitle: Text(context.l10n.appSettings_multipartGapSubtitle),
-          trailing: DropdownButton<int>(
-            key: const ValueKey('multipart_gap_seconds'),
-            value: _gapOption(settingsService.settings.multipartGapSeconds),
-            underline: const SizedBox.shrink(),
-            items: [
-              for (final s in AppSettings.multipartGapOptions)
-                DropdownMenuItem(
-                  value: s,
-                  child: Text(context.l10n.appSettings_multipartGapSeconds(s)),
-                ),
-            ],
-            onChanged: (s) {
-              if (s != null) settingsService.setMultipartGapSeconds(s);
-            },
-          ),
-        ),
-        const Divider(height: 1, indent: 16),
-        SwitchListTile(
-          key: const ValueKey('combine_message_parts'),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4,
-          ),
-          secondary: const Icon(Icons.merge_type, size: 24),
-          title: Text(context.l10n.appSettings_combineMessageParts),
-          subtitle: Text(context.l10n.appSettings_combineMessagePartsSubtitle),
-          value: settingsService.settings.combineMessageParts,
-          onChanged: settingsService.setCombineMessageParts,
         ),
         const Divider(height: 1, indent: 16),
         SwitchListTile(
