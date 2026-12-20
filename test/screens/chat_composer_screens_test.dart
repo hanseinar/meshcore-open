@@ -31,7 +31,6 @@ import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/chat_background.dart';
-import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/chat_composer.dart';
 import 'package:meshcore_open/widgets/message_bubble_frame.dart';
 

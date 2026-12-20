@@ -615,7 +615,6 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            localeListResolutionCallback: resolveAppLocale,
             locale: _localeFromSetting(
               settingsService.settings.languageOverride,
             ),

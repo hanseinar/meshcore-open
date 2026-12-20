@@ -168,7 +168,7 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
             title: AdaptiveAppBarTitle(l10n.channelPath_title),
             actions: [
               // The route back to the sender, for a manual path (LA8DKA fork).
-              if (hasHopDetails && !message.isOutgoing)
+              if (hasHopDetails && !widget.message.isOutgoing)
                 IconButton(
                   key: const ValueKey('copy_reverse_path'),
                   icon: const Icon(Icons.content_copy_outlined),
