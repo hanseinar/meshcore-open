@@ -58,6 +58,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'On my way');
     await tester.pump();
+    // Saved once typing pauses, not on every key.
+    expect(settings.settings.quickMessages, isEmpty);
+    await tester.pump(const Duration(milliseconds: 700));
     expect(settings.settings.quickMessages, ['On my way']);
 
     await tester.tap(find.byTooltip('Remove'));
@@ -66,6 +69,18 @@ void main() {
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(settings.settings.quickMessages, ['On my way']);
+  });
+
+  testWidgets('text typed just before the page closes is saved', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app(const QuickMessagesScreen()));
+    await tester.tap(find.byKey(const ValueKey('quick_messages_add')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'QRV');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+    expect(settings.settings.quickMessages, ['QRV']);
   });
 
   testWidgets('the sheet puts the chosen text in the message field', (

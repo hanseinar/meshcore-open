@@ -40,6 +40,7 @@ MeshCore Open is an open-source Flutter client for MeshCore LoRa mesh networking
 25. [App Name and Icon](app-name-and-icon.md) - Contributor reference: every file per platform that holds the shown app name or the icon, identifiers that stay the same, and how to regenerate icons
 26. [Channel check](channel-check.md) - LA8DKA fork: check and fix hashtag channels and their regions against the MeshNO rules for a place in Norway
 27. [Simple Mode](simple-mode.md) - LA8DKA fork: large, simple screens for children and new users, with Advanced Mode behind a PIN
+28. [Building](building.md) - Contributor reference: build from source, without ONNX Runtime, Linux AppImage, Linux with Nix, web self-host and release builds (from the upstream README)
 
 ## App Overview
 

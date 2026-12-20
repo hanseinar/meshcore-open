@@ -18,7 +18,7 @@ Use Chrome, Edge or another Chromium browser for Bluetooth and USB, or Firefox o
 
 ## Text shows as boxes in the browser
 
-The web app loads its rendering engine and all its fonts from its own server, including the fallback fonts for emoji and scripts such as Chinese, Japanese, Korean, Arabic or Thai. If a self-hosted build skipped `dart run scripts/web_fallback_fonts.dart`, the fonts are missing from `build/web/fallback-fonts/`: these characters show as boxes (with the app in Chinese, Japanese or Korean, most of the interface does too), and the app does not fall back to `fonts.gstatic.com`. Run the script, then build again (see [Web (self-host)](../README.md#web-self-host)).
+The web app loads its rendering engine and all its fonts from its own server, including the fallback fonts for emoji and scripts such as Chinese, Japanese, Korean, Arabic or Thai. If a self-hosted build skipped `dart run scripts/web_fallback_fonts.dart`, the fonts are missing from `build/web/fallback-fonts/`: these characters show as boxes (with the app in Chinese, Japanese or Korean, most of the interface does too), and the app does not fall back to `fonts.gstatic.com`. Run the script, then build again (see [Web (self-host)](building.md#web-self-host)).
 
 ## Old messages missing in the browser
 
@@ -36,7 +36,7 @@ Companion stats require firmware code 8+, and image channel data requires code 1
 
 Linux Release builds package an x86_64 AppImage automatically. Missing
 packaging dependencies, failed downloads or checksum mismatches fail the build;
-see [Linux AppImage prerequisites](../README.md#linux-appimage). A checksum
+see [Linux AppImage prerequisites](building.md#linux-appimage). A checksum
 mismatch must not be bypassed: remove the named corrupted cache file and retry.
 Tools are pinned in `scripts/appimage-tools.json`; cached tools can be reused
 offline, but dependency downloads and first-time container setup still need
