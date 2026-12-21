@@ -97,7 +97,10 @@ final _shotKey = GlobalKey();
 void _phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
+  // A Norwegian phone shows the time with 24 hours.
+  tester.platformDispatcher.alwaysUse24HourFormatTestValue = true;
   addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
 }
 
 /// Loads every font the app ships (Inter, JetBrains Mono, Material icons and
@@ -261,37 +264,32 @@ Future<MeshCoreConnector> _pumpChannel(WidgetTester tester) async {
     await connector.setChannelRegion(0, 'no-1133');
     await connector.setChannelRegion(1, 'no-11');
   });
-  final channel = connector.channels.firstWhere(
-    (c) => c.name == '#hjelmeland',
-  );
+  final channel = connector.channels.firstWhere((c) => c.name == '#hjelmeland');
   await tester.pumpWidget(
-    _app(
-      [
-        Provider<StorageService>.value(value: storage),
-        ChangeNotifierProvider<MeshCoreConnector>.value(value: connector),
-        ChangeNotifierProvider.value(value: MessageRetryService()),
-        ChangeNotifierProvider.value(value: PathHistoryService(storage)),
-        ChangeNotifierProvider.value(value: settings),
-        ChangeNotifierProvider.value(value: BleDebugLogService()),
-        ChangeNotifierProvider.value(value: AppDebugLogService()),
-        ChangeNotifierProvider.value(value: ChatTextScaleService()),
-        ChangeNotifierProvider.value(value: TranslationService(settings)),
-        ChangeNotifierProvider.value(value: UiViewStateService()),
-        ChangeNotifierProvider.value(
-          value: MapTileCacheService(appSettingsService: settings),
+    _app([
+      Provider<StorageService>.value(value: storage),
+      ChangeNotifierProvider<MeshCoreConnector>.value(value: connector),
+      ChangeNotifierProvider.value(value: MessageRetryService()),
+      ChangeNotifierProvider.value(value: PathHistoryService(storage)),
+      ChangeNotifierProvider.value(value: settings),
+      ChangeNotifierProvider.value(value: BleDebugLogService()),
+      ChangeNotifierProvider.value(value: AppDebugLogService()),
+      ChangeNotifierProvider.value(value: ChatTextScaleService()),
+      ChangeNotifierProvider.value(value: TranslationService(settings)),
+      ChangeNotifierProvider.value(value: UiViewStateService()),
+      ChangeNotifierProvider.value(
+        value: MapTileCacheService(appSettingsService: settings),
+      ),
+      ChangeNotifierProvider.value(value: TimeoutPredictionService(storage)),
+      ChangeNotifierProvider.value(value: ImageCodecService(settings)),
+      ChangeNotifierProvider.value(value: ReceivedImageStore()),
+      ChangeNotifierProvider.value(
+        value: NetworkMapUploadService(
+          connector: connector,
+          settings: settings,
         ),
-        ChangeNotifierProvider.value(value: TimeoutPredictionService(storage)),
-        ChangeNotifierProvider.value(value: ImageCodecService(settings)),
-        ChangeNotifierProvider.value(value: ReceivedImageStore()),
-        ChangeNotifierProvider.value(
-          value: NetworkMapUploadService(
-            connector: connector,
-            settings: settings,
-          ),
-        ),
-      ],
-      ChannelChatScreen(channel: channel),
-    ),
+      ),
+    ], ChannelChatScreen(channel: channel)),
   );
   await _settle(tester);
   return connector;
@@ -457,13 +455,10 @@ Future<void> _pumpSimple(
   Widget home,
 ) async {
   await tester.pumpWidget(
-    _app(
-      [
-        ChangeNotifierProvider<MeshCoreConnector>.value(value: harness.$1),
-        ChangeNotifierProvider<SimpleModeService>.value(value: harness.$2),
-      ],
-      home,
-    ),
+    _app([
+      ChangeNotifierProvider<MeshCoreConnector>.value(value: harness.$1),
+      ChangeNotifierProvider<SimpleModeService>.value(value: harness.$2),
+    ], home),
   );
   await _settle(tester);
 }
@@ -492,15 +487,12 @@ void main() {
     final connector = _OfflineConnector();
     addTearDown(connector.dispose);
     await tester.pumpWidget(
-      _app(
-        [
-          ChangeNotifierProvider<MeshCoreConnector>.value(value: connector),
-          ChangeNotifierProvider<AppSettingsService>(
-            create: (_) => AppSettingsService(),
-          ),
-        ],
-        const ConnectScreen(initialTransport: MeshCoreTransportType.tcp),
-      ),
+      _app([
+        ChangeNotifierProvider<MeshCoreConnector>.value(value: connector),
+        ChangeNotifierProvider<AppSettingsService>(
+          create: (_) => AppSettingsService(),
+        ),
+      ], const ConnectScreen(initialTransport: MeshCoreTransportType.tcp)),
     );
     await _settle(tester);
     final fields = find.byType(TextField);
