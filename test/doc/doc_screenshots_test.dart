@@ -233,6 +233,11 @@ Future<void> _seedAdvanced() async {
   });
   await (ChannelMessageStore()..setPublicKeyHex = _radioHex)
       .saveChannelMessages(_hjelmeland.storageId!, [
+        _line('Kari', 'Har noen prøvd den nye repeateren på Tau?', 180),
+        _line('Per', 'Ja, den kommer fint inn herfra.', 170),
+        _line(_selfName, 'Samme her, to hopp til Stavanger.', 160),
+        _line('Kari', 'Takk! Da flytter jeg antennen opp i morgen.', 150),
+        _line('Per', 'Husk kanalsjekken etterpå.', 120),
         _line('Per', 'God morgen! Er det noen som hører meg fra Fister?', 42),
         _line('Kari', 'Hører deg fint her i sentrum.', 38),
         _line(_selfName, 'QRV fra Årdal, kommer via Valaheia.', 30),
