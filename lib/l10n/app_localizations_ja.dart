@@ -1324,6 +1324,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appSettings_languageSv => 'スウェーデン語';
 
   @override
+  String get appSettings_languageNb => 'Norsk bokmål';
+
+  @override
   String get appSettings_languageNl => 'オランダ語';
 
   @override

@@ -1304,6 +1304,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appSettings_languageSv => '瑞典语';
 
   @override
+  String get appSettings_languageNb => 'Norsk bokmål';
+
+  @override
   String get appSettings_languageNl => '荷兰语';
 
   @override

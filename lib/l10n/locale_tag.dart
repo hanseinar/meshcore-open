@@ -31,6 +31,5 @@ Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) =>
 
 /// LA8DKA fork: some systems report Norwegian as the macrolanguage `no`
 /// instead of `nb` (Bokmål); the app's Norwegian is Bokmål.
-Locale _bokmalForNorwegian(Locale locale) => locale.languageCode == 'no'
-    ? Locale('nb', locale.countryCode)
-    : locale;
+Locale _bokmalForNorwegian(Locale locale) =>
+    locale.languageCode == 'no' ? Locale('nb', locale.countryCode) : locale;
