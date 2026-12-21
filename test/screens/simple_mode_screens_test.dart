@@ -80,6 +80,20 @@ Future<void> _seedRadio() async {
   );
 }
 
+/// Online, and records resends instead of sending.
+class _RetryConnector extends MeshCoreConnector {
+  final List<String> resent = [];
+
+  @override
+  bool get isConnected => true;
+
+  @override
+  Future<void> resendMessage(Contact contact, Message message) async {
+    resent.add(message.messageId);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+  }
+}
+
 class _Harness {
   final MeshCoreConnector connector;
   final SimpleModeService service;
@@ -87,9 +101,14 @@ class _Harness {
   _Harness(this.connector, this.service);
 }
 
-Future<_Harness> _harness(WidgetTester tester) async {
+Future<_Harness> _harness(
+  WidgetTester tester, {
+  MeshCoreConnector? connector,
+  Future<void> Function()? seedMore,
+}) async {
   await tester.runAsync(_seedRadio);
-  final connector = MeshCoreConnector();
+  if (seedMore != null) await tester.runAsync(seedMore);
+  connector ??= MeshCoreConnector();
   addTearDown(connector.dispose);
   await tester.runAsync(connector.restoreLastRadio);
   final service = SimpleModeService()
@@ -217,6 +236,46 @@ void main() {
     await tester.tap(find.text(_l10n.simpleMode_back));
     await _settle(tester);
     expect(find.byType(SimpleConversationScreen), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Try again resends the failed message once, in place', (
+    tester,
+  ) async {
+    final connector = _RetryConnector();
+    final harness = await _harness(
+      tester,
+      connector: connector,
+      seedMore: () async {
+        await (MessageStore()..setPublicKeyHex = _radioHex)
+            .saveMessages(pubKeyToHex(_aliceKey), [
+              Message(
+                senderKey: _radioKey,
+                text: 'are you home',
+                timestamp: DateTime.now().subtract(const Duration(minutes: 1)),
+                isOutgoing: true,
+                status: MessageStatus.failed,
+                messageId: 'failed-1',
+              ),
+            ]);
+      },
+    );
+    await tester.runAsync(() async {
+      await harness.service.setContactAllowed(pubKeyToHex(_aliceKey), true);
+    });
+    final alice = connector.contacts.firstWhere((c) => c.name == 'Alice');
+    await tester.pumpWidget(
+      _app(harness, SimpleConversationScreen(contact: alice)),
+    );
+    await _settle(tester);
+    expect(find.text('are you home'), findsOneWidget);
+
+    final button = find.text(_l10n.simpleMode_tryAgain);
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.tap(button);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(connector.resent, ['failed-1']);
     await tester.pumpWidget(const SizedBox());
   });
 
