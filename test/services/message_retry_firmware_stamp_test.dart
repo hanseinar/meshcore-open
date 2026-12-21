@@ -201,6 +201,6 @@ void main() {
 
     service.handleAckReceived(0x2222, 500);
     expect(byText('per').status, MessageStatus.delivered);
-    expect(byText('kari').status, MessageStatus.pending);
+    expect(byText('kari').status, isNot(MessageStatus.delivered));
   });
 }

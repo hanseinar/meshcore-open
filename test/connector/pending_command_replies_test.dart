@@ -42,7 +42,10 @@ void main() {
     expect(queue.lastCompletedCommand, cmdSendStatusReq);
     expect(queue.completeReply(frame([respCodeSent, 0, 0, 0, 0, 0])), isTrue);
     expect(queue.lastCompletedCommand, cmdSendTxtMsg);
-    expect(queue.lastCompletedTextKey?.prefixHex, pubKeyToHex(keyA.sublist(0, 6)));
+    expect(
+      queue.lastCompletedTextKey?.prefixHex,
+      pubKeyToHex(keyA.sublist(0, 6)),
+    );
     expect(queue.completeReply(frame([respCodeSent, 0, 0, 0, 0, 0])), isFalse);
     expect(queue.lastCompletedCommand, isNull);
   });
