@@ -145,11 +145,13 @@ class _ConversationCard extends StatelessWidget {
                                 color: scheme.primary,
                               ),
                               const SizedBox(width: 6),
-                              Text(
-                                l10n.simpleMode_newCount(conversation.unread),
-                                style: SimpleText.meta(context).copyWith(
-                                  color: scheme.primary,
-                                  fontWeight: FontWeight.w700,
+                              Flexible(
+                                child: Text(
+                                  l10n.simpleMode_newCount(conversation.unread),
+                                  style: SimpleText.meta(context).copyWith(
+                                    color: scheme.primary,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ],
