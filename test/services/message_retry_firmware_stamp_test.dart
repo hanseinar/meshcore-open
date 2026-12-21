@@ -165,4 +165,42 @@ void main() {
       isTrue,
     );
   });
+
+  test('a SENT goes to the send its frame names, not the oldest', () async {
+    await service.sendMessageWithRetry(contact: _contact(0x10), text: 'kari');
+    await service.sendMessageWithRetry(contact: _contact(0x40), text: 'per');
+    await pumpEventQueue();
+    Message byText(String t) => latest.values.firstWhere((m) => m.text == t);
+    SentTextKey keyOf(int seed, Message m) => (
+      prefixHex: pubKeyToHex(_contact(seed).publicKey.sublist(0, 6)),
+      timestamp: m.timestamp.millisecondsSinceEpoch ~/ 1000,
+      attempt: 0,
+    );
+
+    // Per's frame reached the radio first.
+    expect(
+      service.updateMessageFromSent(
+        0x2222,
+        0,
+        commandCode: cmdSendTxtMsg,
+        textKey: keyOf(0x40, byText('per')),
+      ),
+      isTrue,
+    );
+    expect(
+      service.updateMessageFromSent(
+        0x1111,
+        0,
+        commandCode: cmdSendTxtMsg,
+        textKey: keyOf(0x10, byText('kari')),
+      ),
+      isTrue,
+    );
+    expect(byText('per').expectedAckHash, 0x2222);
+    expect(byText('kari').expectedAckHash, 0x1111);
+
+    service.handleAckReceived(0x2222, 500);
+    expect(byText('per').status, MessageStatus.delivered);
+    expect(byText('kari').status, isNot(MessageStatus.delivered));
+  });
 }

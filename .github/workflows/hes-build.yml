@@ -63,9 +63,6 @@ jobs:
           dart format .
           git diff --exit-code
 
-  # apk and web do not wait for test: upstream dev has failing tests we
-  # have not touched (test/screens/export_test.dart). Test results are read
-  # per run instead.
   apk:
     # Publish only what passed the tests: the app offers this build as an
     # update.
@@ -383,10 +380,12 @@ jobs:
         run: exit 1
 
   web:
-    # Publish only what passed the tests: the app offers this build as an
-    # update.
+    # Publish only what passed the tests. Runs only once GitHub Pages is on
+    # (Settings > Pages, source GitHub Actions) and the repository variable
+    # HES_WEB_PAGES is true; without Pages this job fails every run, and a
+    # red hes run then no longer says that something is wrong.
     needs: test
-    if: github.ref == 'refs/heads/hes'
+    if: github.ref == 'refs/heads/hes' && vars.HES_WEB_PAGES == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

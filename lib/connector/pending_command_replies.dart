@@ -26,6 +26,10 @@ class PendingCommandReply {
   /// For GET_CONTACT_BY_KEY: only a CONTACT frame for this key is the reply.
   final Uint8List? matchKey;
   final String? channelSendQueueId;
+
+  /// For SEND_TXT_MSG: which message this is, so its RESP_CODE_SENT can be
+  /// credited to it even when sends reach the radio out of order.
+  final SentTextKey? textKey;
   final Completer<void>? completer;
   final DateTime createdAt;
 
@@ -41,6 +45,7 @@ class PendingCommandReply {
     required this.replyCode,
     this.matchKey,
     this.channelSendQueueId,
+    this.textKey,
     this.completer,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
@@ -144,6 +149,11 @@ class PendingCommandReplies {
   int? get lastCompletedCommand => _lastCompletedCommand;
   int? _lastCompletedCommand;
 
+  /// The [SentTextKey] of the SEND_TXT_MSG the last [completeReply] call
+  /// completed, or null.
+  SentTextKey? get lastCompletedTextKey => _lastCompletedTextKey;
+  SentTextKey? _lastCompletedTextKey;
+
   PendingCommandReply? track(
     Uint8List data, {
     String? channelSendQueueId,
@@ -161,6 +171,7 @@ class PendingCommandReplies {
           ? Uint8List.fromList(data.sublist(1, 1 + pubKeySize))
           : null,
       channelSendQueueId: channelSendQueueId,
+      textKey: sentTextKeyOf(data),
       completer: waitForReply ? Completer<void>() : null,
       createdAt: _clock(),
     );
@@ -187,6 +198,7 @@ class PendingCommandReplies {
   /// Completes the oldest command whose success reply is [frame]'s code.
   bool completeReply(Uint8List frame) {
     _lastCompletedCommand = null;
+    _lastCompletedTextKey = null;
     if (frame.isEmpty) return false;
     _pruneStale();
     final code = frame[0];
@@ -215,6 +227,7 @@ class PendingCommandReplies {
     if (index < 0) return false;
     final pending = _queue.removeAt(index);
     _lastCompletedCommand = pending.commandCode;
+    _lastCompletedTextKey = pending.textKey;
     pending.completer?.complete();
     return true;
   }

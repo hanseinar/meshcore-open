@@ -131,7 +131,8 @@ class MessageRetryService extends ChangeNotifier {
   /// that stamps the message itself (Wadamesh) answers with an ACK hash the
   /// app cannot precompute; that reply is then matched to the send awaiting
   /// it, and the firmware's hash is the one the ACK will carry.
-  final List<({String messageId, int attempt, DateTime at})> _awaitingSent = [];
+  final List<({String messageId, int attempt, DateTime at, SentTextKey key})>
+  _awaitingSent = [];
 
   /// How long an unmatched RESP_CODE_SENT may take and still be credited to
   /// the send awaiting it.
@@ -483,6 +484,11 @@ class MessageRetryService extends ChangeNotifier {
       messageId: messageId,
       attempt: attempt,
       at: DateTime.now(),
+      key: (
+        prefixHex: pubKeyToHex(contact.publicKey.sublist(0, 6)),
+        timestamp: timestampSeconds,
+        attempt: attempt.clamp(0, 255),
+      ),
     ));
     await config.sendMessage(contact, message.text, attempt, timestampSeconds);
     _startSentWatchdog(messageId, attempt, expectedHashHex);
@@ -572,7 +578,12 @@ class MessageRetryService extends ChangeNotifier {
   /// connector knows it from its reply queue. An unmatched hash is credited
   /// to a waiting direct message only when that command is SEND_TXT_MSG (or
   /// unknown), never for a login, status or telemetry request's SENT.
-  bool updateMessageFromSent(int ackHash, int timeoutMs, {int? commandCode}) {
+  bool updateMessageFromSent(
+    int ackHash,
+    int timeoutMs, {
+    int? commandCode,
+    SentTextKey? textKey,
+  }) {
     // Firmware sets expected_ack = 0 for CLI/command sends (TXT_TYPE_CLI_DATA).
     // No ACK will ever be issued for these, so arming a retry timer is wrong.
     if (ackHash == 0) return false;
@@ -611,7 +622,7 @@ class MessageRetryService extends ChangeNotifier {
 
     if (messageId == null &&
         (commandCode == null || commandCode == cmdSendTxtMsg)) {
-      messageId = _claimSentByOrder(ackHashHex);
+      messageId = _claimSentByOrder(ackHashHex, textKey);
       contact = messageId == null ? null : _pendingContacts[messageId];
     }
 
@@ -660,12 +671,12 @@ class MessageRetryService extends ChangeNotifier {
     return true;
   }
 
-  /// Credits an unmatched RESP_CODE_SENT to the oldest recent send still
-  /// awaiting its reply. The firmware answers commands in order, so with
-  /// several direct messages out (to different contacts) the oldest send is
-  /// the one this SENT answers. The precomputed hash stays ACK-matchable, so
+  /// Credits an unmatched RESP_CODE_SENT to the send it answers: the one
+  /// whose frame has [textKey] (recipient, timestamp, attempt), as the
+  /// connector's reply queue records it, or else the oldest recent send
+  /// still awaiting its reply. The precomputed hash stays ACK-matchable, so
   /// firmware that does use the app's timestamp is not affected.
-  String? _claimSentByOrder(String ackHashHex) {
+  String? _claimSentByOrder(String ackHashHex, [SentTextKey? textKey]) {
     final now = DateTime.now();
     _awaitingSent.removeWhere((e) {
       final m = _pendingMessages[e.messageId];
@@ -676,7 +687,15 @@ class MessageRetryService extends ChangeNotifier {
           now.difference(e.at) > sentByOrderWindow;
     });
     if (_awaitingSent.isEmpty) return null;
-    final entry = _awaitingSent.removeAt(0);
+    // The frame this SENT answers names its recipient, timestamp and
+    // attempt: credit that send. Sends wait for a quiet radio each on their
+    // own, so they can reach the radio in another order than they were
+    // queued here. Without the frame, the oldest waiting send.
+    var index = textKey == null
+        ? 0
+        : _awaitingSent.indexWhere((e) => e.key == textKey);
+    if (index < 0) index = 0;
+    final entry = _awaitingSent.removeAt(index);
     final message = _pendingMessages[entry.messageId]!;
 
     String? precomputed;

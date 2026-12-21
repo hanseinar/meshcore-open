@@ -581,6 +581,23 @@ Uint8List buildSendTextMsgFrame(
   return writer.toBytes();
 }
 
+/// What identifies one SEND_TXT_MSG: the recipient's 6-byte key prefix,
+/// the timestamp and the attempt the app wrote into the frame.
+typedef SentTextKey = ({String prefixHex, int timestamp, int attempt});
+
+/// The [SentTextKey] of a [buildSendTextMsgFrame] frame, or null for any
+/// other frame.
+SentTextKey? sentTextKeyOf(Uint8List frame) {
+  if (frame.length < 13 || frame[0] != cmdSendTxtMsg) return null;
+  final timestamp =
+      frame[3] | (frame[4] << 8) | (frame[5] << 16) | (frame[6] << 24);
+  return (
+    prefixHex: pubKeyToHex(frame.sublist(7, 13)),
+    timestamp: timestamp,
+    attempt: frame[2],
+  );
+}
+
 // Build CMD_SEND_CHANNEL_TXT_MSG frame
 // Format: [cmd][txt_type][channel_idx][timestamp x4][text...]
 Uint8List buildSendChannelTextMsgFrame(
