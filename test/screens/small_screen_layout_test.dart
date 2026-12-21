@@ -208,6 +208,8 @@ Future<_Env> _connect(WidgetTester tester) async {
   simple.attachConnector(connector);
   await tester.runAsync(() async {
     await simple.completeSetup(simple: true);
+    // The largest Simple Mode text size: it multiplies the system scale.
+    await simple.setTextSize(SimpleModeService.textScales.length - 1);
     await simple.setContactsAllowed([
       for (final c in connector.contacts) c.publicKeyHex,
     ], true);

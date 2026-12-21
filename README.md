@@ -57,3 +57,23 @@ Alt om MeshCore Open, også byggeinstruksjoner og plattformene den finnes for, s
 - Lisens: MIT, som MeshCore Open. Se [LICENSE](LICENSE).
 - Appen er skrevet med hjelp fra AI. Den er testet med automatiske tester og i bruk, men på få radioer og telefoner. Sjekk at meldingene kommer fram før du stoler på den.
 - Feil i LA8DKA-tilleggene meldes til LA8DKA. Feil i resten av appen hører hjemme hos [MeshCore Open](https://github.com/zjs81/meshcore-open/issues), men sjekk først at feilen også finnes der.
+
+## Building (English)
+
+Build instructions are in [documentation/building.md](documentation/building.md), taken from the upstream README. The headings below keep the upstream links in `CLAUDE.md` and the documentation working.
+
+### Building without ONNX Runtime
+
+See [Building without ONNX Runtime](documentation/building.md#building-without-onnx-runtime).
+
+### Linux AppImage
+
+See [Linux AppImage](documentation/building.md#linux-appimage).
+
+### Linux with Nix
+
+See [Linux with Nix](documentation/building.md#linux-with-nix).
+
+### Web (self-host)
+
+See [Web (self-host)](documentation/building.md#web-self-host).

@@ -750,7 +750,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
             ),
           ),
           TextButton(
-            key: const ValueKey('channels_toggle_hidden'),
+            key: const ValueKey('channels_choose_hidden'),
             onPressed: () => _chooseHiddenChannels(connector),
             child: Text(l10n.channels_chooseHidden),
           ),

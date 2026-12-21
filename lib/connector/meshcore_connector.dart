@@ -7539,6 +7539,9 @@ class MeshCoreConnector extends ChangeNotifier {
     final repliedCommand = completedPendingReply
         ? _pendingGenericAckQueue.lastCompletedCommand
         : null;
+    final repliedTextKey = completedPendingReply
+        ? _pendingGenericAckQueue.lastCompletedTextKey
+        : null;
 
     switch (code) {
       case respCodeOk:
@@ -7686,7 +7689,7 @@ class MeshCoreConnector extends ChangeNotifier {
         _handleIncomingChannelData(frame);
         break;
       case respCodeSent:
-        _handleMessageSent(frame, repliedCommand);
+        _handleMessageSent(frame, repliedCommand, repliedTextKey);
         _sentRepliesController.add((commandCode: repliedCommand, frame: frame));
         break;
       case respCodeExportContact:
@@ -9451,7 +9454,11 @@ class MeshCoreConnector extends ChangeNotifier {
     }
   }
 
-  void _handleMessageSent(Uint8List frame, [int? commandCode]) {
+  void _handleMessageSent(
+    Uint8List frame, [
+    int? commandCode,
+    SentTextKey? textKey,
+  ]) {
     // Frame format from C++:
     // [0] = RESP_CODE_SENT
     // [1] = is_flood (1 or 0)
@@ -9474,6 +9481,7 @@ class MeshCoreConnector extends ChangeNotifier {
             ackHash,
             timeoutMs,
             commandCode: commandCode,
+            textKey: textKey,
           )) {
         return;
       }

@@ -254,7 +254,7 @@ void main() {
       hidden: {'#quiet': _arrived(1)},
     );
 
-    await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
+    await tester.tap(find.byKey(const ValueKey('channels_choose_hidden')));
     await tester.pumpAndSettle();
     // Every channel is listed with a tick for hidden.
     expect(find.byType(CheckboxListTile), findsNWidgets(3));
@@ -285,7 +285,7 @@ void main() {
       hidden: {'#quiet': _arrived(1)},
     );
 
-    await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
+    await tester.tap(find.byKey(const ValueKey('channels_choose_hidden')));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(CheckboxListTile, '#quiet'));
     await tester.tap(find.text('Cancel'));
@@ -394,7 +394,7 @@ void main() {
       kept: {'#busy'},
     );
 
-    await tester.tap(find.byKey(const ValueKey('channels_toggle_hidden')));
+    await tester.tap(find.byKey(const ValueKey('channels_choose_hidden')));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(CheckboxListTile, '#busy'));
     await tester.tap(find.byKey(const ValueKey('hidden_channels_apply')));

@@ -11,6 +11,7 @@ import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/connector/meshcore_protocol.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/models/channel.dart';
+import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
 import 'package:meshcore_open/models/message.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_conversation_screen.dart';
@@ -89,6 +90,22 @@ class _RetryConnector extends MeshCoreConnector {
 
   @override
   Future<void> resendMessage(Contact contact, Message message) async {
+    resent.add(message.messageId);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+  }
+
+  final List<String> deleted = [];
+
+  @override
+  Future<void> deleteChannelMessage(ChannelMessage message) async {
+    deleted.add(message.messageId);
+  }
+
+  @override
+  Future<void> resendChannelMessage(
+    Channel channel,
+    ChannelMessage message,
+  ) async {
     resent.add(message.messageId);
     await Future<void>.delayed(const Duration(milliseconds: 300));
   }
@@ -276,6 +293,50 @@ void main() {
     await tester.tap(button);
     await tester.pump(const Duration(milliseconds: 400));
     expect(connector.resent, ['failed-1']);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Try again in a group chat replaces the failed message once', (
+    tester,
+  ) async {
+    final connector = _RetryConnector();
+    final channel = Channel(index: 0, name: 'Family', psk: _psk);
+    final harness = await _harness(
+      tester,
+      connector: connector,
+      seedMore: () async {
+        await (ChannelMessageStore()..setPublicKeyHex = _radioHex)
+            .saveChannelMessages(channel.storageId!, [
+              ChannelMessage(
+                senderName: 'Base',
+                text: 'leaving now',
+                timestamp: DateTime.now().subtract(const Duration(minutes: 1)),
+                isOutgoing: true,
+                status: ChannelMessageStatus.failed,
+                messageId: 'failed-ch',
+                channelIndex: 0,
+              ),
+            ]);
+      },
+    );
+    await tester.runAsync(() async {
+      await connector.loadAllChannelMessages();
+      await harness.service.setChannelAllowed(channel.storageId!, true);
+    });
+    final family = connector.channels.firstWhere((c) => c.name == 'Family');
+    await tester.pumpWidget(
+      _app(harness, SimpleConversationScreen(channel: family)),
+    );
+    await _settle(tester);
+    expect(find.text('leaving now'), findsOneWidget);
+
+    final button = find.text(_l10n.simpleMode_tryAgain);
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.tap(button);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(connector.deleted, ['failed-ch']);
+    expect(connector.resent, ['failed-ch']);
     await tester.pumpWidget(const SizedBox());
   });
 

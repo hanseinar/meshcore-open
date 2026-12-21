@@ -1,6 +1,6 @@
 # Building MeshCore Open
 
-Build instructions from the upstream MeshCore Open README, kept here because this fork's README is in Norwegian. The LA8DKA builds themselves are made by `.github/workflows/hes-build.yml`.
+Build instructions copied from the upstream MeshCore Open README (as of the December 2026 merge; check upstream for changes), kept here because this fork's README is in Norwegian. The LA8DKA builds themselves are made by `.github/workflows/hes-build.yml`.
 
 ## Getting Started
 
