@@ -569,7 +569,8 @@ final Map<String, _ScreenBuilder> _screens = {
       SimpleConversationScreen(contact: _contactOfType(c, advTypeChat)),
   'SimpleConversation channel': (c) =>
       SimpleConversationScreen(channel: c.channels.first),
-  'SimpleWrite': (c) => SimpleWriteScreen(contact: _contactOfType(c, advTypeChat)),
+  'SimpleWrite': (c) =>
+      SimpleWriteScreen(contact: _contactOfType(c, advTypeChat)),
   'CoordinateMap': (_) => const CoordinateMapScreen(
     latitude: 45.515232,
     longitude: -122.678385,
