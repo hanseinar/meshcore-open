@@ -63,6 +63,41 @@ jobs:
           dart format .
           git diff --exit-code
 
+  # Norwegian translation work (hes-nb branches): regenerates the localization
+  # code from the .arb files and prints the change as gzip+base64 between
+  # "--- BEGIN l10n.diff.gz" and "--- END", so it can be applied with git apply
+  # and committed. Also runs the check of app_nb.arb against app_en.arb.
+  l10n-sync:
+    if: startsWith(github.ref, 'refs/heads/hes-nb')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - name: Check app_nb.arb
+        run: python3 scripts/la8dka/check_nb_arb.py
+
+      - name: Generate localization code
+        if: always()
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          dart format lib/l10n
+
+      - name: Print the change
+        if: always()
+        run: |
+          git add -A lib/l10n untranslated.json
+          git diff --cached --stat | tail -5
+          echo "--- BEGIN l10n.diff.gz"
+          git diff --cached --binary | gzip -9 | base64 -w 0
+          echo
+          echo "--- END"
+
   apk:
     # Publish only what passed the tests: the app offers this build as an
     # update.

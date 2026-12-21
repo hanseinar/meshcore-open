@@ -24,6 +24,7 @@ final List<(String?, String Function(AppLocalizations))> appLanguageOptions = [
   ('it', (l) => l.appSettings_languageIt),
   ('zh', (l) => l.appSettings_languageZh),
   ('sv', (l) => l.appSettings_languageSv),
+  ('nb', (l) => l.appSettings_languageNb),
   ('nl', (l) => l.appSettings_languageNl),
   ('sk', (l) => l.appSettings_languageSk),
   ('cs', (l) => l.appSettings_languageCs),
