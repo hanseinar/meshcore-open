@@ -97,10 +97,7 @@ final _shotKey = GlobalKey();
 void _phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
-  // A Norwegian phone shows the time with 24 hours.
-  tester.platformDispatcher.alwaysUse24HourFormatTestValue = true;
   addTearDown(tester.view.reset);
-  addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
 }
 
 /// Loads every font the app ships (Inter, JetBrains Mono, Material icons and
@@ -153,20 +150,28 @@ Future<void> _clear(WidgetTester tester) async {
 Widget _app(List<SingleChildWidget> providers, Widget home) {
   return RepaintBoundary(
     key: _shotKey,
-    child: MultiProvider(
-      providers: providers,
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: MeshTheme.dark(),
-        locale: const Locale('en'),
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: home,
+    child: Builder(
+      // A Norwegian phone shows the time with 24 hours.
+      builder: (context) => MediaQuery(
+        data: MediaQueryData.fromView(
+          View.of(context),
+        ).copyWith(alwaysUse24HourFormat: true),
+        child: MultiProvider(
+          providers: providers,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: MeshTheme.dark(),
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: home,
+          ),
+        ),
       ),
     ),
   );
