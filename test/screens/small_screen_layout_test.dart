@@ -69,6 +69,24 @@ import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/scanner_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
 import 'package:meshcore_open/screens/share_contact_screen.dart';
+import 'package:meshcore_open/screens/channel_participants_screen.dart';
+import 'package:meshcore_open/screens/channel_wash_screen.dart';
+import 'package:meshcore_open/screens/quick_messages_screen.dart';
+import 'package:meshcore_open/screens/repeater_timing_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_conversation_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_forgot_pin_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_home_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_inbox_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_mode_onboarding_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_pick_recipient_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_pin_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_search_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_settings_screen.dart';
+import 'package:meshcore_open/screens/simple_mode/simple_write_screen.dart';
+import 'package:meshcore_open/screens/simple_mode_change_pin_screen.dart';
+import 'package:meshcore_open/screens/simple_mode_pick_screens.dart';
+import 'package:meshcore_open/screens/simple_mode_setup_screen.dart';
+import 'package:meshcore_open/services/simple_mode_service.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
@@ -117,6 +135,7 @@ Future<_Env> _connect(WidgetTester tester) async {
   final filter = MessageFilterService(
     trainer: MessageFilterService.trainInline,
   );
+  final simple = SimpleModeService()..load(existingInstall: false);
   final chess = ChessService(
     link: ConnectorChessLink(connector, settings: settings),
     startHousekeeping: false,
@@ -143,6 +162,7 @@ Future<_Env> _connect(WidgetTester tester) async {
       value: NetworkMapUploadService(connector: connector, settings: settings),
     ),
     ChangeNotifierProvider.value(value: filter),
+    ChangeNotifierProvider.value(value: simple),
   ]);
   await tester.runAsync(() async {
     await settings.loadSettings();
@@ -183,6 +203,19 @@ Future<_Env> _connect(WidgetTester tester) async {
     }
   });
   _seedChessGames(chess, connector.channels.first.storageId!);
+  // Simple Mode set up with every contact and channel allowed, so its
+  // screens show full lists.
+  simple.attachConnector(connector);
+  await tester.runAsync(() async {
+    await simple.completeSetup(simple: true);
+    await simple.setContactsAllowed([
+      for (final c in connector.contacts) c.publicKeyHex,
+    ], true);
+    await simple.setChannelsAllowed([
+      for (final c in connector.channels)
+        if (c.storageId != null) c.storageId!,
+    ], true);
+  });
   return env;
 }
 
@@ -514,6 +547,29 @@ final Map<String, _ScreenBuilder> _screens = {
   ),
   'AntennaCoverageSettings': (_) =>
       const AntennaCoverageSettingsPage(layer: _coverageLayer),
+  'QuickMessages': (_) => const QuickMessagesScreen(),
+  'ChannelParticipants': (c) =>
+      ChannelParticipantsScreen(channel: c.channels.first),
+  'ChannelCheck': (_) => const ChannelWashScreen(),
+  'RepeaterTiming': (c) =>
+      RepeaterTimingScreen(repeater: _contactOfType(c, advTypeRepeater)),
+  'SimpleModeSetup': (_) => const SimpleModeSetupScreen(),
+  'SimpleModeContacts': (_) => const SimpleModeContactsScreen(),
+  'SimpleModeChannels': (_) => const SimpleModeChannelsScreen(),
+  'SimpleModeChangePin': (_) => const SimpleModeChangePinScreen(),
+  'SimpleOnboarding': (_) => const SimpleModeOnboardingScreen(),
+  'SimpleHome': (_) => const SimpleHomeScreen(),
+  'SimpleInbox': (_) => const SimpleInboxScreen(),
+  'SimplePickRecipient': (_) => const SimplePickRecipientScreen(),
+  'SimpleSearch': (_) => const SimpleSearchScreen(),
+  'SimpleSettings': (_) => const SimpleSettingsScreen(),
+  'SimplePin': (_) => const SimplePinScreen(),
+  'SimpleForgotPin': (_) => const SimpleForgotPinScreen(),
+  'SimpleConversation': (c) =>
+      SimpleConversationScreen(contact: _contactOfType(c, advTypeChat)),
+  'SimpleConversation channel': (c) =>
+      SimpleConversationScreen(channel: c.channels.first),
+  'SimpleWrite': (c) => SimpleWriteScreen(contact: _contactOfType(c, advTypeChat)),
   'CoordinateMap': (_) => const CoordinateMapScreen(
     latitude: 45.515232,
     longitude: -122.678385,
@@ -556,6 +612,9 @@ void main() {
             'Chat',
             'ChannelChat',
             'ChessGame',
+            'SimpleHome',
+            'SimpleConversation',
+            'RepeaterTiming',
             'Settings',
             'DeviceInfo',
             'NodeName',
