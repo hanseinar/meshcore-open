@@ -8,6 +8,9 @@ const int kMessageDraftMaxMessages = 20;
 class MessageFit {
   MessageFit._();
 
+  /// First window [firstMessageEnd] tries, in code points.
+  static const int _firstProbe = 64;
+
   /// Where the first message of [text] ends, as an index into [text].
   ///
   /// [text].length when all of it fits. Otherwise the end of the longest
@@ -17,10 +20,22 @@ class MessageFit {
   static int firstMessageEnd(String text, bool Function(String part) fits) {
     if (fits(text.trim())) return text.length;
 
-    // Binary search on code points, so no character is split.
+    // Search on code points, so no character is split. The first message
+    // is short next to a long draft, so grow the window from a small size
+    // before the binary search: each check then encodes about one message,
+    // not the whole draft.
     final runes = text.runes.toList();
     var low = 0;
-    var high = runes.length;
+    var high = runes.length - 1; // all of it does not fit (checked above)
+    var probe = _firstProbe;
+    while (probe < runes.length) {
+      if (!fits(String.fromCharCodes(runes.take(probe)).trim())) {
+        high = probe - 1;
+        break;
+      }
+      low = probe;
+      probe *= 2;
+    }
     while (low < high) {
       final mid = (low + high + 1) ~/ 2;
       if (fits(String.fromCharCodes(runes.take(mid)).trim())) {

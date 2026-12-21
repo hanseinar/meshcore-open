@@ -14902,11 +14902,17 @@ abstract class AppLocalizations {
   /// **'Fixed {count} channels'**
   String channelCheck_fixed(int count);
 
-  /// No description provided for @channelCheck_failed.
+  /// No description provided for @channelCheck_loadFailed.
   ///
   /// In en, this message translates to:
-  /// **'Stopped: {error}'**
-  String channelCheck_failed(String error);
+  /// **'Could not read the scope rules built into the app. The details are in the app log.'**
+  String get channelCheck_loadFailed;
+
+  /// No description provided for @channelCheck_fixFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all channels were changed. Check the connection to the radio and try again. The details are in the app log.'**
+  String get channelCheck_fixFailed;
 
   /// No description provided for @channelCheck_rulesInfo.
   ///
@@ -16605,6 +16611,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stopped. Nothing was changed.'**
   String get timingTune_stopped;
+
+  /// No description provided for @timingTune_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped because of an error. The details are in the app log.'**
+  String get timingTune_failed;
 
   /// No description provided for @timingTune_neighboursCount.
   ///

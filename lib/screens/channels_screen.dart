@@ -2584,7 +2584,11 @@ class _HiddenChannelsSheetState extends State<_HiddenChannelsSheet> {
                     CheckboxListTile(
                       key: ValueKey('hidden_channel_${c.index}'),
                       value: _hidden.contains(c.muteKey),
-                      title: Text(c.muteKey),
+                      title: Text(
+                        c.name.isEmpty
+                            ? l10n.channels_channelIndex(c.index)
+                            : c.name,
+                      ),
                       onChanged: (v) => setState(() {
                         if (v ?? false) {
                           _hidden.add(c.muteKey);

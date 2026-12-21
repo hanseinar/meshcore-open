@@ -151,7 +151,7 @@ Det kan også hjelpe å slå på **Settings → Privacy Settings → Messaging �
 
 Trykk lenge på en melding og velg **Path** for å se ruten meldingen tok gjennom repeaterne, med hopp, signal og kart.
 
-*LA8DKA-tillegg:* For en mottatt melding er det en kopi-knapp øverst. Den kopierer ruten **baklengs**, som hex-prefikser skilt med komma (for eksempel `12,BC,AA`). Det er ruten tilbake til avsenderen. Appen viser det som ble kopiert.
+*LA8DKA-tillegg:* For en mottatt melding finnes **Copy reverse path** i menyen ⋮ øverst. Den kopierer ruten **baklengs**, som hex-prefikser skilt med komma (for eksempel `12,BC,AA`). Det er ruten tilbake til avsenderen. Appen viser det som ble kopiert.
 
 Du kan lime den inn som manuell rute til en kontakt: i en direktesamtale åpner du **Routing** (trykk på linja under navnet, for eksempel «Flood (auto)»), velger **Manual** og limer inn i hex-feltet i **Build Path**.
 

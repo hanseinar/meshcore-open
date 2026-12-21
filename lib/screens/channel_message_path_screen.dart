@@ -167,24 +167,6 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
           appBar: AppBar(
             title: AdaptiveAppBarTitle(l10n.channelPath_title),
             actions: [
-              // The route back to the sender, for a manual path (LA8DKA fork).
-              if (hasHopDetails && !widget.message.isOutgoing)
-                IconButton(
-                  key: const ValueKey('copy_reverse_path'),
-                  icon: const Icon(Icons.content_copy_outlined),
-                  tooltip: l10n.channelPath_copyReversePath,
-                  onPressed: () {
-                    final text = PathHelper.formatReversedHops(
-                      primaryPath,
-                      hashByteWidth,
-                    );
-                    Clipboard.setData(ClipboardData(text: text));
-                    showDismissibleSnackBar(
-                      context,
-                      content: Text(l10n.channelPath_reversePathCopied(text)),
-                    );
-                  },
-                ),
               IconButton(
                 icon: const Icon(Icons.radar_outlined),
                 tooltip: l10n.channelPath_viewMap,
@@ -214,6 +196,36 @@ class _ChannelMessagePathScreenState extends State<ChannelMessagePathScreen> {
                       }
                     : null,
               ),
+              // The route back to the sender, for a manual path (LA8DKA
+              // fork). In ⋮ so the bar keeps two icon buttons.
+              if (hasHopDetails && !widget.message.isOutgoing)
+                PopupMenuButton<void>(
+                  key: const ValueKey('channel_path_more'),
+                  icon: const Icon(Icons.more_vert),
+                  tooltip: l10n.contacts_moreOptions,
+                  itemBuilder: (_) => [
+                    PopupMenuItem<void>(
+                      key: const ValueKey('copy_reverse_path'),
+                      onTap: () {
+                        final text = PathHelper.formatReversedHops(
+                          primaryPath,
+                          hashByteWidth,
+                        );
+                        Clipboard.setData(ClipboardData(text: text));
+                        showDismissibleSnackBar(
+                          context,
+                          content: Text(
+                            l10n.channelPath_reversePathCopied(text),
+                          ),
+                        );
+                      },
+                      child: MeshMenuItemRow(
+                        icon: Icons.content_copy_outlined,
+                        label: l10n.channelPath_copyReversePath,
+                      ),
+                    ),
+                  ],
+                ),
             ],
           ),
           body: SafeArea(

@@ -8932,9 +8932,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String channelCheck_failed(String error) {
-    return 'Stopped: $error';
-  }
+  String get channelCheck_loadFailed =>
+      'Could not read the scope rules built into the app. The details are in the app log.';
+
+  @override
+  String get channelCheck_fixFailed =>
+      'Not all channels were changed. Check the connection to the radio and try again. The details are in the app log.';
 
   @override
   String channelCheck_rulesInfo(String standard, String built) {
@@ -9949,6 +9952,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timingTune_stopped => 'Stopped. Nothing was changed.';
+
+  @override
+  String get timingTune_failed =>
+      'Stopped because of an error. The details are in the app log.';
 
   @override
   String timingTune_neighboursCount(String strong, String count) {
