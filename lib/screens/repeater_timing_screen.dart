@@ -83,7 +83,7 @@ class _RepeaterTimingScreenState extends State<RepeaterTimingScreen> {
       return l10n.timingTune_rejected(e.reply);
     }
     if (e is TuneStoppedException) return l10n.timingTune_stopped;
-    return e.toString();
+    return l10n.timingTune_failed;
   }
 
   Future<void> _start() async {

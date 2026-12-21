@@ -5504,14 +5504,8 @@
       }
     }
   },
-  "channelCheck_failed": "Stopped: {error}",
-  "@channelCheck_failed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "channelCheck_loadFailed": "Could not read the scope rules built into the app. The details are in the app log.",
+  "channelCheck_fixFailed": "Not all channels were changed. Check the connection to the radio and try again. The details are in the app log.",
   "channelCheck_rulesInfo": "Rules: {standard}, built {built}",
   "@channelCheck_rulesInfo": {
     "placeholders": {
@@ -5886,6 +5880,7 @@
   "timingTune_rejected": "The repeater refused: {reply}",
   "@timingTune_rejected": {"placeholders": {"reply": {"type": "String"}}},
   "timingTune_stopped": "Stopped. Nothing was changed.",
+  "timingTune_failed": "Stopped because of an error. The details are in the app log.",
   "timingTune_neighboursCount": "Neighbours: {strong} strong of {count}",
   "@timingTune_neighboursCount": {"placeholders": {"strong": {"type": "String"}, "count": {"type": "String"}}},
   "timingTune_strongRule": "Strong: heard in the last 4 days with SNR above 0 dB",

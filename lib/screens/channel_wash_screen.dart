@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../models/channel.dart';
 import '../services/scope_rules.dart';
 import '../storage/region_store.dart';
+import '../utils/app_logger.dart';
 import '../widgets/mesh_ui.dart';
 import 'location_picker_screen.dart';
 import 'region_management_screen.dart';
@@ -38,6 +39,11 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
   double? _placeKm;
   bool _busy = false;
 
+  /// The app's saved region list. Read once and again after the user may
+  /// have changed it (Fetch regions, a fix), not in every build: the
+  /// connector notifies often while it syncs.
+  List<Region> _known = RegionStore().loadRegions();
+
   /// The user's ticks, by [_keyOf]; items not in the map use [_defaultOn].
   final Map<String, bool> _choice = {};
 
@@ -51,6 +57,7 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
         _useNodePosition(quiet: true);
       },
       onError: (Object e) {
+        appLogger.warn('Scope rules: $e', tag: 'ChannelCheck');
         if (mounted) setState(() => _loadError = e);
       },
     );
@@ -274,11 +281,11 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
         );
       }
     } catch (e) {
+      appLogger.warn('Fixing channels: $e', tag: 'ChannelCheck');
       if (mounted) {
-        final message = e is StateError ? e.message : e.toString();
         showDismissibleSnackBar(
           context,
-          content: Text(l10n.channelCheck_failed(message)),
+          content: Text(l10n.channelCheck_fixFailed),
         );
       }
     } finally {
@@ -286,6 +293,7 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
         setState(() {
           _busy = false;
           _choice.clear();
+          _known = RegionStore().loadRegions();
         });
       }
     }
@@ -297,7 +305,7 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
     final connector = context.watch<MeshCoreConnector>();
     final rules = _rules;
     final place = _place;
-    final known = RegionStore().loadRegions();
+    final known = _known;
 
     WashPlan? plan;
     if (rules != null && place != null && connector.hasLoadedChannels) {
@@ -318,7 +326,7 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
       children.add(
         Padding(
           padding: const EdgeInsets.all(16),
-          child: Text(l10n.channelCheck_failed(_loadError.toString())),
+          child: Text(l10n.channelCheck_loadFailed),
         ),
       );
     } else if (rules == null) {
@@ -354,7 +362,9 @@ class _ChannelWashScreenState extends State<ChannelWashScreen> {
               onPressed: _busy
                   ? null
                   : () => pushRegionManagementScreen(context).then((_) {
-                      if (mounted) setState(() {});
+                      if (mounted) {
+                        setState(() => _known = RegionStore().loadRegions());
+                      }
                     }),
               child: Text(l10n.channelCheck_fetchRegions),
             ),

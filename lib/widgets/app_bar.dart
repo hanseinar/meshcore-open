@@ -3,6 +3,7 @@ import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/widgets/battery_indicator.dart';
 import 'package:provider/provider.dart';
 
+import '../theme/mesh_theme.dart';
 import '../l10n/l10n.dart';
 import 'connect_sheet.dart';
 import 'radio_stats_entry.dart';
@@ -81,7 +82,7 @@ class AppBarTitle extends StatelessWidget {
                 label: context.l10n.connStatus_open,
                 child: InkWell(
                   key: const ValueKey('app_bar_status'),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(MeshRadii.sm),
                   onTap: () => showConnectionStatusSheet(context, connector),
                   child: IgnorePointer(
                     child: Row(

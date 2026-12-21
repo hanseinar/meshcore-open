@@ -74,8 +74,10 @@ void main() {
     );
 
     await _pump(tester, _message(outgoing: false));
+    await tester.tap(find.byKey(const ValueKey('channel_path_more')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('copy_reverse_path')));
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(copied, '12,BC,AA');
     expect(find.text('Reverse path copied: 12,BC,AA'), findsOneWidget);
@@ -83,6 +85,6 @@ void main() {
 
   testWidgets('no reverse path for an outgoing message', (tester) async {
     await _pump(tester, _message(outgoing: true));
-    expect(find.byKey(const ValueKey('copy_reverse_path')), findsNothing);
+    expect(find.byKey(const ValueKey('channel_path_more')), findsNothing);
   });
 }

@@ -221,7 +221,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onTap: () => _push(context, const AboutScreen()),
                   ),
                   // LA8DKA: compare with the newest published build.
-                  if (releaseForPlatform() case final release?)
+                  if (releaseForPlatform() case final release?) ...[
+                    const Divider(height: 1, indent: 16),
                     MeshNavTile(
                       key: const ValueKey('settings_check_update'),
                       icon: Icons.system_update,
@@ -229,6 +230,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       subtitle: l10n.update_subtitle,
                       onTap: () => showUpdateCheckSheet(context, release),
                     ),
+                  ],
                 ],
               ),
             ),
