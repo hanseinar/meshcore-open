@@ -17,6 +17,7 @@ on:
       # Work branches (for example hes-merge-dev) run the tests only; apk
       # and web publish from hes alone.
       - "hes-*"
+      - "!hes-iroh-test"
   workflow_dispatch:
 
 concurrency:

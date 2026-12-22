@@ -1,0 +1,210 @@
+# Branch hes-iroh-test only. Do not merge into hes.
+# Builds trial/iroh_test and publishes it as the pre-release la8dka-iroh-test.
+# Never touches la8dka-latest or la8dka-windows-latest, uses no secrets.
+name: iroh test app
+
+on:
+  push:
+    branches:
+      - hes-iroh-test
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iroh-test-app
+  cancel-in-progress: true
+
+env:
+  APP_ID_ORG: no.la8dka
+  APP_NAME: meshcore_fjerntest
+  APP_LABEL: MeshCore Fjerntest
+
+defaults:
+  run:
+    shell: bash
+    working-directory: trial/iroh_test
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: PC and phone on one machine
+        run: |
+          dart run iroh_quic:setup
+          timeout 480 dart run tool/peer.dart both "one-${{ github.run_id }}-${{ github.run_attempt }}"
+
+  # The same on two machines that only know the public key.
+  two-machines:
+    name: two machines (${{ matrix.role }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: host
+            os: windows-latest
+          - role: client
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - run: flutter pub get
+      - run: dart run iroh_quic:setup
+      - run: dart run tool/peer.dart ${{ matrix.role }} "two-${{ github.run_id }}-${{ github.run_attempt }}"
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Create platform folder
+        run: |
+          flutter create --platforms android --org "$APP_ID_ORG" --project-name "$APP_NAME" --no-overwrite .
+          sed -i "s/android:label=\"[^\"]*\"/android:label=\"${APP_LABEL}\"/" android/app/src/main/AndroidManifest.xml
+          grep -q "android:label=\"${APP_LABEL}\"" android/app/src/main/AndroidManifest.xml
+      - name: Build
+        run: |
+          flutter build apk --release --target-platform android-arm64 --build-number "${{ github.run_number }}"
+          cp build/app/outputs/flutter-apk/app-release.apk MeshCore-Fjerntest.apk
+          unzip -l MeshCore-Fjerntest.apk 'lib/*'
+          unzip -l MeshCore-Fjerntest.apk | grep -q lib/arm64-v8a/libirohdart_ffi.so
+          "$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)" dump badging MeshCore-Fjerntest.apk | grep -E "^package|permission|label='|sdkVersion|minSdk"
+          stat -c 'RESULT apk %s bytes' MeshCore-Fjerntest.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: trial/iroh_test/MeshCore-Fjerntest.apk
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - name: Create platform folder
+        run: |
+          flutter create --platforms windows --org "$APP_ID_ORG" --project-name "$APP_NAME" --no-overwrite .
+          sed -i 's/set(BINARY_NAME "meshcore_fjerntest")/set(BINARY_NAME "MeshCore-Fjerntest")/' windows/CMakeLists.txt
+          sed -i "s/L\"meshcore_fjerntest\"/L\"${APP_LABEL}\"/; s/Size size(1280, 720)/Size size(620, 860)/" windows/runner/main.cpp
+          grep -q 'BINARY_NAME "MeshCore-Fjerntest"' windows/CMakeLists.txt
+          grep -n 'size(' windows/runner/main.cpp
+      - name: Build
+        run: flutter build windows --release --build-number "${{ github.run_number }}"
+      # A PC without build tools lacks the VC++ runtime, so ship it along.
+      - name: Package
+        shell: pwsh
+        run: |
+          $dir = "build\windows\x64\runner\Release"
+          if (-not (Test-Path "$dir\irohdart_ffi.dll")) { Write-Error "iroh library missing"; exit 1 }
+          foreach ($d in "msvcp140.dll","vcruntime140.dll","vcruntime140_1.dll") { Copy-Item "$env:SystemRoot\System32\$d" $dir }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item -Recurse $dir "dist\MeshCore-Fjerntest"
+          Compress-Archive "dist\MeshCore-Fjerntest" MeshCore-Fjerntest-Windows.zip
+          Write-Host "RESULT zip $((Get-Item MeshCore-Fjerntest-Windows.zip).Length) bytes"
+      # The two windows find each other through the code file. Screenshot as
+      # base64 in the log.
+      - name: Run PC page and phone page
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path "dist\MeshCore-Fjerntest\MeshCore-Fjerntest.exe"
+          $code = Join-Path $env:RUNNER_TEMP "code.txt"
+          $a = Start-Process $exe "--code-file=$code" -PassThru
+          Start-Sleep 15
+          $b = Start-Process $exe "--client","--code-file=$code" -PassThru
+          Start-Sleep 40
+          if ($a.HasExited -or $b.HasExited) { Write-Error "App exited"; exit 1 }
+          if (-not (Test-Path $code)) { Write-Error "No code: PC page never got ready" }
+          Add-Type @"
+          using System; using System.Runtime.InteropServices;
+          public static class W { [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h,int x,int y,int w,int t,bool r); }
+          "@
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $a.Refresh(); $b.Refresh()
+          $s = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          [W]::MoveWindow($a.MainWindowHandle,0,0,500,$s.Height,$true) | Out-Null
+          [W]::MoveWindow($b.MainWindowHandle,510,0,500,$s.Height,$true) | Out-Null
+          Start-Sleep 5
+          $bmp = New-Object System.Drawing.Bitmap $s.Width, $s.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($s.Location, [System.Drawing.Point]::Empty, $s.Size)
+          $png = Join-Path $env:RUNNER_TEMP "app.png"
+          $bmp.Save($png)
+          Stop-Process -Id $a.Id, $b.Id -Force
+          Write-Host "--- BEGIN app.png"
+          $t = [Convert]::ToBase64String([IO.File]::ReadAllBytes($png))
+          for ($i = 0; $i -lt $t.Length; $i += 4000) { Write-Host $t.Substring($i, [Math]::Min(4000, $t.Length - $i)) }
+          Write-Host "--- END app.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: trial/iroh_test/MeshCore-Fjerntest-Windows.zip
+
+  # The full app with the change from hes-slank-apk, to see that it works
+  # before that branch is merged. Not published.
+  slim-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hes-slank-apk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - run: |
+          flutter pub get
+          flutter build apk --release --no-pub --target-platform android-arm64
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          abis=$(unzip -Z1 "$apk" 'lib/*' | cut -d/ -f2 | sort -u)
+          echo "RESULT slim $(stat -c %s "$apk") bytes, ABIs: $abis"
+          unzip -Z1 "$apk" 'lib/*' | sort
+          [ "$abis" = "arm64-v8a" ]
+
+  publish:
+    needs: [check, two-machines, android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete la8dka-iroh-test --yes --cleanup-tag || true
+          gh release create la8dka-iroh-test MeshCore-Fjerntest.apk MeshCore-Fjerntest-Windows.zip \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "MeshCore Fjerntest, build ${{ github.run_number }}" \
+            --notes "Nettest med iroh, ikke MeshCore-appen. Commit ${GITHUB_SHA::7}. Sender bare testpakker, ingen radiodata."
