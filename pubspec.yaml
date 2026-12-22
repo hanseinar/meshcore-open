@@ -102,6 +102,9 @@ dependencies:
   base32: ^2.2.0
   chess: ^0.8.1
   chess_vectors_flutter: ^1.1.0
+  # Trial on branch hes-iroh-test only: does the app still build with iroh?
+  # Not used by any code yet. Exact version, so size numbers can be compared.
+  iroh_flutter: 1.7.0
 
 hooks:
   user_defines:
