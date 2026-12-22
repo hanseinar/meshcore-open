@@ -392,7 +392,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "cs": [
@@ -788,7 +804,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "de": [
@@ -1184,7 +1216,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "es": [
@@ -1580,7 +1628,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "fr": [
@@ -1976,7 +2040,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "hu": [
@@ -2372,7 +2452,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "it": [
@@ -2768,7 +2864,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "ja": [
@@ -3164,7 +3276,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "ko": [
@@ -3560,7 +3688,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "nl": [
@@ -3956,7 +4100,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "pl": [
@@ -4352,7 +4512,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "pt": [
@@ -4748,7 +4924,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "pt_PT": [
@@ -5144,7 +5336,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "ru": [
@@ -5540,7 +5748,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "sk": [
@@ -5936,7 +6160,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "sl": [
@@ -6332,7 +6572,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "sv": [
@@ -6728,7 +6984,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "uk": [
@@ -7124,7 +7396,23 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ],
 
   "zh": [
@@ -7520,6 +7808,22 @@
     "shareRadio_block",
     "shareRadio_unblock",
     "shareRadio_startWithWindows",
-    "shareRadio_startWithWindowsHint"
+    "shareRadio_startWithWindowsHint",
+    "startChoice_titlePc",
+    "startChoice_titlePhone",
+    "startChoice_localPc",
+    "startChoice_localPcText",
+    "startChoice_share",
+    "startChoice_shareText",
+    "startChoice_localPhone",
+    "startChoice_localPhoneText",
+    "startChoice_remote",
+    "startChoice_remoteText",
+    "startChoice_changeLater",
+    "remoteRadio_nearbyInstead",
+    "shareRadio_background",
+    "shareRadio_closeToTrayHint",
+    "shareRadio_hideNow",
+    "shareRadio_useHere"
   ]
 }

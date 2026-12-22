@@ -10708,5 +10708,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareRadio_startWithWindowsHint =>
-      'Goes on sharing after you sign in to Windows';
+      'Starts hidden by the clock and goes on sharing';
+
+  @override
+  String get startChoice_titlePc => 'What will you use this PC for?';
+
+  @override
+  String get startChoice_titlePhone => 'Where is the radio?';
+
+  @override
+  String get startChoice_localPc => 'Use the radio on this PC';
+
+  @override
+  String get startChoice_localPcText =>
+      'Chat, map and settings here. The radio connects over Bluetooth, USB or the network.';
+
+  @override
+  String get startChoice_share => 'Share the radio with my phone';
+
+  @override
+  String get startChoice_shareText =>
+      'The radio stays by this PC, and you use it from your phone wherever you are.';
+
+  @override
+  String get startChoice_localPhone => 'Here with me';
+
+  @override
+  String get startChoice_localPhoneText =>
+      'Connect over Bluetooth, a USB cable or Wi-Fi.';
+
+  @override
+  String get startChoice_remote => 'At home, by a PC';
+
+  @override
+  String get startChoice_remoteText =>
+      'The PC shares the radio over the internet. You scan a code on the PC once.';
+
+  @override
+  String get startChoice_changeLater => 'You can change this later.';
+
+  @override
+  String get remoteRadio_nearbyInstead => 'Connect a radio nearby instead';
+
+  @override
+  String get shareRadio_background => 'When the PC is on';
+
+  @override
+  String get shareRadio_closeToTrayHint =>
+      'Closing the window leaves the program by the clock, and it goes on sharing';
+
+  @override
+  String get shareRadio_hideNow => 'Hide by the clock now';
+
+  @override
+  String get shareRadio_useHere => 'Use the radio on this PC instead';
 }

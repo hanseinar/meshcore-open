@@ -18703,8 +18703,104 @@ abstract class AppLocalizations {
   /// No description provided for @shareRadio_startWithWindowsHint.
   ///
   /// In en, this message translates to:
-  /// **'Goes on sharing after you sign in to Windows'**
+  /// **'Starts hidden by the clock and goes on sharing'**
   String get shareRadio_startWithWindowsHint;
+
+  /// No description provided for @startChoice_titlePc.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you use this PC for?'**
+  String get startChoice_titlePc;
+
+  /// No description provided for @startChoice_titlePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the radio?'**
+  String get startChoice_titlePhone;
+
+  /// No description provided for @startChoice_localPc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the radio on this PC'**
+  String get startChoice_localPc;
+
+  /// No description provided for @startChoice_localPcText.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat, map and settings here. The radio connects over Bluetooth, USB or the network.'**
+  String get startChoice_localPcText;
+
+  /// No description provided for @startChoice_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the radio with my phone'**
+  String get startChoice_share;
+
+  /// No description provided for @startChoice_shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio stays by this PC, and you use it from your phone wherever you are.'**
+  String get startChoice_shareText;
+
+  /// No description provided for @startChoice_localPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Here with me'**
+  String get startChoice_localPhone;
+
+  /// No description provided for @startChoice_localPhoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect over Bluetooth, a USB cable or Wi-Fi.'**
+  String get startChoice_localPhoneText;
+
+  /// No description provided for @startChoice_remote.
+  ///
+  /// In en, this message translates to:
+  /// **'At home, by a PC'**
+  String get startChoice_remote;
+
+  /// No description provided for @startChoice_remoteText.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC shares the radio over the internet. You scan a code on the PC once.'**
+  String get startChoice_remoteText;
+
+  /// No description provided for @startChoice_changeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later.'**
+  String get startChoice_changeLater;
+
+  /// No description provided for @remoteRadio_nearbyInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a radio nearby instead'**
+  String get remoteRadio_nearbyInstead;
+
+  /// No description provided for @shareRadio_background.
+  ///
+  /// In en, this message translates to:
+  /// **'When the PC is on'**
+  String get shareRadio_background;
+
+  /// No description provided for @shareRadio_closeToTrayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the window leaves the program by the clock, and it goes on sharing'**
+  String get shareRadio_closeToTrayHint;
+
+  /// No description provided for @shareRadio_hideNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide by the clock now'**
+  String get shareRadio_hideNow;
+
+  /// No description provided for @shareRadio_useHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the radio on this PC instead'**
+  String get shareRadio_useHere;
 }
 
 class _AppLocalizationsDelegate

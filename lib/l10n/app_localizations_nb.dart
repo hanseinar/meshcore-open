@@ -11220,5 +11220,59 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get shareRadio_startWithWindowsHint =>
-      'Fortsetter å dele etter at du har logget inn i Windows';
+      'Starter skjult ved klokka og fortsetter å dele';
+
+  @override
+  String get startChoice_titlePc => 'Hva skal du bruke PC-en til?';
+
+  @override
+  String get startChoice_titlePhone => 'Hvor er radioen?';
+
+  @override
+  String get startChoice_localPc => 'Bruk radioen på denne PC-en';
+
+  @override
+  String get startChoice_localPcText =>
+      'Samtaler, kart og innstillinger her. Radioen kobles til med Bluetooth, USB eller nettverk.';
+
+  @override
+  String get startChoice_share => 'Del radioen med mobilen';
+
+  @override
+  String get startChoice_shareText =>
+      'Radioen står ved PC-en, og du bruker den fra mobilen uansett hvor du er.';
+
+  @override
+  String get startChoice_localPhone => 'Her hos meg';
+
+  @override
+  String get startChoice_localPhoneText =>
+      'Koble til med Bluetooth, USB-kabel eller WiFi.';
+
+  @override
+  String get startChoice_remote => 'Hjemme, ved en PC';
+
+  @override
+  String get startChoice_remoteText =>
+      'PC-en deler radioen over internett. Du skanner en kode på PC-en én gang.';
+
+  @override
+  String get startChoice_changeLater => 'Du kan endre dette senere.';
+
+  @override
+  String get remoteRadio_nearbyInstead =>
+      'Koble til en radio i nærheten i stedet';
+
+  @override
+  String get shareRadio_background => 'Når PC-en er på';
+
+  @override
+  String get shareRadio_closeToTrayHint =>
+      'Når du lukker vinduet, ligger programmet ved klokka og fortsetter å dele';
+
+  @override
+  String get shareRadio_hideNow => 'Legg ved klokka nå';
+
+  @override
+  String get shareRadio_useHere => 'Bruk radioen på denne PC-en i stedet';
 }

@@ -106,6 +106,10 @@ void main() {
     }
     expect(service.online, isTrue);
     await shot('3-share-on');
+    await tester.drag(find.byType(ListView), const Offset(0, -2000));
+    await shot('3-share-background');
+    await tester.drag(find.byType(ListView), const Offset(0, 2000));
+    await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey('share_radio_add_phone')));
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
