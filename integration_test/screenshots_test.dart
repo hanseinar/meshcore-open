@@ -96,7 +96,11 @@ void main() {
         await _settle(tester, const Duration(seconds: 1));
       }
 
-      // A fresh install starts in first-time setup for Simple Mode.
+      // A fresh install first asks what the PC is for, then starts
+      // first-time setup for Simple Mode.
+      await shot('00-start-choice');
+      await tester.tap(find.byKey(const ValueKey('start_choice_local')));
+      await _settle(tester, const Duration(seconds: 2));
       await shot('00-simple-mode-welcome');
       final simple = Provider.of<SimpleModeService>(
         navigator().context,

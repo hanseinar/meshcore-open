@@ -41,6 +41,9 @@ class WindowsDesktopService {
   Future<void> setCloseToTray(bool value) =>
       _invoke<void>('setCloseToTray', value);
 
+  /// Hides the window; the icon in the notification area brings it back.
+  Future<void> hideWindow() => _invoke<void>('hideWindow');
+
   /// Sends the tray menu and hint texts in the app's language. Cheap to call
   /// on every build: it only sends when a text changed.
   void updateTexts(AppLocalizations l10n) {

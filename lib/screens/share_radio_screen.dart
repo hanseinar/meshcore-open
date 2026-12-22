@@ -11,16 +11,23 @@ import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../services/remote_radio/remote_radio_models.dart';
 import '../services/remote_radio/remote_share_service.dart';
+import '../services/remote_radio/start_choice.dart';
 import '../services/windows_autostart.dart';
+import '../services/windows_desktop_service.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/main_navigation.dart';
 import '../utils/platform_info.dart';
 import '../utils/usb_port_labels.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/mesh_ui.dart';
+import 'app_settings_screen.dart';
 
 /// LA8DKA fork: lets approved phones use this PC's radio over the internet.
 class ShareRadioScreen extends StatefulWidget {
-  const ShareRadioScreen({super.key, this.service});
+  const ShareRadioScreen({super.key, this.service, this.home = false});
+
+  /// The first page of a PC that is there to share its radio.
+  final bool home;
 
   /// Injected in tests.
   final RemoteShareService? service;
@@ -43,6 +50,7 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
   String? _portError;
   bool _starting = false;
   bool? _autostart;
+  bool? _closeToTray;
 
   @override
   void initState() {
@@ -80,7 +88,12 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
 
   Future<void> _loadAutostart() async {
     final enabled = await WindowsAutostart.isEnabled();
-    if (mounted) setState(() => _autostart = enabled);
+    final settings = await WindowsDesktopService.instance.getSettings();
+    if (!mounted) return;
+    setState(() {
+      _autostart = enabled;
+      _closeToTray = settings?.closeToTray;
+    });
   }
 
   SharedRadio? _chosenRadio() {
@@ -109,6 +122,8 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
         await connector.disconnect(manual: true);
       }
       await _service.start(radio);
+      // From now on the program opens here, also after a restart.
+      await StartChoice.share.save();
     } finally {
       if (mounted) setState(() => _starting = false);
     }
@@ -140,13 +155,32 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
     }
   }
 
+  Future<void> _useHere() async {
+    await _service.stop();
+    await StartChoice.local.save();
+    if (mounted) showMainHome(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
+        automaticallyImplyLeading: !widget.home,
         title: AdaptiveAppBarTitle(l10n.shareRadio_title),
+        actions: [
+          if (widget.home)
+            IconButton(
+              tooltip: l10n.settings_appSettings,
+              icon: const Icon(Icons.settings),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const AppSettingsScreen(),
+                ),
+              ),
+            ),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -177,17 +211,17 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
                   _buildRadio(context),
                   SectionHeader(l10n.shareRadio_phones),
                   _buildPhones(context),
-                  if (_autostart != null)
-                    MeshCard(
-                      padding: EdgeInsets.zero,
-                      child: SwitchListTile(
-                        title: Text(l10n.shareRadio_startWithWindows),
-                        subtitle: Text(l10n.shareRadio_startWithWindowsHint),
-                        value: _autostart!,
-                        onChanged: (value) async {
-                          await WindowsAutostart.setEnabled(value);
-                          await _loadAutostart();
-                        },
+                  if (_autostart != null) ...[
+                    SectionHeader(l10n.shareRadio_background),
+                    _buildBackground(context),
+                  ],
+                  if (widget.home)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                      child: TextButton(
+                        key: const ValueKey('share_radio_use_here'),
+                        onPressed: _starting ? null : _useHere,
+                        child: Text(l10n.shareRadio_useHere),
                       ),
                     ),
                 ],
@@ -226,6 +260,44 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
                 style: TextStyle(color: scheme.error),
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBackground(BuildContext context) {
+    final l10n = context.l10n;
+    final closeToTray = _closeToTray ?? true;
+    return MeshCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile(
+            title: Text(l10n.shareRadio_startWithWindows),
+            subtitle: Text(l10n.shareRadio_startWithWindowsHint),
+            value: _autostart!,
+            onChanged: (value) async {
+              await WindowsAutostart.setEnabled(value);
+              await _loadAutostart();
+            },
+          ),
+          const Divider(height: 1),
+          SwitchListTile(
+            title: Text(l10n.windows_closeToTray),
+            subtitle: Text(l10n.shareRadio_closeToTrayHint),
+            value: closeToTray,
+            onChanged: (value) async {
+              await WindowsDesktopService.instance.setCloseToTray(value);
+              await _loadAutostart();
+            },
+          ),
+          const Divider(height: 1),
+          ListTile(
+            leading: const Icon(Icons.call_received),
+            title: Text(l10n.shareRadio_hideNow),
+            onTap: WindowsDesktopService.instance.hideWindow,
+          ),
         ],
       ),
     );

@@ -14,10 +14,14 @@ import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
 import '../widgets/qr_scanner_widget.dart';
+import 'connect_screen.dart';
 
 /// LA8DKA fork: the PCs at home whose radio this phone may use.
 class RemoteRadioScreen extends StatefulWidget {
-  const RemoteRadioScreen({super.key});
+  const RemoteRadioScreen({super.key, this.home = false});
+
+  /// The first page of the app, with a way to connect a radio nearby.
+  final bool home;
 
   @override
   State<RemoteRadioScreen> createState() => _RemoteRadioScreenState();
@@ -209,6 +213,20 @@ class _RemoteRadioScreenState extends State<RemoteRadioScreen> {
                   child: Text(l10n.remoteRadio_paste),
                 ),
               ),
+              if (widget.home)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: TextButton(
+                    onPressed: busy
+                        ? null
+                        : () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const ConnectScreen(),
+                            ),
+                          ),
+                    child: Text(l10n.remoteRadio_nearbyInstead),
+                  ),
+                ),
             ],
           ),
         ),

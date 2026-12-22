@@ -31,6 +31,8 @@ Appen oppdateres ikke automatisk og ligger ikke i Play Butikk. Last ned fila fra
 
 Etter tilkobling henter appen kontakter, kanaler og meldinger fra radioen. Navnet på radioen, batteriet og signalet står øverst på skjermen.
 
+Står radioen hjemme ved en PC, velger du **Radio hjemme** nederst på samme side. Se [Radioen hjemme på mobilen](https://la8dka.steinsland.net/meshcore/radio-hjemme/).
+
 Mister appen forbindelsen, prøver den å koble til igjen av seg selv.
 
 ## Første oppsett

@@ -6,6 +6,9 @@ class WindowsAutostart {
   static const String _key =
       r'HKCU\Software\Microsoft\Windows\CurrentVersion\Run';
 
+  /// Makes the runner keep the window hidden (see windows/runner/main.cpp).
+  static const String trayArgument = '--tray';
+
   /// The program's file name, so builds with another name don't share it.
   static final String _name = Platform.resolvedExecutable
       .split(r'\')
@@ -26,7 +29,7 @@ class WindowsAutostart {
       '/t',
       'REG_SZ',
       '/d',
-      '"${Platform.resolvedExecutable}"',
+      '"${Platform.resolvedExecutable}" $trayArgument',
       '/f',
     ] else ...[
       'delete',
@@ -36,4 +39,9 @@ class WindowsAutostart {
       '/f',
     ],
   ]);
+
+  /// A new version is often unzipped to another folder: point at this one.
+  static Future<void> refresh() async {
+    if (await isEnabled()) await setEnabled(true);
+  }
 }

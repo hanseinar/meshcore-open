@@ -4,11 +4,15 @@ A PC shares its radio, and approved phones use it from anywhere. No VPN, port fo
 
 ## Use
 
-1. **PC (Windows or Linux):** Connect a radio → **Share this radio**. Choose the USB port, or a radio on the network, and turn on **Share the radio**.
+A new install asks what it is for: on a PC **Use the radio on this PC** or **Share the radio with my phone**, on a phone **Here with me** or **At home, by a PC**. It can be changed later, and existing installs are not asked.
+
+1. **PC (Windows or Linux):** ⋮ → **Share this radio**, unless chosen at first start. Choose the USB port, or a radio on the network, and turn on **Share the radio**.
 2. Choose **Add phone**. The code works once, for 10 minutes.
-3. **Phone:** Connect a radio → **Radio at home** → **Scan the code on the PC**. Later, tap the PC in the list.
+3. **Phone:** Radio at home (chosen at first start, or under Connect a radio) → **Scan the code on the PC**. Later, tap the PC in the list.
 
 Phones can be renamed, blocked or removed on the PC. Blocking cuts the connection at once.
+
+A PC that shares opens on the sharing page. There, **Start with Windows** starts the program hidden by the clock (`--tray`), closing the window can leave it there, and **Hide by the clock now** does it at once.
 
 ## Limits
 

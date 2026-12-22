@@ -6,14 +6,14 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../review_mode/review_mode_entry.dart';
+import '../services/remote_radio/start_choice.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
+import '../widgets/connect_sheet.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
-import 'remote_radio_screen.dart';
 import 'scanner_screen.dart';
-import 'share_radio_screen.dart';
 import 'tcp_screen.dart';
 import 'usb_screen.dart';
 
@@ -174,8 +174,8 @@ class _RemoteRadioTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sharing = PlatformInfo.isWindows || PlatformInfo.isLinux;
-    if (!sharing && !PlatformInfo.isMobile) return const SizedBox.shrink();
+    final sharing = StartChoice.canShare;
+    if (!sharing && !StartChoice.canUseRemote) return const SizedBox.shrink();
     final l10n = context.l10n;
     // Large text on a small screen leaves room for one line.
     final roomy =
@@ -184,12 +184,7 @@ class _RemoteRadioTile extends StatelessWidget {
     return MeshCard(
       key: const ValueKey('remote_radio_tile'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              sharing ? const ShareRadioScreen() : const RemoteRadioScreen(),
-        ),
-      ),
+      onTap: () => openRemoteRadioPage(context),
       child: Row(
         children: [
           Icon(sharing ? Icons.cell_tower : Icons.home_outlined),

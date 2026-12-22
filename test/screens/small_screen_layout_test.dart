@@ -37,9 +37,12 @@ import 'package:meshcore_open/screens/backup_restore_screen.dart';
 import 'package:meshcore_open/screens/ble_debug_log_screen.dart';
 import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
+import 'package:meshcore_open/screens/channel_participants_screen.dart';
+import 'package:meshcore_open/screens/channel_wash_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/chat_screen.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
+import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/contact_settings_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/screens/coordinate_map_screen.dart';
@@ -54,25 +57,24 @@ import 'package:meshcore_open/screens/map_screen.dart';
 import 'package:meshcore_open/screens/message_filter_rules_screen.dart';
 import 'package:meshcore_open/screens/message_filter_settings_screen.dart';
 import 'package:meshcore_open/screens/neighbors_screen.dart';
+import 'package:meshcore_open/screens/node_location_screen.dart';
 import 'package:meshcore_open/screens/node_name_screen.dart';
 import 'package:meshcore_open/screens/path_trace_map.dart';
 import 'package:meshcore_open/screens/privacy_settings_screen.dart';
+import 'package:meshcore_open/screens/quick_messages_screen.dart';
 import 'package:meshcore_open/screens/radio_settings_screen.dart';
 import 'package:meshcore_open/screens/region_management_screen.dart';
+import 'package:meshcore_open/screens/remote_radio_screen.dart';
 import 'package:meshcore_open/screens/repeater_cli_screen.dart';
-import 'package:meshcore_open/screens/node_location_screen.dart';
 import 'package:meshcore_open/screens/repeater_device_info_screen.dart';
 import 'package:meshcore_open/screens/repeater_hub_screen.dart';
 import 'package:meshcore_open/screens/repeater_settings_screen.dart';
 import 'package:meshcore_open/screens/repeater_status_screen.dart';
-import 'package:meshcore_open/screens/connect_screen.dart';
+import 'package:meshcore_open/screens/repeater_timing_screen.dart';
 import 'package:meshcore_open/screens/scanner_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
 import 'package:meshcore_open/screens/share_contact_screen.dart';
-import 'package:meshcore_open/screens/channel_participants_screen.dart';
-import 'package:meshcore_open/screens/channel_wash_screen.dart';
-import 'package:meshcore_open/screens/quick_messages_screen.dart';
-import 'package:meshcore_open/screens/repeater_timing_screen.dart';
+import 'package:meshcore_open/screens/share_radio_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_conversation_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_forgot_pin_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_home_screen.dart';
@@ -86,7 +88,7 @@ import 'package:meshcore_open/screens/simple_mode/simple_write_screen.dart';
 import 'package:meshcore_open/screens/simple_mode_change_pin_screen.dart';
 import 'package:meshcore_open/screens/simple_mode_pick_screens.dart';
 import 'package:meshcore_open/screens/simple_mode_setup_screen.dart';
-import 'package:meshcore_open/services/simple_mode_service.dart';
+import 'package:meshcore_open/screens/start_choice_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
@@ -103,6 +105,7 @@ import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/services/network_map/network_map_upload_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
 import 'package:meshcore_open/services/received_image_store.dart';
+import 'package:meshcore_open/services/simple_mode_service.dart';
 import 'package:meshcore_open/services/storage_service.dart';
 import 'package:meshcore_open/services/timeout_prediction_service.dart';
 import 'package:meshcore_open/services/translation_service.dart';
@@ -559,6 +562,9 @@ final Map<String, _ScreenBuilder> _screens = {
   'SimpleModeContacts': (_) => const SimpleModeContactsScreen(),
   'SimpleModeChannels': (_) => const SimpleModeChannelsScreen(),
   'SimpleModeChangePin': (_) => const SimpleModeChangePinScreen(),
+  'StartChoice': (_) => const StartChoiceScreen(),
+  'ShareRadio home': (_) => const ShareRadioScreen(home: true),
+  'RemoteRadio home': (_) => const RemoteRadioScreen(home: true),
   'SimpleOnboarding': (_) => const SimpleModeOnboardingScreen(),
   'SimpleHome': (_) => const SimpleHomeScreen(),
   'SimpleInbox': (_) => const SimpleInboxScreen(),

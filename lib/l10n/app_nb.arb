@@ -3084,5 +3084,21 @@
   "shareRadio_block": "Sperr",
   "shareRadio_unblock": "Opphev sperring",
   "shareRadio_startWithWindows": "Start med Windows",
-  "shareRadio_startWithWindowsHint": "Fortsetter å dele etter at du har logget inn i Windows"
+  "shareRadio_startWithWindowsHint": "Starter skjult ved klokka og fortsetter å dele",
+  "startChoice_titlePc": "Hva skal du bruke PC-en til?",
+  "startChoice_titlePhone": "Hvor er radioen?",
+  "startChoice_localPc": "Bruk radioen på denne PC-en",
+  "startChoice_localPcText": "Samtaler, kart og innstillinger her. Radioen kobles til med Bluetooth, USB eller nettverk.",
+  "startChoice_share": "Del radioen med mobilen",
+  "startChoice_shareText": "Radioen står ved PC-en, og du bruker den fra mobilen uansett hvor du er.",
+  "startChoice_localPhone": "Her hos meg",
+  "startChoice_localPhoneText": "Koble til med Bluetooth, USB-kabel eller WiFi.",
+  "startChoice_remote": "Hjemme, ved en PC",
+  "startChoice_remoteText": "PC-en deler radioen over internett. Du skanner en kode på PC-en én gang.",
+  "startChoice_changeLater": "Du kan endre dette senere.",
+  "remoteRadio_nearbyInstead": "Koble til en radio i nærheten i stedet",
+  "shareRadio_background": "Når PC-en er på",
+  "shareRadio_closeToTrayHint": "Når du lukker vinduet, ligger programmet ved klokka og fortsetter å dele",
+  "shareRadio_hideNow": "Legg ved klokka nå",
+  "shareRadio_useHere": "Bruk radioen på denne PC-en i stedet"
 }

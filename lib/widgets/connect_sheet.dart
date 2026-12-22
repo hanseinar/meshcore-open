@@ -5,7 +5,10 @@ import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../screens/connect_screen.dart';
+import '../screens/remote_radio_screen.dart';
 import '../screens/settings_screen.dart';
+import '../screens/share_radio_screen.dart';
+import '../services/remote_radio/start_choice.dart';
 import '../storage/last_radio_store.dart';
 import '../theme/theme_icons.dart';
 import '../utils/dialog_utils.dart';
@@ -96,6 +99,25 @@ class _ConnectSheet extends StatelessWidget {
           subtitle: Text(l10n.connectSheet_chooseRadioSubtitle),
           onTap: () => _chooseRadio(context, lastRadio),
         ),
+        // LA8DKA fork: a radio on a PC at home.
+        if (StartChoice.canShare || StartChoice.canUseRemote)
+          ListTile(
+            minTileHeight: 64,
+            leading: Icon(
+              StartChoice.canShare ? Icons.cell_tower : Icons.home_outlined,
+              size: 28,
+            ),
+            title: Text(
+              StartChoice.canShare
+                  ? l10n.shareRadio_title
+                  : l10n.remoteRadio_title,
+              style: titleStyle,
+            ),
+            onTap: () {
+              Navigator.of(context).pop();
+              if (hostContext.mounted) openRemoteRadioPage(hostContext);
+            },
+          ),
         if (connector.isAutoReconnectScheduled)
           ListTile(
             minTileHeight: 64,
@@ -110,6 +132,17 @@ class _ConnectSheet extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The page for sharing this PC's radio, or on a phone for using it.
+void openRemoteRadioPage(BuildContext context) {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => StartChoice.canShare
+          ? const ShareRadioScreen()
+          : const RemoteRadioScreen(),
+    ),
+  );
 }
 
 /// Compact Connect button for app bars and read-only bars. While a connect
@@ -263,6 +296,15 @@ List<PopupMenuEntry<T>> mainOverflowTrailingItems<T>(
   return <PopupMenuEntry<T>>[
     if (hasPrecedingItems) const PopupMenuDivider(),
     connectionMenuItem<T>(screenContext, menuContext),
+    // On a PC also while connected; sharing disconnects the radio first.
+    if (StartChoice.canShare)
+      PopupMenuItem<T>(
+        child: MeshMenuItemRow(
+          icon: Icons.cell_tower,
+          label: menuContext.l10n.shareRadio_title,
+        ),
+        onTap: () => openRemoteRadioPage(screenContext),
+      ),
     settingsMenuItem<T>(screenContext, menuContext),
   ];
 }

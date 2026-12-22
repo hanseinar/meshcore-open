@@ -12,12 +12,14 @@ import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/remote_radio_screen.dart';
 import 'package:meshcore_open/screens/share_radio_screen.dart';
+import 'package:meshcore_open/screens/start_choice_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/services/remote_radio/remote_radio_models.dart';
 import 'package:meshcore_open/services/remote_radio/remote_radio_store.dart';
 import 'package:meshcore_open/services/remote_radio/remote_share_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -37,9 +39,10 @@ void main() {
     final dir = Directory(
       Platform.environment['LA8DKA_SCREENSHOT_DIR'] ?? 'build/screenshots',
     )..createSync(recursive: true);
-    final key = GlobalKey();
+    var key = GlobalKey();
 
     Future<void> show(Widget page, Size size) async {
+      key = GlobalKey();
       await tester.pumpWidget(
         MultiProvider(
           key: UniqueKey(),
@@ -61,7 +64,7 @@ void main() {
                   localizationsDelegates:
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
-                  theme: MeshTheme.light(),
+                  theme: MeshTheme.dark(),
                   home: page,
                 ),
               ),
@@ -76,13 +79,16 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       final boundary =
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-      final image = await boundary.toImage();
+      final image = await boundary.toImage(pixelRatio: 2);
       final png = await image.toByteData(format: ui.ImageByteFormat.png);
       File('${dir.path}/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
     }
 
-    const pc = Size(700, 700);
-    const phone = Size(390, 700);
+    const pc = Size(640, 620);
+    const pcTall = Size(640, 1000);
+    const phone = Size(411, 860);
+    await show(const StartChoiceScreen(), pc);
+    await shot('0-choice-pc');
     await show(const ConnectScreen(), pc);
     await shot('1-connect-pc');
 
@@ -91,7 +97,7 @@ void main() {
       const RemotePhone(id: 'b', name: 'Nettbrett', blocked: true),
     ]);
     final service = RemoteShareService();
-    await show(ShareRadioScreen(service: service), pc);
+    await show(ShareRadioScreen(service: service, home: true), pcTall);
     await shot('2-share-off');
     await service.start(const SharedRadio.usb('COM7'));
     for (var i = 0; i < 100 && !service.online; i++) {
@@ -106,11 +112,15 @@ void main() {
     await shot('4-share-code');
     await service.stop();
 
-    await show(const RemoteRadioScreen(), phone);
-    await shot('5-phone-empty');
+    PlatformInfo.debugIsAndroidOverride = true;
+    await show(const StartChoiceScreen(), phone);
+    await shot('5-choice-phone');
+    await show(const RemoteRadioScreen(home: true), phone);
+    await shot('6-phone-empty');
     await RemoteRadioStore().savePc(const RemotePc(id: 'a', name: 'STUE-PC'));
-    await show(const RemoteRadioScreen(), phone);
-    await shot('6-phone-list');
+    await show(const RemoteRadioScreen(home: true), phone);
+    await shot('7-phone-list');
+    PlatformInfo.debugIsAndroidOverride = null;
     await tester.pumpWidget(const SizedBox());
   });
 }

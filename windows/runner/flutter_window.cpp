@@ -29,8 +29,15 @@ bool FlutterWindow::OnCreate() {
       GetHandle(), flutter_controller_->engine()->messenger());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
-  flutter_controller_->engine()->SetNextFrameCallback([&]() {
-    this->Show();
+  // LA8DKA fork: "Start with Windows" adds --tray, which leaves the window
+  // hidden behind the icon in the notification area.
+  const bool start_hidden =
+      ::wcsstr(::GetCommandLineW(), L" --tray") != nullptr &&
+      desktop_->has_tray_icon();
+  flutter_controller_->engine()->SetNextFrameCallback([this, start_hidden]() {
+    if (!start_hidden) {
+      this->Show();
+    }
   });
 
   // Flutter can complete the first frame before the "show window" callback is

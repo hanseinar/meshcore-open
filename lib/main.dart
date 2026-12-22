@@ -44,6 +44,7 @@ import 'services/map_tile_cache_service.dart';
 import 'services/chat_text_scale_service.dart';
 import 'services/translation_service.dart';
 import 'services/ui_view_state_service.dart';
+import 'services/windows_autostart.dart';
 import 'services/windows_desktop_service.dart';
 import 'services/chat_background_service.dart';
 import 'services/timeout_prediction_service.dart';
@@ -260,6 +261,7 @@ void main() async {
   // LA8DKA fork: go on sharing this PC's radio after a restart.
   if (PlatformInfo.isWindows || PlatformInfo.isLinux) {
     unawaited(RemoteShareService.instance.resume());
+    if (PlatformInfo.isWindows) unawaited(WindowsAutostart.refresh());
   }
 
   runApp(
