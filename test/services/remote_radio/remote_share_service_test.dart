@@ -92,9 +92,8 @@ class _Radio implements SharedRadioPort {
 
 Uint8List _bytes(List<int> data) => Uint8List.fromList(data);
 
-Matcher _refused(RemoteRadioError error) => throwsA(
-  isA<RemoteRadioException>().having((e) => e.error, 'error', error),
-);
+Matcher _refused(RemoteRadioError error) =>
+    throwsA(isA<RemoteRadioException>().having((e) => e.error, 'error', error));
 
 void main() {
   late RemoteShareService service;

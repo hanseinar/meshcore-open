@@ -11132,4 +11132,159 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get channelCheck_replaceKeys => 'Replace keys';
+
+  @override
+  String get remoteRadio_title => 'Radio at home';
+
+  @override
+  String get remoteRadio_subtitle =>
+      'Use a radio shared from a PC, wherever you are';
+
+  @override
+  String get remoteRadio_empty =>
+      'No PC added yet. On the PC, open \"Share this radio\" and choose \"Add phone\". Then scan the code here.';
+
+  @override
+  String get remoteRadio_scan => 'Scan the code on the PC';
+
+  @override
+  String get remoteRadio_paste => 'Paste code';
+
+  @override
+  String get remoteRadio_scanHint => 'Point the camera at the code on the PC';
+
+  @override
+  String get remoteRadio_invalidCode =>
+      'This is not a code from \"Share this radio\"';
+
+  @override
+  String get remoteRadio_removeTitle => 'Remove this PC?';
+
+  @override
+  String get remoteRadio_removeBody =>
+      'You need a new code from the PC to use its radio again.';
+
+  @override
+  String get remoteRadio_errorUnreachable =>
+      'No answer from the PC. Check that it is on, awake and online, and that the radio is being shared.';
+
+  @override
+  String get remoteRadio_errorNotApproved =>
+      'The PC did not accept this phone. The code may have expired. Make a new one on the PC.';
+
+  @override
+  String get remoteRadio_errorBlocked => 'This phone is blocked on the PC.';
+
+  @override
+  String get remoteRadio_errorBusy => 'Another phone is using the radio now.';
+
+  @override
+  String get remoteRadio_errorRadio =>
+      'The PC answers, but can\'t reach its radio. Check that the radio is plugged in and on.';
+
+  @override
+  String get remoteRadio_errorNoAnswerFromRadio =>
+      'The PC is connected, but the radio does not answer. Check that it has the USB companion firmware.';
+
+  @override
+  String get shareRadio_title => 'Share this radio';
+
+  @override
+  String get shareRadio_subtitle =>
+      'Use this PC\'s radio from your phone, wherever you are';
+
+  @override
+  String get shareRadio_switch => 'Share the radio';
+
+  @override
+  String get shareRadio_switchHint =>
+      'The PC must be on and awake, and this program open. While the radio is shared, it can\'t be used here.';
+
+  @override
+  String get shareRadio_statusOff => 'Not shared';
+
+  @override
+  String get shareRadio_statusStarting => 'Connecting to the internet…';
+
+  @override
+  String get shareRadio_statusReady => 'Ready';
+
+  @override
+  String shareRadio_statusInUse(String name) {
+    return '$name is using the radio';
+  }
+
+  @override
+  String get shareRadio_radioFailed =>
+      'The radio did not answer the last time a phone asked for it. Check that it is plugged in and not used by another program.';
+
+  @override
+  String get shareRadio_radio => 'Radio';
+
+  @override
+  String get shareRadio_radioNetwork => 'Radio on the network';
+
+  @override
+  String get shareRadio_noPort =>
+      'Plug in the radio with a USB cable, then refresh';
+
+  @override
+  String get shareRadio_refresh => 'Refresh';
+
+  @override
+  String get shareRadio_phones => 'Phones';
+
+  @override
+  String get shareRadio_noPhones => 'No phones added yet';
+
+  @override
+  String get shareRadio_addPhone => 'Add phone';
+
+  @override
+  String get shareRadio_phoneLabel => 'Phone';
+
+  @override
+  String get shareRadio_codeHint =>
+      'On the phone: Connect, Radio at home, Scan the code on the PC. The code works once, for 10 minutes.';
+
+  @override
+  String get shareRadio_copyCode => 'Copy code';
+
+  @override
+  String get shareRadio_codeExpired => 'The code has expired';
+
+  @override
+  String get shareRadio_newCode => 'New code';
+
+  @override
+  String shareRadio_phoneAdded(String name) {
+    return '$name added';
+  }
+
+  @override
+  String get shareRadio_connectedNow => 'Connected now';
+
+  @override
+  String get shareRadio_blocked => 'Blocked';
+
+  @override
+  String shareRadio_lastSeen(String time) {
+    return 'Last used $time';
+  }
+
+  @override
+  String get shareRadio_rename => 'Rename';
+
+  @override
+  String get shareRadio_block => 'Block';
+
+  @override
+  String get shareRadio_unblock => 'Unblock';
+
+  @override
+  String get shareRadio_startWithWindows => 'Start with Windows';
+
+  @override
+  String get shareRadio_startWithWindowsHint =>
+      'Goes on sharing after you sign in to Windows';
 }

@@ -33,9 +33,8 @@ Future<ServerSocket> _startRadio() async {
   return server;
 }
 
-Matcher _fails(RemoteRadioError error) => throwsA(
-  isA<RemoteRadioException>().having((e) => e.error, 'error', error),
-);
+Matcher _fails(RemoteRadioError error) =>
+    throwsA(isA<RemoteRadioException>().having((e) => e.error, 'error', error));
 
 void main() {
   test('pair, talk, come back, and be blocked', () async {

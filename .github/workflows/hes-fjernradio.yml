@@ -178,6 +178,11 @@ jobs:
       # here.
       - name: Rename app for the fork
         run: |
+          # Its own single-instance lock and settings, or it would only bring
+          # an already running MeshCore Open LA8DKA to the front.
+          sed -i 's/LA8DKA\.MeshCoreOpen/LA8DKA.FjernradioTest/' windows/runner/main.cpp windows/runner/desktop_integration.cpp
+          sed -i 's/MeshCore Open LA8DKA"/MeshCore Fjernradio test"/' windows/runner/desktop_integration.cpp
+          grep -q 'LA8DKA.FjernradioTest' windows/runner/main.cpp
           sed -i "s/set(BINARY_NAME \"meshcore_open\")/set(BINARY_NAME \"${HES_WIN_EXE}\")/" windows/CMakeLists.txt
           sed -i "s/window.Create(L\"MeshCore Open\"/window.Create(L\"${HES_APP_LABEL}\"/" windows/runner/main.cpp
           sed -i \

@@ -75,10 +75,7 @@ void main() {
   test('a blocked phone stays out, also with a new code', () {
     final access = RemoteAccess([const RemotePhone(id: 'a', name: 'A')]);
     access.update(access.phones.single.copyWith(blocked: true));
-    expect(
-      check(access, 'a', access.newToken(now)),
-      RemoteRadioError.blocked,
-    );
+    expect(check(access, 'a', access.newToken(now)), RemoteRadioError.blocked);
     access.remove('a');
     expect(check(access, 'a'), RemoteRadioError.notApproved);
   });

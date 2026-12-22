@@ -11066,4 +11066,159 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get channelCheck_replaceKeys => 'Bytt nøkler';
+
+  @override
+  String get remoteRadio_title => 'Radio hjemme';
+
+  @override
+  String get remoteRadio_subtitle =>
+      'Bruk en radio som deles fra en PC, uansett hvor du er';
+
+  @override
+  String get remoteRadio_empty =>
+      'Ingen PC lagt til ennå. Åpne «Del denne radioen» på PC-en og velg «Legg til mobil». Skann så koden her.';
+
+  @override
+  String get remoteRadio_scan => 'Skann koden på PC-en';
+
+  @override
+  String get remoteRadio_paste => 'Lim inn kode';
+
+  @override
+  String get remoteRadio_scanHint => 'Pek kameraet mot koden på PC-en';
+
+  @override
+  String get remoteRadio_invalidCode =>
+      'Dette er ikke en kode fra «Del denne radioen»';
+
+  @override
+  String get remoteRadio_removeTitle => 'Fjerne denne PC-en?';
+
+  @override
+  String get remoteRadio_removeBody =>
+      'Du trenger en ny kode fra PC-en for å bruke radioen igjen.';
+
+  @override
+  String get remoteRadio_errorUnreachable =>
+      'Får ikke svar fra PC-en. Sjekk at den er på, ikke i dvale, har internett, og at radioen deles.';
+
+  @override
+  String get remoteRadio_errorNotApproved =>
+      'PC-en godtok ikke denne mobilen. Koden kan ha gått ut. Lag en ny på PC-en.';
+
+  @override
+  String get remoteRadio_errorBlocked => 'Denne mobilen er sperret på PC-en.';
+
+  @override
+  String get remoteRadio_errorBusy => 'En annen mobil bruker radioen nå.';
+
+  @override
+  String get remoteRadio_errorRadio =>
+      'PC-en svarer, men får ikke kontakt med radioen. Sjekk at radioen er på og tilkoblet.';
+
+  @override
+  String get remoteRadio_errorNoAnswerFromRadio =>
+      'PC-en er tilkoblet, men radioen svarer ikke. Sjekk at den har companion-firmware for USB.';
+
+  @override
+  String get shareRadio_title => 'Del denne radioen';
+
+  @override
+  String get shareRadio_subtitle =>
+      'Bruk radioen på denne PC-en fra mobilen, uansett hvor du er';
+
+  @override
+  String get shareRadio_switch => 'Del radioen';
+
+  @override
+  String get shareRadio_switchHint =>
+      'PC-en må være på og ikke i dvale, og programmet må være åpent. Radioen kan ikke brukes her mens den deles.';
+
+  @override
+  String get shareRadio_statusOff => 'Deles ikke';
+
+  @override
+  String get shareRadio_statusStarting => 'Kobler til internett …';
+
+  @override
+  String get shareRadio_statusReady => 'Klar';
+
+  @override
+  String shareRadio_statusInUse(String name) {
+    return '$name bruker radioen';
+  }
+
+  @override
+  String get shareRadio_radioFailed =>
+      'Radioen svarte ikke sist en mobil ba om den. Sjekk at den er tilkoblet og ikke brukes av et annet program.';
+
+  @override
+  String get shareRadio_radio => 'Radio';
+
+  @override
+  String get shareRadio_radioNetwork => 'Radio på nettverket';
+
+  @override
+  String get shareRadio_noPort =>
+      'Koble til radioen med USB-kabel, og oppdater';
+
+  @override
+  String get shareRadio_refresh => 'Oppdater';
+
+  @override
+  String get shareRadio_phones => 'Mobiler';
+
+  @override
+  String get shareRadio_noPhones => 'Ingen mobiler lagt til ennå';
+
+  @override
+  String get shareRadio_addPhone => 'Legg til mobil';
+
+  @override
+  String get shareRadio_phoneLabel => 'Mobil';
+
+  @override
+  String get shareRadio_codeHint =>
+      'På mobilen: Koble til, Radio hjemme, Skann koden på PC-en. Koden virker én gang, i 10 minutter.';
+
+  @override
+  String get shareRadio_copyCode => 'Kopier kode';
+
+  @override
+  String get shareRadio_codeExpired => 'Koden har gått ut';
+
+  @override
+  String get shareRadio_newCode => 'Ny kode';
+
+  @override
+  String shareRadio_phoneAdded(String name) {
+    return '$name er lagt til';
+  }
+
+  @override
+  String get shareRadio_connectedNow => 'Tilkoblet nå';
+
+  @override
+  String get shareRadio_blocked => 'Sperret';
+
+  @override
+  String shareRadio_lastSeen(String time) {
+    return 'Sist brukt $time';
+  }
+
+  @override
+  String get shareRadio_rename => 'Gi nytt navn';
+
+  @override
+  String get shareRadio_block => 'Sperr';
+
+  @override
+  String get shareRadio_unblock => 'Opphev sperring';
+
+  @override
+  String get shareRadio_startWithWindows => 'Start med Windows';
+
+  @override
+  String get shareRadio_startWithWindowsHint =>
+      'Fortsetter å dele etter at du har logget inn i Windows';
 }

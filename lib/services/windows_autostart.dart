@@ -28,6 +28,12 @@ class WindowsAutostart {
       '/d',
       '"${Platform.resolvedExecutable}"',
       '/f',
-    ] else ...['delete', _key, '/v', _name, '/f'],
+    ] else ...[
+      'delete',
+      _key,
+      '/v',
+      _name,
+      '/f',
+    ],
   ]);
 }
