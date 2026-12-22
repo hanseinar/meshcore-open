@@ -11,8 +11,8 @@ import 'package:iroh_quic/iroh_quic.dart';
 const fjerntestAlpn = 'la8dka/fjerntest/0';
 const packetSize = 100;
 const pingInterval = Duration(seconds: 2);
-const replyTimeout = Duration(seconds: 10);
-const connectTimeout = Duration(seconds: 30);
+const replyTimeout = Duration(seconds: 5);
+const connectTimeout = Duration(seconds: 10);
 const _codePrefix = 'mcfjerntest:';
 
 String encodeCode(EndpointAddr addr) {
@@ -61,6 +61,10 @@ class Host {
   String? code;
   int echoed = 0;
 
+  /// Packets that did not open a connection. Also counts late answers from
+  /// relays to iroh's own address checks, so it grows without any phone.
+  int rejected = 0;
+
   Future<void> start(SecretKey key) async {
     final ep = await Endpoint.bind(
       secretKey: key,
@@ -94,14 +98,19 @@ class Host {
         final conn = await ep.accept();
         if (conn == null) return;
         unawaited(_serve(conn));
-      } on IrohException catch (e) {
-        log('Avviste et ugyldig forsøk: ${e.message}');
+      } on IrohException {
+        rejected++;
+        onChange();
       }
     }
   }
 
   Future<void> _serve(Connection conn) async {
     final who = conn.remoteId.fmtShort();
+    // The phone came back before its old connection had timed out here.
+    for (final old in [...connections]) {
+      if (old.remoteId == conn.remoteId) old.close();
+    }
     connections.add(conn);
     log('Mobil $who koblet til');
     onChange();
@@ -146,6 +155,8 @@ String routeText(NetRoute r) => switch (r) {
   NetRoute.none => 'ingen forbindelse',
 };
 
+class _Abort implements Exception {}
+
 class Client {
   Client({required this.log, required this.onChange});
 
@@ -160,33 +171,56 @@ class Client {
   int relayReplies = 0;
   int directReplies = 0;
   Duration? connectTime;
+  Duration longestGap = Duration.zero;
   final List<int> rttMs = [];
-  Completer<void> _wake = Completer<void>();
-  Endpoint? _endpoint;
-  Connection? _conn;
+  DateTime? _lastReply;
+  Completer<void> _abort = Completer<void>();
 
   /// Connects to [target] and reconnects until [stop].
   Future<void> run(EndpointAddr target) async {
     running = true;
     log('Starter');
-    try {
-      final ep = await Endpoint.bind();
-      _endpoint = ep;
-      while (running) {
+    // One key for the whole run, so the PC sees the same phone come back.
+    final key = SecretKey.generate();
+    while (running) {
+      Endpoint? ep;
+      _abort = Completer<void>();
+      try {
+        // A new endpoint each time: after a freeze or a network change the
+        // old one may hold dead sockets and a dead relay connection.
+        ep = await Endpoint.bind(secretKey: key);
         await _session(ep, target);
-        route = NetRoute.none;
-        onChange();
-        if (running) await _pause(const Duration(seconds: 2));
+      } on IrohException catch (e) {
+        if (running) log('Brudd: ${e.message}');
+      } on TimeoutException catch (e) {
+        if (running) log(e.message ?? 'Ingen svar');
+      } on FormatException catch (e) {
+        log(e.message);
+      } on _Abort {
+        // stop() or reconnectNow()
       }
-    } on IrohException catch (e) {
-      log('Kunne ikke starte: ${e.message}');
-    } finally {
-      running = false;
-      await _endpoint?.close();
-      _endpoint = null;
-      log('Stoppet');
+      final aborted = _abort.isCompleted;
+      unawaited(ep?.close().catchError((_) {}));
+      route = NetRoute.none;
       onChange();
+      if (running && !aborted) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
     }
+    log('Stoppet');
+    onChange();
+  }
+
+  /// [f], but gives up after [limit] or as soon as [_abort] completes.
+  Future<T> _guard<T>(Future<T> f, Duration limit, String message) {
+    final abort = _abort.future.then<T>((_) => throw _Abort());
+    // Whichever loses the race may still fail later.
+    abort.ignore();
+    f.ignore();
+    return Future.any([f, abort]).timeout(
+      limit,
+      onTimeout: () => throw TimeoutException(message),
+    );
   }
 
   Future<void> _session(Endpoint ep, EndpointAddr target) async {
@@ -194,17 +228,11 @@ class Client {
     StreamSubscription<List<PathInfo>>? sub;
     Connection? conn;
     try {
-      final pending = ep.connect(target, fjerntestAlpn.codeUnits);
-      conn = await pending.timeout(
+      conn = await _guard(
+        ep.connect(target, fjerntestAlpn.codeUnits),
         connectTimeout,
-        onTimeout: () {
-          // It may still succeed later; nobody would use it then.
-          pending.then((c) => c.close(), onError: (_) {});
-          throw TimeoutException('Ingen svar fra PC-en');
-        },
+        'Fikk ikke kontakt med PC-en, prøver igjen',
       );
-      if (!running) return;
-      _conn = conn;
       connects++;
       connectTime = clock.elapsed;
       log('Tilkoblet på ${clock.elapsedMilliseconds} ms');
@@ -219,47 +247,78 @@ class Client {
           onChange();
         }
       }, onError: (_) {});
-      final (send, recv) = await conn.openBi();
+      final (send, recv) = await _guard(
+        conn.openBi(),
+        replyTimeout,
+        'Ingen svar',
+      );
+      var first = true;
       while (running) {
+        final number = sent++;
         final packet = Uint8List(packetSize);
-        ByteData.sublistView(packet).setUint32(0, sent);
-        sent++;
+        ByteData.sublistView(packet).setUint32(0, number);
         final t = Stopwatch()..start();
-        await send.writeAll(packet).timeout(replyTimeout);
-        final reply = await recv.readExact(packetSize).timeout(replyTimeout);
-        if (ByteData.sublistView(reply).getUint32(0) != sent - 1) {
+        final lost = 'Mistet kontakten, ingen svar på ${replyTimeout.inSeconds} s';
+        await _guard(send.writeAll(packet), replyTimeout, lost);
+        final reply = await _guard(
+          recv.readExact(packetSize),
+          replyTimeout,
+          lost,
+        );
+        if (ByteData.sublistView(reply).getUint32(0) != number) {
           throw const FormatException('Feil svar fra PC-en');
         }
         received++;
         rttMs.add(t.elapsedMilliseconds);
+        _noteReply(first);
+        first = false;
         if (route == NetRoute.direct) directReplies++;
         if (route == NetRoute.relay) relayReplies++;
         onChange();
-        await _pause(pingInterval);
+        await _guard(
+          Future<void>.delayed(pingInterval),
+          pingInterval * 2,
+          'Ingen svar',
+        );
       }
-    } on TimeoutException catch (e) {
-      if (running) log(e.message ?? 'Mistet kontakten, ingen svar på 10 s');
-    } on IrohException catch (e) {
-      if (running) log('Brudd: ${e.message}');
-    } on FormatException catch (e) {
-      log(e.message);
     } finally {
       await sub?.cancel();
       conn?.close();
-      _conn = null;
     }
   }
 
-  Future<void> _pause(Duration d) => Future.any([
-    Future<void>.delayed(d),
-    _wake.future,
-  ]);
+  // Wall clock on purpose: a stopwatch may stand still while Android sleeps.
+  void _noteReply(bool afterReconnect) {
+    final now = DateTime.now();
+    final last = _lastReply;
+    if (last != null) {
+      final gap = now.difference(last);
+      if (gap > longestGap) longestGap = gap;
+      if (afterReconnect || gap > pingInterval * 3) {
+        log('Svar igjen etter ${_seconds(gap)} uten kontakt');
+      }
+    }
+    _lastReply = now;
+  }
+
+  static String _seconds(Duration d) =>
+      '${(d.inMilliseconds / 1000).toStringAsFixed(1).replaceAll('.', ',')} s';
+
+  /// Call when the app is opened again: replaces a connection that has been
+  /// silent instead of waiting for it to time out.
+  void resumed() {
+    final last = _lastReply;
+    if (!running || last == null) return;
+    if (DateTime.now().difference(last) > pingInterval * 2) reconnectNow();
+  }
+
+  void reconnectNow() {
+    if (!_abort.isCompleted) _abort.complete();
+  }
 
   void stop() {
     running = false;
-    _conn?.close();
-    if (!_wake.isCompleted) _wake.complete();
-    _wake = Completer<void>();
+    reconnectNow();
   }
 
   String summary() {
@@ -270,6 +329,7 @@ class Client {
         'Direkte $directReplies, via relé $relayReplies\n'
         'Svartid median $median, høyest $worst\n'
         'Oppkoblinger $connects, siste tok '
-        '${connectTime == null ? '-' : '${connectTime!.inMilliseconds} ms'}';
+        '${connectTime == null ? '-' : '${connectTime!.inMilliseconds} ms'}\n'
+        'Lengste opphold mellom svar ${_seconds(longestGap)}';
   }
 }

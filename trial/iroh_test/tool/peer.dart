@@ -30,9 +30,16 @@ Future<void> main(List<String> args) async {
   final client = Client(log: (l) => stdout.writeln('Mobil: $l'), onChange: () {});
   unawaited(client.run(EndpointAddr(key.publicKey)));
   final deadline = DateTime.now().add(const Duration(minutes: 7));
-  while (client.received < 15 && DateTime.now().isBefore(deadline)) {
-    await Future<void>.delayed(const Duration(seconds: 1));
+  Future<void> until(int replies) async {
+    while (client.received < replies && DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+    }
   }
+
+  await until(15);
+  client.reconnectNow();
+  await until(20);
+  final ok = client.received >= 20 && client.connects == 2;
   stdout.writeln('RESULT ${client.summary().replaceAll('\n', '; ')}');
-  exit(client.received >= 15 ? 0 : 1);
+  exit(ok ? 0 : 1);
 }

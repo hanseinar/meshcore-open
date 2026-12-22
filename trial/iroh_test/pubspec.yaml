@@ -1,7 +1,7 @@
 name: meshcore_fjerntest
 description: Tests an iroh connection between a PC at home and a phone. No radio data.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+1
 
 environment:
   sdk: ^3.12.0
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   crypto: ^3.0.3
+  flutter_foreground_task: ^9.2.0
   iroh_flutter: 1.7.0
   iroh_quic: 1.7.0
   mobile_scanner: 7.5.0

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:iroh_flutter/iroh_flutter.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -93,6 +94,61 @@ void _copy(BuildContext context, String text) {
   ScaffoldMessenger.of(
     context,
   ).showSnackBar(const SnackBar(content: Text('Kopiert')));
+}
+
+/// Same idea as BackgroundService in MeshCore Open: the service only has to
+/// exist, so Android does not freeze the app when the screen turns off.
+Future<String?> startKeepAlive() async {
+  if (!Platform.isAndroid) return null;
+  FlutterForegroundTask.init(
+    androidNotificationOptions: AndroidNotificationOptions(
+      channelId: 'fjerntest',
+      channelName: 'Fjerntest',
+      channelImportance: NotificationChannelImportance.LOW,
+      priority: NotificationPriority.LOW,
+    ),
+    iosNotificationOptions: const IOSNotificationOptions(
+      showNotification: false,
+      playSound: false,
+    ),
+    foregroundTaskOptions: ForegroundTaskOptions(
+      eventAction: ForegroundTaskEventAction.nothing(),
+      autoRunOnBoot: false,
+      allowWifiLock: false,
+      allowAutoRestart: false,
+    ),
+  );
+  if (await FlutterForegroundTask.isRunningService) return null;
+  // The service also runs without this; only the notification is hidden.
+  await FlutterForegroundTask.requestNotificationPermission();
+  final result = await FlutterForegroundTask.startService(
+    notificationTitle: 'MeshCore Fjerntest',
+    notificationText: 'Holder forbindelsen til PC-en åpen',
+    callback: keepAliveCallback,
+  );
+  return result is ServiceRequestFailure ? '${result.error}' : null;
+}
+
+Future<void> stopKeepAlive() async {
+  if (Platform.isAndroid && await FlutterForegroundTask.isRunningService) {
+    await FlutterForegroundTask.stopService();
+  }
+}
+
+@pragma('vm:entry-point')
+void keepAliveCallback() {
+  FlutterForegroundTask.setTaskHandler(_KeepAlive());
+}
+
+class _KeepAlive extends TaskHandler {
+  @override
+  Future<void> onStart(DateTime timestamp, TaskStarter starter) async {}
+
+  @override
+  void onRepeatEvent(DateTime timestamp) {}
+
+  @override
+  Future<void> onDestroy(DateTime timestamp, bool isTimeout) async {}
 }
 
 class HostPage extends StatefulWidget {
@@ -194,7 +250,7 @@ class _HostPageState extends State<HostPage> {
               ),
             const SizedBox(height: 12),
             Text(
-              'Pakker besvart: ${_host.echoed}',
+              'Pakker besvart: ${_host.echoed}, avvist: ${_host.rejected}',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
@@ -232,14 +288,26 @@ class ClientPage extends StatefulWidget {
   State<ClientPage> createState() => _ClientPageState();
 }
 
-class _ClientPageState extends State<ClientPage> {
+class _ClientPageState extends State<ClientPage> with WidgetsBindingObserver {
   final _log = <String>[];
   String? _code;
   Client? _client;
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!(_client?.running ?? false)) return;
+    if (state == AppLifecycleState.paused) {
+      _addLog('Appen er i bakgrunnen eller skjermen er av');
+    } else if (state == AppLifecycleState.resumed) {
+      _addLog('Appen er åpen igjen');
+      _client?.resumed();
+    }
+  }
+
+  @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     unawaited(_load());
   }
 
@@ -283,7 +351,10 @@ class _ClientPageState extends State<ClientPage> {
         _code = text.trim();
         _client = client;
       });
-      unawaited(client.run(target));
+      final problem = await startKeepAlive();
+      if (problem != null) _addLog('Bakgrunnstjenesten startet ikke: $problem');
+      await client.run(target);
+      if (_client == client) await stopKeepAlive();
     } on FormatException catch (e) {
       _addLog(e.message);
     } on IrohException catch (e) {
@@ -293,6 +364,7 @@ class _ClientPageState extends State<ClientPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _client?.stop();
     super.dispose();
   }

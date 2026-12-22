@@ -81,6 +81,7 @@ jobs:
           flutter create --platforms android --org "$APP_ID_ORG" --project-name "$APP_NAME" --no-overwrite .
           sed -i "s/android:label=\"[^\"]*\"/android:label=\"${APP_LABEL}\"/" android/app/src/main/AndroidManifest.xml
           grep -q "android:label=\"${APP_LABEL}\"" android/app/src/main/AndroidManifest.xml
+          python3 tool/patch_manifest.py android/app/src/main/AndroidManifest.xml
       - name: Build
         run: |
           flutter build apk --release --target-platform android-arm64 --build-number "${{ github.run_number }}"
@@ -158,34 +159,6 @@ jobs:
         with:
           name: windows
           path: trial/iroh_test/MeshCore-Fjerntest-Windows.zip
-
-  # The full app with the change from hes-slank-apk, to see that it works
-  # before that branch is merged. Not published.
-  slim-apk:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: .
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: hes-slank-apk
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version-file: pubspec.yaml
-          cache: true
-      - run: |
-          flutter pub get
-          flutter build apk --release --no-pub --target-platform android-arm64
-          apk=build/app/outputs/flutter-apk/app-release.apk
-          abis=$(unzip -Z1 "$apk" 'lib/*' | cut -d/ -f2 | sort -u)
-          echo "RESULT slim $(stat -c %s "$apk") bytes, ABIs: $abis"
-          unzip -Z1 "$apk" 'lib/*' | sort
-          [ "$abis" = "arm64-v8a" ]
 
   publish:
     needs: [check, two-machines, android, windows]
