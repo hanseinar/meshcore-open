@@ -61,6 +61,15 @@ android {
         }
     }
 
+    // abiFilters above is not enough: Flutter's Gradle plugin adds its default
+    // ABIs to it, and plugin AARs (ONNX Runtime, ML Kit, CameraX) ship .so files
+    // for every ABI. For emulator work, drop "x86_64" here too.
+    packaging {
+        jniLibs {
+            excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+        }
+    }
+
     signingConfigs {
         create("release") {
             val storeFilePath = keystoreProperties["storeFile"] as String?
