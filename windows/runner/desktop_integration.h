@@ -37,6 +37,9 @@ class DesktopIntegration {
   // Broadcast by a second launch to bring the running instance forward.
   static UINT ActivateMessage();
 
+  // Whether the tray icon is there to bring a hidden window back.
+  bool has_tray_icon() const { return tray_added_; }
+
   // Shows, restores and focuses the window.
   void ShowMainWindow();
 

@@ -243,6 +243,12 @@ void DesktopIntegration::HandleMethodCall(
     result->Success();
     return;
   }
+  if (method == "hideWindow") {
+    // Without an icon to bring it back, only minimize.
+    ::ShowWindow(window_, tray_added_ ? SW_HIDE : SW_MINIMIZE);
+    result->Success();
+    return;
+  }
   if (method == "setTexts") {
     const auto* map = std::get_if<flutter::EncodableMap>(call.arguments());
     if (!map) {

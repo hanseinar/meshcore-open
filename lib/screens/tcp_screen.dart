@@ -234,6 +234,8 @@ class _TcpScreenState extends State<TcpScreen> {
     try {
       await _connector.connectTcp(host: host, port: parsedPort);
     } catch (error) {
+      // A later connection is not this tab's to cancel when it closes.
+      _startedConnect = false;
       if (!mounted) return;
       _showError(_friendlyErrorMessage(error));
     }

@@ -6,9 +6,11 @@ import 'package:provider/provider.dart';
 import '../connector/meshcore_connector.dart';
 import '../l10n/l10n.dart';
 import '../review_mode/review_mode_entry.dart';
+import '../services/remote_radio/start_choice.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
+import '../widgets/connect_sheet.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
 import 'scanner_screen.dart';
@@ -138,6 +140,8 @@ class _ConnectScreenState extends State<ConnectScreen>
                       builder: (context, connector, _) =>
                           _ConnectionStatusHeader(connector: connector),
                     ),
+                  // LA8DKA fork: a radio on a PC at home.
+                  if (!cramped && !locked) const _RemoteRadioTile(),
                   Expanded(
                     child: TabBarView(
                       controller: _tabController,
@@ -159,6 +163,56 @@ class _ConnectScreenState extends State<ConnectScreen>
                   ),
                 ],
               ),
+      ),
+    );
+  }
+}
+
+/// Phones connect to a radio at home; a PC shares its radio.
+class _RemoteRadioTile extends StatelessWidget {
+  const _RemoteRadioTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final sharing = StartChoice.canShare;
+    if (!sharing && !StartChoice.canUseRemote) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    // Large text on a small screen leaves room for one line.
+    final roomy =
+        MediaQuery.sizeOf(context).height >= 600 &&
+        MediaQuery.textScalerOf(context).scale(10) <= 13;
+    return MeshCard(
+      key: const ValueKey('remote_radio_tile'),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      onTap: () => openRemoteRadioPage(context),
+      child: Row(
+        children: [
+          Icon(sharing ? Icons.cell_tower : Icons.home_outlined),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  sharing ? l10n.shareRadio_title : l10n.remoteRadio_title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                if (roomy)
+                  Text(
+                    sharing
+                        ? l10n.shareRadio_subtitle
+                        : l10n.remoteRadio_subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
       ),
     );
   }

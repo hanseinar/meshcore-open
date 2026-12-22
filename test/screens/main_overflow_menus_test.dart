@@ -294,11 +294,12 @@ void main() {
       await tester.tap(find.byType(PopupMenuButton<dynamic>));
       await _pumpSettleFrames(tester);
 
-      expect(entries, hasLength(3));
+      expect(entries, hasLength(4));
       expect(entries[0], isA<PopupMenuDivider>());
       expect(_openMenuEntries(tester), [
         '---',
         _l10n.common_connect,
+        _l10n.shareRadio_title,
         _l10n.settings_title,
       ]);
 
@@ -330,10 +331,11 @@ void main() {
       await tester.tap(find.byType(PopupMenuButton<dynamic>));
       await _pumpSettleFrames(tester);
 
-      expect(entries, hasLength(2));
+      expect(entries, hasLength(3));
       expect(entries[0], isNot(isA<PopupMenuDivider>()));
       expect(_openMenuEntries(tester), [
         _l10n.common_disconnect,
+        _l10n.shareRadio_title,
         _l10n.settings_title,
       ]);
 
@@ -381,6 +383,7 @@ void main() {
           _l10n.manualTrace_menuItem,
           '---',
           connectionLabel,
+          _l10n.shareRadio_title,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.addContact_title).enabled, connected);
@@ -429,6 +432,7 @@ void main() {
           _l10n.channels_hiddenChannels,
           '---',
           connectionLabel,
+          _l10n.shareRadio_title,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.bookmarks_title).enabled, isTrue);
@@ -469,6 +473,7 @@ void main() {
           _l10n.map_antennaCoverage,
           '---',
           connectionLabel,
+          _l10n.shareRadio_title,
           _l10n.settings_title,
         ]);
         expect(_menuItemByLabel(_l10n.manualTrace_menuItem).enabled, connected);
@@ -495,6 +500,7 @@ void main() {
 
         expect(_openMenuEntries(tester), [
           _l10n.common_disconnect,
+          _l10n.shareRadio_title,
           _l10n.settings_title,
         ]);
 

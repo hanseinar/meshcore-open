@@ -3,10 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../../connector/meshcore_connector.dart';
 import '../../l10n/l10n.dart';
+import '../../services/remote_radio/start_choice.dart';
 import '../../services/simple_mode_service.dart';
 import '../../widgets/adaptive_app_bar_title.dart';
 import '../../widgets/mesh_ui.dart';
 import '../connect_screen.dart';
+import '../remote_radio_screen.dart';
 import '../simple_mode_setup_screen.dart';
 
 /// First-time setup on a new install, for the adult: connect the radio,
@@ -69,7 +71,9 @@ class SimpleModeOnboardingScreen extends StatelessWidget {
                 label: Text(l10n.simpleMode_setupConnect),
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const ConnectScreen(),
+                    builder: (_) => StartChoice.load() == StartChoice.remote
+                        ? const RemoteRadioScreen()
+                        : const ConnectScreen(),
                   ),
                 ),
               ),

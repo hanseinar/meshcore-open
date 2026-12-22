@@ -18,6 +18,7 @@ class _FakeMeshCoreConnector extends MeshCoreConnector {
   int manualDisconnectCalls = 0;
   String? lastHost;
   int? lastPort;
+  Object? connectTcpError;
 
   @override
   MeshCoreConnectionState get state => initialState;
@@ -38,6 +39,7 @@ class _FakeMeshCoreConnector extends MeshCoreConnector {
     connectTcpCalls += 1;
     lastHost = host;
     lastPort = port;
+    if (connectTcpError != null) throw connectTcpError!;
   }
 
   @override
@@ -158,6 +160,31 @@ void main() {
 
     expect(connector.connectTcpCalls, 1);
     expect(connector.manualDisconnectCalls, 1);
+  });
+
+  testWidgets('leaving TcpScreen after a failed try keeps a later connection', (
+    tester,
+  ) async {
+    final connector = _FakeMeshCoreConnector()
+      ..connectTcpError = StateError('no answer');
+
+    await tester.pumpWidget(
+      _buildTestApp(connector: connector, child: const TcpScreen()),
+    );
+    await tester.pump();
+    await tester.enterText(find.byType(TextField).first, '192.168.1.40');
+    await tester.enterText(find.byType(TextField).last, '5000');
+    await tester.tap(find.byKey(const Key('tcp_connect_button')));
+    await tester.pump();
+    // For example from the remote radio page, opened on top of this one.
+    connector
+      ..initialState = MeshCoreConnectionState.connected
+      ..initialTransport = MeshCoreTransportType.tcp;
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+
+    expect(connector.connectTcpCalls, 1);
+    expect(connector.manualDisconnectCalls, 0);
   });
 
   testWidgets('TcpScreen disables connect button while connector is scanning', (

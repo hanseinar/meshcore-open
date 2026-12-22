@@ -18435,6 +18435,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replace keys'**
   String get channelCheck_replaceKeys;
+
+  /// No description provided for @remoteRadio_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio at home'**
+  String get remoteRadio_title;
+
+  /// No description provided for @remoteRadio_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a radio shared from a PC, wherever you are'**
+  String get remoteRadio_subtitle;
+
+  /// No description provided for @remoteRadio_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No PC added yet. On the PC, open \"Share this radio\" and choose \"Add phone\". Then scan the code here.'**
+  String get remoteRadio_empty;
+
+  /// No description provided for @remoteRadio_scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the code on the PC'**
+  String get remoteRadio_scan;
+
+  /// No description provided for @remoteRadio_paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste code'**
+  String get remoteRadio_paste;
+
+  /// No description provided for @remoteRadio_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the code on the PC'**
+  String get remoteRadio_scanHint;
+
+  /// No description provided for @remoteRadio_invalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a code from \"Share this radio\"'**
+  String get remoteRadio_invalidCode;
+
+  /// No description provided for @remoteRadio_removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this PC?'**
+  String get remoteRadio_removeTitle;
+
+  /// No description provided for @remoteRadio_removeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a new code from the PC to use its radio again.'**
+  String get remoteRadio_removeBody;
+
+  /// No description provided for @remoteRadio_errorUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the PC. Check that it is on, awake and online, and that the radio is being shared.'**
+  String get remoteRadio_errorUnreachable;
+
+  /// No description provided for @remoteRadio_errorNotApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC did not accept this phone. The code may have expired. Make a new one on the PC.'**
+  String get remoteRadio_errorNotApproved;
+
+  /// No description provided for @remoteRadio_errorBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is blocked on the PC.'**
+  String get remoteRadio_errorBlocked;
+
+  /// No description provided for @remoteRadio_errorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another phone is using the radio now.'**
+  String get remoteRadio_errorBusy;
+
+  /// No description provided for @remoteRadio_errorRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC answers, but can\'t reach its radio. Check that the radio is plugged in and on.'**
+  String get remoteRadio_errorRadio;
+
+  /// No description provided for @remoteRadio_errorNoAnswerFromRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC is connected, but the radio does not answer. Check that it has the USB companion firmware.'**
+  String get remoteRadio_errorNoAnswerFromRadio;
+
+  /// No description provided for @shareRadio_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this radio'**
+  String get shareRadio_title;
+
+  /// No description provided for @shareRadio_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this PC\'s radio from your phone, wherever you are'**
+  String get shareRadio_subtitle;
+
+  /// No description provided for @shareRadio_switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the radio'**
+  String get shareRadio_switch;
+
+  /// No description provided for @shareRadio_switchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC must be on and awake, and this program open. While the radio is shared, it can\'t be used here.'**
+  String get shareRadio_switchHint;
+
+  /// No description provided for @shareRadio_statusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared'**
+  String get shareRadio_statusOff;
+
+  /// No description provided for @shareRadio_statusStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the internet…'**
+  String get shareRadio_statusStarting;
+
+  /// No description provided for @shareRadio_statusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get shareRadio_statusReady;
+
+  /// No description provided for @shareRadio_statusInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is using the radio'**
+  String shareRadio_statusInUse(String name);
+
+  /// No description provided for @shareRadio_radioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio did not answer the last time a phone asked for it. Check that it is plugged in and not used by another program.'**
+  String get shareRadio_radioFailed;
+
+  /// No description provided for @shareRadio_radio.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio'**
+  String get shareRadio_radio;
+
+  /// No description provided for @shareRadio_radioNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio on the network'**
+  String get shareRadio_radioNetwork;
+
+  /// No description provided for @shareRadio_noPort.
+  ///
+  /// In en, this message translates to:
+  /// **'Plug in the radio with a USB cable, then refresh'**
+  String get shareRadio_noPort;
+
+  /// No description provided for @shareRadio_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get shareRadio_refresh;
+
+  /// No description provided for @shareRadio_phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones'**
+  String get shareRadio_phones;
+
+  /// No description provided for @shareRadio_noPhones.
+  ///
+  /// In en, this message translates to:
+  /// **'No phones added yet'**
+  String get shareRadio_noPhones;
+
+  /// No description provided for @shareRadio_addPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phone'**
+  String get shareRadio_addPhone;
+
+  /// No description provided for @shareRadio_phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get shareRadio_phoneLabel;
+
+  /// No description provided for @shareRadio_codeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'On the phone: Connect, Radio at home, Scan the code on the PC. The code works once, for 10 minutes.'**
+  String get shareRadio_codeHint;
+
+  /// No description provided for @shareRadio_copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get shareRadio_copyCode;
+
+  /// No description provided for @shareRadio_codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired'**
+  String get shareRadio_codeExpired;
+
+  /// No description provided for @shareRadio_newCode.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get shareRadio_newCode;
+
+  /// No description provided for @shareRadio_phoneAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added'**
+  String shareRadio_phoneAdded(String name);
+
+  /// No description provided for @shareRadio_connectedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected now'**
+  String get shareRadio_connectedNow;
+
+  /// No description provided for @shareRadio_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get shareRadio_blocked;
+
+  /// No description provided for @shareRadio_lastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {time}'**
+  String shareRadio_lastSeen(String time);
+
+  /// No description provided for @shareRadio_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get shareRadio_rename;
+
+  /// No description provided for @shareRadio_block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get shareRadio_block;
+
+  /// No description provided for @shareRadio_unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get shareRadio_unblock;
+
+  /// No description provided for @shareRadio_startWithWindows.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with Windows'**
+  String get shareRadio_startWithWindows;
+
+  /// No description provided for @shareRadio_startWithWindowsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts hidden by the clock and goes on sharing'**
+  String get shareRadio_startWithWindowsHint;
+
+  /// No description provided for @startChoice_titlePc.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you use this PC for?'**
+  String get startChoice_titlePc;
+
+  /// No description provided for @startChoice_titlePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the radio?'**
+  String get startChoice_titlePhone;
+
+  /// No description provided for @startChoice_localPc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the radio on this PC'**
+  String get startChoice_localPc;
+
+  /// No description provided for @startChoice_localPcText.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat, map and settings here. The radio connects over Bluetooth, USB or the network.'**
+  String get startChoice_localPcText;
+
+  /// No description provided for @startChoice_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the radio with my phone'**
+  String get startChoice_share;
+
+  /// No description provided for @startChoice_shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio stays by this PC, and you use it from your phone wherever you are.'**
+  String get startChoice_shareText;
+
+  /// No description provided for @startChoice_localPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Here with me'**
+  String get startChoice_localPhone;
+
+  /// No description provided for @startChoice_localPhoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect over Bluetooth, a USB cable or Wi-Fi.'**
+  String get startChoice_localPhoneText;
+
+  /// No description provided for @startChoice_remote.
+  ///
+  /// In en, this message translates to:
+  /// **'At home, by a PC'**
+  String get startChoice_remote;
+
+  /// No description provided for @startChoice_remoteText.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC shares the radio over the internet. You scan a code on the PC once.'**
+  String get startChoice_remoteText;
+
+  /// No description provided for @startChoice_changeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later.'**
+  String get startChoice_changeLater;
+
+  /// No description provided for @remoteRadio_nearbyInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a radio nearby instead'**
+  String get remoteRadio_nearbyInstead;
+
+  /// No description provided for @shareRadio_background.
+  ///
+  /// In en, this message translates to:
+  /// **'When the PC is on'**
+  String get shareRadio_background;
+
+  /// No description provided for @shareRadio_closeToTrayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the window leaves the program by the clock, and it goes on sharing'**
+  String get shareRadio_closeToTrayHint;
+
+  /// No description provided for @shareRadio_hideNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide by the clock now'**
+  String get shareRadio_hideNow;
+
+  /// No description provided for @shareRadio_useHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the radio on this PC instead'**
+  String get shareRadio_useHere;
 }
 
 class _AppLocalizationsDelegate

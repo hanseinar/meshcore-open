@@ -25,6 +25,7 @@ import 'services/image_codec_settings_store.dart';
 import 'services/mcoimg/mcoimg_message_store.dart';
 import 'services/received_image_blob_store_factory.dart';
 import 'services/received_image_store.dart';
+import 'services/remote_radio/remote_share_service.dart';
 import 'services/scroll_capture_service.dart';
 import 'services/simple_mode_service.dart';
 import 'services/storage_service.dart';
@@ -43,6 +44,7 @@ import 'services/map_tile_cache_service.dart';
 import 'services/chat_text_scale_service.dart';
 import 'services/translation_service.dart';
 import 'services/ui_view_state_service.dart';
+import 'services/windows_autostart.dart';
 import 'services/windows_desktop_service.dart';
 import 'services/chat_background_service.dart';
 import 'services/timeout_prediction_service.dart';
@@ -255,6 +257,12 @@ void main() async {
       simpleModeService.allowsChannelNotification(connector, index);
   notificationService.advertNotificationFilter = () =>
       !simpleModeService.isSimple;
+
+  // LA8DKA fork: go on sharing this PC's radio after a restart.
+  if (PlatformInfo.isWindows || PlatformInfo.isLinux) {
+    unawaited(RemoteShareService.instance.resume());
+    if (PlatformInfo.isWindows) unawaited(WindowsAutostart.refresh());
+  }
 
   runApp(
     MeshCoreApp(
