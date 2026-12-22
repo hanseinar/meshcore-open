@@ -157,8 +157,8 @@ jobs:
         run: |
           flutter pub get
           base_version=$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)
-          # Without --target-platform Flutter also packs armeabi-v7a and x86_64
-          # (about 164 MB), whatever abiFilters in build.gradle.kts says.
+          # Without --target-platform Flutter also compiles the app for
+          # armeabi-v7a and x86_64, which build.gradle.kts then leaves out.
           flutter build apk --release --no-pub \
             --target-platform android-arm64 \
             --build-name "${base_version}-la8dka.${{ github.run_number }}" \
