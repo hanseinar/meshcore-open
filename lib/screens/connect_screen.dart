@@ -177,22 +177,47 @@ class _RemoteRadioTile extends StatelessWidget {
     final sharing = PlatformInfo.isWindows || PlatformInfo.isLinux;
     if (!sharing && !PlatformInfo.isMobile) return const SizedBox.shrink();
     final l10n = context.l10n;
+    // Large text on a small screen leaves room for one line.
+    final roomy =
+        MediaQuery.sizeOf(context).height >= 600 &&
+        MediaQuery.textScalerOf(context).scale(10) <= 13;
     return MeshCard(
-      padding: EdgeInsets.zero,
+      key: const ValueKey('remote_radio_tile'),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) =>
               sharing ? const ShareRadioScreen() : const RemoteRadioScreen(),
         ),
       ),
-      child: ListTile(
-        key: const ValueKey('remote_radio_tile'),
-        leading: Icon(sharing ? Icons.cell_tower : Icons.home_outlined),
-        title: Text(sharing ? l10n.shareRadio_title : l10n.remoteRadio_title),
-        subtitle: Text(
-          sharing ? l10n.shareRadio_subtitle : l10n.remoteRadio_subtitle,
-        ),
-        trailing: const Icon(Icons.chevron_right),
+      child: Row(
+        children: [
+          Icon(sharing ? Icons.cell_tower : Icons.home_outlined),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  sharing ? l10n.shareRadio_title : l10n.remoteRadio_title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                if (roomy)
+                  Text(
+                    sharing
+                        ? l10n.shareRadio_subtitle
+                        : l10n.remoteRadio_subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
       ),
     );
   }

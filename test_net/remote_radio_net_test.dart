@@ -38,6 +38,7 @@ Matcher _fails(RemoteRadioError error) =>
 
 void main() {
   test('pair, talk, come back, and be blocked', () async {
+    // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({});
     await PrefsManager.initialize();
     final radio = await _startRadio();

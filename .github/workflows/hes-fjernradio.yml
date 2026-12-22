@@ -55,6 +55,31 @@ jobs:
           dart run iroh_quic:setup
           flutter test -r expanded test_net
 
+  # The new pages in Norwegian, as base64 PNGs in the log.
+  screens:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+      - shell: bash
+        env:
+          LA8DKA_SCREENSHOT_DIR: ${{ runner.temp }}/shots
+        run: |
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
+          flutter test integration_test/remote_radio_screens_test.dart -d windows
+      - if: always()
+        shell: pwsh
+        run: |
+          foreach ($f in Get-ChildItem (Join-Path $env:RUNNER_TEMP "shots") -Filter *.png) {
+            Write-Host "--- BEGIN $($f.Name)"
+            $s = [Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))
+            for ($i = 0; $i -lt $s.Length; $i += 4000) { Write-Host $s.Substring($i, [Math]::Min(4000, $s.Length - $i)) }
+            Write-Host "--- END $($f.Name)"
+          }
+
   apk:
     # Publish only what passed the tests: the app offers this build as an
     # update.

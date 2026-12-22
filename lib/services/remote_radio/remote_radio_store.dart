@@ -61,7 +61,10 @@ class RemoteRadioStore {
   Future<void> setSharing(bool value) =>
       PrefsManager.instance.setBool(_sharing, value);
 
-  static List<T> _loadList<T extends Object>(String key, T? Function(Object?) parse) {
+  static List<T> _loadList<T extends Object>(
+    String key,
+    T? Function(Object?) parse,
+  ) {
     final json = _decode(key);
     return json is List ? json.map(parse).nonNulls.toList() : [];
   }
