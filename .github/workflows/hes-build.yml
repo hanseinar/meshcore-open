@@ -157,10 +157,20 @@ jobs:
         run: |
           flutter pub get
           base_version=$(sed -n 's/^version: \([^+]*\).*/\1/p' pubspec.yaml)
+          # Without --target-platform Flutter also packs armeabi-v7a and x86_64
+          # (about 164 MB), whatever abiFilters in build.gradle.kts says.
           flutter build apk --release --no-pub \
+            --target-platform android-arm64 \
             --build-name "${base_version}-la8dka.${{ github.run_number }}" \
             --build-number "$((1000 + ${{ github.run_number }}))"
           cp build/app/outputs/flutter-apk/app-release.apk MeshCore-Open-LA8DKA.apk
+
+      - name: Check that only arm64-v8a is packed
+        run: |
+          abis=$(unzip -Z1 MeshCore-Open-LA8DKA.apk 'lib/*' | cut -d/ -f2 | sort -u)
+          echo "ABIs: $abis"
+          stat -c 'APK size: %s bytes' MeshCore-Open-LA8DKA.apk
+          [ "$abis" = "arm64-v8a" ]
 
       - name: Verify signature
         run: |
