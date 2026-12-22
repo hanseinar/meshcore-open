@@ -108,9 +108,7 @@ void main() {
 
     await show(const RemoteRadioScreen(), phone);
     await shot('5-phone-empty');
-    await RemoteRadioStore().savePc(
-      const RemotePc(id: 'a', name: 'STUE-PC'),
-    );
+    await RemoteRadioStore().savePc(const RemotePc(id: 'a', name: 'STUE-PC'));
     await show(const RemoteRadioScreen(), phone);
     await shot('6-phone-list');
     await tester.pumpWidget(const SizedBox());
