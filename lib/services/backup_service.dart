@@ -8,6 +8,7 @@ import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
 import '../models/app_settings.dart';
 import 'app_settings_service.dart';
+import 'remote_radio/remote_radio_store.dart';
 import '../storage/channel_store.dart';
 import '../storage/contact_store.dart';
 import '../storage/prefs_manager.dart';
@@ -1160,6 +1161,7 @@ class BackupService {
             );
       case BackupSection.appSettings:
         return !key.startsWith('flutter.') &&
+            !key.startsWith(RemoteRadioStore.keyPrefix) &&
             key != 'regions' &&
             !_startsWithAny(key, _scopedPreferencePrefixes);
     }

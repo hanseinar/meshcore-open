@@ -11,7 +11,9 @@ import '../utils/platform_info.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/mesh_ui.dart';
+import 'remote_radio_screen.dart';
 import 'scanner_screen.dart';
+import 'share_radio_screen.dart';
 import 'tcp_screen.dart';
 import 'usb_screen.dart';
 
@@ -138,6 +140,8 @@ class _ConnectScreenState extends State<ConnectScreen>
                       builder: (context, connector, _) =>
                           _ConnectionStatusHeader(connector: connector),
                     ),
+                  // LA8DKA fork: a radio on a PC at home.
+                  if (!cramped && !locked) const _RemoteRadioTile(),
                   Expanded(
                     child: TabBarView(
                       controller: _tabController,
@@ -159,6 +163,36 @@ class _ConnectScreenState extends State<ConnectScreen>
                   ),
                 ],
               ),
+      ),
+    );
+  }
+}
+
+/// Phones connect to a radio at home; a PC shares its radio.
+class _RemoteRadioTile extends StatelessWidget {
+  const _RemoteRadioTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final sharing = PlatformInfo.isWindows || PlatformInfo.isLinux;
+    if (!sharing && !PlatformInfo.isMobile) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    return MeshCard(
+      padding: EdgeInsets.zero,
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              sharing ? const ShareRadioScreen() : const RemoteRadioScreen(),
+        ),
+      ),
+      child: ListTile(
+        key: const ValueKey('remote_radio_tile'),
+        leading: Icon(sharing ? Icons.cell_tower : Icons.home_outlined),
+        title: Text(sharing ? l10n.shareRadio_title : l10n.remoteRadio_title),
+        subtitle: Text(
+          sharing ? l10n.shareRadio_subtitle : l10n.remoteRadio_subtitle,
+        ),
+        trailing: const Icon(Icons.chevron_right),
       ),
     );
   }

@@ -17,6 +17,8 @@ import '../l10n/l10n.dart';
 import '../models/app_settings.dart';
 import '../models/companion_radio_stats.dart';
 import '../services/app_settings_service.dart';
+import '../services/remote_radio/remote_radio_models.dart';
+import '../services/remote_radio/remote_radio_store.dart';
 import '../storage/last_radio_store.dart';
 import '../theme/mesh_theme.dart';
 import '../utils/app_logger.dart';
@@ -93,11 +95,19 @@ String? _linkAddress(MeshCoreConnector c) {
       : radio == null
       ? null
       : radio.canReconnectTcp
-      ? '${radio.tcpHost}:${radio.tcpPort}'
+      ? _tcpAddress(radio)
       : radio.transport == LastRadio.transportBle
       ? radio.bleRemoteId
       : null;
   return address == null || address.isEmpty ? null : address;
+}
+
+/// LA8DKA fork: the PC's name for a radio on a PC at home.
+String? _tcpAddress(LastRadio radio) {
+  final pcId = remotePcIdOf(radio.tcpHost);
+  return pcId == null
+      ? '${radio.tcpHost}:${radio.tcpPort}'
+      : RemoteRadioStore().pc(pcId)?.name;
 }
 
 bool _isBluetoothLink(MeshCoreConnector c) =>
