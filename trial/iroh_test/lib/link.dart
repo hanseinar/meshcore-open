@@ -95,7 +95,7 @@ class Host {
         if (conn == null) return;
         unawaited(_serve(conn));
       } on IrohException catch (e) {
-        log('Et tilkoblingsforsøk feilet: ${e.message}');
+        log('Avviste et ugyldig forsøk: ${e.message}');
       }
     }
   }

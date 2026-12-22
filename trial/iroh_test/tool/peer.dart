@@ -14,11 +14,11 @@ Future<void> main(List<String> args) async {
   final key = SecretKey.fromBytes(sha256.convert(args[1].codeUnits).bytes);
   final role = args[0];
   if (role != 'client') {
-    final host = Host(log: (l) => print('PC: $l'), onChange: () {});
+    final host = Host(log: (l) => stdout.writeln('PC: $l'), onChange: () {});
     await host.start(key);
     if (role == 'host') {
       await Future<void>.delayed(const Duration(minutes: 8));
-      print('RESULT host echoed=${host.echoed}');
+      stdout.writeln('RESULT host echoed=${host.echoed}');
       exit(host.echoed > 0 ? 0 : 1);
     }
     while (!host.relayOnline) {
@@ -27,12 +27,12 @@ Future<void> main(List<String> args) async {
     final code = decodeCode(host.code!);
     if (code.id != key.publicKey || code.relayUrls.isEmpty) exit(1);
   }
-  final client = Client(log: (l) => print('Mobil: $l'), onChange: () {});
+  final client = Client(log: (l) => stdout.writeln('Mobil: $l'), onChange: () {});
   unawaited(client.run(EndpointAddr(key.publicKey)));
   final deadline = DateTime.now().add(const Duration(minutes: 7));
   while (client.received < 15 && DateTime.now().isBefore(deadline)) {
     await Future<void>.delayed(const Duration(seconds: 1));
   }
-  print('RESULT ${client.summary().replaceAll('\n', '; ')}');
+  stdout.writeln('RESULT ${client.summary().replaceAll('\n', '; ')}');
   exit(client.received >= 15 ? 0 : 1);
 }
