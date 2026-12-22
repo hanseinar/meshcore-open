@@ -9,6 +9,7 @@ import '../helpers/mention_autocomplete.dart';
 import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../theme/mesh_theme.dart';
+import '../utils/platform_info.dart';
 import '../utils/radio_guard.dart';
 import 'byte_count_input.dart';
 import 'chat_background.dart';
@@ -374,6 +375,11 @@ class ChatComposer extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       hintText: context.l10n.chat_typeMessage,
+      // LA8DKA: on phones the keyboard's Enter key adds a line break and the
+      // round button sends. Desktop apps and desktop browsers send on Enter.
+      textInputAction: PlatformInfo.usesDesktopInput
+          ? TextInputAction.send
+          : TextInputAction.newline,
       onSubmitted: (_) {
         // Hardware Enter runs the send action with or without Shift (web,
         // desktop apps, iOS), so Shift+Enter adds a new line here instead.

@@ -78,6 +78,27 @@ void main() {
     await _tearDown(tester);
   });
 
+  for (final desktop in [false, true]) {
+    testWidgets(
+      'keyboard Enter ${desktop ? 'sends on desktop' : 'adds a line break on phones'}',
+      (tester) async {
+        PlatformInfo.debugIsDesktopOverride = desktop;
+        addTearDown(() => PlatformInfo.debugIsDesktopOverride = null);
+        final (connector, providers) = _shared ??= await _connect(tester);
+        final contact = connector.contacts.firstWhere(
+          (c) => c.type == advTypeChat,
+        );
+        await _pump(tester, providers, ChatScreen(contact: contact));
+        final field = tester.widget<TextField>(find.byType(TextField));
+        expect(
+          field.textInputAction,
+          desktop ? TextInputAction.send : TextInputAction.newline,
+        );
+        await _tearDown(tester);
+      },
+    );
+  }
+
   testWidgets('channel chat shows the same composer with the reply preview '
       'inside the bubble', (tester) async {
     final (connector, providers) = _shared ??= await _connect(tester);
