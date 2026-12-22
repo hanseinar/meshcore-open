@@ -228,15 +228,16 @@ class Client {
     StreamSubscription<List<PathInfo>>? sub;
     Connection? conn;
     try {
-      conn = await _guard(
+      final link = await _guard(
         ep.connect(target, fjerntestAlpn.codeUnits),
         connectTimeout,
         'Fikk ikke kontakt med PC-en, prøver igjen',
       );
+      conn = link;
       connects++;
       connectTime = clock.elapsed;
       log('Tilkoblet på ${clock.elapsedMilliseconds} ms');
-      sub = conn.pathsStream().listen((paths) {
+      sub = link.pathsStream().listen((paths) {
         final now = routeOf(paths);
         if (now != route && now != NetRoute.none) {
           route = now;
@@ -248,7 +249,7 @@ class Client {
         }
       }, onError: (_) {});
       final (send, recv) = await _guard(
-        conn.openBi(),
+        link.openBi(),
         replyTimeout,
         'Ingen svar',
       );
