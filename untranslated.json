@@ -1,5 +1,6 @@
 {
   "bg": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -350,6 +351,7 @@
   ],
 
   "cs": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -700,6 +702,7 @@
   ],
 
   "de": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -1050,6 +1053,7 @@
   ],
 
   "es": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -1400,6 +1404,7 @@
   ],
 
   "fr": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -1750,6 +1755,7 @@
   ],
 
   "hu": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -2100,6 +2106,7 @@
   ],
 
   "it": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -2450,6 +2457,7 @@
   ],
 
   "ja": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -2800,6 +2808,7 @@
   ],
 
   "ko": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -3150,6 +3159,7 @@
   ],
 
   "nl": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -3500,6 +3510,7 @@
   ],
 
   "pl": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -3850,6 +3861,7 @@
   ],
 
   "pt": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -4200,6 +4212,7 @@
   ],
 
   "pt_PT": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -4550,6 +4563,7 @@
   ],
 
   "ru": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -4900,6 +4914,7 @@
   ],
 
   "sk": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -5250,6 +5265,7 @@
   ],
 
   "sl": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -5600,6 +5616,7 @@
   ],
 
   "sv": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -5950,6 +5967,7 @@
   ],
 
   "uk": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",
@@ -6300,6 +6318,7 @@
   ],
 
   "zh": [
+    "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
     "channelParticipants_description",

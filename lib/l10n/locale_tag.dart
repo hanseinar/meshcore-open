@@ -24,4 +24,12 @@ String localeTag(Locale locale) {
 /// Flutter's own fallback is the first supported locale (bg), so English is
 /// put first for system languages the app does not support.
 Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) =>
-    basicLocaleListResolution(preferred, [const Locale('en'), ...supported]);
+    basicLocaleListResolution(preferred?.map(_bokmalForNorwegian).toList(), [
+      const Locale('en'),
+      ...supported,
+    ]);
+
+/// LA8DKA fork: some systems report Norwegian as the macrolanguage `no`
+/// instead of `nb` (Bokmål); the app's Norwegian is Bokmål.
+Locale _bokmalForNorwegian(Locale locale) =>
+    locale.languageCode == 'no' ? Locale('nb', locale.countryCode) : locale;

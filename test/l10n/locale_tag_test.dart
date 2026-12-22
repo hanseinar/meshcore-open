@@ -71,6 +71,21 @@ void main() {
     );
   });
 
+  testWidgets('Norwegian Bokmål is used for nb and for no', (tester) async {
+    expect(
+      await resolvedLocale(tester, const [Locale('nb', 'NO')]),
+      const Locale('nb'),
+    );
+    expect(
+      await resolvedLocale(tester, const [Locale('no', 'NO')]),
+      const Locale('nb'),
+    );
+    expect(
+      await resolvedLocale(tester, const [Locale('no')]),
+      const Locale('nb'),
+    );
+  });
+
   testWidgets('a saved language wins over the system language', (tester) async {
     expect(
       await resolvedLocale(tester, const [Locale('el', 'GR')], saved: 'de'),
