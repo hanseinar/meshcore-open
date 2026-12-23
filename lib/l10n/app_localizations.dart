@@ -18565,7 +18565,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareRadio_statusReady.
   ///
   /// In en, this message translates to:
-  /// **'Ready'**
+  /// **'Ready, no phone connected'**
   String get shareRadio_statusReady;
 
   /// No description provided for @shareRadio_statusInUse.
@@ -18801,6 +18801,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the radio on this PC instead'**
   String get shareRadio_useHere;
+
+  /// No description provided for @shareRadio_internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get shareRadio_internet;
+
+  /// No description provided for @shareRadio_internetOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected, phones can reach this PC'**
+  String get shareRadio_internetOn;
+
+  /// No description provided for @shareRadio_internetOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get shareRadio_internetOff;
+
+  /// No description provided for @shareRadio_phoneNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None connected'**
+  String get shareRadio_phoneNone;
+
+  /// No description provided for @shareRadio_phoneSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, connected since {time}'**
+  String shareRadio_phoneSince(String name, String time);
+
+  /// No description provided for @shareRadio_route.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get shareRadio_route;
+
+  /// No description provided for @shareRadio_routeDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct, {address}, {ms} ms'**
+  String shareRadio_routeDirect(String address, int ms);
+
+  /// No description provided for @shareRadio_routeRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Through a relay, {ms} ms'**
+  String shareRadio_routeRelay(int ms);
+
+  /// No description provided for @shareRadio_radioIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened when a phone connects'**
+  String get shareRadio_radioIdle;
+
+  /// No description provided for @shareRadio_radioNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not answer'**
+  String get shareRadio_radioNoAnswer;
+
+  /// No description provided for @shareRadio_radioSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Open, nothing received yet'**
+  String get shareRadio_radioSilent;
+
+  /// No description provided for @shareRadio_radioHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Last data {time}'**
+  String shareRadio_radioHeard(String time);
+
+  /// No description provided for @shareRadio_events.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest events'**
+  String get shareRadio_events;
+
+  /// No description provided for @shareRadio_unknownPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown phone'**
+  String get shareRadio_unknownPhone;
+
+  /// No description provided for @shareRadio_eventOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC is online'**
+  String get shareRadio_eventOnline;
+
+  /// No description provided for @shareRadio_eventOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The PC lost its internet connection'**
+  String get shareRadio_eventOffline;
+
+  /// No description provided for @shareRadio_eventConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} connected'**
+  String shareRadio_eventConnected(String name);
+
+  /// No description provided for @shareRadio_eventDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} disconnected'**
+  String shareRadio_eventDisconnected(String name);
+
+  /// No description provided for @shareRadio_eventNotPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'A phone that is not added here tried to connect. Choose Add phone and scan the code on it.'**
+  String get shareRadio_eventNotPaired;
+
+  /// No description provided for @shareRadio_eventBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is blocked and was turned away'**
+  String shareRadio_eventBlocked(String name);
+
+  /// No description provided for @shareRadio_eventBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was turned away, another phone uses the radio'**
+  String shareRadio_eventBusy(String name);
+
+  /// No description provided for @shareRadio_eventRadioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio did not answer'**
+  String get shareRadio_eventRadioFailed;
+
+  /// No description provided for @shareRadio_eventRadioLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost contact with the radio'**
+  String get shareRadio_eventRadioLost;
 }
 
 class _AppLocalizationsDelegate
