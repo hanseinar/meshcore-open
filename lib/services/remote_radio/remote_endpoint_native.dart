@@ -98,6 +98,24 @@ class _IrohPipe implements RemotePipe {
   String get peerId => _connection.remoteId.toZ32();
 
   @override
+  RemoteRoute? get route {
+    final paths = _connection.paths;
+    final path =
+        paths.where((p) => p.isSelected).firstOrNull ?? paths.firstOrNull;
+    if (path == null) return null;
+    return RemoteRoute(
+      relay: path.isRelay,
+      rtt: path.rtt,
+      address: path.isRelay ? null : _ipPattern.stringMatch(path.remoteAddr),
+    );
+  }
+
+  /// iroh gives the address as debug text only.
+  static final RegExp _ipPattern = RegExp(
+    r'\d{1,3}(\.\d{1,3}){3}|(?<=\[)[0-9a-fA-F:]+(?=\])',
+  );
+
+  @override
   Future<Uint8List?> read() async => (await _streams).$2.read(4096);
 
   @override

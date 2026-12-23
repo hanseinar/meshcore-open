@@ -385,7 +385,7 @@ jobs:
   # real app with the built-in review-mode radio. PNGs are printed to the job
   # log as base64 between "--- BEGIN <name>" and "--- END <name>" markers.
   windows-screens:
-    if: github.ref == 'refs/heads/hes'
+    if: github.ref == 'refs/heads/hes' || startsWith(github.ref, 'refs/heads/hes-nb')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -406,6 +406,7 @@ jobs:
         run: |
           flutter pub add 'dev:integration_test:{"sdk":"flutter"}'
           flutter test integration_test/screenshots_test.dart -d windows
+          flutter test integration_test/remote_radio_screens_test.dart -d windows
 
       - name: Print screenshots
         if: always()

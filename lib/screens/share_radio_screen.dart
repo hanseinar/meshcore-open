@@ -52,9 +52,15 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
   bool? _autostart;
   bool? _closeToTray;
 
+  /// Keeps the times in the status fresh while a phone is connected.
+  late final Timer _ticker = Timer.periodic(const Duration(seconds: 2), (_) {
+    if (mounted && _service.activePhoneId != null) setState(() {});
+  });
+
   @override
   void initState() {
     super.initState();
+    _ticker;
     final saved = _service.radio;
     if (saved != null) {
       _choice = saved.usbPort ?? _network;
@@ -67,6 +73,7 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
 
   @override
   void dispose() {
+    _ticker.cancel();
     _host.dispose();
     _port.dispose();
     super.dispose();
@@ -194,6 +201,7 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
                 padding: const EdgeInsets.only(top: 12, bottom: 32),
                 children: [
                   _buildStatus(context),
+                  if (_service.sharing) _buildDetails(context),
                   MeshCard(
                     padding: EdgeInsets.zero,
                     child: SwitchListTile(
@@ -211,6 +219,10 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
                   _buildRadio(context),
                   SectionHeader(l10n.shareRadio_phones),
                   _buildPhones(context),
+                  if (_service.events.isNotEmpty) ...[
+                    SectionHeader(l10n.shareRadio_events),
+                    _buildEvents(context),
+                  ],
                   if (_autostart != null) ...[
                     SectionHeader(l10n.shareRadio_background),
                     _buildBackground(context),
@@ -263,6 +275,94 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildDetails(BuildContext context) {
+    final l10n = context.l10n;
+    final phone = _service.phones
+        .where((p) => p.id == _service.activePhoneId)
+        .firstOrNull;
+    final since = _service.activeSince;
+    final route = _service.activeRoute;
+    final heard = _service.radioLastHeard;
+    return MeshCard(
+      child: Column(
+        children: [
+          _StatusRow(
+            l10n.shareRadio_internet,
+            _service.online
+                ? l10n.shareRadio_internetOn
+                : l10n.shareRadio_internetOff,
+          ),
+          _StatusRow(
+            l10n.shareRadio_phoneLabel,
+            phone == null
+                ? l10n.shareRadio_phoneNone
+                : since == null
+                ? phone.name
+                : l10n.shareRadio_phoneSince(phone.name, _time(since)),
+          ),
+          if (route != null)
+            _StatusRow(
+              l10n.shareRadio_route,
+              route.relay
+                  ? l10n.shareRadio_routeRelay(route.rtt.inMilliseconds)
+                  : l10n.shareRadio_routeDirect(
+                      route.address ?? '?',
+                      route.rtt.inMilliseconds,
+                    ),
+            ),
+          _StatusRow(
+            l10n.shareRadio_radio,
+            _service.radioFailed
+                ? l10n.shareRadio_radioNoAnswer
+                : since == null
+                ? l10n.shareRadio_radioIdle
+                : heard == null
+                ? l10n.shareRadio_radioSilent
+                : l10n.shareRadio_radioHeard(_time(heard)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEvents(BuildContext context) => MeshCard(
+    child: Column(
+      children: [
+        for (final event in _service.events.take(8))
+          _StatusRow(_time(event.time), _describeEvent(context, event)),
+      ],
+    ),
+  );
+
+  String _describeEvent(BuildContext context, ShareEvent event) {
+    final l10n = context.l10n;
+    final phone = event.phone ?? l10n.shareRadio_unknownPhone;
+    return switch (event.type) {
+      ShareEventType.online => l10n.shareRadio_eventOnline,
+      ShareEventType.offline => l10n.shareRadio_eventOffline,
+      ShareEventType.phoneConnected => l10n.shareRadio_eventConnected(phone),
+      ShareEventType.phoneDisconnected => l10n.shareRadio_eventDisconnected(
+        phone,
+      ),
+      ShareEventType.radioFailed => l10n.shareRadio_eventRadioFailed,
+      ShareEventType.radioLost => l10n.shareRadio_eventRadioLost,
+      ShareEventType.phoneRefused => switch (event.error) {
+        RemoteRadioError.blocked => l10n.shareRadio_eventBlocked(phone),
+        RemoteRadioError.busy => l10n.shareRadio_eventBusy(phone),
+        _ => l10n.shareRadio_eventNotPaired,
+      },
+    };
+  }
+
+  /// The time, with seconds, and the date when it is not today.
+  String _time(DateTime time) {
+    String two(int n) => n.toString().padLeft(2, '0');
+    final clock = '${two(time.hour)}:${two(time.minute)}:${two(time.second)}';
+    return DateUtils.isSameDay(time, DateTime.now())
+        ? clock
+        : '${MaterialLocalizations.of(context).formatShortMonthDay(time)} $clock';
   }
 
   Widget _buildBackground(BuildContext context) {
@@ -445,6 +545,40 @@ class _ShareRadioScreenState extends State<ShareRadioScreen> {
     return l10n.shareRadio_lastSeen(
       '${material.formatShortDate(seen)} '
       '${material.formatTimeOfDay(TimeOfDay.fromDateTime(seen), alwaysUse24HourFormat: true)}',
+    );
+  }
+}
+
+class _StatusRow extends StatelessWidget {
+  const _StatusRow(this.label, this.value);
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 2,
+            child: Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 5,
+            child: Text(value, style: theme.textTheme.bodyMedium),
+          ),
+        ],
+      ),
     );
   }
 }
