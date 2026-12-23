@@ -53,9 +53,8 @@ class _PhonePipe implements RemotePipe {
   Future<Uint8List?> read() => _end.future;
 
   @override
-  Future<Uint8List> readExact(int length) async => Uint8List.fromList(
-    _greeting++ == 0 ? [0, 2] : '{}'.codeUnits,
-  );
+  Future<Uint8List> readExact(int length) async =>
+      Uint8List.fromList(_greeting++ == 0 ? [0, 2] : '{}'.codeUnits);
 
   @override
   Future<void> write(Uint8List data) async {}
@@ -146,7 +145,11 @@ void main() {
     await shot('1-connect-pc');
 
     await RemoteRadioStore().savePhones([
-      RemotePhone(id: 'a-phone-id', name: 'Mobil 1', lastSeen: DateTime(2026, 12, 22)),
+      RemotePhone(
+        id: 'a-phone-id',
+        name: 'Mobil 1',
+        lastSeen: DateTime(2026, 12, 22),
+      ),
       const RemotePhone(id: 'b', name: 'Nettbrett', blocked: true),
     ]);
     final service = RemoteShareService(openRadio: (_) async => _Radio());
