@@ -11,6 +11,33 @@ import 'shared_radio_port.dart';
 
 typedef OpenRadio = Future<SharedRadioPort> Function(SharedRadio radio);
 
+enum ShareEventType {
+  online,
+  offline,
+  phoneConnected,
+  phoneDisconnected,
+  phoneRefused,
+  radioFailed,
+  radioLost,
+}
+
+/// Something that happened while sharing, for the list on the page.
+class ShareEvent {
+  const ShareEvent(this.time, this.type, {this.phone, this.error});
+
+  final DateTime time;
+  final ShareEventType type;
+
+  /// The phone's name; null for a phone that is not on the list.
+  final String? phone;
+
+  /// Why a phone was refused.
+  final RemoteRadioError? error;
+
+  bool sameAs(ShareEvent other) =>
+      type == other.type && phone == other.phone && error == other.error;
+}
+
 /// Shares this PC's radio with approved phones, one at a time. The radio is
 /// open only while a phone uses it.
 class RemoteShareService extends ChangeNotifier {
@@ -27,6 +54,8 @@ class RemoteShareService extends ChangeNotifier {
   /// Phones that have connected but not greeted yet.
   static const int _maxWaiting = 8;
 
+  static const int _maxEvents = 20;
+
   final RemoteRadioStore _store;
   final OpenRadio openRadio;
 
@@ -37,6 +66,8 @@ class RemoteShareService extends ChangeNotifier {
   _Session? _session;
   bool _sharing = false;
   bool _radioFailed = false;
+  bool _wasOnline = false;
+  final List<ShareEvent> _events = [];
   int _generation = 0;
   int _waiting = 0;
   String _phoneLabel = 'Phone';
@@ -55,6 +86,38 @@ class RemoteShareService extends ChangeNotifier {
   List<RemotePhone> get phones => _access.phones;
 
   String? get activePhoneId => _session?.pipe.peerId;
+
+  /// Since when [activePhoneId] uses the radio; null while the radio opens.
+  DateTime? get activeSince => _session?.since;
+
+  RemoteRoute? get activeRoute => _session?.pipe.route;
+
+  /// When the radio last sent something to the phone.
+  DateTime? get radioLastHeard => _session?.radioLastHeard;
+
+  /// Newest first, since the program started.
+  List<ShareEvent> get events => List.unmodifiable(_events);
+
+  void _log(ShareEventType type, {String? phoneId, RemoteRadioError? error}) {
+    final event = ShareEvent(
+      DateTime.now(),
+      type,
+      phone: phones.where((p) => p.id == phoneId).firstOrNull?.name,
+      error: error,
+    );
+    // A phone that keeps trying fills one line, with the last time.
+    if (_events.isNotEmpty && _events.first.sameAs(event)) _events.removeAt(0);
+    _events.insert(0, event);
+    if (_events.length > _maxEvents) _events.removeLast();
+  }
+
+  void _onEndpointChange() {
+    if (_wasOnline != online) {
+      _wasOnline = online;
+      _log(online ? ShareEventType.online : ShareEventType.offline);
+    }
+    notifyListeners();
+  }
 
   DateTime? get codeExpires => _access.codeExpires;
 
@@ -79,6 +142,7 @@ class RemoteShareService extends ChangeNotifier {
   Future<void> stop() async {
     if (!_sharing) return;
     _sharing = false;
+    _wasOnline = false;
     _generation++;
     _retry?.cancel();
     _access.cancelToken();
@@ -103,8 +167,8 @@ class RemoteShareService extends ChangeNotifier {
         return;
       }
       _endpoint = endpoint;
-      _endpointChanges = endpoint.changes.listen((_) => notifyListeners());
-      notifyListeners();
+      _endpointChanges = endpoint.changes.listen((_) => _onEndpointChange());
+      _onEndpointChange();
       unawaited(_acceptLoop(endpoint));
     } catch (e) {
       appLogger.warn('Remote radio could not start: $e');
@@ -144,17 +208,37 @@ class RemoteShareService extends ChangeNotifier {
     try {
       final refused = await _admit(session, token is String ? token : null);
       if (refused != null) {
+        // The radio's own line says it better.
+        if (refused != RemoteRadioError.radio) {
+          _log(
+            ShareEventType.phoneRefused,
+            phoneId: pipe.peerId,
+            error: refused,
+          );
+          notifyListeners();
+        }
         await writeGreeting(pipe, {'error': refused.name});
         await pipe.closeAfterWrite();
         return;
       }
       await writeGreeting(pipe, {'ok': true});
       appLogger.info('Remote radio: ${pipe.peerId.substring(0, 8)} connected');
+      session.since = DateTime.now();
+      _log(ShareEventType.phoneConnected, phoneId: pipe.peerId);
+      notifyListeners();
       await session.run();
     } catch (e) {
       appLogger.warn('Remote radio session ended: $e');
     } finally {
       await session.end();
+      if (session.since != null) {
+        _log(
+          session.radioLost
+              ? ShareEventType.radioLost
+              : ShareEventType.phoneDisconnected,
+          phoneId: pipe.peerId,
+        );
+      }
       if (identical(_session, session)) {
         _session = null;
         notifyListeners();
@@ -190,6 +274,7 @@ class RemoteShareService extends ChangeNotifier {
     } catch (e) {
       appLogger.warn('Remote radio: the radio did not open: $e');
       _radioFailed = true;
+      _log(ShareEventType.radioFailed);
     }
     notifyListeners();
     // The phone may have been blocked, or sharing stopped, while it opened.
@@ -257,24 +342,35 @@ class _Session {
   Future<void> _toPhone = Future<void>.value();
   Future<void>? _ending;
 
+  /// When the phone got the radio.
+  DateTime? since;
+  DateTime? radioLastHeard;
+  bool radioLost = false;
+
   bool get ended => _ending != null;
 
   Future<void> run() async {
     final radio = this.radio!;
     _fromRadio = radio.bytes.listen(
       (data) {
+        radioLastHeard = DateTime.now();
         // One at a time, in order.
         _toPhone = _toPhone.then((_) => pipe.write(data));
         _toPhone.catchError((_) => end()).ignore();
       },
-      onError: (_) => unawaited(end()),
-      onDone: () => unawaited(end()),
+      onError: (_) => _loseRadio(),
+      onDone: _loseRadio,
     );
     while (true) {
       final data = await pipe.read();
       if (data == null) return;
       await radio.write(data);
     }
+  }
+
+  void _loseRadio() {
+    if (!ended) radioLost = true;
+    unawaited(end());
   }
 
   Future<void> end() => _ending ??= _end();

@@ -29,6 +29,9 @@ class _Pipe implements RemotePipe {
   @override
   final String peerId;
 
+  @override
+  RemoteRoute? get route => null;
+
   void _wake() {
     if (!_news.isCompleted) _news.complete();
   }
@@ -120,6 +123,45 @@ void main() {
   tearDown(() => service.stop());
 
   String token() => service.access.newToken(DateTime.now());
+
+  test('tells what happened, newest first', () async {
+    Future<void> refusedPhone() async {
+      final (phone, pc) = _Pipe.pair('stranger-id');
+      unawaited(service.serve(pc));
+      await expectLater(
+        askForRadio(phone, null),
+        _refused(RemoteRadioError.notApproved),
+      );
+    }
+
+    await refusedPhone();
+    await refusedPhone();
+    final (phone, pc) = _Pipe.pair('phone-one-id');
+    final served = service.serve(pc);
+    await askForRadio(phone, token());
+    await pumpEventQueue();
+    expect(service.activeSince, isNotNull);
+    expect(service.radioLastHeard, isNull);
+    radios.single.out.add(_bytes([0x3e, 1, 0, 5]));
+    await pumpEventQueue();
+    expect(service.radioLastHeard, isNotNull);
+    await radios.single.out.close();
+    await served;
+    expect(service.events.map((e) => (e.type, e.phone)), [
+      (ShareEventType.radioLost, 'Phone 1'),
+      (ShareEventType.phoneConnected, 'Phone 1'),
+      (ShareEventType.phoneRefused, null),
+    ]);
+
+    openError = StateError('no radio');
+    final (again, pcAgain) = _Pipe.pair('phone-one-id');
+    unawaited(service.serve(pcAgain));
+    await expectLater(
+      askForRadio(again, null),
+      _refused(RemoteRadioError.radio),
+    );
+    expect(service.events.first.type, ShareEventType.radioFailed);
+  });
 
   test('passes bytes both ways and closes the radio afterwards', () async {
     final (phone, pc) = _Pipe.pair('phone-one-id');

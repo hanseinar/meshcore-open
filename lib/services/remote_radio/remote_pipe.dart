@@ -3,12 +3,26 @@ import 'dart:typed_data';
 
 import 'remote_radio_models.dart';
 
+/// The way between a phone and a PC: directly, or through a relay.
+class RemoteRoute {
+  const RemoteRoute({required this.relay, required this.rtt, this.address});
+
+  final bool relay;
+  final Duration rtt;
+
+  /// The other end's address on a direct way.
+  final String? address;
+}
+
 /// One two-way byte stream between a phone and a PC. Both ends have proved
 /// that they hold the key behind their ID, and everything is encrypted
 /// between them.
 abstract class RemotePipe {
   /// The other end's ID.
   String get peerId;
+
+  /// How the two ends reach each other now, or null when not known.
+  RemoteRoute? get route;
 
   /// The next bytes, or null at the end of the stream.
   Future<Uint8List?> read();

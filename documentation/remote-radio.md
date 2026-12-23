@@ -12,7 +12,7 @@ A new install asks what it is for: on a PC **Use the radio on this PC** or **Sha
 
 Phones can be renamed, blocked or removed on the PC. Blocking cuts the connection at once.
 
-A PC that shares opens on the sharing page. There, **Start with Windows** starts the program hidden by the clock (`--tray`), closing the window can leave it there, and **Hide by the clock now** does it at once.
+A PC that shares opens on the sharing page. It shows whether the PC is online, which phone is connected and since when, whether the way is direct (with the phone's address) or through a relay, when the radio last sent data, and the latest events, refused phones included. There, **Start with Windows** starts the program hidden by the clock (`--tray`), closing the window can leave it there, and **Hide by the clock now** does it at once.
 
 ## Limits
 

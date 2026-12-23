@@ -10629,7 +10629,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareRadio_statusStarting => 'Connecting to the internet…';
 
   @override
-  String get shareRadio_statusReady => 'Ready';
+  String get shareRadio_statusReady => 'Ready, no phone connected';
 
   @override
   String shareRadio_statusInUse(String name) {
@@ -10762,4 +10762,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareRadio_useHere => 'Use the radio on this PC instead';
+
+  @override
+  String get shareRadio_internet => 'Internet';
+
+  @override
+  String get shareRadio_internetOn => 'Connected, phones can reach this PC';
+
+  @override
+  String get shareRadio_internetOff => 'Not connected';
+
+  @override
+  String get shareRadio_phoneNone => 'None connected';
+
+  @override
+  String shareRadio_phoneSince(String name, String time) {
+    return '$name, connected since $time';
+  }
+
+  @override
+  String get shareRadio_route => 'Connection';
+
+  @override
+  String shareRadio_routeDirect(String address, int ms) {
+    return 'Direct, $address, $ms ms';
+  }
+
+  @override
+  String shareRadio_routeRelay(int ms) {
+    return 'Through a relay, $ms ms';
+  }
+
+  @override
+  String get shareRadio_radioIdle => 'Opened when a phone connects';
+
+  @override
+  String get shareRadio_radioNoAnswer => 'Did not answer';
+
+  @override
+  String get shareRadio_radioSilent => 'Open, nothing received yet';
+
+  @override
+  String shareRadio_radioHeard(String time) {
+    return 'Last data $time';
+  }
+
+  @override
+  String get shareRadio_events => 'Latest events';
+
+  @override
+  String get shareRadio_unknownPhone => 'Unknown phone';
+
+  @override
+  String get shareRadio_eventOnline => 'The PC is online';
+
+  @override
+  String get shareRadio_eventOffline => 'The PC lost its internet connection';
+
+  @override
+  String shareRadio_eventConnected(String name) {
+    return '$name connected';
+  }
+
+  @override
+  String shareRadio_eventDisconnected(String name) {
+    return '$name disconnected';
+  }
+
+  @override
+  String get shareRadio_eventNotPaired =>
+      'A phone that is not added here tried to connect. Choose Add phone and scan the code on it.';
+
+  @override
+  String shareRadio_eventBlocked(String name) {
+    return '$name is blocked and was turned away';
+  }
+
+  @override
+  String shareRadio_eventBusy(String name) {
+    return '$name was turned away, another phone uses the radio';
+  }
+
+  @override
+  String get shareRadio_eventRadioFailed => 'The radio did not answer';
+
+  @override
+  String get shareRadio_eventRadioLost => 'Lost contact with the radio';
 }

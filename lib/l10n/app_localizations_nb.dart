@@ -11141,7 +11141,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get shareRadio_statusStarting => 'Kobler til internett …';
 
   @override
-  String get shareRadio_statusReady => 'Klar';
+  String get shareRadio_statusReady => 'Klar, ingen mobil tilkoblet';
 
   @override
   String shareRadio_statusInUse(String name) {
@@ -11275,4 +11275,90 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get shareRadio_useHere => 'Bruk radioen på denne PC-en i stedet';
+
+  @override
+  String get shareRadio_internet => 'Internett';
+
+  @override
+  String get shareRadio_internetOn => 'Tilkoblet, mobiler kan nå denne PC-en';
+
+  @override
+  String get shareRadio_internetOff => 'Ikke tilkoblet';
+
+  @override
+  String get shareRadio_phoneNone => 'Ingen tilkoblet';
+
+  @override
+  String shareRadio_phoneSince(String name, String time) {
+    return '$name, tilkoblet siden $time';
+  }
+
+  @override
+  String get shareRadio_route => 'Forbindelse';
+
+  @override
+  String shareRadio_routeDirect(String address, int ms) {
+    return 'Direkte, $address, $ms ms';
+  }
+
+  @override
+  String shareRadio_routeRelay(int ms) {
+    return 'Via relé, $ms ms';
+  }
+
+  @override
+  String get shareRadio_radioIdle => 'Åpnes når en mobil kobler til';
+
+  @override
+  String get shareRadio_radioNoAnswer => 'Svarte ikke';
+
+  @override
+  String get shareRadio_radioSilent => 'Åpen, ingenting mottatt ennå';
+
+  @override
+  String shareRadio_radioHeard(String time) {
+    return 'Siste data $time';
+  }
+
+  @override
+  String get shareRadio_events => 'Siste hendelser';
+
+  @override
+  String get shareRadio_unknownPhone => 'Ukjent mobil';
+
+  @override
+  String get shareRadio_eventOnline => 'PC-en er på nett';
+
+  @override
+  String get shareRadio_eventOffline => 'PC-en mistet internett';
+
+  @override
+  String shareRadio_eventConnected(String name) {
+    return '$name koblet til';
+  }
+
+  @override
+  String shareRadio_eventDisconnected(String name) {
+    return '$name koblet fra';
+  }
+
+  @override
+  String get shareRadio_eventNotPaired =>
+      'En mobil som ikke er lagt til her, prøvde å koble til. Velg Legg til mobil og skann koden på den.';
+
+  @override
+  String shareRadio_eventBlocked(String name) {
+    return '$name er sperret og ble avvist';
+  }
+
+  @override
+  String shareRadio_eventBusy(String name) {
+    return '$name ble avvist, en annen mobil bruker radioen';
+  }
+
+  @override
+  String get shareRadio_eventRadioFailed => 'Radioen svarte ikke';
+
+  @override
+  String get shareRadio_eventRadioLost => 'Mistet kontakten med radioen';
 }
