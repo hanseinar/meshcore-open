@@ -24,10 +24,14 @@ class _Pc {
 
   Future<void> run() async {
     while (true) {
-      final connection = await endpoint.accept();
-      if (connection == null) return;
-      connections++;
-      unawaited(_connection(connection));
+      try {
+        final connection = await endpoint.accept();
+        if (connection == null) return;
+        connections++;
+        unawaited(_connection(connection));
+      } on IrohException {
+        // Late answers from relays end up here; they are no phone.
+      }
     }
   }
 
