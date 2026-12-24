@@ -79,14 +79,13 @@ class RemoteLinks {
 
   static const Duration _look = Duration(seconds: 3);
 
-  /// Without a word from the radio for this long, the PC is asked whether it
-  /// is still there.
-  static const Duration _quiet = Duration(seconds: 20);
+  /// Wi-Fi at home may hold everything back for some seconds while Bluetooth
+  /// is busy. A radio in use is not given up for that.
+  static const Duration _patience = Duration(seconds: 12);
 
   Timer? _watch;
   bool _looking = false;
   String? _lastNetwork;
-  DateTime _heard = DateTime.now();
 
   /// The PC with its radios as they are now, saved for next time.
   Future<RemotePc> refresh(RemotePc pc) =>
@@ -108,12 +107,11 @@ class RemoteLinks {
       await askForRadio(pipe, null, radio: radioId).timeout(_answer);
       problem.value = null;
       _radios.update(pc.id, (n) => n + 1, ifAbsent: () => 1);
-      _heard = DateTime.now();
       if (known.radios != null) {
         _lastNetwork = null;
         _watch ??= Timer.periodic(_look, (_) => unawaited(_lookAfter()));
       }
-      return _RadioPipe(pipe, () => _heard = DateTime.now(), () {
+      return _RadioPipe(pipe, () {
         final left = _radios[pc.id]! - 1;
         left == 0 ? _radios.remove(pc.id) : _radios[pc.id] = left;
         if (_radios.isEmpty) {
@@ -134,7 +132,8 @@ class RemoteLinks {
 
   /// When the phone moves from Wi-Fi to the mobile network, the connection
   /// looks fine for a long time after it is dead. Finds out within seconds,
-  /// and cuts it, so the app connects again by itself.
+  /// and cuts it, so the app connects again by itself. Without a change of
+  /// network it is never cut here: iroh closes it after 30 s of silence.
   Future<void> _lookAfter() async {
     if (_looking) return;
     _looking = true;
@@ -142,14 +141,12 @@ class RemoteLinks {
       final now = await _network();
       final moved = _lastNetwork != null && now != _lastNetwork;
       _lastNetwork = now;
-      final quiet = DateTime.now().difference(_heard) > _quiet;
-      if (!moved && !quiet) return;
+      if (!moved) return;
       for (final id in [..._radios.keys]) {
         final connection = _connections[id];
         if (connection == null || (_store.pc(id)?.radios) == null) continue;
         try {
-          await _talk(connection, {'do': 'list'}, _alive);
-          _heard = DateTime.now();
+          await _talk(connection, {'do': 'list'}, _patience);
         } on RemoteRadioException {
           rethrow;
         } catch (_) {
@@ -358,10 +355,9 @@ class RemoteLinks {
 }
 
 class _RadioPipe implements RemotePipe {
-  _RadioPipe(this._pipe, this.onHeard, this.onClose);
+  _RadioPipe(this._pipe, this.onClose);
 
   final RemotePipe _pipe;
-  final VoidCallback onHeard;
   final VoidCallback onClose;
   bool _closed = false;
 
@@ -372,11 +368,7 @@ class _RadioPipe implements RemotePipe {
   RemoteRoute? get route => _pipe.route;
 
   @override
-  Future<Uint8List?> read() async {
-    final data = await _pipe.read();
-    onHeard();
-    return data;
-  }
+  Future<Uint8List?> read() => _pipe.read();
 
   @override
   Future<Uint8List> readExact(int length) => _pipe.readExact(length);

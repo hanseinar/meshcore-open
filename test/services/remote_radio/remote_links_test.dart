@@ -117,13 +117,30 @@ void main() {
       pc
         ..network = 'wifi'
         ..connections.single.dead = true;
-      await lost.timeout(const Duration(seconds: 10));
+      await lost.timeout(const Duration(seconds: 17));
       await Future<void>.delayed(const Duration(milliseconds: 100));
       expect(transport.isConnected, isFalse);
       await transport.connect(host: remoteHostFor('pc', 'a'), port: 1);
       expect(pc.dials, 2);
       await transport.disconnect();
     },
+  );
+
+  test(
+    'a short break on the same network does not cut the radio off',
+    () async {
+      final transport = TcpTransportService();
+      await transport.connect(host: remoteHostFor('pc', 'a'), port: 1);
+      pc.connections.single.dead = true;
+      await Future<void>.delayed(const Duration(seconds: 26));
+      pc.connections.single.dead = false;
+      final frame = transport.frameStream.first;
+      await transport.write(Uint8List.fromList([5]));
+      expect(await frame, [5]);
+      expect(pc.dials, 1);
+      await transport.disconnect();
+    },
+    timeout: const Timeout(Duration(seconds: 60)),
   );
 
   test('tells why the radio in use is out of reach', () async {
