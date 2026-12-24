@@ -115,7 +115,9 @@ class RemoteLinks {
   Future<List<FoundRadio>> find(RemotePc pc) async {
     final answer = await _ask(pc, {'do': 'find'}, _finding);
     final found = answer['found'];
-    return found is List ? found.map(FoundRadio.fromJson).nonNulls.toList() : [];
+    return found is List
+        ? found.map(FoundRadio.fromJson).nonNulls.toList()
+        : [];
   }
 
   /// Returns the new radio's ID.
@@ -145,6 +147,9 @@ class RemoteLinks {
     await _ask(pc, {'do': 'remove', 'radio': radioId}, _answer),
   );
 
+  /// Lets go of a PC that is no longer on the list.
+  Future<void> forget(String pcId) => _drop(pcId);
+
   Future<RemotePc> _saveRadios(
     RemotePc pc,
     Map<Object?, Object?> answer,
@@ -154,7 +159,8 @@ class RemoteLinks {
       name: name is String && name.isNotEmpty ? name : null,
       radios: RemoteRadio.listFrom(answer['radios']),
     );
-    await _store.savePc(fresh);
+    // Forgotten while it answered: then it stays forgotten.
+    if (_store.pc(pc.id) != null) await _store.savePc(fresh);
     _answered[pc.id] = DateTime.now();
     return fresh;
   }
@@ -186,7 +192,9 @@ class RemoteLinks {
 
   /// A connection that has just answered, and the PC as it told about itself.
   /// After a change of network the old one may look fine and be dead.
-  Future<(RemoteConnection, RemotePc)> _connection(RemotePc pc) async {
+  Future<(RemoteConnection, RemotePc)> _connection(RemotePc asked) async {
+    // Whoever asks may hold a copy from before the last answer.
+    final pc = _store.pc(asked.id) ?? asked;
     final old = _connections[pc.id];
     if (old != null && !old.isClosed) {
       final inUse = _radios.containsKey(pc.id);
@@ -194,7 +202,7 @@ class RemoteLinks {
       final answered = _answered[pc.id];
       if (answered != null &&
           DateTime.now().difference(answered) < _justAnswered) {
-        return (old, _store.pc(pc.id) ?? pc);
+        return (old, pc);
       }
       try {
         // Busy with a radio it may be slow, and is worth waiting for.

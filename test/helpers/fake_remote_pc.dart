@@ -82,7 +82,7 @@ class FakeConnection implements RemoteConnection {
   FakeConnection(this.pc);
 
   final FakeRemotePc pc;
-  final List<_Stream> streams = [];
+  final List<RemotePipe> streams = [];
 
   /// Looks open, but nothing comes through any more.
   bool dead = false;
@@ -92,15 +92,16 @@ class FakeConnection implements RemoteConnection {
 
   @override
   RemotePipe open() {
-    streams.add(_Stream(this));
-    return streams.last;
+    final stream = _Stream(this);
+    streams.add(stream);
+    return stream;
   }
 
   @override
   Future<void> close() async {
     isClosed = true;
     for (final stream in streams) {
-      stream._end();
+      await stream.close();
     }
   }
 }

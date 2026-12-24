@@ -229,6 +229,8 @@ class _RadiosScreenState extends State<RadiosScreen> {
             await _letGo(_pcKey(pc, r));
           }
           await _store.removePc(pc.id);
+          await RemoteLinks.instance.forget(pc.id);
+          _silent.remove(pc.id);
           _reload();
         }
     }

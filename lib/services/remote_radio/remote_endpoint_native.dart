@@ -88,9 +88,12 @@ class RemoteEndpoint {
 
 class _IrohConnection implements RemoteConnection {
   _IrohConnection(this._connection) {
-    _connection.closed().then((_) => _closed = true, onError: (_) {
-      _closed = true;
-    });
+    _connection.closed().then(
+      (_) => _closed = true,
+      onError: (_) {
+        _closed = true;
+      },
+    );
   }
 
   final Connection _connection;

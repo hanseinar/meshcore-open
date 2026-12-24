@@ -321,9 +321,7 @@ class _AddRadioScreenState extends State<AddRadioScreen> {
     final radios = pc.radios;
     if (radios == null || radios.length == 1) {
       // Only one to choose from.
-      return Navigator.of(
-        context,
-      ).pop(AddedRadio(pc.id, radios?.single.id));
+      return Navigator.of(context).pop(AddedRadio(pc.id, radios?.single.id));
     }
     if (radios.isNotEmpty) return Navigator.of(context).pop();
     // The next step is its first radio.
@@ -339,9 +337,9 @@ class _AddRadioScreenState extends State<AddRadioScreen> {
     final had = connector.isConnected;
     if (had) await connector.disconnect(manual: true);
     if (!mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const ConnectScreen()),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const ConnectScreen()));
     // Nothing chosen: back to the radio that was in use.
     if (had && connector.state == MeshCoreConnectionState.disconnected) {
       await connector.reconnectToLastRadio();
