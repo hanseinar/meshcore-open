@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:iroh_flutter/iroh_flutter.dart';
@@ -35,6 +36,21 @@ class RemoteEndpoint {
         alpns: [if (listen) _protocol.codeUnits],
       ),
     );
+  }
+
+  /// Changes when the device moves to another network.
+  static Future<String> network() async {
+    try {
+      final found = await NetworkInterface.list();
+      final addresses = [
+        for (final interface in found)
+          for (final address in interface.addresses)
+            '${interface.name} ${address.address}',
+      ]..sort();
+      return addresses.join('\n');
+    } on SocketException {
+      return '';
+    }
   }
 
   String get id => _endpoint.addr.id.toZ32();

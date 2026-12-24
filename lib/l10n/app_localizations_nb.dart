@@ -11231,11 +11231,11 @@ class AppLocalizationsNb extends AppLocalizations {
       'Koble til med Bluetooth, USB-kabel eller WiFi.';
 
   @override
-  String get startChoice_remote => 'Hjemme, ved en PC';
+  String get startChoice_remote => 'Hjemme';
 
   @override
   String get startChoice_remoteText =>
-      'PC-en deler radioen over internett. Du skanner en kode på PC-en én gang.';
+      'En datamaskin hjemme holder radioen, og du når den fra hvor som helst. Du skanner en kode på den én gang.';
 
   @override
   String get startChoice_changeLater => 'Du kan endre dette senere.';
@@ -11353,7 +11353,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get radios_help =>
-      'Trykk på en radio for å bytte til den. Hold inne for å gi nytt navn eller fjerne.\n\nHus: radioen står hjemme, og du når den over internett.\nBluetooth: radioen er her hos deg.';
+      'Trykk på en radio for å bytte til den. De tre prikkene gir nytt navn eller fjerner den.\n\nHus: radioen står hjemme, og du når den over internett.\nBluetooth: radioen er her hos deg.';
 
   @override
   String get radios_connected => 'Tilkoblet';
@@ -11444,4 +11444,9 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get radios_addFailed =>
       'Radioen svarer ikke. Er den på, og koblet fra mobilen?';
+
+  @override
+  String radios_manage(String name) {
+    return 'Mer om $name';
+  }
 }

@@ -7,6 +7,8 @@ class RemoteEndpoint {
   static Future<RemoteEndpoint> bind(Uint8List secret, {bool listen = false}) =>
       throw UnsupportedError('Remote radio is not supported on web.');
 
+  static Future<String> network() async => '';
+
   String get id => '';
   String? get relayUrl => null;
   bool get online => false;

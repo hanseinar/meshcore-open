@@ -47,7 +47,7 @@ class RemoteRadioStore {
   String? nameOf(String? host) {
     final pc = this.pc(remotePcIdOf(host) ?? '');
     if (pc == null) return null;
-    final id = remoteRadioIdOf(host);
+    final id = remoteRadioIdOf(host) ?? pc.id;
     return pc.radios?.where((r) => r.id == id).firstOrNull?.name ??
         (pc.radios?.length == 1 ? pc.radios!.single.name : pc.name);
   }

@@ -16,7 +16,8 @@ bool isConnectedTo(MeshCoreConnector connector, LastRadio radio) {
 }
 
 bool isConnectedToHost(MeshCoreConnector connector, String host) =>
-    connector.isConnected && connector.lastRadio?.tcpHost == host;
+    connector.isConnected &&
+    isSameRemoteHost(connector.lastRadio?.tcpHost, host);
 
 /// What to call the radio at the top of the app: its name on the PC at home,
 /// otherwise its own.

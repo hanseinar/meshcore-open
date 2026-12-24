@@ -11389,11 +11389,11 @@ class AppLocalizationsUk extends AppLocalizations {
       'Connect over Bluetooth, a USB cable or Wi-Fi.';
 
   @override
-  String get startChoice_remote => 'At home, by a PC';
+  String get startChoice_remote => 'At home';
 
   @override
   String get startChoice_remoteText =>
-      'The PC shares the radio over the internet. You scan a code on the PC once.';
+      'A computer at home holds the radio, and you reach it from anywhere. You scan a code on it once.';
 
   @override
   String get startChoice_changeLater => 'You can change this later.';
@@ -11511,7 +11511,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get radios_help =>
-      'Tap a radio to change to it. Press and hold to rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.';
+      'Tap a radio to change to it. The three dots rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.';
 
   @override
   String get radios_connected => 'Connected';
@@ -11602,4 +11602,9 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get radios_addFailed =>
       'The radio does not answer. Is it on, and disconnected from the phone?';
+
+  @override
+  String radios_manage(String name) {
+    return 'More about $name';
+  }
 }

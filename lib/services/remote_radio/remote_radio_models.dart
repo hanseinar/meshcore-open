@@ -21,6 +21,15 @@ String? remotePcIdOf(String? host) =>
     ? host.substring(_hostPrefix.length).split('/').first
     : null;
 
+/// Whether both are the same radio. Without a radio's ID, the PC picks the one
+/// that has the PC's own.
+bool isSameRemoteHost(String? a, String? b) {
+  final pc = remotePcIdOf(a);
+  return pc != null &&
+      pc == remotePcIdOf(b) &&
+      (remoteRadioIdOf(a) ?? pc) == (remoteRadioIdOf(b) ?? pc);
+}
+
 /// Which of the PC's radios [host] is, or null when it does not say.
 String? remoteRadioIdOf(String? host) {
   if (remotePcIdOf(host) == null) return null;

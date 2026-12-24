@@ -455,7 +455,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "cs": [
@@ -914,7 +915,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "de": [
@@ -1373,7 +1375,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "es": [
@@ -1832,7 +1835,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "fr": [
@@ -2291,7 +2295,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "hu": [
@@ -2750,7 +2755,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "it": [
@@ -3209,7 +3215,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "ja": [
@@ -3668,7 +3675,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "ko": [
@@ -4127,7 +4135,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "nl": [
@@ -4586,7 +4595,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "pl": [
@@ -5045,7 +5055,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "pt": [
@@ -5504,7 +5515,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "pt_PT": [
@@ -5963,7 +5975,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "ru": [
@@ -6422,7 +6435,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "sk": [
@@ -6881,7 +6895,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "sl": [
@@ -7340,7 +7355,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "sv": [
@@ -7799,7 +7815,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "uk": [
@@ -8258,7 +8275,8 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ],
 
   "zh": [
@@ -8717,6 +8735,7 @@
     "radios_pinWrong",
     "radios_adding",
     "radios_addingHint",
-    "radios_addFailed"
+    "radios_addFailed",
+    "radios_manage"
   ]
 }

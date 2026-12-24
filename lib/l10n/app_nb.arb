@@ -3088,8 +3088,8 @@
   "startChoice_shareText": "Radioen står ved PC-en, og du bruker den fra mobilen uansett hvor du er.",
   "startChoice_localPhone": "Her hos meg",
   "startChoice_localPhoneText": "Koble til med Bluetooth, USB-kabel eller WiFi.",
-  "startChoice_remote": "Hjemme, ved en PC",
-  "startChoice_remoteText": "PC-en deler radioen over internett. Du skanner en kode på PC-en én gang.",
+  "startChoice_remote": "Hjemme",
+  "startChoice_remoteText": "En datamaskin hjemme holder radioen, og du når den fra hvor som helst. Du skanner en kode på den én gang.",
   "startChoice_changeLater": "Du kan endre dette senere.",
   "shareRadio_background": "Når PC-en er på",
   "shareRadio_closeToTrayHint": "Når du lukker vinduet, ligger programmet ved klokka og fortsetter å dele",
@@ -3122,7 +3122,7 @@
   "radios_none": "Ingen radioer ennå",
   "radios_add": "Legg til radio",
   "radios_helpTooltip": "Hjelp",
-  "radios_help": "Trykk på en radio for å bytte til den. Hold inne for å gi nytt navn eller fjerne.\n\nHus: radioen står hjemme, og du når den over internett.\nBluetooth: radioen er her hos deg.",
+  "radios_help": "Trykk på en radio for å bytte til den. De tre prikkene gir nytt navn eller fjerner den.\n\nHus: radioen står hjemme, og du når den over internett.\nBluetooth: radioen er her hos deg.",
   "radios_connected": "Tilkoblet",
   "radios_noAnswer": "Radioen svarer ikke",
   "radios_computerNoAnswer": "{name} svarer ikke",
@@ -3147,5 +3147,6 @@
   "radios_pinWrong": "Feil PIN-kode",
   "radios_adding": "Kobler til {name}…",
   "radios_addingHint": "Det kan ta opptil ett minutt",
-  "radios_addFailed": "Radioen svarer ikke. Er den på, og koblet fra mobilen?"
+  "radios_addFailed": "Radioen svarer ikke. Er den på, og koblet fra mobilen?",
+  "radios_manage": "Mer om {name}"
 }

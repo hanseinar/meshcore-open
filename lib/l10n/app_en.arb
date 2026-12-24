@@ -6488,8 +6488,8 @@
   "startChoice_shareText": "The radio stays by this PC, and you use it from your phone wherever you are.",
   "startChoice_localPhone": "Here with me",
   "startChoice_localPhoneText": "Connect over Bluetooth, a USB cable or Wi-Fi.",
-  "startChoice_remote": "At home, by a PC",
-  "startChoice_remoteText": "The PC shares the radio over the internet. You scan a code on the PC once.",
+  "startChoice_remote": "At home",
+  "startChoice_remoteText": "A computer at home holds the radio, and you reach it from anywhere. You scan a code on it once.",
   "startChoice_changeLater": "You can change this later.",
   "shareRadio_background": "When the PC is on",
   "shareRadio_closeToTrayHint": "Closing the window leaves the program by the clock, and it goes on sharing",
@@ -6530,7 +6530,7 @@
   "radios_none": "No radios yet",
   "radios_add": "Add radio",
   "radios_helpTooltip": "Help",
-  "radios_help": "Tap a radio to change to it. Press and hold to rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.",
+  "radios_help": "Tap a radio to change to it. The three dots rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.",
   "radios_connected": "Connected",
   "radios_noAnswer": "The radio does not answer",
   "radios_computerNoAnswer": "{name} does not answer",
@@ -6562,5 +6562,7 @@
   "radios_adding": "Connecting to {name}…",
   "@radios_adding": {"placeholders": {"name": {"type": "String"}}},
   "radios_addingHint": "This can take up to a minute",
-  "radios_addFailed": "The radio does not answer. Is it on, and disconnected from the phone?"
+  "radios_addFailed": "The radio does not answer. Is it on, and disconnected from the phone?",
+  "radios_manage": "More about {name}",
+  "@radios_manage": {"placeholders": {"name": {"type": "String"}}}
 }

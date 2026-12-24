@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'app_debug_log_service.dart';
+import 'remote_radio/channel_ahead.dart';
 import 'remote_radio/remote_links.dart';
 import 'remote_radio/remote_pipe.dart';
 import 'remote_radio/remote_radio_models.dart';
@@ -19,6 +20,7 @@ class TcpTransportService {
 
   /// LA8DKA fork: in place of [_socket] for a radio on a PC at home.
   RemotePipe? _remotePipe;
+  ChannelAhead? _channelAhead;
   String? _remoteName;
   AppDebugLogService? _debugLogService;
   TcpTransportStatus _status = TcpTransportStatus.disconnected;
@@ -120,6 +122,8 @@ class TcpTransportService {
         return;
       }
       _remotePipe = pipe;
+      // Not for the older program, which passes each question to the radio.
+      _channelAhead = remoteRadioIdOf(host) == null ? null : ChannelAhead();
       _remoteName = store.nameOf(host) ?? pc.name;
       _activeHost = host;
       _activePort = port;
@@ -152,8 +156,13 @@ class TcpTransportService {
       throw StateError('TCP transport is not connected');
     }
 
-    final packet = wrapUsbSerialTxFrame(data);
     _logFrameSummary('TCP TX frame', data);
+    final (send, answer) = _channelAhead?.sending(data) ?? ([data], null);
+    if (answer != null) scheduleMicrotask(() => _addFrame(answer));
+    if (send.isEmpty) return;
+    final packet = Uint8List.fromList([
+      for (final frame in send) ...wrapUsbSerialTxFrame(frame),
+    ]);
 
     final writeTask = _pendingWrite.then((_) async {
       final pipe = _remotePipe;
@@ -178,6 +187,7 @@ class TcpTransportService {
     _status = TcpTransportStatus.disconnecting;
     final remotePipe = _remotePipe;
     _remotePipe = null;
+    _channelAhead = null;
     _remoteName = null;
     await remotePipe?.close();
     _frameDecoder.reset();
@@ -313,7 +323,9 @@ class TcpTransportService {
         );
         continue;
       }
-      _addFrame(packet.payload);
+      if (_channelAhead?.receiving(packet.payload) ?? true) {
+        _addFrame(packet.payload);
+      }
     }
   }
 

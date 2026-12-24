@@ -10,7 +10,9 @@ Tap the radio's name at the top of Channels, Contacts or Map to open **Radios**.
 
 - One tap changes radio. The computer is asked first whether the new radio answers. If it does not, the one in use stays connected.
 - **Add radio** shows radios the computer has found. Bluetooth radios ask for the PIN. **New computer** scans the code from **Add phone** on the computer, once.
-- Press and hold to rename or remove a radio, or to forget a computer.
+- The three dots rename or remove a radio, or forget a computer.
+
+A change of network is found out within seconds, and the app connects again by itself.
 
 At the top it says whether the computer or its radio is the one that does not answer.
 

@@ -32,7 +32,11 @@ class _Dialer implements RemoteDialer {
 /// needs no new connection. A second endpoint with the same key would also
 /// push the first one off its relay.
 class RemoteLinks {
-  RemoteLinks({Future<RemoteDialer> Function()? bind}) : _bind = bind ?? _iroh;
+  RemoteLinks({
+    Future<RemoteDialer> Function()? bind,
+    Future<String> Function()? network,
+  }) : _bind = bind ?? _iroh,
+       _network = network ?? RemoteEndpoint.network;
 
   static RemoteLinks instance = RemoteLinks();
 
@@ -41,6 +45,7 @@ class RemoteLinks {
   );
 
   final Future<RemoteDialer> Function() _bind;
+  final Future<String> Function() _network;
   final RemoteRadioStore _store = RemoteRadioStore();
 
   /// Why the radio in use can't be reached now. Null when it can.
@@ -72,6 +77,17 @@ class RemoteLinks {
   static const Duration _checking = Duration(seconds: 25);
   static const Duration _idleTime = Duration(seconds: 30);
 
+  static const Duration _look = Duration(seconds: 3);
+
+  /// Without a word from the radio for this long, the PC is asked whether it
+  /// is still there.
+  static const Duration _quiet = Duration(seconds: 20);
+
+  Timer? _watch;
+  bool _looking = false;
+  String? _lastNetwork;
+  DateTime _heard = DateTime.now();
+
   /// The PC with its radios as they are now, saved for next time.
   Future<RemotePc> refresh(RemotePc pc) =>
       _using(() async => (await _connection(pc)).$2);
@@ -92,9 +108,18 @@ class RemoteLinks {
       await askForRadio(pipe, null, radio: radioId).timeout(_answer);
       problem.value = null;
       _radios.update(pc.id, (n) => n + 1, ifAbsent: () => 1);
-      return _RadioPipe(pipe, () {
+      _heard = DateTime.now();
+      if (known.radios != null) {
+        _lastNetwork = null;
+        _watch ??= Timer.periodic(_look, (_) => unawaited(_lookAfter()));
+      }
+      return _RadioPipe(pipe, () => _heard = DateTime.now(), () {
         final left = _radios[pc.id]! - 1;
         left == 0 ? _radios.remove(pc.id) : _radios[pc.id] = left;
+        if (_radios.isEmpty) {
+          _watch?.cancel();
+          _watch = null;
+        }
         if (known.radios == null && left == 0) unawaited(_drop(pc.id));
         _release();
       });
@@ -104,6 +129,38 @@ class RemoteLinks {
       final known = _asRemote(error);
       problem.value = known.error;
       throw known;
+    }
+  }
+
+  /// When the phone moves from Wi-Fi to the mobile network, the connection
+  /// looks fine for a long time after it is dead. Finds out within seconds,
+  /// and cuts it, so the app connects again by itself.
+  Future<void> _lookAfter() async {
+    if (_looking) return;
+    _looking = true;
+    try {
+      final now = await _network();
+      final moved = _lastNetwork != null && now != _lastNetwork;
+      _lastNetwork = now;
+      final quiet = DateTime.now().difference(_heard) > _quiet;
+      if (!moved && !quiet) return;
+      for (final id in [..._radios.keys]) {
+        final connection = _connections[id];
+        if (connection == null || (_store.pc(id)?.radios) == null) continue;
+        try {
+          await _talk(connection, {'do': 'list'}, _alive);
+          _heard = DateTime.now();
+        } on RemoteRadioException {
+          rethrow;
+        } catch (_) {
+          log?.info('Remote connection died, connecting again', tag: 'TCP');
+          if (identical(_connections[id], connection)) await _drop(id);
+        }
+      }
+    } on RemoteRadioException {
+      // The PC answers. What it says is told where the radio is used.
+    } finally {
+      _looking = false;
     }
   }
 
@@ -301,9 +358,10 @@ class RemoteLinks {
 }
 
 class _RadioPipe implements RemotePipe {
-  _RadioPipe(this._pipe, this.onClose);
+  _RadioPipe(this._pipe, this.onHeard, this.onClose);
 
   final RemotePipe _pipe;
+  final VoidCallback onHeard;
   final VoidCallback onClose;
   bool _closed = false;
 
@@ -314,7 +372,11 @@ class _RadioPipe implements RemotePipe {
   RemoteRoute? get route => _pipe.route;
 
   @override
-  Future<Uint8List?> read() => _pipe.read();
+  Future<Uint8List?> read() async {
+    final data = await _pipe.read();
+    onHeard();
+    return data;
+  }
 
   @override
   Future<Uint8List> readExact(int length) => _pipe.readExact(length);

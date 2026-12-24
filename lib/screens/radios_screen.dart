@@ -239,7 +239,7 @@ class _RadiosScreenState extends State<RadiosScreen> {
   /// A radio that is removed must not be reconnected to for ever.
   Future<void> _letGo(String host) async {
     final connector = context.read<MeshCoreConnector>();
-    if (connector.lastRadio?.tcpHost != host) return;
+    if (!isSameRemoteHost(connector.lastRadio?.tcpHost, host)) return;
     connector.isConnected
         ? await connector.disconnect(manual: true)
         : connector.cancelAutoReconnect();
@@ -335,7 +335,10 @@ class _RadiosScreenState extends State<RadiosScreen> {
           connected: isConnectedToHost(connector, _pcKey(pc, radio)),
           waiting: _isWaiting(
             connector,
-            connector.lastRadio?.tcpHost == _pcKey(pc, radio),
+            isSameRemoteHost(
+              connector.lastRadio?.tcpHost,
+              _pcKey(pc, radio),
+            ),
           ),
           onTap: () => _tapRemote(pc, radio),
           onManage: () => _manageRemote(pc, radio),
@@ -347,6 +350,11 @@ class _RadiosScreenState extends State<RadiosScreen> {
           title: Text(l10n.radios_computerEmpty(pc.name)),
           onTap: _add,
           onLongPress: () => _manageRemote(pc, null),
+          trailing: IconButton(
+            icon: const Icon(Icons.more_vert),
+            tooltip: l10n.radios_manage(pc.name),
+            onPressed: () => _manageRemote(pc, null),
+          ),
         ),
     ];
   }
@@ -410,7 +418,11 @@ class _RadiosScreenState extends State<RadiosScreen> {
                     : unawaited(connector.disconnect(manual: true));
               },
             )
-          : null,
+          : IconButton(
+              icon: const Icon(Icons.more_vert),
+              tooltip: l10n.radios_manage(name),
+              onPressed: _connecting == null ? onManage : null,
+            ),
       // One change at a time.
       onTap: _connecting == null ? onTap : null,
       onLongPress: _connecting == null ? onManage : null,

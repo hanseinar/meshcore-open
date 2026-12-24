@@ -18727,13 +18727,13 @@ abstract class AppLocalizations {
   /// No description provided for @startChoice_remote.
   ///
   /// In en, this message translates to:
-  /// **'At home, by a PC'**
+  /// **'At home'**
   String get startChoice_remote;
 
   /// No description provided for @startChoice_remoteText.
   ///
   /// In en, this message translates to:
-  /// **'The PC shares the radio over the internet. You scan a code on the PC once.'**
+  /// **'A computer at home holds the radio, and you reach it from anywhere. You scan a code on it once.'**
   String get startChoice_remoteText;
 
   /// No description provided for @startChoice_changeLater.
@@ -18931,7 +18931,7 @@ abstract class AppLocalizations {
   /// No description provided for @radios_help.
   ///
   /// In en, this message translates to:
-  /// **'Tap a radio to change to it. Press and hold to rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.'**
+  /// **'Tap a radio to change to it. The three dots rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.'**
   String get radios_help;
 
   /// No description provided for @radios_connected.
@@ -19083,6 +19083,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The radio does not answer. Is it on, and disconnected from the phone?'**
   String get radios_addFailed;
+
+  /// No description provided for @radios_manage.
+  ///
+  /// In en, this message translates to:
+  /// **'More about {name}'**
+  String radios_manage(String name);
 }
 
 class _AppLocalizationsDelegate

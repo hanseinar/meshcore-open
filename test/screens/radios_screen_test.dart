@@ -217,12 +217,11 @@ void main() {
     await end(tester);
   });
 
-  testWidgets('press and hold renames and removes', (tester) async {
+  testWidgets('renames and removes', (tester) async {
     await connector.connectTcp(host: remoteHostFor('pc', 'a'), port: 1);
     await open(tester);
     await openList(tester);
-    await tester.longPress(find.text('HE02-Remote'));
-    await settle(tester);
+    await tap(tester, find.byTooltip('More about HE02-Remote'));
     await tap(tester, find.text('Rename'));
     await tester.enterText(find.byType(TextField), 'Hytta');
     await tap(tester, find.text('OK'));

@@ -102,6 +102,27 @@ void main() {
     expect(pc.dials, 3);
   });
 
+  test('the phone moves to another network: found out within seconds', () async {
+    final transport = TcpTransportService();
+    await transport.connect(host: remoteHostFor('pc', 'a'), port: 1);
+    await Future<void>.delayed(const Duration(milliseconds: 3200));
+    // The connection came along: nothing happens.
+    pc.network = '4g';
+    await Future<void>.delayed(const Duration(milliseconds: 3200));
+    expect(transport.isConnected, isTrue);
+    // It did not.
+    final lost = expectLater(transport.frameStream, emitsError(anything));
+    pc
+      ..network = 'wifi'
+      ..connections.single.dead = true;
+    await lost.timeout(const Duration(seconds: 10));
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    expect(transport.isConnected, isFalse);
+    await transport.connect(host: remoteHostFor('pc', 'a'), port: 1);
+    expect(pc.dials, 2);
+    await transport.disconnect();
+  });
+
   test('tells why the radio in use is out of reach', () async {
     final transport = TcpTransportService();
     Future<void> connect() =>

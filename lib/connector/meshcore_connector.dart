@@ -78,6 +78,7 @@ import '../storage/contact_added_at_store.dart';
 import '../storage/contact_discovery_store.dart';
 import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
+import '../services/remote_radio/remote_radio_models.dart';
 import '../storage/known_radios_store.dart';
 import '../storage/last_radio_store.dart';
 import '../storage/message_store.dart';
@@ -4572,7 +4573,9 @@ class MeshCoreConnector extends ChangeNotifier {
     final attempt = _reconnectAttempts < 6 ? _reconnectAttempts : 6;
     _reconnectAttempts += 1;
     final delayMs = 1000 * (1 << attempt);
-    return delayMs > 30000 ? 30000 : delayMs;
+    // LA8DKA fork: trying a radio at home costs little, and waiting is felt.
+    final most = remotePcIdOf(_tcpReconnectHost) != null ? 8000 : 30000;
+    return delayMs > most ? most : delayMs;
   }
 
   void _scheduleReconnect() {

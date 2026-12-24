@@ -27,7 +27,11 @@ class FakeRemotePc implements RemoteDialer {
   /// Radio IDs in use now, null for an unnamed one.
   final List<String?> inUse = [];
 
-  RemoteLinks links() => RemoteLinks(bind: () async => this);
+  /// The phone's network; change it to move the phone.
+  String network = 'wifi';
+
+  RemoteLinks links() =>
+      RemoteLinks(bind: () async => this, network: () async => network);
 
   @override
   Future<RemoteConnection> connect(String id, String? relayUrl) async {
