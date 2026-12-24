@@ -335,10 +335,7 @@ class _RadiosScreenState extends State<RadiosScreen> {
           connected: isConnectedToHost(connector, _pcKey(pc, radio)),
           waiting: _isWaiting(
             connector,
-            isSameRemoteHost(
-              connector.lastRadio?.tcpHost,
-              _pcKey(pc, radio),
-            ),
+            isSameRemoteHost(connector.lastRadio?.tcpHost, _pcKey(pc, radio)),
           ),
           onTap: () => _tapRemote(pc, radio),
           onManage: () => _manageRemote(pc, radio),

@@ -22,10 +22,13 @@ void main() {
     expect(ahead.receiving(_channel(0)), isTrue);
     expect(ahead.receiving(_channel(1)), isFalse);
     // Here already.
-    expect(ahead.sending(_ask(1)), (isEmpty, _channel(1)));
+    final here = ahead.sending(_ask(1));
+    expect(here.$1, isEmpty);
+    expect(here.$2, _channel(1));
     // On its way: given when it comes, and other data passes.
     final (send, answer) = ahead.sending(_ask(2));
-    expect((send, answer), (isEmpty, null));
+    expect(send, isEmpty);
+    expect(answer, isNull);
     expect(ahead.receiving(_bytes([0x83])), isTrue);
     expect(ahead.receiving(_channel(2)), isTrue);
     // Lost: the app asks again, and it is sent.

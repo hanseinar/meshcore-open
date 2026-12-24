@@ -43,7 +43,10 @@ void main() {
     expect(remotePcIdOf(remoteHostFor(_pc, 'radio')), _pc);
     expect(remoteRadioIdOf(remoteHostFor(_pc, 'radio')), 'radio');
     expect(isSameRemoteHost(remoteHostFor(_pc), remoteHostFor(_pc, _pc)), true);
-    expect(isSameRemoteHost(remoteHostFor(_pc), remoteHostFor(_pc, 'b')), false);
+    expect(
+      isSameRemoteHost(remoteHostFor(_pc), remoteHostFor(_pc, 'b')),
+      false,
+    );
     expect(isSameRemoteHost('192.168.0.42', '192.168.0.42'), false);
     expect(remotePcIdOf('192.168.0.42'), isNull);
     expect(remotePcIdOf(null), isNull);
