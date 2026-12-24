@@ -15,7 +15,7 @@ Den vanlige MeshCore-appen er gratis, men har lukket kildekode. MeshCore Open er
 
 ## Tillegg i LA8DKA-utgaven
 
-- **Radioen hjemme på mobilen**: en Windows-PC deler radioen, og mobilen bruker den uansett hvor du er. Uten VPN, konto eller åpne porter i ruteren. Se [veiledningen](https://la8dka.steinsland.net/meshcore/radio-hjemme/) og [teknikken](documentation/remote-radio.md) (engelsk).
+- **Radioen hjemme på mobilen**: en datamaskin med Windows eller Debian deler radioene hjemme med programmet [MeshCore Fjernradio](https://github.com/hanseinar/meshcore-fjernradio), og mobilen bruker dem uansett hvor du er. Du legger til, bytter og fjerner radioer fra mobilen. Uten VPN, konto eller åpne porter i ruteren. Se [veiledningen](https://la8dka.steinsland.net/meshcore/radio-hjemme/) og [teknikken](documentation/remote-radio.md) (engelsk).
 - **Kanalsjekk**: sjekker #kanalene og regionene dine mot MeshNO-reglene for stedet ditt, og retter feil. Reglene ligger i [meshcore-no-scopes](https://github.com/hanseinar/meshcore-no-scopes).
 - **Skjule kanaler**: kanaler du sjelden bruker, kan skjules fra lista. De er fortsatt aktive og varsler, og dukker opp igjen når det kommer en melding.
 - **Dekningskart med flere lag**: fri sikt over terrenget fra flere punkter samtidig, opp til 100 km, for å planlegge linker mellom repeatere.

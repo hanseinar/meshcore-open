@@ -12,7 +12,7 @@ Tap the radio's name at the top of Channels, Contacts or Map to open **Radios**.
 - **Add radio** shows radios the computer has found. Bluetooth radios ask for the PIN. **New computer** scans the code from **Add phone** on the computer, once.
 - The three dots rename or remove a radio, or forget a computer.
 
-A change of network is found out within seconds, and the app connects again by itself.
+A change of network is found out within seconds, and the app connects again by itself. A short break on the same network does not cut the connection: the app gives up only when iroh does, after 30 seconds of silence.
 
 At the top it says whether the computer or its radio is the one that does not answer.
 

@@ -30,8 +30,7 @@ env:
   # treat the build as another app, without the user's data.
   HES_APP_ID: com.meshcore.meshcore_open.hes
   HES_APP_LABEL: MeshCore Open LA8DKA
-  # TEMPORARY, not for hes: a test APK that the app does not offer as an update.
-  HES_RELEASE_TAG: la8dka-radioer-test
+  HES_RELEASE_TAG: la8dka-latest
 
 jobs:
   test:
@@ -120,7 +119,7 @@ jobs:
     # Publish only what passed the tests: the app offers this build as an
     # update.
     needs: test
-    if: github.ref == 'refs/heads/hes-nb-radioer'
+    if: github.ref == 'refs/heads/hes'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -204,8 +203,8 @@ jobs:
           gh release create "$HES_RELEASE_TAG" MeshCore-Open-LA8DKA.apk \
             --prerelease \
             --target "$GITHUB_SHA" \
-            --title "TEST: MeshCore Open LA8DKA, radios, build ${{ github.run_number }}" \
-            --notes "Test build from branch hes-nb-radioer, commit ${GITHUB_SHA::7}. App ID ${HES_APP_ID}, installs next to the official MeshCore Open."
+            --title "MeshCore Open LA8DKA, build ${{ github.run_number }}" \
+            --notes "Test build from branch hes, commit ${GITHUB_SHA::7}. App ID ${HES_APP_ID}, installs next to the official MeshCore Open."
 
   # Windows build, published as its own pre-release so it never touches the
   # Android release. Not code-signed. Renamed so it runs next to upstream
