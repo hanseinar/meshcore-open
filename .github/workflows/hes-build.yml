@@ -442,6 +442,46 @@ jobs:
         if: steps.shots.outcome == 'failure'
         run: exit 1
 
+  # Pictures for the Norwegian user guide on la8dka.steinsland.net: phone-size
+  # screens with made-up example data, drawn by test/doc. Runs on work
+  # branches named hes-doc-* only. PNGs are printed to the job log as base64
+  # between "--- BEGIN <name>" and "--- END <name>" markers.
+  doc-screens:
+    if: startsWith(github.ref_name, 'hes-doc')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Take screenshots
+        id: shots
+        continue-on-error: true
+        env:
+          LA8DKA_SHOTS: ${{ runner.temp }}/docshots
+        run: flutter test test/doc/doc_screenshots_test.dart
+
+      - name: Print screenshots
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/docshots"
+          if [ ! -d "$dir" ]; then echo "No screenshots"; exit 0; fi
+          for f in "$dir"/*.png; do
+            echo "--- BEGIN $(basename "$f")"
+            base64 -w 4000 "$f"
+            echo "--- END $(basename "$f")"
+          done
+
+      - name: Fail if the screenshot test failed
+        if: steps.shots.outcome == 'failure'
+        run: exit 1
+
   web:
     # Publish only what passed the tests. Runs only once GitHub Pages is on
     # (Settings > Pages, source GitHub Actions) and the repository variable
