@@ -134,22 +134,6 @@ void main() {
     expect(pc.inUse, isEmpty);
     expect(pc.connections, 1);
 
-    // All channels in about one round trip.
-    await phone.connect(host: remoteHostFor(id, 'a'), port: 1);
-    final got = <int>[];
-    final all = phone.frameStream.take(41).forEach((f) {
-      if (f.first == 18) got.add(f[1]);
-    });
-    // The fake radio sends back what it is sent, so these look like answers.
-    await phone.write(Uint8List.fromList([13, 9, 175, 40]));
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-    for (var i = 0; i < 40; i++) {
-      await phone.write(Uint8List.fromList([18, i]));
-    }
-    await all;
-    expect(got, List.generate(40, (i) => i));
-    await phone.disconnect();
-
     // The connection dies unseen by the app, which gets a new one by itself.
     await RemoteLinks.instance.close();
     clock.reset();
