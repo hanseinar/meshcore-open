@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 
 import '../theme/mesh_theme.dart';
 import '../l10n/l10n.dart';
+import '../screens/radios_screen.dart';
+import '../services/remote_radio/start_choice.dart';
 import 'connect_sheet.dart';
 import 'radio_stats_entry.dart';
 import 'connection_status_sheet.dart';
@@ -51,27 +53,38 @@ class AppBarTitle extends StatelessWidget {
         final showSnr = availableWidth >= 110;
         final showIndicators =
             connected && (showBattery || showSnr) && indicators;
-        final showConnect = !connected && indicators;
+        // LA8DKA fork: on a phone the title itself opens the list of radios.
+        final radioTitle = StartChoice.canUseRemote && indicators && subtitle;
+        final showConnect = !connected && indicators && !radioTitle;
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             leading ?? const SizedBox.shrink(),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  if (subtitleText != null)
-                    Text(
-                      subtitleText,
-                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+              child: radioTitle
+                  ? RadioTitle(title, compact: availableWidth < 120)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (subtitleText != null)
+                          Text(
+                            subtitleText,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey[600],
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ],
                     ),
-                ],
-              ),
             ),
             if (showIndicators) const SizedBox(width: 6),
             // One tap target for all indicators: it opens a sheet that

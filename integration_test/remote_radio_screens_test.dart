@@ -12,10 +12,12 @@ import 'package:integration_test/integration_test.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/screens/connect_screen.dart';
-import 'package:meshcore_open/screens/remote_radio_screen.dart';
+import 'package:meshcore_open/screens/radios_screen.dart';
 import 'package:meshcore_open/screens/share_radio_screen.dart';
 import 'package:meshcore_open/screens/start_choice_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/screens/add_radio_screen.dart';
+import 'package:meshcore_open/services/remote_radio/remote_links.dart';
 import 'package:meshcore_open/services/remote_radio/remote_pipe.dart';
 import 'package:meshcore_open/services/remote_radio/remote_radio_models.dart';
 import 'package:meshcore_open/services/remote_radio/remote_radio_store.dart';
@@ -24,10 +26,31 @@ import 'package:meshcore_open/services/remote_radio/shared_radio_port.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
+import 'package:meshcore_open/storage/last_radio_store.dart';
+import 'package:meshcore_open/widgets/app_bar.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../test/helpers/fake_remote_pc.dart';
+
 class _Connector extends MeshCoreConnector {
+  static String? host;
+
+  @override
+  bool get isConnected => host != null;
+
+  @override
+  LastRadio? get lastRadio => host == null
+      ? null
+      : LastRadio(
+          publicKeyHex: '0123456789abcdef',
+          name: 'E7D28B91F912',
+          transport: LastRadio.transportTcp,
+          tcpHost: host,
+          tcpPort: 1,
+          savedAt: DateTime(2026),
+        );
+
   @override
   Future<List<String>> listUsbPorts() async => [
     'COM7 - T1000-E - USB VID:PID=2886:0057',
@@ -183,11 +206,35 @@ void main() {
     PlatformInfo.debugIsAndroidOverride = true;
     await show(const StartChoiceScreen(), phone);
     await shot('5-choice-phone');
-    await show(const RemoteRadioScreen(home: true), phone);
-    await shot('6-phone-empty');
-    await RemoteRadioStore().savePc(const RemotePc(id: 'a', name: 'STUE-PC'));
-    await show(const RemoteRadioScreen(home: true), phone);
-    await shot('7-phone-list');
+    await show(const RadiosScreen(home: true), phone);
+    await shot('6-radios-empty');
+    final home = FakeRemotePc()
+      ..radios.addAll({
+        'a': ('HE01-t1000e-test', true),
+        'b': ('HE02-Hans1ar-Remote', false),
+      });
+    RemoteLinks.instance = home.links();
+    await RemoteRadioStore().savePc(const RemotePc(id: 'pc', name: 'ham-991a'));
+    _Connector.host = remoteHostFor('pc', 'a');
+    await show(const RadiosScreen(), phone);
+    await shot('7-radios');
+    await tester.tap(find.text('HE02-Hans1ar-Remote'));
+    await tester.pump(const Duration(seconds: 1));
+    await shot('8-radios-no-answer');
+    await show(
+      Scaffold(appBar: AppBar(title: const AppBarTitle('Kanaler'))),
+      phone,
+    );
+    await shot('9-title');
+    home.found.add({'kind': 'bluetooth', 'address': 'C1', 'name': 'HE03-Ny'});
+    await show(const AddRadioScreen(), phone);
+    await tester.pump(const Duration(seconds: 1));
+    await shot('10-add');
+    await tester.tap(find.text('HE03-Ny'));
+    await tester.pump(const Duration(seconds: 1));
+    await shot('11-pin');
+    _Connector.host = null;
+    await RemoteLinks.instance.close();
     PlatformInfo.debugIsAndroidOverride = null;
     await tester.pumpWidget(const SizedBox());
   });

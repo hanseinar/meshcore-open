@@ -141,7 +141,11 @@ class _ConnectScreenState extends State<ConnectScreen>
                           _ConnectionStatusHeader(connector: connector),
                     ),
                   // LA8DKA fork: a radio on a PC at home.
-                  if (!cramped && !locked) const _RemoteRadioTile(),
+                  // Not when it was opened from the list of radios.
+                  if (!cramped &&
+                      !locked &&
+                      (StartChoice.canShare || !Navigator.canPop(context)))
+                    const _RemoteRadioTile(),
                   Expanded(
                     child: TabBarView(
                       controller: _tabController,

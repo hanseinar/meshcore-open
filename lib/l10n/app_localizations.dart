@@ -18445,19 +18445,13 @@ abstract class AppLocalizations {
   /// No description provided for @remoteRadio_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Use a radio shared from a PC, wherever you are'**
+  /// **'Use a radio at home, wherever you are'**
   String get remoteRadio_subtitle;
-
-  /// No description provided for @remoteRadio_empty.
-  ///
-  /// In en, this message translates to:
-  /// **'No PC added yet. On the PC, open \"Share this radio\" and choose \"Add phone\". Then scan the code here.'**
-  String get remoteRadio_empty;
 
   /// No description provided for @remoteRadio_scan.
   ///
   /// In en, this message translates to:
-  /// **'Scan the code on the PC'**
+  /// **'Scan code'**
   String get remoteRadio_scan;
 
   /// No description provided for @remoteRadio_paste.
@@ -18469,62 +18463,38 @@ abstract class AppLocalizations {
   /// No description provided for @remoteRadio_scanHint.
   ///
   /// In en, this message translates to:
-  /// **'Point the camera at the code on the PC'**
+  /// **'Point the camera at the code on the computer'**
   String get remoteRadio_scanHint;
 
   /// No description provided for @remoteRadio_invalidCode.
   ///
   /// In en, this message translates to:
-  /// **'This is not a code from \"Share this radio\"'**
+  /// **'This is not a code from MeshCore Fjernradio'**
   String get remoteRadio_invalidCode;
-
-  /// No description provided for @remoteRadio_removeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove this PC?'**
-  String get remoteRadio_removeTitle;
 
   /// No description provided for @remoteRadio_removeBody.
   ///
   /// In en, this message translates to:
-  /// **'You need a new code from the PC to use its radio again.'**
+  /// **'To use its radios again, you must scan a new code.'**
   String get remoteRadio_removeBody;
-
-  /// No description provided for @remoteRadio_errorUnreachable.
-  ///
-  /// In en, this message translates to:
-  /// **'No answer from the PC. Check that it is on, awake and online, and that the radio is being shared.'**
-  String get remoteRadio_errorUnreachable;
 
   /// No description provided for @remoteRadio_errorNotApproved.
   ///
   /// In en, this message translates to:
-  /// **'The PC did not accept this phone. The code may have expired. Make a new one on the PC.'**
+  /// **'The code no longer works. Make a new one on the computer.'**
   String get remoteRadio_errorNotApproved;
 
   /// No description provided for @remoteRadio_errorBlocked.
   ///
   /// In en, this message translates to:
-  /// **'This phone is blocked on the PC.'**
+  /// **'This phone is blocked on the computer.'**
   String get remoteRadio_errorBlocked;
 
   /// No description provided for @remoteRadio_errorBusy.
   ///
   /// In en, this message translates to:
-  /// **'Another phone is using the radio now.'**
+  /// **'Too many phones are using the radio now.'**
   String get remoteRadio_errorBusy;
-
-  /// No description provided for @remoteRadio_errorRadio.
-  ///
-  /// In en, this message translates to:
-  /// **'The PC answers, but can\'t reach its radio. Check that the radio is plugged in and on.'**
-  String get remoteRadio_errorRadio;
-
-  /// No description provided for @remoteRadio_errorNoAnswerFromRadio.
-  ///
-  /// In en, this message translates to:
-  /// **'The PC is connected, but the radio does not answer. Check that it has the USB companion firmware.'**
-  String get remoteRadio_errorNoAnswerFromRadio;
 
   /// No description provided for @shareRadio_title.
   ///
@@ -18631,7 +18601,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareRadio_codeHint.
   ///
   /// In en, this message translates to:
-  /// **'On the phone: Connect, Radio at home, Scan the code on the PC. The code works once, for 10 minutes.'**
+  /// **'On the phone: Add radio, New computer. The code works once, for 10 minutes.'**
   String get shareRadio_codeHint;
 
   /// No description provided for @shareRadio_copyCode.
@@ -18771,12 +18741,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can change this later.'**
   String get startChoice_changeLater;
-
-  /// No description provided for @remoteRadio_nearbyInstead.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect a radio nearby instead'**
-  String get remoteRadio_nearbyInstead;
 
   /// No description provided for @shareRadio_background.
   ///
@@ -18939,6 +18903,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lost contact with the radio'**
   String get shareRadio_eventRadioLost;
+
+  /// No description provided for @radios_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Radios'**
+  String get radios_title;
+
+  /// No description provided for @radios_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No radios yet'**
+  String get radios_none;
+
+  /// No description provided for @radios_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add radio'**
+  String get radios_add;
+
+  /// No description provided for @radios_helpTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get radios_helpTooltip;
+
+  /// No description provided for @radios_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a radio to change to it. Press and hold to rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.'**
+  String get radios_help;
+
+  /// No description provided for @radios_connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get radios_connected;
+
+  /// No description provided for @radios_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio does not answer'**
+  String get radios_noAnswer;
+
+  /// No description provided for @radios_computerNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} does not answer'**
+  String radios_computerNoAnswer(String name);
+
+  /// No description provided for @radios_computerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No radios on {name} yet'**
+  String radios_computerEmpty(String name);
+
+  /// No description provided for @radios_gone.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio has been removed'**
+  String get radios_gone;
+
+  /// No description provided for @radios_exists.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is already on the list'**
+  String get radios_exists;
+
+  /// No description provided for @radios_full.
+  ///
+  /// In en, this message translates to:
+  /// **'There is room for 8 radios'**
+  String get radios_full;
+
+  /// No description provided for @radios_oldProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'Update MeshCore Fjernradio on {name} to do this'**
+  String radios_oldProgram(String name);
+
+  /// No description provided for @radios_removeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from {name}'**
+  String radios_removeFrom(String name);
+
+  /// No description provided for @radios_removeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes away for every phone that uses {name}.'**
+  String radios_removeBody(String name);
+
+  /// No description provided for @radios_forget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget {name}'**
+  String radios_forget(String name);
+
+  /// No description provided for @radios_searching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching at home…'**
+  String get radios_searching;
+
+  /// No description provided for @radios_noneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No new radios found'**
+  String get radios_noneFound;
+
+  /// No description provided for @radios_searchAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get radios_searchAgain;
+
+  /// No description provided for @radios_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter address'**
+  String get radios_address;
+
+  /// No description provided for @radios_addressInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter address and port'**
+  String get radios_addressInvalid;
+
+  /// No description provided for @radios_newComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'New computer'**
+  String get radios_newComputer;
+
+  /// No description provided for @radios_newComputerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the code it shows'**
+  String get radios_newComputerHint;
+
+  /// No description provided for @radios_nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio here with me'**
+  String get radios_nearby;
+
+  /// No description provided for @radios_pin.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get radios_pin;
+
+  /// No description provided for @radios_pinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 6 digits'**
+  String get radios_pinInvalid;
+
+  /// No description provided for @radios_pinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN'**
+  String get radios_pinWrong;
+
+  /// No description provided for @radios_adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {name}…'**
+  String radios_adding(String name);
+
+  /// No description provided for @radios_addingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take up to a minute'**
+  String get radios_addingHint;
+
+  /// No description provided for @radios_addFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio does not answer. Is it on, and disconnected from the phone?'**
+  String get radios_addFailed;
 }
 
 class _AppLocalizationsDelegate

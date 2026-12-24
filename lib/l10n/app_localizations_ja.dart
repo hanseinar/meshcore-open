@@ -10733,54 +10733,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String get remoteRadio_title => 'Radio at home';
 
   @override
-  String get remoteRadio_subtitle =>
-      'Use a radio shared from a PC, wherever you are';
+  String get remoteRadio_subtitle => 'Use a radio at home, wherever you are';
 
   @override
-  String get remoteRadio_empty =>
-      'No PC added yet. On the PC, open \"Share this radio\" and choose \"Add phone\". Then scan the code here.';
-
-  @override
-  String get remoteRadio_scan => 'Scan the code on the PC';
+  String get remoteRadio_scan => 'Scan code';
 
   @override
   String get remoteRadio_paste => 'Paste code';
 
   @override
-  String get remoteRadio_scanHint => 'Point the camera at the code on the PC';
+  String get remoteRadio_scanHint =>
+      'Point the camera at the code on the computer';
 
   @override
   String get remoteRadio_invalidCode =>
-      'This is not a code from \"Share this radio\"';
-
-  @override
-  String get remoteRadio_removeTitle => 'Remove this PC?';
+      'This is not a code from MeshCore Fjernradio';
 
   @override
   String get remoteRadio_removeBody =>
-      'You need a new code from the PC to use its radio again.';
-
-  @override
-  String get remoteRadio_errorUnreachable =>
-      'No answer from the PC. Check that it is on, awake and online, and that the radio is being shared.';
+      'To use its radios again, you must scan a new code.';
 
   @override
   String get remoteRadio_errorNotApproved =>
-      'The PC did not accept this phone. The code may have expired. Make a new one on the PC.';
+      'The code no longer works. Make a new one on the computer.';
 
   @override
-  String get remoteRadio_errorBlocked => 'This phone is blocked on the PC.';
+  String get remoteRadio_errorBlocked =>
+      'This phone is blocked on the computer.';
 
   @override
-  String get remoteRadio_errorBusy => 'Another phone is using the radio now.';
-
-  @override
-  String get remoteRadio_errorRadio =>
-      'The PC answers, but can\'t reach its radio. Check that the radio is plugged in and on.';
-
-  @override
-  String get remoteRadio_errorNoAnswerFromRadio =>
-      'The PC is connected, but the radio does not answer. Check that it has the USB companion firmware.';
+  String get remoteRadio_errorBusy =>
+      'Too many phones are using the radio now.';
 
   @override
   String get shareRadio_title => 'Share this radio';
@@ -10841,7 +10824,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareRadio_codeHint =>
-      'On the phone: Connect, Radio at home, Scan the code on the PC. The code works once, for 10 minutes.';
+      'On the phone: Add radio, New computer. The code works once, for 10 minutes.';
 
   @override
   String get shareRadio_copyCode => 'Copy code';
@@ -10920,9 +10903,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get startChoice_changeLater => 'You can change this later.';
-
-  @override
-  String get remoteRadio_nearbyInstead => 'Connect a radio nearby instead';
 
   @override
   String get shareRadio_background => 'When the PC is on';
@@ -11022,4 +11002,110 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareRadio_eventRadioLost => 'Lost contact with the radio';
+
+  @override
+  String get radios_title => 'Radios';
+
+  @override
+  String get radios_none => 'No radios yet';
+
+  @override
+  String get radios_add => 'Add radio';
+
+  @override
+  String get radios_helpTooltip => 'Help';
+
+  @override
+  String get radios_help =>
+      'Tap a radio to change to it. Press and hold to rename or remove it.\n\nHouse: the radio is at home, and you reach it over the internet.\nBluetooth: the radio is here with you.';
+
+  @override
+  String get radios_connected => 'Connected';
+
+  @override
+  String get radios_noAnswer => 'The radio does not answer';
+
+  @override
+  String radios_computerNoAnswer(String name) {
+    return '$name does not answer';
+  }
+
+  @override
+  String radios_computerEmpty(String name) {
+    return 'No radios on $name yet';
+  }
+
+  @override
+  String get radios_gone => 'The radio has been removed';
+
+  @override
+  String get radios_exists => 'The radio is already on the list';
+
+  @override
+  String get radios_full => 'There is room for 8 radios';
+
+  @override
+  String radios_oldProgram(String name) {
+    return 'Update MeshCore Fjernradio on $name to do this';
+  }
+
+  @override
+  String radios_removeFrom(String name) {
+    return 'Remove from $name';
+  }
+
+  @override
+  String radios_removeBody(String name) {
+    return 'It goes away for every phone that uses $name.';
+  }
+
+  @override
+  String radios_forget(String name) {
+    return 'Forget $name';
+  }
+
+  @override
+  String get radios_searching => 'Searching at home…';
+
+  @override
+  String get radios_noneFound => 'No new radios found';
+
+  @override
+  String get radios_searchAgain => 'Search again';
+
+  @override
+  String get radios_address => 'Enter address';
+
+  @override
+  String get radios_addressInvalid => 'Enter address and port';
+
+  @override
+  String get radios_newComputer => 'New computer';
+
+  @override
+  String get radios_newComputerHint => 'Scan the code it shows';
+
+  @override
+  String get radios_nearby => 'Radio here with me';
+
+  @override
+  String get radios_pin => 'PIN';
+
+  @override
+  String get radios_pinInvalid => 'Enter 6 digits';
+
+  @override
+  String get radios_pinWrong => 'Wrong PIN';
+
+  @override
+  String radios_adding(String name) {
+    return 'Connecting to $name…';
+  }
+
+  @override
+  String get radios_addingHint => 'This can take up to a minute';
+
+  @override
+  String get radios_addFailed =>
+      'The radio does not answer. Is it on, and disconnected from the phone?';
 }

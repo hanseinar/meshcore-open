@@ -78,6 +78,7 @@ import '../storage/contact_added_at_store.dart';
 import '../storage/contact_discovery_store.dart';
 import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
+import '../storage/known_radios_store.dart';
 import '../storage/last_radio_store.dart';
 import '../storage/message_store.dart';
 import '../storage/unread_store.dart';
@@ -10637,6 +10638,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _lastRadio = radio;
     _offlineScopeKeyHex = keyHex;
     unawaited(_lastRadioStore.save(radio));
+    unawaited(KnownRadiosStore().remember(radio));
   }
 
   /// Moves the remembered radio's time to now when its link ends, so

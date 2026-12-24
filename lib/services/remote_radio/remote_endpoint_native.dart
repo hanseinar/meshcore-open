@@ -51,15 +51,16 @@ class RemoteEndpoint {
     if (!_changes.isClosed) _changes.add(null);
   }
 
-  Future<RemotePipe> connect(String id, String? relayUrl) async {
-    final connection = await _endpoint.connect(
-      EndpointAddr(
-        PublicKey.fromZ32(id),
-        relayUrls: [if (relayUrl != null) RelayUrl.parse(relayUrl)],
+  Future<RemoteConnection> connect(String id, String? relayUrl) async {
+    return _IrohConnection(
+      await _endpoint.connect(
+        EndpointAddr(
+          PublicKey.fromZ32(id),
+          relayUrls: [if (relayUrl != null) RelayUrl.parse(relayUrl)],
+        ),
+        _protocol.codeUnits,
       ),
-      _protocol.codeUnits,
     );
-    return _IrohPipe(connection, connection.openBi());
   }
 
   /// The next phone, or null when closed.
@@ -85,14 +86,38 @@ class RemoteEndpoint {
   }
 }
 
+class _IrohConnection implements RemoteConnection {
+  _IrohConnection(this._connection) {
+    _connection.closed().then((_) => _closed = true, onError: (_) {
+      _closed = true;
+    });
+  }
+
+  final Connection _connection;
+  bool _closed = false;
+
+  @override
+  bool get isClosed => _closed;
+
+  @override
+  RemotePipe open() =>
+      _IrohPipe(_connection, _connection.openBi(), shared: true);
+
+  @override
+  Future<void> close() async => _connection.close();
+}
+
 class _IrohPipe implements RemotePipe {
-  _IrohPipe(this._connection, this._streams) {
+  _IrohPipe(this._connection, this._streams, {this.shared = false}) {
     // The error reaches whoever reads or writes; nobody may do so.
     _streams.ignore();
   }
 
   final Connection _connection;
   final Future<(SendStream, RecvStream)> _streams;
+
+  /// Other pipes use the same connection, so it outlives this one.
+  final bool shared;
 
   @override
   String get peerId => _connection.remoteId.toZ32();
@@ -127,7 +152,14 @@ class _IrohPipe implements RemotePipe {
       (await _streams).$1.writeAll(data);
 
   @override
-  Future<void> close() async => _connection.close();
+  Future<void> close() async {
+    if (!shared) return _connection.close();
+    // The other end sees the end of the stream and lets go of the radio. This
+    // waits for a write under way, so nobody should wait for it.
+    _finish().ignore();
+  }
+
+  Future<void> _finish() async => (await _streams).$1.finish();
 
   @override
   Future<void> closeAfterWrite() async {

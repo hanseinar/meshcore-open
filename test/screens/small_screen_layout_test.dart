@@ -64,7 +64,7 @@ import 'package:meshcore_open/screens/privacy_settings_screen.dart';
 import 'package:meshcore_open/screens/quick_messages_screen.dart';
 import 'package:meshcore_open/screens/radio_settings_screen.dart';
 import 'package:meshcore_open/screens/region_management_screen.dart';
-import 'package:meshcore_open/screens/remote_radio_screen.dart';
+import 'package:meshcore_open/screens/radios_screen.dart';
 import 'package:meshcore_open/screens/repeater_cli_screen.dart';
 import 'package:meshcore_open/screens/repeater_device_info_screen.dart';
 import 'package:meshcore_open/screens/repeater_hub_screen.dart';
@@ -564,7 +564,7 @@ final Map<String, _ScreenBuilder> _screens = {
   'SimpleModeChangePin': (_) => const SimpleModeChangePinScreen(),
   'StartChoice': (_) => const StartChoiceScreen(),
   'ShareRadio home': (_) => const ShareRadioScreen(home: true),
-  'RemoteRadio home': (_) => const RemoteRadioScreen(home: true),
+  'RemoteRadio home': (_) => const RadiosScreen(home: true),
   'SimpleOnboarding': (_) => const SimpleModeOnboardingScreen(),
   'SimpleHome': (_) => const SimpleHomeScreen(),
   'SimpleInbox': (_) => const SimpleInboxScreen(),

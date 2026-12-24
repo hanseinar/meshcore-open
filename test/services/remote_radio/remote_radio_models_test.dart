@@ -39,6 +39,9 @@ void main() {
 
   test('remote hosts are told from TCP hosts', () {
     expect(remotePcIdOf(remoteHostFor(_pc)), _pc);
+    expect(remoteRadioIdOf(remoteHostFor(_pc)), isNull);
+    expect(remotePcIdOf(remoteHostFor(_pc, 'radio')), _pc);
+    expect(remoteRadioIdOf(remoteHostFor(_pc, 'radio')), 'radio');
     expect(remotePcIdOf('192.168.0.42'), isNull);
     expect(remotePcIdOf(null), isNull);
   });

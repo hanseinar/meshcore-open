@@ -6,7 +6,7 @@ import '../services/remote_radio/start_choice.dart';
 import '../services/simple_mode_service.dart';
 import 'channels_screen.dart';
 import 'connect_screen.dart';
-import 'remote_radio_screen.dart';
+import 'radios_screen.dart';
 import 'share_radio_screen.dart';
 import 'simple_mode/simple_home_screen.dart';
 import 'simple_mode/simple_mode_onboarding_screen.dart';
@@ -44,7 +44,7 @@ class MainHome extends StatelessWidget {
     return context.read<MeshCoreConnector>().hasRadioData
         ? const ChannelsScreen()
         : choice == StartChoice.remote
-        ? const RemoteRadioScreen(home: true)
+        ? const RadiosScreen(home: true)
         : const ConnectScreen();
   }
 }

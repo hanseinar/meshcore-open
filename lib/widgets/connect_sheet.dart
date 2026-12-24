@@ -5,7 +5,7 @@ import '../connector/meshcore_connector.dart';
 import '../helpers/snack_bar_builder.dart';
 import '../l10n/l10n.dart';
 import '../screens/connect_screen.dart';
-import '../screens/remote_radio_screen.dart';
+import '../screens/radios_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/share_radio_screen.dart';
 import '../services/remote_radio/start_choice.dart';
@@ -17,7 +17,9 @@ import 'mesh_ui.dart';
 
 /// Ways to get a radio connected: reconnect to the last one, pick another,
 /// or stop a pending automatic reconnect.
-Future<void> showConnectSheet(BuildContext context) {
+Future<void> showConnectSheet(BuildContext context) async {
+  // LA8DKA fork: a phone has them all on one page.
+  if (StartChoice.canUseRemote) return openRadios(context);
   return showMeshSheet<void>(
     context,
     builder: (sheetContext) => _ConnectSheet(hostContext: context),
@@ -99,20 +101,12 @@ class _ConnectSheet extends StatelessWidget {
           subtitle: Text(l10n.connectSheet_chooseRadioSubtitle),
           onTap: () => _chooseRadio(context, lastRadio),
         ),
-        // LA8DKA fork: a radio on a PC at home.
-        if (StartChoice.canShare || StartChoice.canUseRemote)
+        // LA8DKA fork: a PC can share its radio.
+        if (StartChoice.canShare)
           ListTile(
             minTileHeight: 64,
-            leading: Icon(
-              StartChoice.canShare ? Icons.cell_tower : Icons.home_outlined,
-              size: 28,
-            ),
-            title: Text(
-              StartChoice.canShare
-                  ? l10n.shareRadio_title
-                  : l10n.remoteRadio_title,
-              style: titleStyle,
-            ),
+            leading: const Icon(Icons.cell_tower, size: 28),
+            title: Text(l10n.shareRadio_title, style: titleStyle),
             onTap: () {
               Navigator.of(context).pop();
               if (hostContext.mounted) openRemoteRadioPage(hostContext);
@@ -140,7 +134,7 @@ void openRemoteRadioPage(BuildContext context) {
     MaterialPageRoute<void>(
       builder: (_) => StartChoice.canShare
           ? const ShareRadioScreen()
-          : const RemoteRadioScreen(),
+          : const RadiosScreen(),
     ),
   );
 }

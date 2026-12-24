@@ -8,7 +8,7 @@ import '../../services/simple_mode_service.dart';
 import '../../widgets/adaptive_app_bar_title.dart';
 import '../../widgets/mesh_ui.dart';
 import '../connect_screen.dart';
-import '../remote_radio_screen.dart';
+import '../radios_screen.dart';
 import '../simple_mode_setup_screen.dart';
 
 /// First-time setup on a new install, for the adult: connect the radio,
@@ -72,7 +72,7 @@ class SimpleModeOnboardingScreen extends StatelessWidget {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => StartChoice.load() == StartChoice.remote
-                        ? const RemoteRadioScreen()
+                        ? const RadiosScreen()
                         : const ConnectScreen(),
                   ),
                 ),

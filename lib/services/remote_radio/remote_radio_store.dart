@@ -35,11 +35,22 @@ class RemoteRadioStore {
 
   RemotePc? pc(String id) => loadPcs().where((p) => p.id == id).firstOrNull;
 
-  Future<void> savePc(RemotePc pc) => _save(_pcs, [
-    for (final p in loadPcs())
-      if (p.id != pc.id) p.toJson(),
-    pc.toJson(),
-  ]);
+  /// Keeps its place on the list, so nothing moves under a finger.
+  Future<void> savePc(RemotePc pc) {
+    final pcs = loadPcs();
+    final index = pcs.indexWhere((p) => p.id == pc.id);
+    index < 0 ? pcs.add(pc) : pcs[index] = pc;
+    return _save(_pcs, [for (final p in pcs) p.toJson()]);
+  }
+
+  /// What a remote radio is called on its PC, or null when [host] is none.
+  String? nameOf(String? host) {
+    final pc = this.pc(remotePcIdOf(host) ?? '');
+    if (pc == null) return null;
+    final id = remoteRadioIdOf(host);
+    return pc.radios?.where((r) => r.id == id).firstOrNull?.name ??
+        (pc.radios?.length == 1 ? pc.radios!.single.name : pc.name);
+  }
 
   Future<void> removePc(String id) => _save(_pcs, [
     for (final p in loadPcs())

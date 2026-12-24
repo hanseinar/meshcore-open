@@ -11,13 +11,22 @@ const String _hostPrefix = 'fjernradio:';
 /// The port is part of the TCP API only; a remote radio has none.
 const int remoteRadioPort = 1;
 
-String remoteHostFor(String pcId) => '$_hostPrefix$pcId';
+/// Without [radioId], the radio the PC picks: from before it had several.
+String remoteHostFor(String pcId, [String? radioId]) =>
+    radioId == null ? '$_hostPrefix$pcId' : '$_hostPrefix$pcId/$radioId';
 
 /// The PC's ID when [host] is a remote radio, otherwise null.
 String? remotePcIdOf(String? host) =>
     host != null && host.startsWith(_hostPrefix)
-    ? host.substring(_hostPrefix.length)
+    ? host.substring(_hostPrefix.length).split('/').first
     : null;
+
+/// Which of the PC's radios [host] is, or null when it does not say.
+String? remoteRadioIdOf(String? host) {
+  if (remotePcIdOf(host) == null) return null;
+  final slash = host!.indexOf('/');
+  return slash < 0 ? null : host.substring(slash + 1);
+}
 
 Uint8List randomBytes(int length) {
   final random = Random.secure();
@@ -45,6 +54,21 @@ enum RemoteRadioError {
 
   /// This phone has no record of the PC.
   unknownPc,
+
+  /// The radio has been removed from the PC.
+  gone,
+
+  /// Wrong PIN for a radio on Bluetooth.
+  pin,
+
+  /// The radio is already on the PC's list.
+  exists,
+
+  /// The PC has no room for more radios.
+  full,
+
+  /// The PC did not understand the question.
+  bad,
 }
 
 class RemoteRadioException implements Exception {
@@ -104,18 +128,93 @@ class RemoteRadioCode {
   }
 }
 
+/// One of the radios a PC shares.
+class RemoteRadio {
+  const RemoteRadio({required this.id, required this.name, this.up = true});
+
+  final String id;
+  final String name;
+
+  /// Whether it answered the PC last time.
+  final bool up;
+
+  Map<String, Object?> toJson() => {'id': id, 'name': name};
+
+  static RemoteRadio? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final id = json['id'];
+    final name = json['name'];
+    if (id is! String || id.isEmpty) return null;
+    return RemoteRadio(
+      id: id,
+      name: name is String && name.isNotEmpty ? name : id.substring(0, 1),
+      up: json['up'] != false,
+    );
+  }
+
+  static List<RemoteRadio>? listFrom(Object? json) =>
+      json is List ? json.map(fromJson).nonNulls.toList() : null;
+}
+
+/// A radio a PC has found, but does not share yet.
+class FoundRadio {
+  const FoundRadio({
+    required this.kind,
+    required this.address,
+    required this.name,
+  });
+
+  static const String usb = 'usb';
+  static const String network = 'network';
+  static const String bluetooth = 'bluetooth';
+
+  final String kind;
+  final String address;
+  final String name;
+
+  static FoundRadio? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final kind = json['kind'];
+    final address = json['address'];
+    final name = json['name'];
+    if (kind is! String || address is! String || address.isEmpty) return null;
+    return FoundRadio(
+      kind: kind,
+      address: address,
+      name: name is String && name.isNotEmpty ? name : address,
+    );
+  }
+}
+
 /// A PC this phone has been paired with.
 class RemotePc {
-  const RemotePc({required this.id, required this.name, this.relayUrl});
+  const RemotePc({
+    required this.id,
+    required this.name,
+    this.relayUrl,
+    this.radios,
+  });
 
   final String id;
   final String name;
   final String? relayUrl;
 
+  /// As the PC last told them. Null for a PC with a program from before it had
+  /// a list, which then has one radio.
+  final List<RemoteRadio>? radios;
+
+  RemotePc copyWith({String? name, List<RemoteRadio>? radios}) => RemotePc(
+    id: id,
+    name: name ?? this.name,
+    relayUrl: relayUrl,
+    radios: radios ?? this.radios,
+  );
+
   Map<String, Object?> toJson() => {
     'id': id,
     'name': name,
     if (relayUrl != null) 'relay': relayUrl,
+    if (radios != null) 'radios': [for (final r in radios!) r.toJson()],
   };
 
   static RemotePc? fromJson(Object? json) {
@@ -128,6 +227,7 @@ class RemotePc {
       id: id,
       name: name is String ? name : '',
       relayUrl: relay is String ? relay : null,
+      radios: RemoteRadio.listFrom(json['radios']),
     );
   }
 }

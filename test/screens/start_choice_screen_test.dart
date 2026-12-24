@@ -4,7 +4,7 @@ import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/main_home.dart';
-import 'package:meshcore_open/screens/remote_radio_screen.dart';
+import 'package:meshcore_open/screens/radios_screen.dart';
 import 'package:meshcore_open/screens/share_radio_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_mode_onboarding_screen.dart';
 import 'package:meshcore_open/screens/start_choice_screen.dart';
@@ -96,7 +96,7 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.byType(RemoteRadioScreen), findsOneWidget);
+    expect(find.byType(RadiosScreen), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

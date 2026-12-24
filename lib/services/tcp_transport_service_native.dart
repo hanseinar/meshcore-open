@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'app_debug_log_service.dart';
-import 'remote_radio/remote_endpoint.dart';
+import 'remote_radio/remote_links.dart';
 import 'remote_radio/remote_pipe.dart';
 import 'remote_radio/remote_radio_models.dart';
 import 'remote_radio/remote_radio_store.dart';
@@ -19,7 +19,6 @@ class TcpTransportService {
 
   /// LA8DKA fork: in place of [_socket] for a radio on a PC at home.
   RemotePipe? _remotePipe;
-  RemoteEndpoint? _remoteEndpoint;
   String? _remoteName;
   AppDebugLogService? _debugLogService;
   TcpTransportStatus _status = TcpTransportStatus.disconnected;
@@ -37,6 +36,7 @@ class TcpTransportService {
 
   void setDebugLogService(AppDebugLogService? service) {
     _debugLogService = service;
+    RemoteLinks.instance.log = service;
   }
 
   Future<void> connect({
@@ -106,7 +106,6 @@ class TcpTransportService {
     int port,
     int generation,
   ) async {
-    RemoteEndpoint? endpoint;
     RemotePipe? pipe;
     try {
       final store = RemoteRadioStore();
@@ -114,40 +113,22 @@ class TcpTransportService {
       if (pc == null) {
         throw const RemoteRadioException(RemoteRadioError.unknownPc);
       }
-      // A new endpoint each time: the old one may hold dead sockets after a
-      // network change.
-      endpoint = await RemoteEndpoint.bind(await store.phoneSecret());
-      final opened = endpoint;
-      try {
-        pipe = await opened
-            .connect(pcId, pc.relayUrl)
-            .timeout(const Duration(seconds: 15));
-        await askForRadio(
-          pipe,
-          RemoteRadioStore.pendingTokens[pcId],
-        ).timeout(const Duration(seconds: 15));
-      } on RemoteRadioException {
-        rethrow;
-      } catch (error) {
-        _debugLogService?.warn('Remote radio: $error', tag: 'TCP');
-        throw const RemoteRadioException(RemoteRadioError.unreachable);
-      }
-      RemoteRadioStore.pendingTokens.remove(pcId);
+      pipe = await RemoteLinks.instance.openRadio(pc, remoteRadioIdOf(host));
       if (generation != _connectGeneration ||
           _status != TcpTransportStatus.connecting) {
-        await _closeRemote(pipe, endpoint);
+        await pipe.close();
         return;
       }
       _remotePipe = pipe;
-      _remoteEndpoint = endpoint;
-      _remoteName = pc.name;
+      _remoteName = store.nameOf(host) ?? pc.name;
       _activeHost = host;
       _activePort = port;
       _status = TcpTransportStatus.connected;
-      _debugLogService?.info('Remote radio opened: ${pc.name}', tag: 'TCP');
+      _debugLogService?.info('Remote radio opened: $_remoteName', tag: 'TCP');
       unawaited(_readRemote(pipe));
     } catch (error) {
-      await _closeRemote(pipe, endpoint);
+      _debugLogService?.warn('Remote radio: $error', tag: 'TCP');
+      await pipe?.close();
       _status = TcpTransportStatus.disconnected;
       rethrow;
     }
@@ -164,15 +145,6 @@ class TcpTransportService {
     } catch (error, stackTrace) {
       if (identical(pipe, _remotePipe)) _handleSocketError(error, stackTrace);
     }
-  }
-
-  static Future<void> _closeRemote(
-    RemotePipe? pipe,
-    RemoteEndpoint? endpoint,
-  ) async {
-    await pipe?.close();
-    // Closing waits for the network; nothing here depends on it.
-    endpoint?.close().ignore();
   }
 
   Future<void> write(Uint8List data) async {
@@ -205,11 +177,9 @@ class TcpTransportService {
     final endpoint = activeEndpoint;
     _status = TcpTransportStatus.disconnecting;
     final remotePipe = _remotePipe;
-    final remoteEndpoint = _remoteEndpoint;
     _remotePipe = null;
-    _remoteEndpoint = null;
     _remoteName = null;
-    await _closeRemote(remotePipe, remoteEndpoint);
+    await remotePipe?.close();
     _frameDecoder.reset();
     _activeHost = null;
     _activePort = null;

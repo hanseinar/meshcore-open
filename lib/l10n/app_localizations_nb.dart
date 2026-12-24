@@ -11071,54 +11071,35 @@ class AppLocalizationsNb extends AppLocalizations {
   String get remoteRadio_title => 'Radio hjemme';
 
   @override
-  String get remoteRadio_subtitle =>
-      'Bruk en radio som deles fra en PC, uansett hvor du er';
+  String get remoteRadio_subtitle => 'Bruk en radio hjemme, uansett hvor du er';
 
   @override
-  String get remoteRadio_empty =>
-      'Ingen PC lagt til ennå. Åpne «Del denne radioen» på PC-en og velg «Legg til mobil». Skann så koden her.';
-
-  @override
-  String get remoteRadio_scan => 'Skann koden på PC-en';
+  String get remoteRadio_scan => 'Skann kode';
 
   @override
   String get remoteRadio_paste => 'Lim inn kode';
 
   @override
-  String get remoteRadio_scanHint => 'Pek kameraet mot koden på PC-en';
+  String get remoteRadio_scanHint => 'Pek kameraet mot koden på datamaskinen';
 
   @override
   String get remoteRadio_invalidCode =>
-      'Dette er ikke en kode fra «Del denne radioen»';
-
-  @override
-  String get remoteRadio_removeTitle => 'Fjerne denne PC-en?';
+      'Dette er ikke en kode fra MeshCore Fjernradio';
 
   @override
   String get remoteRadio_removeBody =>
-      'Du trenger en ny kode fra PC-en for å bruke radioen igjen.';
-
-  @override
-  String get remoteRadio_errorUnreachable =>
-      'Får ikke svar fra PC-en. Sjekk at den er på, ikke i dvale, har internett, og at radioen deles.';
+      'Du må skanne en ny kode for å bruke radioene der igjen.';
 
   @override
   String get remoteRadio_errorNotApproved =>
-      'PC-en godtok ikke denne mobilen. Koden kan ha gått ut. Lag en ny på PC-en.';
+      'Koden virker ikke lenger. Lag en ny på datamaskinen.';
 
   @override
-  String get remoteRadio_errorBlocked => 'Denne mobilen er sperret på PC-en.';
+  String get remoteRadio_errorBlocked =>
+      'Denne mobilen er sperret på datamaskinen.';
 
   @override
-  String get remoteRadio_errorBusy => 'En annen mobil bruker radioen nå.';
-
-  @override
-  String get remoteRadio_errorRadio =>
-      'PC-en svarer, men får ikke kontakt med radioen. Sjekk at radioen er på og tilkoblet.';
-
-  @override
-  String get remoteRadio_errorNoAnswerFromRadio =>
-      'PC-en er tilkoblet, men radioen svarer ikke. Sjekk at den har companion-firmware for USB.';
+  String get remoteRadio_errorBusy => 'For mange mobiler bruker radioen nå.';
 
   @override
   String get shareRadio_title => 'Del denne radioen';
@@ -11179,7 +11160,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get shareRadio_codeHint =>
-      'På mobilen: Koble til, Radio hjemme, Skann koden på PC-en. Koden virker én gang, i 10 minutter.';
+      'På mobilen: Legg til radio, Ny datamaskin. Koden virker én gang, i 10 minutter.';
 
   @override
   String get shareRadio_copyCode => 'Kopier kode';
@@ -11258,10 +11239,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get startChoice_changeLater => 'Du kan endre dette senere.';
-
-  @override
-  String get remoteRadio_nearbyInstead =>
-      'Koble til en radio i nærheten i stedet';
 
   @override
   String get shareRadio_background => 'Når PC-en er på';
@@ -11361,4 +11338,110 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get shareRadio_eventRadioLost => 'Mistet kontakten med radioen';
+
+  @override
+  String get radios_title => 'Radioer';
+
+  @override
+  String get radios_none => 'Ingen radioer ennå';
+
+  @override
+  String get radios_add => 'Legg til radio';
+
+  @override
+  String get radios_helpTooltip => 'Hjelp';
+
+  @override
+  String get radios_help =>
+      'Trykk på en radio for å bytte til den. Hold inne for å gi nytt navn eller fjerne.\n\nHus: radioen står hjemme, og du når den over internett.\nBluetooth: radioen er her hos deg.';
+
+  @override
+  String get radios_connected => 'Tilkoblet';
+
+  @override
+  String get radios_noAnswer => 'Radioen svarer ikke';
+
+  @override
+  String radios_computerNoAnswer(String name) {
+    return '$name svarer ikke';
+  }
+
+  @override
+  String radios_computerEmpty(String name) {
+    return 'Ingen radioer på $name ennå';
+  }
+
+  @override
+  String get radios_gone => 'Radioen er fjernet';
+
+  @override
+  String get radios_exists => 'Radioen står alt på listen';
+
+  @override
+  String get radios_full => 'Det er plass til 8 radioer';
+
+  @override
+  String radios_oldProgram(String name) {
+    return 'Oppdater MeshCore Fjernradio på $name for å gjøre dette';
+  }
+
+  @override
+  String radios_removeFrom(String name) {
+    return 'Fjern fra $name';
+  }
+
+  @override
+  String radios_removeBody(String name) {
+    return 'Den blir borte for alle mobiler som bruker $name.';
+  }
+
+  @override
+  String radios_forget(String name) {
+    return 'Glem $name';
+  }
+
+  @override
+  String get radios_searching => 'Leter hjemme…';
+
+  @override
+  String get radios_noneFound => 'Fant ingen nye radioer';
+
+  @override
+  String get radios_searchAgain => 'Let på nytt';
+
+  @override
+  String get radios_address => 'Skriv inn adresse';
+
+  @override
+  String get radios_addressInvalid => 'Skriv adresse og port';
+
+  @override
+  String get radios_newComputer => 'Ny datamaskin';
+
+  @override
+  String get radios_newComputerHint => 'Skann koden den viser';
+
+  @override
+  String get radios_nearby => 'Radio her hos meg';
+
+  @override
+  String get radios_pin => 'PIN-kode';
+
+  @override
+  String get radios_pinInvalid => 'Skriv 6 sifre';
+
+  @override
+  String get radios_pinWrong => 'Feil PIN-kode';
+
+  @override
+  String radios_adding(String name) {
+    return 'Kobler til $name…';
+  }
+
+  @override
+  String get radios_addingHint => 'Det kan ta opptil ett minutt';
+
+  @override
+  String get radios_addFailed =>
+      'Radioen svarer ikke. Er den på, og koblet fra mobilen?';
 }
