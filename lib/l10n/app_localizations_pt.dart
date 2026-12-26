@@ -12093,15 +12093,6 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get backupRestore_backupComplete => 'Ficheiro de cópia criado.';
 
   @override
-  String get backupRestore_savedTitle => 'Backup saved';
-
-  @override
-  String get backupRestore_savedLocation => 'Saved in';
-
-  @override
-  String get backupRestore_savedFileName => 'File name';
-
-  @override
   String get backupRestore_restoreComplete =>
       'Restauro concluído. Volte a ligar se restaurou a identidade do rádio.';
 
