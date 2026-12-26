@@ -23,6 +23,7 @@ class MapSourceButton extends StatelessWidget {
 
 /// The map types shown first; the rest fold away under "More maps".
 const List<MapRasterSourcePreset> mainMapSources = [
+  MapRasterSourcePreset.esriDarkGray,
   MapRasterSourcePreset.openTopoMap,
   MapRasterSourcePreset.osmStandard,
   MapRasterSourcePreset.esriWorldImagery,
@@ -35,7 +36,7 @@ Future<void> showMapSourceSheet(BuildContext context) async {
   final current = MapRasterSourcePreset.fromId(
     settingsService.settings.mapRasterSourceId,
   ).id;
-  // A map picked from More maps stays on top with the three, so the sheet
+  // A map picked from More maps stays on top with the main ones, so the sheet
   // opens folded whatever is chosen.
   final shown = [
     ...mainMapSources,

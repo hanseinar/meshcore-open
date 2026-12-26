@@ -12915,13 +12915,13 @@ abstract class AppLocalizations {
   /// No description provided for @networkMap_sourceLocal.
   ///
   /// In en, this message translates to:
-  /// **'Local'**
+  /// **'Radio (RF)'**
   String get networkMap_sourceLocal;
 
   /// No description provided for @networkMap_sourceOnline.
   ///
   /// In en, this message translates to:
-  /// **'Online'**
+  /// **'Internet'**
   String get networkMap_sourceOnline;
 
   /// No description provided for @networkMap_sourceBoth.
@@ -12939,7 +12939,7 @@ abstract class AppLocalizations {
   /// No description provided for @networkMap_sourceOnlineHint.
   ///
   /// In en, this message translates to:
-  /// **'Repeaters from the online network map'**
+  /// **'Repeaters other people\'s radios have heard, from the online network map'**
   String get networkMap_sourceOnlineHint;
 
   /// No description provided for @networkMap_sourceBothHint.
@@ -13023,8 +13023,62 @@ abstract class AppLocalizations {
   /// No description provided for @networkMap_heardByRadio.
   ///
   /// In en, this message translates to:
-  /// **'Heard by your radio'**
+  /// **'Heard on radio (RF)'**
   String get networkMap_heardByRadio;
+
+  /// No description provided for @networkMap_internetOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only seen on the internet'**
+  String get networkMap_internetOnly;
+
+  /// No description provided for @networkMap_internetOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard by other people\'s radios, not by yours.'**
+  String get networkMap_internetOnlyHint;
+
+  /// No description provided for @networkMap_savedNotHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved contact, not heard on radio'**
+  String get networkMap_savedNotHeard;
+
+  /// No description provided for @map_livePackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Live packets'**
+  String get map_livePackets;
+
+  /// No description provided for @map_liveRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Live: your radio'**
+  String get map_liveRadio;
+
+  /// No description provided for @map_liveNoRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Live: connect a radio'**
+  String get map_liveNoRadio;
+
+  /// No description provided for @map_liveInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Live: MeshView, Rogaland'**
+  String get map_liveInternet;
+
+  /// No description provided for @map_liveBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Live: your radio and MeshView'**
+  String get map_liveBoth;
+
+  /// No description provided for @map_liveInternetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Live: no contact with MeshView'**
+  String get map_liveInternetFailed;
 
   /// No description provided for @networkMap_inYourArea.
   ///

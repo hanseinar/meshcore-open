@@ -98,6 +98,10 @@ class Contact {
     return fixAt != null && fixAt.isAfter(lastSeen) ? fixAt : lastSeen;
   }
 
+  /// Heard over the air at some point. A contact added from the online map has
+  /// no advert time until the radio hears it.
+  bool get heardOnRadio => lastSeen.millisecondsSinceEpoch > 0;
+
   bool get isFavorite => (flags & contactFlagFavorite) != 0;
 
   Contact copyWith({

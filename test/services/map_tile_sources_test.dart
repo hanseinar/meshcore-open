@@ -42,7 +42,11 @@ void main() {
     });
 
     test('the dark filter is never applied to topo or satellite', () {
-      for (final id in ['opentopomap', 'esri_world_imagery']) {
+      for (final id in [
+        'opentopomap',
+        'esri_world_imagery',
+        'esri_dark_gray',
+      ]) {
         final settings = AppSettings(mapRasterSourceId: id);
         expect(
           MapTileCacheService.shouldApplyDarkFilterForSettings(
@@ -81,6 +85,24 @@ void main() {
       )!;
       expect(tile.sourceId, 'esri_world_imagery');
       expect([tile.zoom, tile.x, tile.y], [11, 1058, 597]);
+    });
+
+    test('tells the dark Esri map from the satellite one', () {
+      const base =
+          'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+      expect(
+        MapTileCacheService.parseCachedTileKey(
+          '${base}World_Dark_Gray_Base/MapServer/tile/11/597/1058',
+        )!.sourceId,
+        'esri_dark_gray',
+      );
+      // Place names lie over the same tiles; counting both would double them.
+      expect(
+        MapTileCacheService.parseCachedTileKey(
+          '${base}World_Dark_Gray_Reference/MapServer/tile/11/597/1058',
+        ),
+        isNull,
+      );
     });
 
     test('still reads OpenStreetMap and Stadia tiles', () {

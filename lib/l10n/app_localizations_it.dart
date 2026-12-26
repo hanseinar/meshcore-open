@@ -7889,6 +7889,34 @@ class AppLocalizationsIt extends AppLocalizations {
   String get networkMap_heardByRadio => 'Sentito dalla tua radio';
 
   @override
+  String get networkMap_internetOnly => 'Only seen on the internet';
+
+  @override
+  String get networkMap_internetOnlyHint =>
+      'Heard by other people\'s radios, not by yours.';
+
+  @override
+  String get networkMap_savedNotHeard => 'Saved contact, not heard on radio';
+
+  @override
+  String get map_livePackets => 'Live packets';
+
+  @override
+  String get map_liveRadio => 'Live: your radio';
+
+  @override
+  String get map_liveNoRadio => 'Live: connect a radio';
+
+  @override
+  String get map_liveInternet => 'Live: MeshView, Rogaland';
+
+  @override
+  String get map_liveBoth => 'Live: your radio and MeshView';
+
+  @override
+  String get map_liveInternetFailed => 'Live: no contact with MeshView';
+
+  @override
   String get networkMap_inYourArea => 'Nella tua zona';
 
   @override

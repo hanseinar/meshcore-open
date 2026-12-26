@@ -93,6 +93,9 @@ class Cyr2LatProfile {
   }
 }
 
+const String defaultMapRasterSourceId = 'esri_dark_gray';
+const int _mapDefaultsVersion = 1;
+
 class AppSettings {
   static const Object _unset = Object();
   static const String stadiaDemo = '51bd0381-4685-4666-bae8-48940f6d77c0';
@@ -113,6 +116,7 @@ class AppSettings {
   final bool mapShowChatNodes;
   final bool mapShowOtherNodes;
   final bool mapShowOnlineLinks;
+  final bool mapShowLivePackets;
   final bool mapUseOnlineMapForPaths;
   final bool mapShowOverlaps;
   final double mapTimeFilterHours; // 0 = all time
@@ -312,7 +316,8 @@ class AppSettings {
     this.mapShowRepeaters = true,
     this.mapShowChatNodes = true,
     this.mapShowOtherNodes = true,
-    this.mapShowOnlineLinks = true,
+    this.mapShowOnlineLinks = false,
+    this.mapShowLivePackets = false,
     this.mapUseOnlineMapForPaths = false,
     this.mapShowOverlaps = false,
     this.mapTimeFilterHours = 168,
@@ -329,7 +334,7 @@ class AppSettings {
     this.mapCacheBounds,
     this.mapCacheMinZoom = 10,
     this.mapCacheMaxZoom = 15,
-    this.mapRasterSourceId = 'osm_auto',
+    this.mapRasterSourceId = defaultMapRasterSourceId,
     this.mapTileEndpointId = 'standard_2x',
     this.mapTileApiKey,
     this.notificationsEnabled = true,
@@ -433,6 +438,8 @@ class AppSettings {
       'map_show_chat_nodes': mapShowChatNodes,
       'map_show_other_nodes': mapShowOtherNodes,
       'map_show_online_links': mapShowOnlineLinks,
+      'map_show_live_packets': mapShowLivePackets,
+      'map_defaults_version': _mapDefaultsVersion,
       'map_use_online_map_for_paths': mapUseOnlineMapForPaths,
       'map_show_overlaps': mapShowOverlaps,
       'map_time_filter_hours': mapTimeFilterHours,
@@ -573,12 +580,22 @@ class AppSettings {
       return result;
     }
 
+    // LA8DKA, version 1: the dark map became the default and the online links
+    // start hidden. Settings saved before that hold the old defaults, so those
+    // two move along once; a map the user picked stays.
+    final oldMapDefaults =
+        ((json['map_defaults_version'] as num?)?.toInt() ?? 0) <
+        _mapDefaultsVersion;
+    final savedMapSource = json['map_raster_source_id'] as String?;
+
     return AppSettings(
       clearPathOnMaxRetry: json['clear_path_on_max_retry'] as bool? ?? false,
       mapShowRepeaters: json['map_show_repeaters'] as bool? ?? true,
       mapShowChatNodes: json['map_show_chat_nodes'] as bool? ?? true,
       mapShowOtherNodes: json['map_show_other_nodes'] as bool? ?? true,
-      mapShowOnlineLinks: json['map_show_online_links'] as bool? ?? true,
+      mapShowOnlineLinks:
+          !oldMapDefaults && (json['map_show_online_links'] as bool? ?? false),
+      mapShowLivePackets: json['map_show_live_packets'] as bool? ?? false,
       mapUseOnlineMapForPaths:
           json['map_use_online_map_for_paths'] as bool? ?? false,
       mapShowOverlaps: json['map_show_overlaps'] as bool? ?? false,
@@ -605,7 +622,11 @@ class AppSettings {
       ),
       mapCacheMinZoom: json['map_cache_min_zoom'] as int? ?? 10,
       mapCacheMaxZoom: json['map_cache_max_zoom'] as int? ?? 15,
-      mapRasterSourceId: json['map_raster_source_id'] as String? ?? 'osm_auto',
+      mapRasterSourceId:
+          savedMapSource == null ||
+              (oldMapDefaults && savedMapSource == 'osm_auto')
+          ? defaultMapRasterSourceId
+          : savedMapSource,
       mapTileEndpointId: json['map_tile_endpoint_id'] as String? ?? 'standard',
       mapTileApiKey: json['map_tile_api_key'] as String?,
       notificationsEnabled: json['notifications_enabled'] as bool? ?? true,
@@ -791,6 +812,7 @@ class AppSettings {
     bool? mapShowChatNodes,
     bool? mapShowOtherNodes,
     bool? mapShowOnlineLinks,
+    bool? mapShowLivePackets,
     bool? mapUseOnlineMapForPaths,
     bool? mapShowOverlaps,
     double? mapTimeFilterHours,
@@ -884,6 +906,7 @@ class AppSettings {
       mapShowChatNodes: mapShowChatNodes ?? this.mapShowChatNodes,
       mapShowOtherNodes: mapShowOtherNodes ?? this.mapShowOtherNodes,
       mapShowOnlineLinks: mapShowOnlineLinks ?? this.mapShowOnlineLinks,
+      mapShowLivePackets: mapShowLivePackets ?? this.mapShowLivePackets,
       mapUseOnlineMapForPaths:
           mapUseOnlineMapForPaths ?? this.mapUseOnlineMapForPaths,
       mapShowOverlaps: mapShowOverlaps ?? this.mapShowOverlaps,

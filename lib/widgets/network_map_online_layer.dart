@@ -131,26 +131,44 @@ const int networkMapMarkerWidgetLimit = 250;
 /// zooms in; thousands of overlapping lines are unreadable and costly.
 const int networkMapMaxLinkCount = 1500;
 
-/// Full style is a 3.5 px confirmed stroke or a 2.5 px unconfirmed stroke,
-/// each with a 1 px border. Simple style keeps the pattern and drops the
-/// border, so the painter records the line once, at half the stroke width.
+/// Full style is a 1.5 px confirmed stroke or a 1 px unconfirmed stroke,
+/// each with a thin border. Simple style drops the border, so the painter
+/// records the line once.
 Polyline _onlineLinkPolyline(NetworkMapLink link, {required bool simple}) {
   final confirmed = link.confirmed;
-  final strokeWidth = confirmed ? 3.5 : 2.5;
+  final strokeWidth = confirmed ? 1.5 : 1.0;
   return Polyline(
     points: [link.aCell.center, link.bCell.center],
-    strokeWidth: simple ? strokeWidth / 2 : strokeWidth,
+    strokeWidth: strokeWidth,
     // Keep links opaque. flutter_map draws a translucent line that also has
     // a border through a full-viewport saveLayer, once per line; with dozens
     // of links that exhausted GPU memory and crashed the Impeller (Vulkan)
     // raster thread in Canvas::DrawLine on Android.
-    color: MapPalette.router,
-    borderStrokeWidth: simple ? 0 : 1,
-    borderColor: MapPalette.markerOutline,
+    color: MapPalette.internet,
+    borderStrokeWidth: simple ? 0 : 0.5,
+    borderColor: MapPalette.offline,
     pattern: confirmed
         ? const StrokePattern.solid()
         : StrokePattern.dashed(segments: const [10, 8]),
   );
+}
+
+/// Hollow grey ring with a globe: a node known from the internet only. Nodes
+/// the radio heard are filled and coloured.
+class InternetNodeRing extends StatelessWidget {
+  const InternetNodeRing({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: MapPalette.panelDark.withValues(alpha: 0.55),
+        border: Border.all(color: MapPalette.internet, width: 2.5),
+      ),
+      child: const Icon(Icons.public, color: MapPalette.internet, size: 18),
+    );
+  }
 }
 
 /// Map layers for the online network: links, repeater hexagons and a
@@ -203,11 +221,9 @@ List<Widget> buildNetworkMapOnlineLayers({
                   hitValue: repeater,
                   color: localMarkerKeys.contains(repeater.key)
                       ? null
-                      : networkMapStatusColor(
-                          repeater.status,
-                        ).withValues(alpha: 0.22),
-                  borderColor: networkMapStatusColor(repeater.status),
-                  borderStrokeWidth: 2.5,
+                      : MapPalette.internet.withValues(alpha: 0.12),
+                  borderColor: MapPalette.internet,
+                  borderStrokeWidth: 1.5,
                   pattern: repeater.confirmed
                       ? const StrokePattern.solid()
                       : StrokePattern.dashed(segments: const [8, 6]),
@@ -229,9 +245,9 @@ List<Widget> buildNetworkMapOnlineLayers({
                 CircleMarker<NetworkMapRepeater>(
                   point: repeater.cell.center,
                   radius: 7,
-                  color: networkMapStatusColor(repeater.status),
-                  borderColor: MapPalette.markerOutline,
-                  borderStrokeWidth: 1.5,
+                  color: MapPalette.panelDark.withValues(alpha: 0.55),
+                  borderColor: MapPalette.internet,
+                  borderStrokeWidth: 2.5,
                   hitValue: repeater,
                 ),
           ],
@@ -248,32 +264,7 @@ List<Widget> buildNetworkMapOnlineLayers({
                 height: 34,
                 child: GestureDetector(
                   onTap: () => onTap(repeater),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: networkMapStatusColor(repeater.status),
-                      border: Border.all(
-                        color: MapPalette.markerOutline,
-                        width: 2.5,
-                      ),
-                      boxShadow: dropHexagons
-                          ? null
-                          : const [
-                              BoxShadow(
-                                color: MapPalette.markerShadow,
-                                blurRadius: 6,
-                                offset: Offset(0, 2),
-                              ),
-                            ],
-                    ),
-                    child: Icon(
-                      repeater.type == advTypeRoom
-                          ? Icons.meeting_room
-                          : Icons.router,
-                      color: MapPalette.markerOutline,
-                      size: 20,
-                    ),
-                  ),
+                  child: const InternetNodeRing(),
                 ),
               ),
         ],
@@ -338,7 +329,6 @@ class _NetworkMapRepeaterSheet extends StatefulWidget {
 }
 
 class _NetworkMapRepeaterSheetState extends State<_NetworkMapRepeaterSheet> {
-  static const Duration _recentlyHeard = Duration(hours: 24);
   bool _busy = false;
 
   NetworkMapRepeater get _repeater => widget.repeater;
@@ -346,13 +336,11 @@ class _NetworkMapRepeaterSheetState extends State<_NetworkMapRepeaterSheet> {
   Contact? get _savedContact =>
       widget.connector.getContactByPubKeyHex(_repeater.key);
 
-  bool get _heardByRadio {
-    if (_savedContact != null) return true;
-    final cutoff = DateTime.now().subtract(_recentlyHeard);
-    return widget.connector.discoveredContacts.any(
-      (c) => c.publicKeyHex == _repeater.key && c.lastSeen.isAfter(cutoff),
-    );
-  }
+  bool get _heardByRadio =>
+      (_savedContact?.heardOnRadio ?? false) ||
+      widget.connector.discoveredContacts.any(
+        (c) => c.publicKeyHex == _repeater.key && c.heardOnRadio,
+      );
 
   /// The saved contact, adding it first if needed. Null (with a message) when
   /// it cannot be added.
@@ -498,13 +486,24 @@ class _NetworkMapRepeaterSheetState extends State<_NetworkMapRepeaterSheet> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
+                      if (reach != NetworkMapReach.heard)
+                        StatusChip(
+                          label: inContacts
+                              ? l10n.networkMap_savedNotHeard
+                              : l10n.networkMap_internetOnly,
+                          color: MapPalette.offline,
+                          icon: inContacts
+                              ? Icons.bookmark_outline
+                              : Icons.public,
+                          fontSize: 15,
+                        ),
                       StatusChip(
                         label: reachLabel,
                         color: reachColor,
                         icon: reachIcon,
                         fontSize: 15,
                       ),
-                      if (inContacts)
+                      if (inContacts && reach == NetworkMapReach.heard)
                         StatusChip(
                           label: l10n.networkMap_inYourContacts,
                           color: MapPalette.repeater,
@@ -514,6 +513,14 @@ class _NetworkMapRepeaterSheetState extends State<_NetworkMapRepeaterSheet> {
                     ],
                   ),
                   const SizedBox(height: 8),
+                  if (reach != NetworkMapReach.heard)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Text(
+                        l10n.networkMap_internetOnlyHint,
+                        style: textTheme.bodyLarge,
+                      ),
+                    ),
                   row(l10n.networkMap_status, statusLabel),
                   row(
                     l10n.networkMap_reports,

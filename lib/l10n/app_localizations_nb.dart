@@ -7749,10 +7749,10 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get networkMap_sourceLocal => 'Lokalt';
+  String get networkMap_sourceLocal => 'Radio (RF)';
 
   @override
-  String get networkMap_sourceOnline => 'På nett';
+  String get networkMap_sourceOnline => 'Internett';
 
   @override
   String get networkMap_sourceBoth => 'Begge';
@@ -7761,7 +7761,8 @@ class AppLocalizationsNb extends AppLocalizations {
   String get networkMap_sourceLocalHint => 'Noder radioen din har hørt';
 
   @override
-  String get networkMap_sourceOnlineHint => 'Repeatere fra nettkartet';
+  String get networkMap_sourceOnlineHint =>
+      'Repeatere andres radioer har hørt, fra nettkartet';
 
   @override
   String get networkMap_sourceBothHint =>
@@ -7806,7 +7807,35 @@ class AppLocalizationsNb extends AppLocalizations {
       'Omtrentlig posisjon, fra dens egen advert';
 
   @override
-  String get networkMap_heardByRadio => 'Hørt av radioen din';
+  String get networkMap_heardByRadio => 'Hørt på radio (RF)';
+
+  @override
+  String get networkMap_internetOnly => 'Bare sett på internett';
+
+  @override
+  String get networkMap_internetOnlyHint =>
+      'Hørt av andres radioer, ikke av din.';
+
+  @override
+  String get networkMap_savedNotHeard => 'Lagret kontakt, ikke hørt på radio';
+
+  @override
+  String get map_livePackets => 'Live-pakker';
+
+  @override
+  String get map_liveRadio => 'Live: radioen din';
+
+  @override
+  String get map_liveNoRadio => 'Live: koble til en radio';
+
+  @override
+  String get map_liveInternet => 'Live: MeshView, Rogaland';
+
+  @override
+  String get map_liveBoth => 'Live: radioen din og MeshView';
+
+  @override
+  String get map_liveInternetFailed => 'Live: ingen kontakt med MeshView';
 
   @override
   String get networkMap_inYourArea => 'I området ditt';

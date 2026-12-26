@@ -22,6 +22,9 @@ import '../models/path_history.dart';
 import '../l10n/contact_localization.dart';
 import '../services/app_settings_service.dart';
 import '../services/path_history_service.dart';
+import '../services/live_packets/live_packet_feed.dart';
+import '../services/live_packets/live_route.dart';
+import '../services/live_packets/live_socket.dart';
 import '../services/map_marker_service.dart';
 import '../services/map_tile_cache_service.dart';
 import '../services/telemetry_location_request.dart';
@@ -34,6 +37,7 @@ import '../utils/battery_utils.dart';
 import '../utils/route_transitions.dart';
 import '../widgets/chat_send_pipeline.dart';
 import '../widgets/connect_sheet.dart';
+import '../widgets/live_packet_layer.dart';
 import '../widgets/map_poi_cluster.dart';
 import '../widgets/map_source_button.dart';
 import '../widgets/marker_label_dialog.dart';
@@ -115,6 +119,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       .mapPathTrace;
   bool get _isBuildingPathTrace => _traceDraft.active;
   set _isBuildingPathTrace(bool value) => _traceDraft.active = value;
+  late final LivePacketFeed _live;
+  LiveNodeIndex? _liveNodes;
+  int _liveNodesSignature = 0;
   bool _isSelectingPoi = false;
   bool _hasInitializedMap = false;
   bool _removedMarkersLoaded = false;
@@ -208,6 +215,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       _scheduleCameraSave();
       _flushCameraSave();
     }
+    // Nothing is drawn in the background, so nothing is fetched either.
+    if (state == AppLifecycleState.paused) {
+      _live.update(radio: false, internet: false);
+    } else if (state == AppLifecycleState.resumed) {
+      _syncLive();
+    }
   }
 
   @override
@@ -216,6 +229,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     _ageTimer?.cancel();
     _online.removeListener(_onOnlineChanged);
     _online.dispose();
+    _live.removeListener(_onOnlineChanged);
+    _live.dispose();
     _scheduleCameraSave();
     _flushCameraSave();
     _searchController.dispose();
@@ -314,6 +329,51 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     if (mounted) setState(() {});
   }
 
+  /// Follows the Live button and the source switch: the radio's packets in
+  /// Radio (RF), MeshView's in Internet, and both in Both.
+  void _syncLive() {
+    final on = context.read<AppSettingsService>().settings.mapShowLivePackets;
+    final source = context.read<UiViewStateService>().mapSource;
+    _live.update(
+      radio: on && source != MapSourceOption.online,
+      internet: on && _showsOnline(source) && liveSocketSupported,
+    );
+  }
+
+  /// Rebuilt only when a node came, went or moved.
+  LiveNodeIndex _liveNodeIndex(MeshCoreConnector connector) {
+    final contacts = connector.allContacts;
+    final signature = Object.hashAll([
+      for (final c in contacts)
+        Object.hash(c.publicKeyHex, c.latitude, c.longitude, c.type),
+    ]);
+    final cached = _liveNodes;
+    if (cached != null && signature == _liveNodesSignature) return cached;
+    _liveNodesSignature = signature;
+    return _liveNodes = LiveNodeIndex([
+      for (final c in contacts)
+        LiveNode(
+          key: c.publicKeyHex.toLowerCase(),
+          point: c.hasLocation ? LatLng(c.latitude!, c.longitude!) : null,
+          relays: c.type == advTypeRepeater || c.type == advTypeRoom,
+        ),
+    ]);
+  }
+
+  Future<void> _setShowOnlineLinks(bool value) async {
+    await context.read<AppSettingsService>().setMapShowOnlineLinks(value);
+    if (!mounted) return;
+    // Hidden links are not fetched, so get them for the area in view.
+    if (value && _showsOnline(context.read<UiViewStateService>().mapSource)) {
+      _requestOnlineData();
+    }
+  }
+
+  Future<void> _setShowLivePackets(bool value) async {
+    await context.read<AppSettingsService>().setMapShowLivePackets(value);
+    if (mounted) _syncLive();
+  }
+
   bool _showsOnline(MapSourceOption source) => source != MapSourceOption.local;
 
   void _requestOnlineData() {
@@ -337,6 +397,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     } else {
       _online.cancel();
     }
+    _syncLive();
   }
 
   void _showOnlineRepeater(
@@ -360,6 +421,18 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _loadRemovedMarkers();
     _online.addListener(_onOnlineChanged);
+    final connector = context.read<MeshCoreConnector>();
+    _live = LivePacketFeed(
+      radioFrames: connector.receivedFrames,
+      radioNodes: () => _liveNodeIndex(connector),
+      selfPosition: () {
+        final lat = connector.selfLatitude, lon = connector.selfLongitude;
+        return lat != null && lon != null && isPlausibleLocation(lat, lon)
+            ? LatLng(lat, lon)
+            : null;
+      },
+    )..addListener(_onOnlineChanged);
+    _syncLive();
     _ageTimer = Timer.periodic(const Duration(seconds: 60), (_) {
       if (mounted) setState(() {});
     });
@@ -491,6 +564,160 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         .clamp(_mapMinZoom, _mapMaxZoom)
         .toDouble();
     _mapController.move(camera.center, nextZoom);
+  }
+
+  /// Live packets and, with nodes from the internet, the links between them.
+  Widget _buildTrafficRail(
+    BuildContext context, {
+    required AppSettings settings,
+    required bool showOnline,
+  }) {
+    Widget toggle({
+      required IconData icon,
+      required String tooltip,
+      required bool on,
+      required ValueChanged<bool> onChanged,
+    }) => IconButton(
+      color: _overlayPrimaryTextColor,
+      isSelected: on,
+      selectedIcon: Icon(icon, color: MeshMapTheme.of(context).accent),
+      style: IconButton.styleFrom(
+        backgroundColor: on
+            ? MeshMapTheme.of(context).accent.withValues(alpha: 0.24)
+            : null,
+        shape: const RoundedRectangleBorder(),
+      ),
+      icon: Icon(icon),
+      tooltip: tooltip,
+      onPressed: () {
+        HapticFeedback.selectionClick();
+        onChanged(!on);
+      },
+    );
+
+    return Positioned(
+      right: 16,
+      bottom: 96,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: _overlayPanelColor,
+          borderRadius: BorderRadius.circular(MeshRadii.md),
+          border: Border.all(color: _overlayBorderColor),
+          boxShadow: [
+            BoxShadow(
+              color: _overlayShadowColor,
+              blurRadius: 8,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(MeshRadii.md),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              toggle(
+                icon: Icons.sensors,
+                tooltip: context.l10n.map_livePackets,
+                on: settings.mapShowLivePackets,
+                onChanged: (value) => unawaited(_setShowLivePackets(value)),
+              ),
+              if (showOnline)
+                toggle(
+                  icon: Icons.polyline_outlined,
+                  tooltip: context.l10n.map_showOnlineLinks,
+                  on: settings.mapShowOnlineLinks,
+                  onChanged: (value) => unawaited(_setShowOnlineLinks(value)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// What the symbols mean, and where live packets come from.
+  Widget _buildMapLegend(
+    BuildContext context, {
+    required MapSourceOption mapSource,
+    required MeshCoreConnector connector,
+    required bool live,
+  }) {
+    final l10n = context.l10n;
+    final style = TextStyle(
+      fontSize: 13,
+      fontWeight: FontWeight.w600,
+      color: _overlayPrimaryTextColor,
+    );
+    Widget mark(Widget symbol, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(height: 16, child: symbol),
+        const SizedBox(width: 6),
+        Flexible(child: Text(label, style: style)),
+      ],
+    );
+    final internetFailed = _live.internetFailed || !liveSocketSupported;
+    final liveText = switch (mapSource) {
+      MapSourceOption.online =>
+        internetFailed ? l10n.map_liveInternetFailed : l10n.map_liveInternet,
+      _ when !connector.isConnected && mapSource == MapSourceOption.local =>
+        l10n.map_liveNoRadio,
+      MapSourceOption.both when internetFailed => l10n.map_liveInternetFailed,
+      MapSourceOption.both when !connector.isConnected => l10n.map_liveInternet,
+      MapSourceOption.both => l10n.map_liveBoth,
+      MapSourceOption.local => l10n.map_liveRadio,
+    };
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.only(top: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: _overlayPanelColor,
+          borderRadius: BorderRadius.circular(MeshRadii.md),
+          border: Border.all(color: _overlayBorderColor),
+        ),
+        child: Wrap(
+          spacing: 14,
+          runSpacing: 4,
+          children: [
+            if (mapSource == MapSourceOption.both) ...[
+              // Filled, whatever the colour: groups are orange, nodes have
+              // the colour of their type.
+              mark(
+                const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _LegendDot(MapPalette.cluster),
+                    _LegendDot(MapPalette.repeater),
+                  ],
+                ),
+                l10n.networkMap_sourceLocal,
+              ),
+              mark(
+                const FittedBox(
+                  child: SizedBox.square(
+                    dimension: 34,
+                    child: InternetNodeRing(),
+                  ),
+                ),
+                l10n.networkMap_sourceOnline,
+              ),
+            ],
+            if (live)
+              mark(
+                Icon(
+                  Icons.sensors,
+                  size: 16,
+                  color: MeshMapTheme.of(context).accent,
+                ),
+                liveText,
+              ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildControlRail(
@@ -1028,6 +1255,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         onTap: (repeater) =>
                             _showOnlineRepeater(context, connector, repeater),
                       ),
+                    if (settings.mapShowLivePackets && !_isBuildingPathTrace)
+                      LivePacketLayer(routes: _live.routes),
                     MarkerLayer(
                       markers: [
                         if (highlightPosition != null)
@@ -1125,6 +1354,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     context,
                     computeCamera: computeCamera,
                     connector: connector,
+                  ),
+                if (selectedContact == null && !_isBuildingPathTrace)
+                  _buildTrafficRail(
+                    context,
+                    settings: settings,
+                    showOnline: showOnline,
                   ),
                 if (!_isBuildingPathTrace)
                   _buildTopOverlay(
@@ -2229,6 +2464,15 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 6),
           _buildMapSourceSwitch(context, mapSource),
+          if (!hasQuery &&
+              (mapSource == MapSourceOption.both ||
+                  settings.mapShowLivePackets))
+            _buildMapLegend(
+              context,
+              mapSource: mapSource,
+              connector: connector,
+              live: settings.mapShowLivePackets,
+            ),
           if (hasQuery)
             _buildSearchResults(context, allContacts, guessedLocations)
           else if (_statsExpanded)
@@ -2255,7 +2499,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     !settings.mapShowChatNodes,
     !settings.mapShowRepeaters,
     !settings.mapShowOtherNodes,
-    !settings.mapShowOnlineLinks,
     settings.mapKeyPrefixEnabled,
   ].where((active) => active).length;
 
@@ -2727,6 +2970,18 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                     onPressed: _clearSelection,
                   ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              StatusChip(
+                label: contact.heardOnRadio
+                    ? context.l10n.networkMap_heardByRadio
+                    : context.l10n.networkMap_savedNotHeard,
+                color: contact.heardOnRadio
+                    ? MapPalette.cluster
+                    : MapPalette.offline,
+                icon: contact.heardOnRadio
+                    ? Icons.radio
+                    : Icons.bookmark_outline,
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -3894,7 +4149,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                             value: settings.mapShowOnlineLinks,
                             dense: true,
                             onChanged: (value) =>
-                                service.setMapShowOnlineLinks(value),
+                                unawaited(_setShowOnlineLinks(value)),
                           ),
                         SectionHeader(sheetContext.l10n.map_markers),
                         SwitchListTile(
@@ -4360,6 +4615,25 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LegendDot extends StatelessWidget {
+  final Color color;
+
+  const _LegendDot(this.color);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 14,
+      height: 14,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color,
+        border: Border.all(color: MapPalette.markerOutline, width: 2),
       ),
     );
   }

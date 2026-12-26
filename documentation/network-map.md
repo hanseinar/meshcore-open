@@ -4,23 +4,36 @@ The online network map at [map.meshcoreopen.org](https://map.meshcoreopen.org) s
 
 ## Viewing the map in the app
 
-Open the map and use the **Local / Online / Both** switch at the top.
+Open the map and use the **Radio (RF) / Internet / Both** switch at the top.
 
 | View | Shows |
 |---|---|
-| Local | Your contacts at the positions their adverts give. This data stays on the device. |
-| Online | Repeater and room server hexagons and links from the network map. |
-| Both | Online hexagons under your local markers. Repeaters already in your contacts are marked "In your contacts". |
+| Radio (RF) | Your contacts at the positions their adverts give. This data stays on the device. |
+| Internet | Repeaters and room servers from the network map, as hollow grey rings with a globe. |
+| Both | Rings under your local markers, with a legend that explains the two symbols. |
 
 Hexagons are about 2–3 km across and never show a node's exact position. A dashed outline means the repeater has only been reported by one uploader so far ("single source"). When the visible area is larger than 20° the map asks you to zoom in.
 
-Tap a hexagon to see the repeater's name, type, status and last-seen time, plus a reachability hint:
+The lines between nodes from the internet start hidden. The button with connected dots on the right shows them.
 
-- **Heard by your radio**: your radio knows this node.
+Tap a node to see the repeater's name, type, status and last-seen time, plus a reachability hint:
+
+- **Heard on radio (RF)**: your own radio has heard this node.
+- **Only seen on the internet**: other people's radios have heard it, yours has not.
+- **Saved contact, not heard on radio**: you added it, but your radio has not heard it. A contact added from a QR code or a shared contact has an advert time and counts as heard.
 - **In your area**: it is within about 50 km of your radio's position.
 - **Far away**: management requests won't reach it over the mesh.
 
 **Add to contacts** saves the repeater with flood routing and no location. Its real location arrives with its next advert. **Manage** adds it if needed and opens the normal repeater or room server login.
+
+## Live packets
+
+The antenna button on the right draws packets as they fly from node to node. Off by default.
+
+- **Radio (RF)**: orange, packets your own radio hears, with the repeaters they came through. Works without internet.
+- **Internet**: light grey, packets heard by the observers behind [MeshView](https://meshview.info-web.no), which covers Rogaland. The app connects to it only while the map is open with Live on. Not available in the web app.
+
+A path names each repeater with a short hash. Where several repeaters share it, or the position is unknown, that part of the way is left out. Only flood packets are drawn: direct packets do not carry the way they came. At most 40 packets are drawn at once.
 
 ## Contributing data (opt-in)
 

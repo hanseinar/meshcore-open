@@ -82,6 +82,10 @@ class MapPalette {
   static const sensor = Color(0xFF0F766E);
   static const shared = Color(0xFF0369A1);
 
+  /// Nodes, links and packets known from the internet only, never heard by
+  /// the user's own radio.
+  static const internet = Color(0xFFCBD5E1);
+
   static const panelLight = Color(0xF0FFFFFF);
   static const panelDark = Color(0xF50B1220);
   static const textPrimary = Color(0xFFF8FAFC);

@@ -6,20 +6,34 @@
 
 Fanen **Map** (**Node Map**) viser nodene som har sendt posisjon: repeatere, rom, sensorer og andre brukere. Nærliggende noder slås sammen til en sirkel med antall når du zoomer ut.
 
-- **Local / Online / Both** velger om du ser noder radioen har hørt, noder fra nettkartet, eller begge.
+- **Radio (RF) / Internett / Begge** velger om du ser noder din egen radio har hørt, noder andre har delt på nettkartet, eller begge.
+- **Fylt symbol i farger**: radioen din kjenner noden. **Grå, hul ring med globus**: bare sett på internett, hørt av andres radioer og ikke av din. Trykk på noden, så står det også i teksten.
+- Knappen med **prikker og streker** til høyre viser forbindelsene mellom internettnodene. Den er av fra start.
 - Trykk på en node for detaljer: sist hørt, antall hopp, ID og posisjon. For repeatere kan du åpne **Manage Repeater**.
 - ⋮ øverst gir **Path Trace**, **Line of Sight** og **Antenna Coverage**.
 
 <img src="bilder/kart-verktoy.jpg" width="270" alt="Kartet med en repeater valgt og menyen med Path Trace, Line of Sight og Antenna Coverage">
 
+## Live-pakker
+
+*LA8DKA-tillegg.*
+
+Antenneknappen til høyre på kartet viser pakkene mens de går fra node til node. Den er av fra start.
+
+- **Oransje**: pakker din egen radio hører. Virker uten internett.
+- **Lys grå**: pakker fra [MeshView](https://meshview.info-web.no), som dekker Rogaland. Krever internett, og appen er bare tilkoblet mens kartet er åpent.
+
+Noen deler av en rute kan mangle. Pakken har bare en kort kode for hver repeater, og appen tegner ikke strekningen når flere repeatere har samme kode eller posisjonen er ukjent. Bare flood-pakker vises, for direkte pakker sier ikke hvor de har vært.
+
 ## Kartvalg
 
 *LA8DKA-tillegg.*
 
-Kartknappen (lag-ikonet) øverst på kartet, i Line of Sight og i Antenna Coverage bytter kart overalt på én gang. Øverst står **OpenTopoMap**, **OpenStreetMap Standard** og **Satellite (Esri World Imagery)**. De andre ligger under **More maps**. Velger du et kart derfra, står det sammen med de tre neste gang. Det er samme innstilling som **App Settings → Raster Tile Source**.
+Kartknappen (lag-ikonet) øverst på kartet, i Line of Sight og i Antenna Coverage bytter kart overalt på én gang. Øverst står **Dark (Esri Dark Gray)**, som er standard, **OpenTopoMap**, **OpenStreetMap Standard** og **Satellite (Esri World Imagery)**. De andre ligger under **More maps**. Velger du et kart derfra, står det sammen med de tre neste gang. Det er samme innstilling som **App Settings → Raster Tile Source**.
 
-I tillegg til OpenStreetMap har appen to karttyper som ikke krever API-nøkkel:
+I tillegg til OpenStreetMap har appen tre karttyper som ikke krever API-nøkkel:
 
+- **Dark (Esri Dark Gray)**: rolig, mørkt kart der noder og pakker synes godt.
 - **OpenTopoMap**: topografisk kart med høydekurver og terrengskygge. Godt til å finne fjelltopper og høyder.
 - **Satellite (Esri World Imagery)**: satellitt- og flybilder. Godt til å finne radiohytter, master og veier som ikke står på kartet.
 

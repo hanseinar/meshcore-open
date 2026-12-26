@@ -18,6 +18,7 @@ enum MapRasterSourcePreset {
   osmDarkHC('osm_darkHC'),
   openTopoMap('opentopomap'),
   esriWorldImagery('esri_world_imagery'),
+  esriDarkGray('esri_dark_gray'),
   stamenTerrain('stamen_terrain'),
   alidadeSmoothDark('alidade_smooth_dark'),
   outdoors('outdoors'),
@@ -66,6 +67,7 @@ class MapRasterSourceDefinition {
     this.isStadia = false,
     this.allowsBulkDownload = false,
     this.urlTemplate,
+    this.labelsUrlTemplate,
     this.maxNativeZoom = 19,
     this.attribution,
   });
@@ -79,6 +81,9 @@ class MapRasterSourceDefinition {
   /// Tile URL for a keyless source with its own server. Null for
   /// OpenStreetMap and Stadia, whose URLs are built from the settings.
   final String? urlTemplate;
+
+  /// Transparent tiles with place names, drawn over [urlTemplate].
+  final String? labelsUrlTemplate;
 
   /// Highest zoom the server has tiles for; the map scales up beyond it.
   final int maxNativeZoom;
@@ -150,6 +155,22 @@ class MapRasterSourceCatalog {
             'https://server.arcgisonline.com/ArcGIS/rest/services/'
             'World_Imagery/MapServer/tile/{z}/{y}/{x}',
         attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      );
+  static const MapRasterSourceDefinition esriDarkGray =
+      MapRasterSourceDefinition(
+        id: 'esri_dark_gray',
+        label: 'Dark (Esri Dark Gray)',
+        description:
+            'Calm dark map where nodes and packets stand out, no key needed '
+            '(tiles to zoom 16)',
+        urlTemplate:
+            'https://server.arcgisonline.com/ArcGIS/rest/services/'
+            'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        labelsUrlTemplate:
+            'https://server.arcgisonline.com/ArcGIS/rest/services/'
+            'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        maxNativeZoom: 16,
+        attribution: '© Esri, HERE, Garmin, OpenStreetMap contributors',
       );
   static const MapRasterSourceDefinition stamenTerrain =
       MapRasterSourceDefinition(
@@ -228,6 +249,8 @@ class MapRasterSourceCatalog {
         return openTopoMap;
       case MapRasterSourcePreset.esriWorldImagery:
         return esriWorldImagery;
+      case MapRasterSourcePreset.esriDarkGray:
+        return esriDarkGray;
       case MapRasterSourcePreset.alidadeSmoothDark:
         return alidadeSmoothDark;
       case MapRasterSourcePreset.outdoors:
@@ -414,6 +437,7 @@ class MapTileCacheService extends ChangeNotifier {
       isStadia: selectedSource.isStadia,
       allowsBulkDownload: false, // Explicitly disable bulk download for demo.
       urlTemplate: selectedSource.urlTemplate,
+      labelsUrlTemplate: selectedSource.labelsUrlTemplate,
       maxNativeZoom: selectedSource.maxNativeZoom,
       attribution: selectedSource.attribution,
     );
@@ -456,6 +480,7 @@ class MapTileCacheService extends ChangeNotifier {
       case MapRasterSourcePreset.osmStandard:
       case MapRasterSourcePreset.openTopoMap:
       case MapRasterSourcePreset.esriWorldImagery:
+      case MapRasterSourcePreset.esriDarkGray:
       case MapRasterSourcePreset.stamenTerrain:
       case MapRasterSourcePreset.alidadeSmoothDark:
       case MapRasterSourcePreset.outdoors:
@@ -475,6 +500,7 @@ class MapTileCacheService extends ChangeNotifier {
       case MapRasterSourcePreset.osmDark:
       case MapRasterSourcePreset.openTopoMap:
       case MapRasterSourcePreset.esriWorldImagery:
+      case MapRasterSourcePreset.esriDarkGray:
       case MapRasterSourcePreset.stamenTerrain:
       case MapRasterSourcePreset.alidadeSmoothDark:
       case MapRasterSourcePreset.outdoors:
@@ -545,6 +571,21 @@ class MapTileCacheService extends ChangeNotifier {
       maxZoom: 19,
       maxNativeZoom: source.maxNativeZoom,
     );
+    if (source.labelsUrlTemplate case final labels?) {
+      layer = Stack(
+        fit: StackFit.expand,
+        children: [
+          layer,
+          TileLayer(
+            urlTemplate: labels,
+            tileProvider: tileProvider,
+            userAgentPackageName: userAgentPackageName,
+            maxZoom: 19,
+            maxNativeZoom: source.maxNativeZoom,
+          ),
+        ],
+      );
+    }
 
     final shouldApplyDarkFilter = shouldApplyDarkFilterForSettings(
       appSettingsService.settings,
@@ -870,7 +911,10 @@ class MapTileCacheService extends ChangeNotifier {
         sourceId = MapRasterSourceCatalog.openTopoMap.id;
       } else if (uri.host == 'server.arcgisonline.com') {
         // Esri orders the path {z}/{y}/{x}.
-        sourceId = MapRasterSourceCatalog.esriWorldImagery.id;
+        if (segments.contains('World_Dark_Gray_Reference')) return null;
+        sourceId = segments.contains('World_Dark_Gray_Base')
+            ? MapRasterSourceCatalog.esriDarkGray.id
+            : MapRasterSourceCatalog.esriWorldImagery.id;
         final row = x;
         x = y;
         y = row;

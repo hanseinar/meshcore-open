@@ -7715,10 +7715,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get networkMap_sourceLocal => 'Local';
+  String get networkMap_sourceLocal => 'Radio (RF)';
 
   @override
-  String get networkMap_sourceOnline => 'Online';
+  String get networkMap_sourceOnline => 'Internet';
 
   @override
   String get networkMap_sourceBoth => 'Both';
@@ -7728,7 +7728,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get networkMap_sourceOnlineHint =>
-      'Repeaters from the online network map';
+      'Repeaters other people\'s radios have heard, from the online network map';
 
   @override
   String get networkMap_sourceBothHint =>
@@ -7773,7 +7773,35 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rough location, from its own advert';
 
   @override
-  String get networkMap_heardByRadio => 'Heard by your radio';
+  String get networkMap_heardByRadio => 'Heard on radio (RF)';
+
+  @override
+  String get networkMap_internetOnly => 'Only seen on the internet';
+
+  @override
+  String get networkMap_internetOnlyHint =>
+      'Heard by other people\'s radios, not by yours.';
+
+  @override
+  String get networkMap_savedNotHeard => 'Saved contact, not heard on radio';
+
+  @override
+  String get map_livePackets => 'Live packets';
+
+  @override
+  String get map_liveRadio => 'Live: your radio';
+
+  @override
+  String get map_liveNoRadio => 'Live: connect a radio';
+
+  @override
+  String get map_liveInternet => 'Live: MeshView, Rogaland';
+
+  @override
+  String get map_liveBoth => 'Live: your radio and MeshView';
+
+  @override
+  String get map_liveInternetFailed => 'Live: no contact with MeshView';
 
   @override
   String get networkMap_inYourArea => 'In your area';

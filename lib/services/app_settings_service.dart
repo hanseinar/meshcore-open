@@ -114,6 +114,10 @@ class AppSettingsService extends ChangeNotifier {
     await updateSettings(_settings.copyWith(mapShowOtherNodes: value));
   }
 
+  Future<void> setMapShowLivePackets(bool value) async {
+    await updateSettings(_settings.copyWith(mapShowLivePackets: value));
+  }
+
   Future<void> setMapShowOnlineLinks(bool value) async {
     await updateSettings(_settings.copyWith(mapShowOnlineLinks: value));
   }

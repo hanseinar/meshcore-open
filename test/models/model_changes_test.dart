@@ -460,11 +460,35 @@ void main() {
       expect(AppSettings.fromJson(saved).loadLinkImages, isFalse);
     });
 
-    test('online map links default on and round-trip through JSON', () {
-      expect(AppSettings().mapShowOnlineLinks, isTrue);
-      expect(AppSettings.fromJson({}).mapShowOnlineLinks, isTrue);
-      final saved = AppSettings(mapShowOnlineLinks: false).toJson();
-      expect(AppSettings.fromJson(saved).mapShowOnlineLinks, isFalse);
+    test('online map links default off and round-trip through JSON', () {
+      expect(AppSettings().mapShowOnlineLinks, isFalse);
+      expect(AppSettings.fromJson({}).mapShowOnlineLinks, isFalse);
+      final saved = AppSettings(mapShowOnlineLinks: true).toJson();
+      expect(AppSettings.fromJson(saved).mapShowOnlineLinks, isTrue);
+    });
+
+    test('live packets default off and round-trip through JSON', () {
+      expect(AppSettings().mapShowLivePackets, isFalse);
+      final saved = AppSettings(mapShowLivePackets: true).toJson();
+      expect(AppSettings.fromJson(saved).mapShowLivePackets, isTrue);
+    });
+
+    test('old map defaults move to the dark map once, a chosen map stays', () {
+      expect(AppSettings.fromJson({}).mapRasterSourceId, 'esri_dark_gray');
+      final old = AppSettings.fromJson({
+        'map_raster_source_id': 'osm_auto',
+        'map_show_online_links': true,
+      });
+      expect(old.mapRasterSourceId, 'esri_dark_gray');
+      expect(old.mapShowOnlineLinks, isFalse);
+      expect(
+        AppSettings.fromJson({
+          'map_raster_source_id': 'opentopomap',
+        }).mapRasterSourceId,
+        'opentopomap',
+      );
+      final picked = AppSettings(mapRasterSourceId: 'osm_auto').toJson();
+      expect(AppSettings.fromJson(picked).mapRasterSourceId, 'osm_auto');
     });
 
     test('online map paths default off and round-trip through JSON', () {
