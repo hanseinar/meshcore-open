@@ -115,7 +115,7 @@ Color networkMapStatusColor(NetworkMapRepeaterStatus status) {
   };
 }
 
-/// Above this many in-view repeaters, hexagons and marker shadows are skipped.
+/// Above this many in-view repeaters, hexagons are skipped.
 const int networkMapDenseNodeCount = 30;
 
 /// Above this many in-view links, each line is one stroke at half width
@@ -153,20 +153,60 @@ Polyline _onlineLinkPolyline(NetworkMapLink link, {required bool simple}) {
   );
 }
 
-/// Hollow grey ring with a globe: a node known from the internet only. Nodes
-/// the radio heard are filled and coloured.
+/// A node the radio knows: a small filled dot in the colour of its type.
+/// [glow] marks the selected one.
+class MapNodeDot extends StatelessWidget {
+  final Color color;
+  final Color borderColor;
+  final Color? glow;
+
+  const MapNodeDot({
+    super.key,
+    required this.color,
+    this.borderColor = MapPalette.markerOutline,
+    this.glow,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final glow = this.glow;
+    final size = glow == null ? 15.0 : 20.0;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color,
+        border: Border.all(color: borderColor, width: 2),
+        boxShadow: [
+          if (glow != null)
+            BoxShadow(color: glow, blurRadius: 10, spreadRadius: 4)
+          else
+            const BoxShadow(
+              color: MapPalette.markerShadow,
+              blurRadius: 3,
+              offset: Offset(0, 1),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Small hollow grey ring: a node known from the internet only.
 class InternetNodeRing extends StatelessWidget {
   const InternetNodeRing({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 15,
+      height: 15,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: MapPalette.panelDark.withValues(alpha: 0.55),
         border: Border.all(color: MapPalette.internet, width: 2.5),
       ),
-      child: const Icon(Icons.public, color: MapPalette.internet, size: 18),
     );
   }
 }
@@ -180,6 +220,7 @@ List<Widget> buildNetworkMapOnlineLayers({
   required NetworkMapOnlineController controller,
   List<NetworkMapRepeater>? repeaters,
   bool showLinks = true,
+  bool showHexagons = true,
   required Set<String> localMarkerKeys,
   required ValueChanged<NetworkMapRepeater> onTap,
 }) {
@@ -194,7 +235,8 @@ List<Widget> buildNetworkMapOnlineLayers({
           link.aCell.center != link.bCell.center)
         link,
   ];
-  final dropHexagons = visibleRepeaters.length > networkMapDenseNodeCount;
+  final dropHexagons =
+      !showHexagons || visibleRepeaters.length > networkMapDenseNodeCount;
   final simpleLines = links.length > networkMapDenseLinkCount;
   final useDots = visibleRepeaters.length > networkMapMarkerWidgetLimit;
   return [
@@ -260,11 +302,13 @@ List<Widget> buildNetworkMapOnlineLayers({
             if (!localMarkerKeys.contains(repeater.key))
               Marker(
                 point: repeater.cell.center,
-                width: 34,
-                height: 34,
+                width: 32,
+                height: 32,
                 child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => onTap(repeater),
-                  child: const InternetNodeRing(),
+                  onLongPress: () => onTap(repeater),
+                  child: const Center(child: InternetNodeRing()),
                 ),
               ),
         ],

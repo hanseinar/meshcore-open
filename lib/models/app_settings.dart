@@ -94,7 +94,7 @@ class Cyr2LatProfile {
 }
 
 const String defaultMapRasterSourceId = 'esri_dark_gray';
-const int _mapDefaultsVersion = 1;
+const int _mapDefaultsVersion = 2;
 
 class AppSettings {
   static const Object _unset = Object();
@@ -325,7 +325,7 @@ class AppSettings {
     this.mapKeyPrefix = '',
     this.mapShowMarkers = true,
     this.mapShowGuessedLocations = true,
-    this.mapClusterNodes = true,
+    this.mapClusterNodes = false,
     this.enableMessageTracing = false,
     this.regionOnHopsLine = false,
     this.keepScreenOnInChats = false,
@@ -582,10 +582,10 @@ class AppSettings {
 
     // LA8DKA, version 1: the dark map became the default and the online links
     // start hidden. Settings saved before that hold the old defaults, so those
-    // two move along once; a map the user picked stays.
-    final oldMapDefaults =
-        ((json['map_defaults_version'] as num?)?.toInt() ?? 0) <
-        _mapDefaultsVersion;
+    // two move along once; a map the user picked stays. Version 2: nodes start
+    // as single dots instead of numbered groups.
+    final mapDefaults = (json['map_defaults_version'] as num?)?.toInt() ?? 0;
+    final oldMapDefaults = mapDefaults < 1;
     final savedMapSource = json['map_raster_source_id'] as String?;
 
     return AppSettings(
@@ -606,7 +606,8 @@ class AppSettings {
       mapShowMarkers: json['map_show_markers'] as bool? ?? true,
       mapShowGuessedLocations:
           json['map_show_guessed_locations'] as bool? ?? true,
-      mapClusterNodes: json['map_cluster_nodes'] as bool? ?? true,
+      mapClusterNodes:
+          mapDefaults >= 2 && (json['map_cluster_nodes'] as bool? ?? false),
       enableMessageTracing: json['enable_message_tracing'] as bool? ?? false,
       regionOnHopsLine: json['region_on_hops_line'] as bool? ?? false,
       keepScreenOnInChats: json['keep_screen_on_in_chats'] as bool? ?? false,

@@ -9,10 +9,10 @@ Open the map and use the **Radio (RF) / Internet / Both** switch at the top.
 | View | Shows |
 |---|---|
 | Radio (RF) | Your contacts at the positions their adverts give. This data stays on the device. |
-| Internet | Repeaters and room servers from the network map, as hollow grey rings with a globe. |
+| Internet | Repeaters and room servers from the network map, as small hollow grey rings. |
 | Both | Rings under your local markers, with a legend that explains the two symbols. |
 
-Hexagons are about 2–3 km across and never show a node's exact position. A dashed outline means the repeater has only been reported by one uploader so far ("single source"). When the visible area is larger than 20° the map asks you to zoom in.
+Zoomed in, hexagons show the area a node is in. They are about 2–3 km across and never show a node's exact position. A dashed outline means the repeater has only been reported by one uploader so far ("single source"). When the visible area is larger than 20° the map asks you to zoom in.
 
 The lines between nodes from the internet start hidden. The button with connected dots on the right shows them.
 

@@ -4,11 +4,22 @@
 
 ## Kartet
 
-Fanen **Map** (**Node Map**) viser nodene som har sendt posisjon: repeatere, rom, sensorer og andre brukere. Nærliggende noder slås sammen til en sirkel med antall når du zoomer ut.
+Fanen **Map** (**Node Map**) viser nodene som har sendt posisjon: repeatere, rom, sensorer og andre brukere. Hver node er en liten prikk. Trykk på prikken, eller hold på den, for å se detaljer. Navnene kommer når du zoomer inn.
+
+| Prikk | Betyr |
+|---|---|
+| Blå | Repeater |
+| Lilla | Room server |
+| Mørk grønn | Sensor |
+| Grønn, gul eller grå | Bruker, etter hvor nylig den er hørt |
+| Rød kant | Lavt batteri |
+| Liten sirkel med spørsmålstegn | Bruker med anslått posisjon |
+| Grå, hul ring | Bare sett på internett |
 
 - **Radio (RF) / Internet / Both** velger om du ser noder din egen radio har hørt, noder andre har delt på nettkartet, eller begge.
-- **Fylt symbol i farger**: radioen din kjenner noden. **Grå, hul ring med globus**: bare sett på internett, hørt av andres radioer og ikke av din. Trykk på noden, så står det også i teksten.
+- **Fylt prikk**: radioen din kjenner noden. **Grå, hul ring**: bare sett på internett, hørt av andres radioer og ikke av din. Trykk på noden, så står det også i teksten.
 - Knappen med **prikker og streker** til høyre viser forbindelsene mellom internettnodene. Den er av fra start.
+- Vil du heller ha noder som ligger tett, samlet i en sirkel med antall, slår du på **Group nearby nodes** i filteret (den blå knappen nede til høyre).
 - Trykk på en node for detaljer: sist hørt, antall hopp, ID og posisjon. For repeatere kan du åpne **Manage Repeater**.
 - ⋮ øverst gir **Path Trace**, **Line of Sight** og **Antenna Coverage**.
 
