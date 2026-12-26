@@ -496,6 +496,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupRestore_backupComplete => '备份文件已创建。';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete => '恢复完成。如果恢复了无线电身份，请重新连接。';
 
   @override

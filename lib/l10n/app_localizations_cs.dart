@@ -527,6 +527,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get backupRestore_backupComplete => 'Soubor zálohy byl vytvořen.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Obnovení dokončeno. Pokud jste obnovili identitu rádia, připojte se znovu.';
 

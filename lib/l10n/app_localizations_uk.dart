@@ -531,6 +531,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get backupRestore_backupComplete => 'Файл резервної копії створено.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Відновлення завершено. Перепідключіться, якщо ви відновили ідентифікатор радіо.';
 

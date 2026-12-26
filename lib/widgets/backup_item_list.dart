@@ -1,5 +1,6 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../services/backup_service.dart';
@@ -26,6 +27,7 @@ const Set<BackupItem> defaultUncheckedBackupItems = {
 String backupErrorText(Object error) => switch (error) {
   StateError(:final message) => message,
   FormatException(:final message) => message,
+  PlatformException(:final message?) => message,
   _ => error.toString(),
 };
 

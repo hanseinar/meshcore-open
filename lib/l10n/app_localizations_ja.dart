@@ -507,6 +507,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get backupRestore_backupComplete => 'バックアップファイルを作成しました。';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       '復元が完了しました。無線機のIDを復元した場合は再接続してください。';
 

@@ -55,6 +55,8 @@ Appen har ikke norsk språk. Når telefonen står på et språk appen ikke har, 
 - **Settings → Message Filter**: skjuler spam og gjentatte kanalmeldinger med egne regler og læring på telefonen.
 - **Backup & Restore**: sikkerhetskopi av appdata og radioinnstillinger til en fil, med passord. Kan også lese sikkerhetskopier fra den vanlige MeshCore-appen. Sikkerhetskopien kan inneholde radioens private nøkkel, kanalnøkler og meldinger, så ta godt vare på den.
 
+  På Android velger du selv hvor filen skal ligge, for eksempel i Downloads eller Google Disk. Etterpå viser appen mappen og filnavnet, og med **Share** kan du sende en kopi videre.
+
 <img src="bilder/radiostatistikk.jpg" width="270" alt="Radio stats med støynivå, RSSI, SNR og sendetid"> <img src="bilder/bildemeldinger.jpg" width="270" alt="App Settings med bildemeldinger slått på og bildemodellen lastet ned">
 
 Alle innstillingene er beskrevet på engelsk i [Settings](../settings.md).

@@ -247,6 +247,8 @@ Choose individual items to include, or tap **Select All** to include everything.
 
 Model settings are backed up, but model files are not. Received image files and cached map tiles are not included.
 
+On Android, the system's save dialog asks where to put the file, such as Downloads or Google Drive. A message then shows the folder and the file name, and **Share** sends a copy to another app. Desktop opens a save dialog, web downloads the file, and iOS opens the share sheet, where **Save to Files** keeps it on the phone.
+
 ### Restore Backup
 
 A note at the top explains that restored items replace what is in the app and on your radio, and that most items need a connected radio.
