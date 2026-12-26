@@ -442,6 +442,42 @@ jobs:
         if: steps.shots.outcome == 'failure'
         run: exit 1
 
+  doc-screens:
+    if: github.ref_name == 'hes-doc-kart'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Take screenshots
+        id: shots
+        continue-on-error: true
+        env:
+          LA8DKA_SHOTS: ${{ runner.temp }}/docshots
+        run: flutter test --reporter expanded test/doc/doc_screenshots_test.dart
+
+      - name: Print screenshots
+        if: always()
+        run: |
+          dir="$RUNNER_TEMP/docshots"
+          if [ ! -d "$dir" ]; then echo "No screenshots"; exit 0; fi
+          for f in "$dir"/*.png; do
+            echo "--- BEGIN $(basename "$f")"
+            base64 -w 4000 "$f"
+            echo "--- END $(basename "$f")"
+          done
+
+      - name: Fail if the screenshot test failed
+        if: steps.shots.outcome == 'failure'
+        run: exit 1
+
   web:
     # Publish only what passed the tests. Runs only once GitHub Pages is on
     # (Settings > Pages, source GitHub Actions) and the repository variable

@@ -2513,7 +2513,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           selectedBackgroundColor: MeshMapTheme.of(
             context,
           ).accent.withValues(alpha: 0.34),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily),
         ),
         segments: [
           ButtonSegment(
