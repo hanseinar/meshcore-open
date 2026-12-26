@@ -29,7 +29,7 @@ def find(ns, **kw):
             return n
 
 # The order in which the test opens the dialogs.
-steps = ["over1", "cancel", "over2", "open"]
+steps = ["over1", "cancel", "copy", "over2", "open"]
 navigated = False
 end = time.time() + 14 * 60
 while steps and time.time() < end:
@@ -56,6 +56,11 @@ while steps and time.time() < end:
         ok = find(picker, resource_id=r"android:id/button1", text="^(ok|overwrite|replace|yes)$")
         if ok:
             shot("overwrite"); tap(ok); steps.pop(0); time.sleep(3); continue
+        f = next((n for n in picker if n["text"] == "overwrite.json" and not n["class"].endswith("EditText")), None)
+        if f:
+            tap(f); time.sleep(2)
+            print("DRIVER after tap:", [n["text"] for n in nodes() if n["text"]], flush=True)
+            continue
     if state == "save2" and not navigated:
         # Through the device's own storage instead of the Downloads shortcut.
         device = [n for n in picker if re.search(r"^(android )?sdk|emulator|gphone|storage", n["text"], re.I)]

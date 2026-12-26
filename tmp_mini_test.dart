@@ -28,6 +28,10 @@ void main() {
     debugPrint('MARK cancel $cancelled');
     expect(cancelled, isNull);
     await pause();
+    final copy = await save('{"copy": true}');
+    debugPrint('MARK copy $copy');
+    expect(copy, (name: 'overwrite (1).json', location: 'Download'));
+    await pause();
     final text = jsonEncode({'ok': 'Gr\u00fc\u00dfe'});
     final second = await save(text);
     debugPrint('MARK over2 $second');
