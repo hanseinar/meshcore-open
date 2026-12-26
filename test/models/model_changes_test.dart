@@ -473,6 +473,25 @@ void main() {
       expect(AppSettings.fromJson(saved).mapShowLivePackets, isTrue);
     });
 
+    test(
+      'nodes start ungrouped, also after an update, and grouping sticks',
+      () {
+        expect(AppSettings().mapClusterNodes, isFalse);
+        final old = AppSettings.fromJson({
+          'map_cluster_nodes': true,
+          'map_defaults_version': 1,
+          'map_show_online_links': true,
+          'map_raster_source_id': 'osm_auto',
+        });
+        expect(old.mapClusterNodes, isFalse);
+        // Choices made since version 1 stay.
+        expect(old.mapShowOnlineLinks, isTrue);
+        expect(old.mapRasterSourceId, 'osm_auto');
+        final chosen = AppSettings(mapClusterNodes: true).toJson();
+        expect(AppSettings.fromJson(chosen).mapClusterNodes, isTrue);
+      },
+    );
+
     test('old map defaults move to the dark map once, a chosen map stays', () {
       expect(AppSettings.fromJson({}).mapRasterSourceId, 'esri_dark_gray');
       final old = AppSettings.fromJson({

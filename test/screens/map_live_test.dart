@@ -17,6 +17,7 @@ import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
 import 'package:meshcore_open/widgets/live_packet_layer.dart';
+import 'package:meshcore_open/widgets/network_map_online_layer.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -165,6 +166,41 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 30));
+  });
+
+  testWidgets('every node is a dot at any zoom; holding one shows it', (
+    tester,
+  ) async {
+    await openMap(tester);
+    connector.nodes = [
+      for (var i = 0; i < 5; i++)
+        Contact(
+          publicKey: Uint8List.fromList([i + 1, ...List.filled(31, 7)]),
+          name: 'Node $i',
+          type: advTypeRepeater,
+          pathLength: 0,
+          path: Uint8List(0),
+          latitude: 59.2 + 0.01 * (i + 1),
+          longitude: 6.2,
+          lastSeen: DateTime.now(),
+        ),
+    ];
+    connector.notifyListeners();
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.pump();
+    for (var i = 0; i < 4; i++) {
+      expect(find.byType(MapNodeDot), findsNWidgets(5));
+      await tester.tap(find.byTooltip('Zoom out'));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.byTooltip('Zoom in'));
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    await tester.longPress(find.byType(MapNodeDot).first);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Heard on radio (RF)'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   test('a contact from the online map counts as not heard', () {

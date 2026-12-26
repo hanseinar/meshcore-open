@@ -683,27 +683,18 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           runSpacing: 4,
           children: [
             if (mapSource == MapSourceOption.both) ...[
-              // Filled, whatever the colour: groups are orange, nodes have
-              // the colour of their type.
+              // Filled, whatever the colour, against the hollow ring.
               mark(
                 const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _LegendDot(MapPalette.cluster),
-                    _LegendDot(MapPalette.repeater),
+                    MapNodeDot(color: MapPalette.online),
+                    MapNodeDot(color: MapPalette.repeater),
                   ],
                 ),
                 l10n.networkMap_sourceLocal,
               ),
-              mark(
-                const FittedBox(
-                  child: SizedBox.square(
-                    dimension: 34,
-                    child: InternetNodeRing(),
-                  ),
-                ),
-                l10n.networkMap_sourceOnline,
-              ),
+              mark(const InternetNodeRing(), l10n.networkMap_sourceOnline),
             ],
             if (live)
               mark(
@@ -1249,6 +1240,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                         controller: _online,
                         repeaters: visibleOnlineRepeaters,
                         showLinks: settings.mapShowOnlineLinks,
+                        showHexagons: _zoom >= _clusterOffZoom,
                         localMarkerKeys: showLocal
                             ? {for (final c in visibleContacts) c.publicKeyHex}
                             : const {},
@@ -1339,6 +1331,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                               connector.selfLongitude!,
                             ),
                             label: context.l10n.pathTrace_you,
+                            lift: 20,
                           ),
                       ],
                     ),
@@ -1660,28 +1653,29 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       final color = mapNodeTypeColor(guess.contact.type);
       final marker = Marker(
         point: guess.position,
-        width: 48,
-        height: 48,
+        width: 32,
+        height: 32,
         child: GestureDetector(
-          onLongPress: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, guess.contact);
-          },
-          onSecondaryTap: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, guess.contact);
-          },
+          behavior: HitTestBehavior.opaque,
+          onLongPress: () => _isBuildingPathTrace
+              ? showNodeInfoSheet(context, guess.contact)
+              : _selectNode(guess.contact, guessedPosition: guess.position),
+          onSecondaryTap: () => _isBuildingPathTrace
+              ? showNodeInfoSheet(context, guess.contact)
+              : _selectNode(guess.contact, guessedPosition: guess.position),
           onTap: () => _isBuildingPathTrace
               ? _addToPath(context, guess.contact, position: guess.position)
               : _selectNode(guess.contact, guessedPosition: guess.position),
           child: Center(
             child: Container(
-              width: 36,
-              height: 36,
+              width: 20,
+              height: 20,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: _overlayPanelColor,
                 border: Border.all(
                   color: guess.highConfidence ? color : _overlayMutedTextColor,
-                  width: guess.highConfidence ? 2.5 : 2,
+                  width: 2,
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -1693,9 +1687,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
               ),
               alignment: Alignment.center,
               child: Icon(
-                Icons.not_listed_location,
+                Icons.question_mark,
                 color: _overlayPrimaryTextColor,
-                size: 19,
+                size: 12,
               ),
             ),
           ),
@@ -1844,9 +1838,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           ),
         );
 
-    void addNode(Contact contact, {bool dot = false}) {
+    void addNode(Contact contact) {
       final overlap = isOverlap(contact);
-      markers.add(_nodeMarker(contact, overlapsMode: overlap, dot: dot));
+      markers.add(_nodeMarker(contact, overlapsMode: overlap));
       if (showLabels) {
         markers.add(
           _buildNodeLabelMarker(
@@ -1878,7 +1872,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       }
       for (final cell in cells.values) {
         if (cell.length == 1) {
-          addNode(cell.first, dot: true);
+          addNode(cell.first);
         } else {
           markers.add(_clusterMarker(cell));
         }
@@ -1909,17 +1903,27 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
   Marker _nodeMarker(
     Contact contact, {
     bool overlapsMode = false,
-    bool dot = false,
     bool selected = false,
   }) {
     final age = _ageOf(contact);
     final baseColor = overlapsMode
         ? MapPalette.batteryLow
         : _markerColor(contact);
-    final stale = age == _NodeAge.stale;
-    final online = age == _NodeAge.online;
     final batteryLow = _isBatteryLow(contact);
-    final size = selected ? 46.0 : (dot ? 22.0 : 40.0);
+    // A theme that replaces the marker keeps its picture or icon up close.
+    final slot = mapMarkerSlotForNodeType(contact.type);
+    final themed =
+        _zoom >= _clusterOffZoom &&
+        slot != null &&
+        MeshIconTheme.of(context)[slot] != null;
+    // Larger than the dot, so it is easy to hit with a finger.
+    final size = themed ? 46.0 : 32.0;
+    void open() => _isBuildingPathTrace
+        ? _addToPath(context, contact)
+        : _selectNode(contact);
+    void openDetails() => _isBuildingPathTrace
+        ? showNodeInfoSheet(context, contact)
+        : _selectNode(contact);
     return Marker(
       point: LatLng(contact.latitude!, contact.longitude!),
       width: size,
@@ -1935,44 +1939,26 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         excludeSemantics: true,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onLongPress: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, contact);
-          },
-          onSecondaryTap: () {
-            if (_isBuildingPathTrace) showNodeInfoSheet(context, contact);
-          },
-          onTap: () => _isBuildingPathTrace
-              ? _addToPath(context, contact)
-              : _selectNode(contact),
+          onLongPress: openDetails,
+          onSecondaryTap: openDetails,
+          onTap: open,
           child: Center(
-            child: dot && !selected
-                ? Container(
-                    width: 15,
-                    height: 15,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: baseColor,
-                      border: Border.all(
-                        color: MapPalette.markerOutline,
-                        width: 2,
-                      ),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: MapPalette.markerShadow,
-                          blurRadius: 6,
-                          offset: Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                  )
-                : _buildNodeMarkerWidget(
+            child: themed
+                ? _buildNodeMarkerWidget(
                     color: baseColor,
                     icon: mapNodeTypeIcon(contact.type),
-                    slot: mapMarkerSlotForNodeType(contact.type),
+                    slot: slot,
                     selected: selected,
-                    stale: stale,
-                    online: online,
+                    stale: age == _NodeAge.stale,
+                    online: age == _NodeAge.online,
                     batteryLow: batteryLow,
+                  )
+                : MapNodeDot(
+                    color: baseColor,
+                    borderColor: batteryLow
+                        ? MapPalette.batteryLow
+                        : MapPalette.markerOutline,
+                    glow: selected ? MeshMapTheme.of(context).accent : null,
                   ),
           ),
         ),
@@ -2074,7 +2060,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     );
   }
 
-  Marker _buildNodeLabelMarker({required LatLng point, required String label}) {
+  Marker _buildNodeLabelMarker({
+    required LatLng point,
+    required String label,
+    double lift = 12,
+  }) {
     return Marker(
       point: point,
       width: 140,
@@ -2082,7 +2072,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       alignment: Alignment.topCenter,
       child: IgnorePointer(
         child: Transform.translate(
-          offset: const Offset(0, -20),
+          offset: Offset(0, -lift),
           child: Center(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
@@ -2289,13 +2279,16 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     String label,
     Color color, {
     ThemeIconSlot? slot,
+    List<Color> dots = const [],
   }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1.5),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (slot != null)
+          if (dots.isNotEmpty)
+            for (final dot in dots) MapNodeDot(color: dot)
+          else if (slot != null)
             ThemedIcon(slot, size: 18, color: color)
           else
             Icon(icon, size: 18, color: color),
@@ -2766,24 +2759,33 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             context.l10n.map_chat,
             MeshMapTheme.of(context).accent,
             slot: ThemeIconSlot.mapChat,
+            // By last heard: online, recent, stale.
+            dots: const [
+              MapPalette.online,
+              MapPalette.stale,
+              MapPalette.offline,
+            ],
           ),
           _buildLegendItem(
             Icons.router,
             context.l10n.map_repeater,
             MapPalette.repeater,
             slot: ThemeIconSlot.mapRepeater,
+            dots: const [MapPalette.repeater],
           ),
           _buildLegendItem(
             Icons.meeting_room,
             context.l10n.map_room,
             MapPalette.router,
             slot: ThemeIconSlot.mapRoom,
+            dots: const [MapPalette.router],
           ),
           _buildLegendItem(
             Icons.sensors,
             context.l10n.map_sensor,
             MapPalette.sensor,
             slot: ThemeIconSlot.mapSensor,
+            dots: const [MapPalette.sensor],
           ),
           _buildLegendItem(
             Icons.flag,
@@ -4615,25 +4617,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _LegendDot extends StatelessWidget {
-  final Color color;
-
-  const _LegendDot(this.color);
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 14,
-      height: 14,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color,
-        border: Border.all(color: MapPalette.markerOutline, width: 2),
       ),
     );
   }

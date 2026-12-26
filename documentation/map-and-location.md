@@ -113,6 +113,8 @@ Additional filters:
 - **Key prefix filter**: Show only contacts whose public key starts with a given prefix
 - **Last-seen time slider**: Exponential scale from near-zero to 6 months, with "all time" at the top end
 
+- **Group nearby nodes**: when zoomed out, nodes close together become one numbered circle. Off by default; each node is a small dot in the colour of its type
+
 ### Legend Card (Top-Right)
 Shows node count and pin count. Tappable to expand a legend of all marker types.
 
