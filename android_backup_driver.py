@@ -43,6 +43,8 @@ while steps and time.time() < end:
     if not picker:
         time.sleep(0.5); continue
     print("DRIVER", state, [n["text"] or n["content-desc"] for n in picker if n["text"] or n["content-desc"]], flush=True)
+    if state == "cancel" and find(picker, resource_id="android:id/title$", text="^overwrite.json$") or state == "cancel" and any(n["class"].endswith("EditText") and n["text"] == "overwrite.json" for n in picker):
+        steps.pop(0); continue
     if state == "cancel":
         shot("cancel"); adb("shell", "input", "keyevent", "4"); time.sleep(3)
         if not any("documentsui" in n.get("package", "") for n in nodes()): steps.pop(0)
