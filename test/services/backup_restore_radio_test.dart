@@ -119,7 +119,8 @@ class _BusyRadio extends ReviewRadio {
   }
 }
 
-String _keyOf(int i) => (i + 0x1000).toRadixString(16).padLeft(64, '0');
+// Not mostly zeros: the app takes such a key for corrupt flash.
+String _keyOf(int i) => (i + 0x1000).toRadixString(16) + 'c5' * 30;
 
 const _source =
     'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
