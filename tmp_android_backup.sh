@@ -1,9 +1,9 @@
-mkdir -p shots
+mkdir -p shots; : > flutter.log
 adb shell settings put secure immersive_mode_confirmations confirmed
 python3 android_backup_driver.py > driver.log 2>&1 &
 driver=$!
-flutter test integration_test/android_backup_test.dart -d emulator-5554
-code=$?
+flutter test integration_test/android_backup_test.dart -d emulator-5554 2>&1 | tee flutter.log
+code=${PIPESTATUS[0]}
 kill $driver 2>/dev/null
 cat driver.log
 echo "--- files"

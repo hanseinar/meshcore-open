@@ -24,14 +24,13 @@ def shot(name):
     open(f"shots/{shots:02d}-{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
 
 def marks():
-    return re.findall(r"MARK (.*)", adb("logcat", "-d", "-s", "flutter:I"))
+    return re.findall(r"MARK (.*)", open("flutter.log", encoding="utf8", errors="replace").read())
 
 def find(ns, **kw):
     for n in ns:
         if all(re.search(v, n.get(k.replace("_", "-"), ""), re.I) for k, v in kw.items()):
             return n
 
-adb("logcat", "-c")
 seen, state = 0, None
 navigated = False
 end = time.time() + 45 * 60

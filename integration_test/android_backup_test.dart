@@ -81,10 +81,12 @@ void main() {
       await _settle(tester, 1);
       _mark('$step-dialog ${_texts(dialog)}');
       await _settle(tester, 8);
-      await tester.tap(find.descendant(
-        of: dialog,
-        matching: find.byWidgetPredicate((w) => w is FilledButton),
-      ));
+      await tester.tap(
+        find.descendant(
+          of: dialog,
+          matching: find.byWidgetPredicate((w) => w is FilledButton),
+        ),
+      );
       await _settle(tester, 1);
       expect(dialog, findsNothing);
     }
