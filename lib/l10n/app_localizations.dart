@@ -1083,6 +1083,36 @@ abstract class AppLocalizations {
   /// **'Restore complete. Reconnect if you restored the radio identity.'**
   String get backupRestore_restoreComplete;
 
+  /// No description provided for @backupRestore_restoredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestore_restoredTitle;
+
+  /// No description provided for @backupRestore_restoredPartlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items are missing'**
+  String get backupRestore_restoredPartlyTitle;
+
+  /// No description provided for @backupRestore_restoredPartlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay close to the radio and restore the same file again.'**
+  String get backupRestore_restoredPartlyHint;
+
+  /// No description provided for @backupRestore_restoredCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{restored} of {total}'**
+  String backupRestore_restoredCount(int restored, int total);
+
+  /// No description provided for @backupRestore_notSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get backupRestore_notSelected;
+
   /// No description provided for @backupRestore_missingModelsTitle.
   ///
   /// In en, this message translates to:

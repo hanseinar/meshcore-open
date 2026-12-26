@@ -508,6 +508,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupRestore_restoreComplete => '恢复完成。如果恢复了无线电身份，请重新连接。';
 
   @override
+  String get backupRestore_restoredTitle => 'Backup restored';
+
+  @override
+  String get backupRestore_restoredPartlyTitle => 'Some items are missing';
+
+  @override
+  String get backupRestore_restoredPartlyHint =>
+      'Stay close to the radio and restore the same file again.';
+
+  @override
+  String backupRestore_restoredCount(int restored, int total) {
+    return '$restored of $total';
+  }
+
+  @override
+  String get backupRestore_notSelected => 'Not selected';
+
+  @override
   String get backupRestore_missingModelsTitle => '模型未下载';
 
   @override

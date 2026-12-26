@@ -116,6 +116,13 @@ class _BackupCreateScreenState extends State<BackupCreateScreen> {
         settings: context.read<AppSettingsService>().settings,
         password: _passwordController.text,
       );
+      // Now, as adverts add contacts while the save dialog is open.
+      final contacts = _selectedItems.contains(BackupItem.contacts)
+          ? connector.contacts.length
+          : null;
+      final channels = _selectedItems.contains(BackupItem.channels)
+          ? connector.channels.length
+          : null;
       // However fast the backup, let a frame draw the bar first.
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
@@ -138,7 +145,11 @@ class _BackupCreateScreenState extends State<BackupCreateScreen> {
         if (document == null || !mounted) return;
         final share = await showDialog<bool>(
           context: context,
-          builder: (_) => _BackupSavedDialog(document),
+          builder: (_) => _BackupSavedDialog(
+            document,
+            contacts: contacts,
+            channels: channels,
+          ),
         );
         if (share != true) return;
         await shareTextFile(
@@ -176,9 +187,13 @@ class _BackupCreateScreenState extends State<BackupCreateScreen> {
 /// Says what the backup file is called and where it is, until the user
 /// closes it. Pops true for Share.
 class _BackupSavedDialog extends StatelessWidget {
-  const _BackupSavedDialog(this.document);
+  const _BackupSavedDialog(this.document, {this.contacts, this.channels});
 
   final SavedDocument document;
+
+  /// How many of each the file holds; null when not backed up.
+  final int? contacts;
+  final int? channels;
 
   @override
   Widget build(BuildContext context) {
@@ -190,12 +205,15 @@ class _BackupSavedDialog extends StatelessWidget {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
         children: [
-          if (location != null) ...[
-            _SavedDetail(l10n.backupRestore_savedLocation, location),
-            const SizedBox(height: 12),
-          ],
-          _SavedDetail(l10n.backupRestore_savedFileName, document.name),
+          if (location != null)
+            BackupDetail(l10n.backupRestore_savedLocation, location),
+          BackupDetail(l10n.backupRestore_savedFileName, document.name),
+          if (contacts != null)
+            BackupDetail(l10n.backupRestore_contactsData, '$contacts'),
+          if (channels != null)
+            BackupDetail(l10n.backupRestore_channelsData, '$channels'),
         ],
       ),
       actions: [
@@ -208,32 +226,6 @@ class _BackupSavedDialog extends StatelessWidget {
           child: Text(l10n.common_close),
         ),
       ],
-    );
-  }
-}
-
-class _SavedDetail extends StatelessWidget {
-  const _SavedDetail(this.label, this.value);
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(value, style: theme.textTheme.bodyLarge),
-        ],
-      ),
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,6 +30,7 @@ String backupErrorText(Object error) => switch (error) {
   StateError(:final message) => message,
   FormatException(:final message) => message,
   PlatformException(:final message?) => message,
+  TimeoutException() => 'The radio did not answer in time',
   _ => error.toString(),
 };
 
@@ -342,6 +345,33 @@ class BackupItemList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: children,
+    );
+  }
+}
+
+/// A label over its value, in the dialogs that end a backup or a restore.
+class BackupDetail extends StatelessWidget {
+  const BackupDetail(this.label, this.value, {super.key});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          Text(value, style: theme.textTheme.bodyLarge),
+        ],
+      ),
     );
   }
 }

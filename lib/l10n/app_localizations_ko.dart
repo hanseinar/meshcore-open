@@ -520,6 +520,24 @@ class AppLocalizationsKo extends AppLocalizations {
       '복원이 완료되었습니다. 무전기 ID를 복원했다면 다시 연결하세요.';
 
   @override
+  String get backupRestore_restoredTitle => 'Backup restored';
+
+  @override
+  String get backupRestore_restoredPartlyTitle => 'Some items are missing';
+
+  @override
+  String get backupRestore_restoredPartlyHint =>
+      'Stay close to the radio and restore the same file again.';
+
+  @override
+  String backupRestore_restoredCount(int restored, int total) {
+    return '$restored of $total';
+  }
+
+  @override
+  String get backupRestore_notSelected => 'Not selected';
+
+  @override
   String get backupRestore_missingModelsTitle => '모델이 다운로드되지 않음';
 
   @override

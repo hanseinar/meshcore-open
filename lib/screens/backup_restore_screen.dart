@@ -306,8 +306,9 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     if (!confirmed || !mounted) return;
     setState(() => _busy = _waitingForRadio = true);
     try {
+      final RestoreResult result;
       try {
-        await _backupService.restoreBackup(
+        result = await _backupService.restoreBackup(
           contents: _importContents!,
           password: _passwordController.text,
           items: Set<BackupItem>.of(_selectedItems),
@@ -340,8 +341,26 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       if (_selectedItems.contains(BackupItem.channelFilters)) {
         await messageFilterService.load();
       }
-      if (mounted) {
+      if (!mounted) return;
+      // Counts what the radio holds, or says that a list was left out: both
+      // start unticked.
+      if (_availableItems!.contains(BackupItem.contacts) ||
+          _availableItems!.contains(BackupItem.channels)) {
+        final available = Set<BackupItem>.of(_availableItems!);
+        setState(() => _busy = false);
+        await showDialog<void>(
+          context: context,
+          builder: (_) => _RestoredDialog(
+            result,
+            available: available,
+            replacedIdentity: replacesIdentity,
+          ),
+        );
+      } else {
         _showMessage(l10n.backupRestore_restoreComplete);
+      }
+      // What is missing can be restored from the same file.
+      if (mounted && result.isComplete) {
         _passwordController.clear();
         setState(() {
           _importContents = null;
@@ -738,4 +757,59 @@ ModelDownloadItem _missingModelItem({
         ? detail
         : null,
   );
+}
+
+/// Says how much of the contact and channel lists the radio holds now, until
+/// the user closes it.
+class _RestoredDialog extends StatelessWidget {
+  const _RestoredDialog(
+    this.result, {
+    required this.available,
+    required this.replacedIdentity,
+  });
+
+  final RestoreResult result;
+  final Set<BackupItem> available;
+  final bool replacedIdentity;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String count(RestoredList? list) => list == null
+        ? l10n.backupRestore_notSelected
+        : l10n.backupRestore_restoredCount(list.restored, list.total);
+    return AlertDialog(
+      scrollable: true,
+      title: Text(
+        result.isComplete
+            ? l10n.backupRestore_restoredTitle
+            : l10n.backupRestore_restoredPartlyTitle,
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          if (available.contains(BackupItem.contacts))
+            BackupDetail(
+              l10n.backupRestore_contactsData,
+              count(result.contacts),
+            ),
+          if (available.contains(BackupItem.channels))
+            BackupDetail(
+              l10n.backupRestore_channelsData,
+              count(result.channels),
+            ),
+          if (!result.isComplete) Text(l10n.backupRestore_restoredPartlyHint),
+          if (replacedIdentity) Text(l10n.backupRestore_restoreComplete),
+        ],
+      ),
+      actions: [
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.common_close),
+        ),
+      ],
+    );
+  }
 }

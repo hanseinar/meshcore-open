@@ -215,7 +215,7 @@ void main() {
 
   test('every contact and channel reaches a radio on a busy mesh', () async {
     radio.startTraffic();
-    await const BackupService().restoreBackup(
+    final result = await const BackupService().restoreBackup(
       contents: _backup(chats: 3000),
       password: '',
       items: {...lists, BackupItem.contactHistory},
@@ -225,5 +225,81 @@ void main() {
     expect(radio.channelNames, wantedChannels);
     expect(radio.contactNames.keys.toSet(), containsAll(wantedContacts));
     expect(connector.channels.map((c) => c.name), wantedChannels.values);
+    expect(result.contacts, (restored: 120, total: 120));
+    expect(result.channels, (restored: 7, total: 7));
+    expect(result.isComplete, isTrue);
+  });
+
+  test('commands the radio loses are sent again', () async {
+    radio.loseOnce.addAll([_keyOf(5), _keyOf(60), 'channel 3']);
+    final result = await const BackupService().restoreBackup(
+      contents: _backup(),
+      password: '',
+      items: lists,
+      connector: connector,
+      appSettingsService: settings,
+    );
+    expect(radio.contactNames.keys.toSet(), wantedContacts);
+    expect(radio.channelNames, wantedChannels);
+    expect(result.isComplete, isTrue);
+  });
+
+  test('a radio with too little space tells how many it took', () async {
+    radio.contactSpace = 100;
+    final result = await const BackupService().restoreBackup(
+      contents: _backup(),
+      password: '',
+      items: lists,
+      connector: connector,
+      appSettingsService: settings,
+    );
+    expect(result.contacts, (restored: 100, total: 120));
+    expect(result.isComplete, isFalse);
+    // The channels still get there.
+    expect(radio.channelNames, wantedChannels);
+  });
+
+  test('empty lists in the file leave the radio as it is', () async {
+    final contacts = connector.contacts.map((c) => c.publicKeyHex).toSet();
+    final channels = connector.channels.map((c) => c.name).toList();
+    final result = await const BackupService().restoreBackup(
+      contents: _backup(contacts: 0, channels: 0),
+      password: '',
+      items: lists,
+      connector: connector,
+      appSettingsService: settings,
+    );
+    await connector.refreshContactsFromRadio();
+    await connector.getChannels(force: true);
+    expect(connector.contacts.map((c) => c.publicKeyHex).toSet(), contacts);
+    expect(connector.channels.map((c) => c.name), channels);
+    expect(result.contacts, (restored: 0, total: 0));
+  });
+
+  test('a backup holds what is on the radio, not an old app copy', () async {
+    // Another app on the same radio added these.
+    await const BackupService().restoreBackup(
+      contents: _backup(),
+      password: '',
+      items: lists,
+      connector: connector,
+      appSettingsService: settings,
+    );
+    final prefix = connector.selfPublicKeyHex.substring(0, 10);
+    await PrefsManager.instance.setString('contacts$prefix', '[]');
+    await PrefsManager.instance.setString('channels$prefix', '[]');
+
+    final file = jsonDecode(
+      await const BackupService().createBackup(
+        items: lists,
+        connector: connector,
+        settings: settings.settings,
+        password: '',
+      ),
+    );
+    List<Object?> list(String section) =>
+        file['sections'][section]['preferences']['$section$prefix'] as List;
+    expect(list('contacts'), hasLength(120));
+    expect(list('channels'), hasLength(7));
   });
 }
