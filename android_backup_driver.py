@@ -44,8 +44,7 @@ while steps and time.time() < end:
         time.sleep(0.5); continue
     print("DRIVER", state, [n["text"] or n["content-desc"] for n in picker if n["text"] or n["content-desc"]], flush=True)
     if state == "cancel":
-        shot("cancel"); adb("shell", "input", "keyevent", "4"); time.sleep(3)
-        if not any("documentsui" in n.get("package", "") for n in nodes()): steps.pop(0)
+        shot("cancel"); adb("shell", "input", "keyevent", "4"); steps.pop(0); time.sleep(1.5)
         continue
     if state == "open":
         f = find(picker, text=r"^overwrite\.json$")
