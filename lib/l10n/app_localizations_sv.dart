@@ -528,6 +528,15 @@ class AppLocalizationsSv extends AppLocalizations {
   String get backupRestore_backupComplete => 'Säkerhetskopia skapad.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Återställningen är klar. Återanslut om du återställde radions identitet.';
 

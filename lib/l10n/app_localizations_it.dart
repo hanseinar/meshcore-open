@@ -532,6 +532,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get backupRestore_backupComplete => 'File di backup creato.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Ripristino completato. Riconnettiti se hai ripristinato l\'identità della radio.';
 

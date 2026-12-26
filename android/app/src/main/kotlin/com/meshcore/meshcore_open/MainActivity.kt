@@ -105,7 +105,8 @@ class MainActivity : FlutterFragmentActivity() {
     // Creates and starts the engine the same way FlutterFragmentActivity does
     // for its own engine, but with the application context so it can outlive
     // this activity. Plugins are registered by the FlutterEngine constructor,
-    // and the USB plugin here, so a USB link also lives with the engine.
+    // and the USB plugin here, so a USB link also lives with the engine. The
+    // save dialog is added here too, before the activity attaches.
     private fun ensureEngine() {
         val cache = FlutterEngineCache.getInstance()
         if (cache.contains(ENGINE_ID)) return
@@ -113,6 +114,7 @@ class MainActivity : FlutterFragmentActivity() {
         val shellArgs = FlutterShellArgs.fromIntent(intent).toArray()
         val engine = FlutterEngine(applicationContext, shellArgs)
         engine.plugins.add(MeshcoreUsbFunctions())
+        engine.plugins.add(SaveDocumentFunctions())
         ViewUtils.calculateMaximumDisplayMetrics(this, engine)
         engine.navigationChannel.setInitialRoute(initialRoute ?: "/")
         engine.dartExecutor.executeDartEntrypoint(

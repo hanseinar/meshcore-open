@@ -507,6 +507,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupRestore_backupComplete => '백업 파일을 만들었습니다.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       '복원이 완료되었습니다. 무전기 ID를 복원했다면 다시 연결하세요.';
 

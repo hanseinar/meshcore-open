@@ -532,6 +532,15 @@ class AppLocalizationsBg extends AppLocalizations {
       'Файлът с резервно копие е създаден.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Възстановяването приключи. Свържете се отново, ако сте възстановили идентичността на радиото.';
 

@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../services/app_settings_service.dart';
 import '../services/backup_service.dart';
 import '../utils/file_save.dart';
+import '../utils/platform_info.dart';
 import '../utils/share_origin.dart';
 import '../widgets/adaptive_app_bar_title.dart';
 import '../widgets/backup_item_list.dart';
@@ -127,10 +128,30 @@ class _BackupCreateScreenState extends State<BackupCreateScreen> {
           .replaceAll(RegExp(r'[. ]+$'), '');
       final filename =
           'meshcore-open_${deviceName.isEmpty ? 'radio' : deviceName}_backup_${DateTime.now().millisecondsSinceEpoch}.json';
+      const mimeType = 'application/json';
+      if (PlatformInfo.isAndroid) {
+        final document = await saveTextDocument(
+          contents,
+          fileName: filename,
+          mimeType: mimeType,
+        );
+        if (document == null || !mounted) return;
+        final share = await showDialog<bool>(
+          context: context,
+          builder: (_) => _BackupSavedDialog(document),
+        );
+        if (share != true) return;
+        await shareTextFile(
+          contents,
+          fileName: document.name,
+          mimeType: mimeType,
+        );
+        return;
+      }
       final saved = await saveTextFile(
         contents,
         fileName: filename,
-        mimeType: 'application/json',
+        mimeType: mimeType,
         typeGroup: backupFileType,
         sharePositionOrigin: shareOrigin,
       );
@@ -149,5 +170,70 @@ class _BackupCreateScreenState extends State<BackupCreateScreen> {
   void _showMessage(String message) {
     if (!mounted) return;
     showDismissibleSnackBar(context, content: Text(message));
+  }
+}
+
+/// Says what the backup file is called and where it is, until the user
+/// closes it. Pops true for Share.
+class _BackupSavedDialog extends StatelessWidget {
+  const _BackupSavedDialog(this.document);
+
+  final SavedDocument document;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final location = document.location;
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l10n.backupRestore_savedTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (location != null) ...[
+            _SavedDetail(l10n.backupRestore_savedLocation, location),
+            const SizedBox(height: 12),
+          ],
+          _SavedDetail(l10n.backupRestore_savedFileName, document.name),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(l10n.common_share),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.common_close),
+        ),
+      ],
+    );
+  }
+}
+
+class _SavedDetail extends StatelessWidget {
+  const _SavedDetail(this.label, this.value);
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          Text(value, style: theme.textTheme.bodyLarge),
+        ],
+      ),
+    );
   }
 }

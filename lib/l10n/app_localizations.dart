@@ -1059,6 +1059,24 @@ abstract class AppLocalizations {
   /// **'Backup file created.'**
   String get backupRestore_backupComplete;
 
+  /// No description provided for @backupRestore_savedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupRestore_savedTitle;
+
+  /// No description provided for @backupRestore_savedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in'**
+  String get backupRestore_savedLocation;
+
+  /// No description provided for @backupRestore_savedFileName.
+  ///
+  /// In en, this message translates to:
+  /// **'File name'**
+  String get backupRestore_savedFileName;
+
   /// No description provided for @backupRestore_restoreComplete.
   ///
   /// In en, this message translates to:

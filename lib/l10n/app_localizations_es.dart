@@ -532,6 +532,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Archivo de copia de seguridad creado.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Restauración completada. Reconecta si restauraste la identidad de la radio.';
 

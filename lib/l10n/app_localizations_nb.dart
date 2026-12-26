@@ -524,6 +524,15 @@ class AppLocalizationsNb extends AppLocalizations {
   String get backupRestore_backupComplete => 'Sikkerhetskopien er laget.';
 
   @override
+  String get backupRestore_savedTitle => 'Sikkerhetskopien er lagret';
+
+  @override
+  String get backupRestore_savedLocation => 'Lagret i';
+
+  @override
+  String get backupRestore_savedFileName => 'Filnavn';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Gjenopprettingen er ferdig. Koble til igjen hvis du gjenopprettet identiteten til radioen.';
 

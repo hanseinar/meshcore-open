@@ -29,6 +29,7 @@ import 'package:meshcore_open/services/translation_service.dart';
 import 'package:meshcore_open/services/ui_view_state_service.dart';
 import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/theme/mesh_theme.dart';
+import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/backup_item_list.dart';
 import 'package:meshcore_open/widgets/mesh_nav_tile.dart';
 import 'package:meshcore_open/widgets/radio_disconnected_banner.dart';
@@ -455,6 +456,123 @@ void main() {
       expect(await _toggleObscured(tester), isFalse);
       expect(find.byTooltip(_l10n.login_hidePassword), findsOneWidget);
       expect(await _toggleObscured(tester), isTrue);
+    });
+  });
+
+  group('Create Backup on Android', () {
+    const channel = MethodChannel('meshcore_open/save_document');
+    const share = MethodChannel('dev.fluttercommunity.plus/share');
+    late List<MethodCall> saves;
+    late List<MethodCall> shares;
+    Object? answer;
+
+    setUp(() {
+      PlatformInfo.debugIsAndroidOverride = true;
+      saves = [];
+      shares = [];
+      answer = null;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        saves.add(call);
+        if (answer is PlatformException) throw answer! as PlatformException;
+        return answer;
+      });
+      messenger.setMockMethodCallHandler(share, (call) async {
+        shares.add(call);
+        return 'dev.fluttercommunity.plus/share/success';
+      });
+    });
+    tearDown(() {
+      PlatformInfo.debugIsAndroidOverride = null;
+      messenger.setMockMethodCallHandler(channel, null);
+      messenger.setMockMethodCallHandler(share, null);
+    });
+
+    // Offline, only the App Settings group can be backed up.
+    Future<void> createBackup(WidgetTester tester) async {
+      _setView(tester, const Size(800, 3000));
+      await tester.pumpWidget(_app(const BackupCreateScreen()));
+      await tester.pump();
+      await tester.tap(_selectAll);
+      await tester.pump();
+      if (tester
+          .widgetList<CheckboxListTile>(_rows)
+          .any((tile) => tile.value!)) {
+        await tester.tap(_selectAll);
+        await tester.pump();
+      }
+      await tester.tap(_row(_l10n.backupRestore_appSettings).first);
+      await tester.pump();
+      await tester.tap(_filledButton);
+      await _waitFor(tester, () => saves.isNotEmpty);
+      await _settle(tester);
+    }
+
+    testWidgets('the dialog says where the file is, until it is closed', (
+      tester,
+    ) async {
+      answer = {'name': 'my backup.json', 'location': 'Download/Radio'};
+      await createBackup(tester);
+      final args = saves.single.arguments as Map;
+      expect(args['mimeType'], 'application/json');
+      expect(args['name'], startsWith('meshcore-open_'));
+      expect(args['name'], endsWith('.json'));
+
+      await tester.pump(const Duration(seconds: 30));
+      final dialog = find.byType(AlertDialog);
+      for (final text in [
+        _l10n.backupRestore_savedTitle,
+        _l10n.backupRestore_savedLocation,
+        'Download/Radio',
+        _l10n.backupRestore_savedFileName,
+        'my backup.json',
+      ]) {
+        expect(
+          find.descendant(of: dialog, matching: find.text(text)),
+          findsOneWidget,
+          reason: text,
+        );
+      }
+      await tester.tap(find.text(_l10n.common_close));
+      await _settle(tester);
+      expect(dialog, findsNothing);
+      expect(shares, isEmpty);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(tester.widget<FilledButton>(_filledButton).onPressed, isNotNull);
+    });
+
+    testWidgets('Share opens the share sheet with the same file', (
+      tester,
+    ) async {
+      answer = {'name': 'my backup.json', 'location': null};
+      await createBackup(tester);
+      expect(find.text(_l10n.backupRestore_savedLocation), findsNothing);
+      await tester.tap(find.text(_l10n.common_share));
+      await _waitFor(tester, () => shares.isNotEmpty);
+      await _settle(tester);
+      expect(find.byType(AlertDialog), findsNothing);
+      final args = shares.single.arguments as Map;
+      expect((args['paths'] as List).single, endsWith('/my backup.json'));
+      expect(tester.widget<FilledButton>(_filledButton).onPressed, isNotNull);
+    });
+
+    testWidgets('cancelling the save dialog says nothing', (tester) async {
+      await createBackup(tester);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(shares, isEmpty);
+      expect(tester.widget<FilledButton>(_filledButton).onPressed, isNotNull);
+    });
+
+    testWidgets('a failed save shows the reason, not a saved dialog', (
+      tester,
+    ) async {
+      answer = PlatformException(code: 'save_failed', message: 'Disk full');
+      await createBackup(tester);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(
+        find.text(_l10n.backupRestore_failed('Disk full')),
+        findsOneWidget,
+      );
     });
   });
 

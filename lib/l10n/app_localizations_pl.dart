@@ -537,6 +537,15 @@ class AppLocalizationsPl extends AppLocalizations {
       'Plik kopii zapasowej został utworzony.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Przywracanie zakończone. Połącz się ponownie, jeśli przywrócono tożsamość radia.';
 

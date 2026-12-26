@@ -531,6 +531,15 @@ class AppLocalizationsSl extends AppLocalizations {
       'Datoteka varnostne kopije je ustvarjena.';
 
   @override
+  String get backupRestore_savedTitle => 'Backup saved';
+
+  @override
+  String get backupRestore_savedLocation => 'Saved in';
+
+  @override
+  String get backupRestore_savedFileName => 'File name';
+
+  @override
   String get backupRestore_restoreComplete =>
       'Obnovitev je končana. Če ste obnovili identiteto radia, se znova povežite.';
 

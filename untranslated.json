@@ -1,5 +1,8 @@
 {
   "bg": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -469,6 +472,9 @@
   ],
 
   "cs": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -938,6 +944,9 @@
   ],
 
   "de": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -1407,6 +1416,9 @@
   ],
 
   "es": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -1876,6 +1888,9 @@
   ],
 
   "fr": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -2345,6 +2360,9 @@
   ],
 
   "hu": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -2814,6 +2832,9 @@
   ],
 
   "it": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -3283,6 +3304,9 @@
   ],
 
   "ja": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -3752,6 +3776,9 @@
   ],
 
   "ko": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -4221,6 +4248,9 @@
   ],
 
   "nl": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -4690,6 +4720,9 @@
   ],
 
   "pl": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -5159,6 +5192,9 @@
   ],
 
   "pt": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -5628,6 +5664,9 @@
   ],
 
   "pt_PT": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -6097,6 +6136,9 @@
   ],
 
   "ru": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -6566,6 +6608,9 @@
   ],
 
   "sk": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -7035,6 +7080,9 @@
   ],
 
   "sl": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -7504,6 +7552,9 @@
   ],
 
   "sv": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -7973,6 +8024,9 @@
   ],
 
   "uk": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",
@@ -8442,6 +8496,9 @@
   ],
 
   "zh": [
+    "backupRestore_savedTitle",
+    "backupRestore_savedLocation",
+    "backupRestore_savedFileName",
     "appSettings_languageNb",
     "channelParticipants_title",
     "channelParticipants_count",

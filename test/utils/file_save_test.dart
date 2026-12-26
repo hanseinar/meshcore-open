@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
@@ -116,5 +117,54 @@ void main() {
 
     shareResult = '';
     expect(await save(), isNull);
+  });
+
+  group("Android's save dialog", () {
+    const channel = MethodChannel('meshcore_open/save_document');
+    late List<MethodCall> saves;
+    Object? answer;
+
+    setUp(() {
+      saves = [];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        saves.add(call);
+        if (answer is PlatformException) throw answer! as PlatformException;
+        return answer;
+      });
+    });
+    tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    Future<SavedDocument?> saveDocument() => saveTextDocument(
+      'Grüße\n',
+      fileName: 'notes.txt',
+      mimeType: 'text/plain',
+    );
+
+    test('returns the name and place the user chose', () async {
+      answer = {'name': 'notes (1).txt', 'location': 'Download'};
+      expect(await saveDocument(), (
+        name: 'notes (1).txt',
+        location: 'Download',
+      ));
+      final args = saves.single.arguments as Map;
+      expect(saves.single.method, 'save');
+      expect(args['name'], 'notes.txt');
+      expect(args['mimeType'], 'text/plain');
+      expect(args['bytes'], isA<Uint8List>());
+      expect(utf8.decode(args['bytes'] as Uint8List), 'Grüße\n');
+      expect(shares, isEmpty);
+    });
+
+    test('an unknown place is null', () async {
+      answer = {'name': 'notes.txt', 'location': null};
+      expect(await saveDocument(), (name: 'notes.txt', location: null));
+    });
+
+    test('cancel returns null, a failed save throws', () async {
+      answer = null;
+      expect(await saveDocument(), isNull);
+      answer = PlatformException(code: 'save_failed', message: 'Disk full');
+      await expectLater(saveDocument(), throwsA(isA<PlatformException>()));
+    });
   });
 }
