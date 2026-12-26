@@ -33,7 +33,11 @@ class ChannelStore {
     if (jsonString == null || jsonString.isEmpty) {
       return [];
     }
+    return parseChannels(jsonString);
+  }
 
+  /// The channels in [jsonString], a list saved by [saveChannels].
+  List<Channel> parseChannels(String jsonString) {
     final List<dynamic> jsonList;
     try {
       jsonList = jsonDecode(jsonString) as List<dynamic>;

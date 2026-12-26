@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ui' show Rect;
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';

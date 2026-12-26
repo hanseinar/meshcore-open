@@ -1,12 +1,17 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 
 import '../connector/meshcore_connector.dart';
 import '../connector/meshcore_protocol.dart';
+import '../connector/pending_command_replies.dart';
 import '../models/app_settings.dart';
+import '../models/channel.dart';
+import '../models/contact.dart';
 import 'app_settings_service.dart';
 import 'remote_radio/remote_radio_store.dart';
 import '../storage/channel_store.dart';
@@ -97,8 +102,29 @@ class BackupImportInfo {
   final bool isOfficial;
 }
 
+/// How many of a file's contacts or channels the radio holds after a restore.
+typedef RestoredList = ({int restored, int total});
+
+/// What a restore put on the radio. A list that was not restored is null.
+class RestoreResult {
+  const RestoreResult({this.contacts, this.channels});
+
+  final RestoredList? contacts;
+  final RestoredList? channels;
+
+  bool get isComplete =>
+      [contacts, channels].every((l) => l == null || l.restored == l.total);
+}
+
 class BackupService {
   const BackupService();
+
+  // A busy link can lose a command, so lists are sent again up to this often.
+  static const _restorePasses = 3;
+
+  // The connector waits 10 s for the late reply to a lost command, and until
+  // then takes the next command's reply for it.
+  static const _lateReplyPause = Duration(seconds: 11);
 
   Future<BackupImportInfo> inspectImport({
     required String contents,
@@ -164,6 +190,7 @@ class BackupService {
         throw StateError('Wait for radio identity to finish loading');
       }
     }
+    await _refreshLists(connector, includedItems);
     final sections = <String, Object?>{};
     final nodeItems = includedItems
         .where((item) => _sectionForItem(item) == BackupSection.nodeSettings)
@@ -277,7 +304,29 @@ class BackupService {
     return encodeBackup(payload, password: password);
   }
 
-  Future<void> restoreBackup({
+  /// Reads the radio's lists again, so the file holds all of them and not
+  /// what the app had when a sync was cut short.
+  Future<void> _refreshLists(
+    MeshCoreConnector connector,
+    Set<BackupItem> items,
+  ) async {
+    final contacts = items.contains(BackupItem.contacts);
+    final channels = items.contains(BackupItem.channels);
+    if (!contacts && !channels) return;
+    if (contacts) await connector.refreshContactsFromRadio();
+    if (channels) {
+      await connector.getChannels(force: true);
+      if (connector.unconfirmedChannelSlots.isNotEmpty) {
+        throw StateError('The radio did not send all channels. Try again.');
+      }
+    }
+    _requireConnected(connector);
+    await connector.flushPendingWrites();
+  }
+
+  /// Restores [items] and returns how much of the contact and channel lists
+  /// the radio holds afterwards.
+  Future<RestoreResult> restoreBackup({
     required String contents,
     required String password,
     required Set<BackupItem> items,
@@ -323,8 +372,14 @@ class BackupService {
     final restoreChannels = selectedItems.any(
       (item) => _sectionForItem(item) == BackupSection.channels,
     );
-    final replaceContacts = selectedItems.contains(BackupItem.contacts);
-    final replaceChannels = selectedItems.contains(BackupItem.channels);
+    // Read from the file, never back from the app's stores: every advert and
+    // message that comes in while this runs saves the app's own lists there.
+    final contacts = selectedItems.contains(BackupItem.contacts)
+        ? _contactsInBackup(sectionData, sourcePublicKey, destinationPublicKey)
+        : null;
+    final channels = selectedItems.contains(BackupItem.channels)
+        ? _channelsInBackup(sectionData, sourcePublicKey)
+        : null;
     if (importingIdentity &&
         (sourcePublicKey.isEmpty ||
             _normalizePublicKey(node?['publicKey'] as String? ?? '') !=
@@ -338,8 +393,9 @@ class BackupService {
         throw StateError('Wait for radio identity to finish loading');
       }
     }
-    if (replaceContacts) await connector.clearRadioContacts();
-    if (replaceChannels) await _clearRadioChannels(connector);
+    // An empty list in the file doesn't wipe the radio's.
+    if (contacts?.isNotEmpty ?? false) await connector.clearRadioContacts();
+    if (channels?.isNotEmpty ?? false) await _clearRadioChannels(connector);
 
     if (node != null) {
       final name = node['name'];
@@ -510,16 +566,31 @@ class BackupService {
         selectedItems.contains(BackupItem.discoveredContacts)) {
       await connector.reloadDiscoveredContacts();
     }
-    if (replaceContacts) {
-      await _restoreRadioContacts(connector, destinationPublicKey);
-    }
-    if (replaceChannels) {
-      await _restoreRadioChannels(connector, destinationPublicKey);
-    }
-    if (!importingIdentity) {
-      if (replaceContacts) await connector.refreshContactsFromRadio();
-      if (replaceChannels) await connector.getChannels(force: true);
-    }
+    // After an identity change the app must reconnect before it can read the
+    // lists back.
+    final readBack = !importingIdentity;
+    return RestoreResult(
+      contacts: contacts == null
+          ? null
+          : (
+              restored: await _restoreRadioContacts(
+                connector,
+                contacts,
+                readBack: readBack,
+              ),
+              total: contacts.length,
+            ),
+      channels: channels == null
+          ? null
+          : (
+              restored: await _restoreRadioChannels(
+                connector,
+                channels,
+                readBack: readBack,
+              ),
+              total: channels.length,
+            ),
+    );
   }
 
   Future<void> _clearRadioChannels(MeshCoreConnector connector) async {
@@ -533,50 +604,140 @@ class BackupService {
     }
   }
 
-  Future<void> _restoreRadioContacts(
-    MeshCoreConnector connector,
-    String publicKey,
-  ) async {
-    final store = ContactStore()..setPublicKeyHex = publicKey;
-    final contacts = await store.loadContacts();
-    for (final contact in contacts) {
-      if (contact.publicKeyHex.toUpperCase() == publicKey.toUpperCase()) {
-        continue;
-      }
-      final pathLength = contact.pathLength < 0
-          ? 0xff
-          : (contact.pathLength & 0x3f) |
-                (((contact.pathHashWidth - 1) & 0x03) << 6);
-      await connector.sendFrame(
-        buildUpdateContactPathFrame(
-          contact.publicKey,
-          contact.path,
-          pathLength,
-          type: contact.type,
-          flags: contact.flags,
-          name: contact.name,
-          lat: contact.latitude,
-          lon: contact.longitude,
-          lastAdvert: contact.lastSeen,
-          lastModified: contact.lastModified,
-        ),
-        waitForGenericAck: true,
-      );
-    }
+  static List<Contact> _contactsInBackup(
+    Map sectionData,
+    String sourcePublicKey,
+    String ownPublicKey,
+  ) {
+    final store = ContactStore()..setPublicKeyHex = sourcePublicKey;
+    final json = _listJson(sectionData, BackupSection.contacts, store.keyFor);
+    if (json == null) return const [];
+    return [
+      for (final contact in store.parseContacts(json))
+        if (contact.publicKeyHex.toLowerCase() != ownPublicKey) contact,
+    ];
   }
 
-  Future<void> _restoreRadioChannels(
+  static List<Channel> _channelsInBackup(
+    Map sectionData,
+    String sourcePublicKey,
+  ) {
+    final store = ChannelStore()..setPublicKeyHex = sourcePublicKey;
+    final json = _listJson(sectionData, BackupSection.channels, store.keyFor);
+    if (json == null) return const [];
+    return [
+      for (final channel in store.parseChannels(json))
+        if (!channel.isEmpty) channel,
+    ];
+  }
+
+  static String? _listJson(Map sectionData, BackupSection section, String key) {
+    final data = _sectionData(sectionData, section);
+    final value = _asMap(data?['preferences'])?[key];
+    return value == null || value is String
+        ? value as String?
+        : jsonEncode(value);
+  }
+
+  /// Returns how many of [contacts] the radio holds afterwards.
+  Future<int> _restoreRadioContacts(
     MeshCoreConnector connector,
-    String publicKey,
-  ) async {
-    final store = ChannelStore()..setPublicKeyHex = publicKey;
-    final channels = await store.loadChannels();
-    for (final channel in channels) {
-      await connector.sendFrame(
-        buildSetChannelFrame(channel.index, channel.name, channel.psk),
-        waitForGenericAck: true,
+    List<Contact> contacts, {
+    required bool readBack,
+  }) async {
+    final wanted = {for (final c in contacts) c.publicKeyHex.toLowerCase()};
+    var missing = contacts;
+    for (var pass = 1; missing.isNotEmpty; pass++) {
+      final accepted = await _sendEach(
+        connector,
+        missing.map(_restoreContactFrame),
       );
+      if (!readBack) return accepted;
+      await connector.refreshContactsFromRadio();
+      final onRadio = {
+        for (final c in connector.contacts) c.publicKeyHex.toLowerCase(): c,
+      };
+      missing = [
+        for (final c in contacts)
+          if (!onRadio.containsKey(c.publicKeyHex.toLowerCase())) c,
+      ];
+      if (missing.isEmpty || pass == _restorePasses) break;
+      // Nodes heard since the radio was emptied may have taken the space.
+      await _sendEach(connector, [
+        for (final MapEntry(:key, :value) in onRadio.entries)
+          if (!wanted.contains(key)) buildRemoveContactFrame(value.publicKey),
+      ]);
     }
+    return contacts.length - missing.length;
+  }
+
+  static Uint8List _restoreContactFrame(Contact contact) {
+    final pathLength = contact.pathLength < 0
+        ? 0xff
+        : (contact.pathLength & 0x3f) |
+              (((contact.pathHashWidth - 1) & 0x03) << 6);
+    return buildUpdateContactPathFrame(
+      contact.publicKey,
+      contact.path,
+      pathLength,
+      type: contact.type,
+      flags: contact.flags,
+      name: contact.name,
+      lat: contact.latitude,
+      lon: contact.longitude,
+      lastAdvert: contact.lastSeen,
+      lastModified: contact.lastModified,
+    );
+  }
+
+  /// Returns how many of [channels] the radio holds afterwards.
+  Future<int> _restoreRadioChannels(
+    MeshCoreConnector connector,
+    List<Channel> channels, {
+    required bool readBack,
+  }) async {
+    var missing = channels;
+    for (var pass = 1; missing.isNotEmpty; pass++) {
+      final accepted = await _sendEach(connector, [
+        for (final c in missing) buildSetChannelFrame(c.index, c.name, c.psk),
+      ]);
+      if (!readBack) return accepted;
+      await connector.getChannels(force: true);
+      _requireConnected(connector);
+      final onRadio = {for (final c in connector.channels) c.index: c};
+      missing = [
+        for (final c in channels)
+          if (!listEquals(onRadio[c.index]?.psk, c.psk) ||
+              onRadio[c.index]?.name != c.name)
+            c,
+      ];
+      if (pass == _restorePasses) break;
+    }
+    return channels.length - missing.length;
+  }
+
+  /// Sends [frames] one at a time and returns how many the radio accepted.
+  /// One that it refuses (no space) or loses doesn't stop the rest.
+  Future<int> _sendEach(
+    MeshCoreConnector connector,
+    Iterable<Uint8List> frames,
+  ) async {
+    var accepted = 0;
+    var lostInARow = 0;
+    for (final frame in frames) {
+      try {
+        await connector.sendFrame(frame, waitForGenericAck: true);
+        accepted++;
+        lostInARow = 0;
+      } on FirmwareCommandException {
+        lostInARow = 0;
+      } on TimeoutException {
+        // Several in a row: the link is down, not busy.
+        if (++lostInARow == 3) rethrow;
+        await Future<void>.delayed(_lateReplyPause);
+      }
+    }
+    return accepted;
   }
 
   static String _encodePrettyBackup(Object payload) {

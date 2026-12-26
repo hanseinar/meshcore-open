@@ -541,6 +541,24 @@ class AppLocalizationsNl extends AppLocalizations {
       'Herstel voltooid. Verbind opnieuw als je de radio-identiteit hebt hersteld.';
 
   @override
+  String get backupRestore_restoredTitle => 'Backup restored';
+
+  @override
+  String get backupRestore_restoredPartlyTitle => 'Some items are missing';
+
+  @override
+  String get backupRestore_restoredPartlyHint =>
+      'Stay close to the radio and restore the same file again.';
+
+  @override
+  String backupRestore_restoredCount(int restored, int total) {
+    return '$restored of $total';
+  }
+
+  @override
+  String get backupRestore_notSelected => 'Not selected';
+
+  @override
   String get backupRestore_missingModelsTitle => 'Modellen niet gedownload';
 
   @override

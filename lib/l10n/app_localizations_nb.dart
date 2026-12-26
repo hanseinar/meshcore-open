@@ -537,6 +537,24 @@ class AppLocalizationsNb extends AppLocalizations {
       'Gjenopprettingen er ferdig. Koble til igjen hvis du gjenopprettet identiteten til radioen.';
 
   @override
+  String get backupRestore_restoredTitle => 'Sikkerhetskopien er gjenopprettet';
+
+  @override
+  String get backupRestore_restoredPartlyTitle => 'Noe mangler';
+
+  @override
+  String get backupRestore_restoredPartlyHint =>
+      'Hold deg nær radioen, og gjenopprett samme fil én gang til.';
+
+  @override
+  String backupRestore_restoredCount(int restored, int total) {
+    return '$restored av $total';
+  }
+
+  @override
+  String get backupRestore_notSelected => 'Ikke valgt';
+
+  @override
   String get backupRestore_missingModelsTitle => 'Modeller er ikke lastet ned';
 
   @override

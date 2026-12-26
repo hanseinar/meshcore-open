@@ -544,6 +544,24 @@ class AppLocalizationsSl extends AppLocalizations {
       'Obnovitev je končana. Če ste obnovili identiteto radia, se znova povežite.';
 
   @override
+  String get backupRestore_restoredTitle => 'Backup restored';
+
+  @override
+  String get backupRestore_restoredPartlyTitle => 'Some items are missing';
+
+  @override
+  String get backupRestore_restoredPartlyHint =>
+      'Stay close to the radio and restore the same file again.';
+
+  @override
+  String backupRestore_restoredCount(int restored, int total) {
+    return '$restored of $total';
+  }
+
+  @override
+  String get backupRestore_notSelected => 'Not selected';
+
+  @override
   String get backupRestore_missingModelsTitle => 'Modeli niso preneseni';
 
   @override

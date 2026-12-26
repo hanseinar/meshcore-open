@@ -32,7 +32,11 @@ class ContactStore {
     if (jsonString == null || jsonString.isEmpty) {
       return [];
     }
+    return parseContacts(jsonString);
+  }
 
+  /// The contacts in [jsonString], a list saved by [saveContacts].
+  List<Contact> parseContacts(String jsonString) {
     final List<dynamic> jsonList;
     try {
       jsonList = jsonDecode(jsonString) as List<dynamic>;

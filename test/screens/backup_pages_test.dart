@@ -973,6 +973,33 @@ void main() {
       expect(_filledButton, findsNothing);
     });
 
+    testWidgets('a restore says that a list in the file was left out', (
+      tester,
+    ) async {
+      await pumpPlain(tester, [
+        BackupItem.channelFilters,
+        BackupItem.contacts,
+        BackupItem.channels,
+      ]);
+      await tapRestore(tester);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text(_l10n.backupRestore_restore),
+        ),
+      );
+      await _waitFor(
+        tester,
+        () =>
+            find.text(_l10n.backupRestore_restoredTitle).evaluate().isNotEmpty,
+      );
+      expect(find.text(_l10n.backupRestore_notSelected), findsNWidgets(2));
+      await tester.tap(find.text(_l10n.common_close));
+      await _settle(tester);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(_rows, findsNothing);
+    });
+
     testWidgets('the password helper is not cut on a small phone', (
       tester,
     ) async {

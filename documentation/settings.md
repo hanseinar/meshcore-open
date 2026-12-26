@@ -247,7 +247,7 @@ Choose individual items to include, or tap **Select All** to include everything.
 
 Model settings are backed up, but model files are not. Received image files and cached map tiles are not included.
 
-On Android, the system's save dialog asks where to put the file, such as Downloads or Google Drive. A message then shows the folder and the file name, and **Share** sends a copy to another app. Desktop opens a save dialog, web downloads the file, and iOS opens the share sheet, where **Save to Files** keeps it on the phone.
+On Android, the system's save dialog asks where to put the file, such as Downloads or Google Drive. A message then shows the folder, the file name and how many contacts and channels the file holds, and **Share** sends a copy to another app. Desktop opens a save dialog, web downloads the file, and iOS opens the share sheet, where **Save to Files** keeps it on the phone.
 
 ### Restore Backup
 
@@ -255,7 +255,7 @@ A note at the top explains that restored items replace what is in the app and on
 
 Tap **Choose File** and pick a backup; the row then shows the file name. Only items found in the selected file are listed, and **Select All** ticks all of them. An encrypted backup shows a password field; the items are listed once the password is right, and a hint asks you to check the password or choose a supported file while a typed password does not work. A file that is not a supported backup is not opened, and a message says so. While a typed password is being checked, the field shows a spinner and **Restore Selected** waits. Backups from the official MeshCore app are supported; those files do not include app preferences, groups, filters, or message history, so those items are not listed.
 
-A radio connection is required to restore radio settings and contact or channel lists. Restoring contacts or channels replaces the selected list on the radio, then reloads it from the device. If you also restore the radio identity, reconnect afterward to reload its data. Message history and groups are restored in the app.
+A radio connection is required to restore radio settings and contact or channel lists. Contacts and channels start unticked, because restoring them replaces the list on the radio. The app then reads the list back, sends what is missing again, and shows how many of the file's contacts and channels the radio holds. If some are still missing, the page keeps the file so it can be restored again. A backup reads both lists from the radio first, so it takes a few seconds longer with many contacts. If you also restore the radio identity, reconnect afterward to reload its data. Message history and groups are restored in the app.
 
 **Restore Selected** always asks for confirmation first, since restored items replace the current ones and this can't be undone. The private-key option is off by default. Select it only when you intend to restore that identity; with it selected, the confirmation warns that the radio's identity will change instead. After restoring, the app offers to download selected models that are missing (not on web, which has no model support). Download progress appears in that prompt, and closing it cancels an active download.
 

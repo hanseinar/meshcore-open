@@ -238,6 +238,21 @@
   "backupRestore_savedLocation": "Saved in",
   "backupRestore_savedFileName": "File name",
   "backupRestore_restoreComplete": "Restore complete. Reconnect if you restored the radio identity.",
+  "backupRestore_restoredTitle": "Backup restored",
+  "backupRestore_restoredPartlyTitle": "Some items are missing",
+  "backupRestore_restoredPartlyHint": "Stay close to the radio and restore the same file again.",
+  "backupRestore_restoredCount": "{restored} of {total}",
+  "@backupRestore_restoredCount": {
+    "placeholders": {
+      "restored": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "backupRestore_notSelected": "Not selected",
   "backupRestore_missingModelsTitle": "Models Not Downloaded",
   "backupRestore_missingModelsMessage": "The restored settings select models that are not on this device. Download them now?",
   "backupRestore_downloadModels": "Download Models",
