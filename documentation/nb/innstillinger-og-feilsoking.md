@@ -67,6 +67,9 @@ Sett batteribruk for appen til **Ubegrenset**: **Innstillinger → Apper → Mes
 **Kartet er grått, eller laster sakte.**
 Bytt karttype med kartknappen. Svarer en kartserver ikke, venter appen opptil 15 sekunder per flis før den gir opp. Bilder som er lastet, lagres på telefonen.
 
+**Live er på, men jeg ser ingen pakker.**
+Når det er stille i nettet, kan det gå flere minutter mellom pakkene. Sjekk linjen under bryteren øverst på kartet: «Live: connect a radio» betyr at radioen ikke er tilkoblet, og «Live: no contact with MeshView» at appen ikke når MeshView. Den prøver igjen av seg selv. Pakker fra repeatere uten kjent posisjon kan ikke tegnes.
+
 **Dekningskartet sier «Terrain data unavailable».**
 Appen fikk ikke hentet terrengflisene. Sjekk nettforbindelsen og prøv igjen. Fliser som er lastet én gang, ligger lagret i et år.
 

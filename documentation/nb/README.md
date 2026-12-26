@@ -4,13 +4,13 @@ MeshCore Open LA8DKA er en Android-app for MeshCore-radioer. Den bygger på [Mes
 
 Appen kobler seg til din egen MeshCore-radio (companion) med Bluetooth, USB eller WiFi (TCP), og lar deg sende meldinger til kontakter og i kanaler, se noder på kart og administrere repeatere.
 
-Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knapper og menyer, slik du ser dem i appen.
+Appen finnes på norsk bokmål og følger språket på telefonen. Veiledningen bruker foreløpig de engelske navnene på knapper og menyer, så med norsk app står det norske navn på de samme stedene.
 
 ## Innhold
 
 1. [Installere og koble til](installere-og-koble-til.md)
 2. [Kanaler og meldinger](kanaler-og-meldinger.md): kanalsjekk, regioner, skjulte kanaler, deltakere, hurtigmeldinger
-3. [Kart og dekning](kart-og-dekning.md): kartvalg, dekningskart med flere lag, line of sight
+3. [Kart og dekning](kart-og-dekning.md): radio eller internett, live-pakker, kartvalg, dekningskart med flere lag, line of sight
 4. [Innstillinger og feilsøking](innstillinger-og-feilsoking.md)
 5. [Enkel modus](enkel-modus.md): enkel utgave av appen for barn og nye brukere, med avansert modus bak PIN-kode
 6. [Repeatere](repeatere.md): finjustere ventetidene på en repeater ut fra naboene den hører
@@ -26,7 +26,9 @@ Menyene i appen er på engelsk. Veiledningen bruker de engelske navnene på knap
 | Hurtigmeldinger | + i meldingsfeltet → Quick message | [Kanaler og meldinger](kanaler-og-meldinger.md#hurtigmeldinger) |
 | Kopiere ruten baklengs (reverse path) | Rutevisningen for en melding | [Kanaler og meldinger](kanaler-og-meldinger.md#rute-og-reverse-path) |
 | Dekningskart med flere lag, opp til 150 km | Kart → ⋮ → Antenna Coverage | [Kart og dekning](kart-og-dekning.md#dekningskart) |
-| Topografisk kart og satellittbilder med rask bytting | Kartknappen øverst på kartene | [Kart og dekning](kart-og-dekning.md#kartvalg) |
+| Tydelig forskjell på noder hørt på radio (RF) og noder fra internett | Bryteren øverst på kartet | [Kart og dekning](kart-og-dekning.md#kartet) |
+| Live-pakker på kartet | Antenneknappen til høyre på kartet | [Kart og dekning](kart-og-dekning.md#live-pakker) |
+| Mørkt kart (standard), topografisk kart og satellittbilder med rask bytting | Kartknappen øverst på kartene | [Kart og dekning](kart-og-dekning.md#kartvalg) |
 | Line of Sight uten forhåndsvalgte punkter, med veiledning og Use my position | Kart → ⋮ → Line of Sight | [Kart og dekning](kart-og-dekning.md#line-of-sight) |
 | Se om det finnes en nyere versjon, med lenke til nedlasting | Settings → About → Check for updates | [Innstillinger](innstillinger-og-feilsoking.md#se-etter-ny-versjon) |
 | Ett trykk på batteri og signal i topplinjen forklarer tilkobling, batteri, nærmeste repeatere og radioaktivitet | Topplinjen | [Innstillinger](innstillinger-og-feilsoking.md#topplinjen) |

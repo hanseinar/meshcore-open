@@ -4,7 +4,7 @@ Enkel modus er en egen, enkel utgave av appen for barn og folk som ikke er vant 
 
 Enkel modus bruker den samme radioforbindelsen som resten av appen. Den skjuler ingen knapper i de vanlige skjermene; den har sine egne skjermer.
 
-Tekstene i enkel modus er på engelsk, som resten av appen, til appen får norsk oversettelse.
+Enkel modus følger språket i appen, også norsk bokmål.
 
 ## Innhold
 

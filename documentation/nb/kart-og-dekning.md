@@ -6,13 +6,15 @@
 
 Fanen **Map** (**Node Map**) viser nodene som har sendt posisjon: repeatere, rom, sensorer og andre brukere. Nærliggende noder slås sammen til en sirkel med antall når du zoomer ut.
 
-- **Radio (RF) / Internett / Begge** velger om du ser noder din egen radio har hørt, noder andre har delt på nettkartet, eller begge.
+- **Radio (RF) / Internet / Both** velger om du ser noder din egen radio har hørt, noder andre har delt på nettkartet, eller begge.
 - **Fylt symbol i farger**: radioen din kjenner noden. **Grå, hul ring med globus**: bare sett på internett, hørt av andres radioer og ikke av din. Trykk på noden, så står det også i teksten.
 - Knappen med **prikker og streker** til høyre viser forbindelsene mellom internettnodene. Den er av fra start.
 - Trykk på en node for detaljer: sist hørt, antall hopp, ID og posisjon. For repeatere kan du åpne **Manage Repeater**.
 - ⋮ øverst gir **Path Trace**, **Line of Sight** og **Antenna Coverage**.
 
 <img src="bilder/kart-verktoy.jpg" width="270" alt="Kartet med en repeater valgt og menyen med Path Trace, Line of Sight og Antenna Coverage">
+
+<img src="bilder/kart-begge.jpg" width="270" alt="Kartet i Both: fylte noder er hørt på radio, grå ringer er fra internett"> <img src="bilder/kart-internettnode.jpg" width="270" alt="Node med teksten Only seen on the internet">
 
 ## Live-pakker
 
@@ -25,11 +27,15 @@ Antenneknappen til høyre på kartet viser pakkene mens de går fra node til nod
 
 Noen deler av en rute kan mangle. Pakken har bare en kort kode for hver repeater, og appen tegner ikke strekningen når flere repeatere har samme kode eller posisjonen er ukjent. Bare flood-pakker vises, for direkte pakker sier ikke hvor de har vært.
 
+<img src="bilder/kart-live.jpg" width="270" alt="En oransje pakke på vei mellom repeatere">
+
+*Bildene i de to delene over er tegnet av appen med oppdiktede radionoder.*
+
 ## Kartvalg
 
 *LA8DKA-tillegg.*
 
-Kartknappen (lag-ikonet) øverst på kartet, i Line of Sight og i Antenna Coverage bytter kart overalt på én gang. Øverst står **Dark (Esri Dark Gray)**, som er standard, **OpenTopoMap**, **OpenStreetMap Standard** og **Satellite (Esri World Imagery)**. De andre ligger under **More maps**. Velger du et kart derfra, står det sammen med de tre neste gang. Det er samme innstilling som **App Settings → Raster Tile Source**.
+Kartknappen (lag-ikonet) øverst på kartet, i Line of Sight og i Antenna Coverage bytter kart overalt på én gang. Øverst står **Dark (Esri Dark Gray)**, som er standard, **OpenTopoMap**, **OpenStreetMap Standard** og **Satellite (Esri World Imagery)**. De andre ligger under **More maps**. Velger du et kart derfra, står det sammen med disse neste gang. Det er samme innstilling som **App Settings → Raster Tile Source**.
 
 I tillegg til OpenStreetMap har appen tre karttyper som ikke krever API-nøkkel:
 
