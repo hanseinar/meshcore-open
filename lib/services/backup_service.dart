@@ -122,6 +122,10 @@ class BackupService {
   // A busy link can lose a command, so lists are sent again up to this often.
   static const _restorePasses = 3;
 
+  // The connector waits 10 s for the late reply to a lost command, and until
+  // then takes the next command's reply for it.
+  static const _lateReplyPause = Duration(seconds: 11);
+
   Future<BackupImportInfo> inspectImport({
     required String contents,
     required String password,
@@ -730,6 +734,7 @@ class BackupService {
       } on TimeoutException {
         // Several in a row: the link is down, not busy.
         if (++lostInARow == 3) rethrow;
+        await Future<void>.delayed(_lateReplyPause);
       }
     }
     return accepted;
