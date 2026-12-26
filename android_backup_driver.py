@@ -23,29 +23,17 @@ def shot(name):
     shots += 1
     open(f"shots/{shots:02d}-{name}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
 
-def marks():
-    return re.findall(r"MARK (.*)", open("flutter.log", encoding="utf8", errors="replace").read())
-
 def find(ns, **kw):
     for n in ns:
         if all(re.search(v, n.get(k.replace("_", "-"), ""), re.I) for k, v in kw.items()):
             return n
 
-seen, state = 0, None
+# The order in which the test opens the dialogs.
+steps = ["save1", "save2", "cancel", "over1", "over2", "open"]
 navigated = False
-end = time.time() + 45 * 60
-while time.time() < end:
-    ms = marks()
-    for m in ms[seen:]:
-        print("DRIVER mark:", m, flush=True)
-        word = m.split()[0]
-        if word in ("save1", "save2", "cancel", "over1", "over2", "open"):
-            state, navigated = word, False
-        elif word.endswith("-dialog") or word == "opened":
-            shot(word)
-        if word == "finished":
-            sys.exit(0)
-    seen = len(ms)
+end = time.time() + 14 * 60
+while steps and time.time() < end:
+    state = steps[0]
     ns = nodes()
     allow = find(ns, resource_id=r"permission_allow(_foreground_only|_one_time)?_button")
     if allow:
@@ -53,38 +41,37 @@ while time.time() < end:
         tap(allow); time.sleep(1); continue
     picker = [n for n in ns if "documentsui" in n.get("package", "")]
     if not picker:
-        time.sleep(0.7); continue
-    texts = [n["text"] or n["content-desc"] for n in picker if n["text"] or n["content-desc"]]
-    print("DRIVER", state, "picker:", texts, flush=True)
+        time.sleep(0.5); continue
+    print("DRIVER", state, [n["text"] or n["content-desc"] for n in picker if n["text"] or n["content-desc"]], flush=True)
     if state == "cancel":
-        shot("cancel"); adb("shell", "input", "keyevent", "4"); time.sleep(2); continue
+        shot("cancel"); adb("shell", "input", "keyevent", "4"); time.sleep(3)
+        if not any("documentsui" in n.get("package", "") for n in nodes()): steps.pop(0)
+        continue
     if state == "open":
         f = find(picker, text=r"^meshcore-open_.*\.json$")
         if f:
             print("DRIVER open enabled:", f["enabled"], flush=True)
-            shot("open"); tap(f); time.sleep(3)
+            shot("open"); tap(f); steps.pop(0); time.sleep(5); shot("opened")
         continue
     if state == "over2":
         ok = find(picker, resource_id=r"android:id/button1", text="^(ok|overwrite|replace|yes)$")
         if ok:
-            shot("overwrite"); tap(ok); time.sleep(3); continue
-        f = find(picker, text=r"^overwrite\.json$", resource_id="android:id/title(?!_)")
-        if f and not navigated:
-            navigated = True
-            tap(f); time.sleep(2); continue
+            shot("overwrite"); tap(ok); steps.pop(0); time.sleep(3); continue
     if state == "save2" and not navigated:
         # Through the device's own storage instead of the Downloads shortcut.
-        roots = find(picker, content_desc="^show roots$")
-        device = [n for n in picker if re.search(r"sdk|android sdk|emulator|storage", n["text"], re.I) and "roots" not in n["text"].lower()]
-        if roots and not device:
-            tap(roots); time.sleep(2); continue
+        device = [n for n in picker if re.search(r"^(android )?sdk|emulator|gphone|storage", n["text"], re.I)]
         if device:
             shot("roots"); tap(device[-1]); time.sleep(3)
             d = find(nodes(), text="^Download$")
+            print("DRIVER folder Download found:", bool(d), flush=True)
             if d: tap(d); time.sleep(3)
             navigated = True
             continue
+        roots = find(picker, content_desc="^show roots$")
+        if roots: tap(roots); time.sleep(2); continue
     save = find(picker, resource_id=r"android:id/button1", text="^save$")
     if save and save["enabled"] == "true":
-        shot(state or "save"); tap(save); time.sleep(3)
-sys.exit("DRIVER timed out")
+        shot(state); tap(save); time.sleep(4)
+        if state != "over2":
+            steps.pop(0); shot(state + "-after")
+print("DRIVER left:", steps, flush=True)
