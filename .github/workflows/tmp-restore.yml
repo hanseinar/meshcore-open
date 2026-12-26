@@ -1,0 +1,23 @@
+# TEMPORARY, not merged.
+name: TEMP restore test
+on:
+  push:
+    branches: ["tmp-gjenoppretting"]
+concurrency:
+  group: tmp-restore
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version-file: pubspec.yaml, cache: true}
+      - run: flutter pub get
+      - run: flutter test test/services/backup_restore_radio_test.dart test/services/backup_service_test.dart test/screens/backup_pages_test.dart test/connector/delete_all_contacts_test.dart test/storage/history_store_test.dart
+      - if: always()
+        run: |
+          dart format lib test > /dev/null
+          git diff
+          flutter analyze --no-fatal-infos --fatal-warnings lib test
