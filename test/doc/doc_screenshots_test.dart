@@ -230,8 +230,12 @@ void main() {
     await tester.tap(find.byIcon(Icons.layers));
     await real(tester, 15);
     final ring = find.byType(InternetNodeRing);
-    if (ring.evaluate().length > 3) {
-      await tester.tap(ring.at(4), warnIfMissed: false);
+    // One in the open part of the map, clear of the panels.
+    final open = [
+      for (var i = 0; i < ring.evaluate().length; i++) tester.getCenter(ring.at(i)),
+    ].where((p) => const Rect.fromLTRB(90, 240, 380, 420).contains(p)).toList();
+    if (open.isNotEmpty) {
+      await tester.tapAt(open.first);
       await real(tester, 8);
       await _shot(tester, '6-internet-node');
     }
