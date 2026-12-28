@@ -172,7 +172,7 @@ Icon sizes in use: 24 for tile and banner icons, 20 for menu icons and small act
 **Buttons.** Theme shapes are all pill-shaped. In use:
 
 - `FilledButton` / `FilledButton.icon`: the primary action of a dialog, sheet, empty state or form (e.g. "Add public channel" in `EmptyState`, Save in the discard dialog in `repeater_settings_screen.dart`). One per view.
-- A page longer than a screen pins its one `FilledButton` in `Scaffold.bottomNavigationBar`, wrapped in the same `SafeArea(top: false, minimum: EdgeInsets.fromLTRB(16, 8, 16, 16))` as `usb_screen.dart` (Create Backup, Restore Backup).
+- A page longer than a screen pins its one `FilledButton` in `Scaffold.bottomNavigationBar`, wrapped in the same `SafeArea(top: false, minimum: EdgeInsets.fromLTRB(16, 8, 16, 16))` as `usb_screen.dart` (Create Backup, Restore Backup). The keyboard covers that bar, so on a page with a text field put `Padding(bottom: MediaQuery.viewInsetsOf(context).bottom)` around it (`SimpleModePage`, Change PIN Code).
 - `FilledButton.tonal`: a secondary action that still needs weight (rare).
 - `OutlinedButton(.icon)`: secondary actions next to a filled one.
 - Buttons under a page's content: a centred `Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8)` with 18px icons, the secondary `OutlinedButton.icon` first and the `FilledButton.icon` last (Share Contact: Copy Key, Share; Device Info As Text: Copy, Save; Location: Copy, Open in maps).
