@@ -688,13 +688,22 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                 const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    MapNodeDot(color: MapPalette.online),
-                    MapNodeDot(color: MapPalette.repeater),
+                    MapNodeDot(
+                      color: MapPalette.online,
+                      size: mapLegendDotSize,
+                    ),
+                    MapNodeDot(
+                      color: MapPalette.repeater,
+                      size: mapLegendDotSize,
+                    ),
                   ],
                 ),
                 l10n.networkMap_sourceLocal,
               ),
-              mark(const InternetNodeRing(), l10n.networkMap_sourceOnline),
+              mark(
+                const InternetNodeRing(size: mapLegendDotSize),
+                l10n.networkMap_sourceOnline,
+              ),
             ],
             if (live)
               mark(
@@ -1917,7 +1926,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         slot != null &&
         MeshIconTheme.of(context)[slot] != null;
     // Larger than the dot, so it is easy to hit with a finger.
-    final size = themed ? 46.0 : 32.0;
+    final size = themed ? 46.0 : mapNodeTouchSize;
     void open() => _isBuildingPathTrace
         ? _addToPath(context, contact)
         : _selectNode(contact);
@@ -2287,7 +2296,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (dots.isNotEmpty)
-            for (final dot in dots) MapNodeDot(color: dot)
+            for (final dot in dots)
+              MapNodeDot(color: dot, size: mapLegendDotSize)
           else if (slot != null)
             ThemedIcon(slot, size: 18, color: color)
           else

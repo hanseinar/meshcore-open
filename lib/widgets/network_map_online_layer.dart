@@ -153,9 +153,21 @@ Polyline _onlineLinkPolyline(NetworkMapLink link, {required bool simple}) {
   );
 }
 
+/// Diameter of a node on the map.
+const double mapNodeDotSize = 6;
+
+/// Diameter of the touch area around a node: larger than the dot, so it is
+/// easy to hit with a finger.
+const double mapNodeTouchSize = 32;
+
+/// Diameter of the same symbols in a legend, where the colour must be easy to
+/// read next to the text.
+const double mapLegendDotSize = 15;
+
 /// A node the radio knows: a small filled dot in the colour of its type.
 /// [glow] marks the selected one.
 class MapNodeDot extends StatelessWidget {
+  final double size;
   final Color color;
   final Color borderColor;
   final Color? glow;
@@ -163,6 +175,7 @@ class MapNodeDot extends StatelessWidget {
   const MapNodeDot({
     super.key,
     required this.color,
+    this.size = mapNodeDotSize,
     this.borderColor = MapPalette.markerOutline,
     this.glow,
   });
@@ -170,14 +183,14 @@ class MapNodeDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glow = this.glow;
-    final size = glow == null ? 15.0 : 20.0;
+    final size = glow == null ? this.size : this.size * 4 / 3;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: color,
-        border: Border.all(color: borderColor, width: 2),
+        border: Border.all(color: borderColor, width: this.size * 2 / 15),
         boxShadow: [
           if (glow != null)
             BoxShadow(color: glow, blurRadius: 10, spreadRadius: 4)
@@ -195,17 +208,19 @@ class MapNodeDot extends StatelessWidget {
 
 /// Small hollow grey ring: a node known from the internet only.
 class InternetNodeRing extends StatelessWidget {
-  const InternetNodeRing({super.key});
+  final double size;
+
+  const InternetNodeRing({super.key, this.size = mapNodeDotSize});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 15,
-      height: 15,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: MapPalette.panelDark.withValues(alpha: 0.55),
-        border: Border.all(color: MapPalette.internet, width: 2.5),
+        border: Border.all(color: MapPalette.internet, width: size / 6),
       ),
     );
   }
@@ -276,22 +291,35 @@ List<Widget> buildNetworkMapOnlineLayers({
     if (useDots)
       GestureDetector(
         onTap: () {
-          final hits = controller.dotHitNotifier.value?.hitValues;
-          if (hits != null && hits.isNotEmpty) onTap(hits.first);
+          final hit = controller.dotHitNotifier.value;
+          if (hit == null || hit.hitValues.isEmpty) return;
+          // The touch areas overlap: take the node nearest the finger.
+          double away(NetworkMapRepeater repeater) =>
+              const Distance().distance(hit.coordinate, repeater.cell.center);
+          onTap(hit.hitValues.reduce((a, b) => away(b) < away(a) ? b : a));
         },
         child: CircleLayer<NetworkMapRepeater>(
           hitNotifier: controller.dotHitNotifier,
           circles: [
             for (final repeater in visibleRepeaters)
-              if (!localMarkerKeys.contains(repeater.key))
+              if (!localMarkerKeys.contains(repeater.key)) ...[
+                // Same look as [InternetNodeRing]; flutter_map centres the
+                // border on the radius.
                 CircleMarker<NetworkMapRepeater>(
                   point: repeater.cell.center,
-                  radius: 7,
+                  radius: mapNodeDotSize * 5 / 12,
                   color: MapPalette.panelDark.withValues(alpha: 0.55),
                   borderColor: MapPalette.internet,
-                  borderStrokeWidth: 2.5,
+                  borderStrokeWidth: mapNodeDotSize / 6,
+                ),
+                // Invisible touch area.
+                CircleMarker<NetworkMapRepeater>(
+                  point: repeater.cell.center,
+                  radius: mapNodeTouchSize / 2,
+                  color: Colors.transparent,
                   hitValue: repeater,
                 ),
+              ],
           ],
         ),
       )
@@ -302,8 +330,8 @@ List<Widget> buildNetworkMapOnlineLayers({
             if (!localMarkerKeys.contains(repeater.key))
               Marker(
                 point: repeater.cell.center,
-                width: 32,
-                height: 32,
+                width: mapNodeTouchSize,
+                height: mapNodeTouchSize,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => onTap(repeater),

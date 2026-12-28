@@ -190,6 +190,7 @@ void main() {
     await tester.pump();
     for (var i = 0; i < 4; i++) {
       expect(find.byType(MapNodeDot), findsNWidgets(5));
+      expect(tester.getSize(find.byType(MapNodeDot).first), const Size(6, 6));
       await tester.tap(find.byTooltip('Zoom out'));
       await tester.pump(const Duration(milliseconds: 300));
     }
@@ -197,7 +198,10 @@ void main() {
       await tester.tap(find.byTooltip('Zoom in'));
       await tester.pump(const Duration(milliseconds: 300));
     }
-    await tester.longPress(find.byType(MapNodeDot).first);
+    // Outside the dot, inside the 32 px touch area.
+    await tester.longPressAt(
+      tester.getCenter(find.byType(MapNodeDot).first) + const Offset(12, 0),
+    );
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Heard on radio (RF)'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
