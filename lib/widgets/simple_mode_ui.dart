@@ -58,7 +58,7 @@ class SimpleTextScale extends StatelessWidget {
 }
 
 /// A Simple Mode page: optional large Back button, heading, a scrolling
-/// body and an optional button pinned at the bottom.
+/// body and an optional button pinned at the bottom, above the keyboard.
 class SimpleModePage extends StatelessWidget {
   final String? title;
 
@@ -120,10 +120,16 @@ class SimpleModePage extends StatelessWidget {
         ),
         bottomNavigationBar: bottom == null
             ? null
-            : SafeArea(
-                top: false,
-                minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: bottom!,
+            // The Scaffold leaves this bar behind the keyboard; lift it above.
+            : Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.viewInsetsOf(context).bottom,
+                ),
+                child: SafeArea(
+                  top: false,
+                  minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: bottom!,
+                ),
               ),
       ),
     );

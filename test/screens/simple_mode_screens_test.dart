@@ -22,6 +22,7 @@ import 'package:meshcore_open/screens/simple_mode/simple_pick_recipient_screen.d
 import 'package:meshcore_open/screens/simple_mode/simple_pin_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_settings_screen.dart';
 import 'package:meshcore_open/screens/simple_mode/simple_write_screen.dart';
+import 'package:meshcore_open/screens/simple_mode_change_pin_screen.dart';
 import 'package:meshcore_open/screens/simple_mode_setup_screen.dart';
 import 'package:meshcore_open/services/simple_mode_service.dart';
 import 'package:meshcore_open/storage/channel_message_store.dart';
@@ -219,6 +220,46 @@ void main() {
     await _settle(tester);
     expect(find.text(_l10n.simpleMode_pickEmpty), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Send and Save stay above the keyboard', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 640);
+    addTearDown(tester.view.reset);
+    const keyboardTop = 640.0 - 280.0;
+
+    final harness = await _harness(tester);
+    final alice = harness.connector.contacts.firstWhere(
+      (c) => c.name == 'Alice',
+    );
+    final screens = <Widget, String>{
+      SimpleWriteScreen(contact: alice): _l10n.simpleMode_send,
+      const SimpleModeChangePinScreen(): _l10n.common_save,
+    };
+    for (final MapEntry(key: screen, value: label) in screens.entries) {
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tester.pumpWidget(_app(harness, screen));
+      await _settle(tester);
+      final button = find.text(label);
+      expect(tester.getRect(button).top, greaterThan(keyboardTop));
+
+      tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+      await _settle(tester);
+      expect(tester.getRect(button).bottom, lessThan(keyboardTop));
+      // The field being typed in is still in view above the button.
+      expect(
+        tester.getRect(find.byType(EditableText).first).top,
+        lessThan(tester.getRect(button).top),
+      );
+
+      // A long message makes the field grow; the button does not move.
+      final before = tester.getRect(button);
+      await tester.enterText(find.byType(EditableText).first, '1\n' * 12);
+      await _settle(tester);
+      expect(tester.getRect(button), before);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('Inbox lists conversations that open the whole thread', (

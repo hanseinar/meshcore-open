@@ -28,7 +28,7 @@ Enkel modus følger språket i appen, også norsk bokmål.
 | Start | En linje som sier om radioen er tilkoblet, og to store knapper: **Messages** og **Write**. Nederst **Settings**. |
 | Messages | Én rad per person eller prategruppe, med siste melding og tid, og «N new» når det er uleste. Samtalen med den nyeste meldingen ligger øverst. Prategrupper har «(group)» etter navnet. |
 | Samtale | Trykk på en rad, og hele samtalen åpnes: sendte og mottatte meldinger i rekkefølge, den nyeste nederst, med status på det du har sendt. **Reply** skriver et svar, og etter **Send** kommer du tilbake til den samme samtalen. **Done** går til start. «What the words mean» øverst forklarer statusordene. |
-| Write | Steg 1: velg hvem du skriver til, blant personene og prategruppene på listen. Steg 2: skriv meldingen og trykk **Send**. Etterpå vises samtalen. |
+| Write | Steg 1: velg hvem du skriver til, blant personene og prategruppene på listen. Steg 2: skriv meldingen og trykk **Send**, som ligger rett over tastaturet. Etterpå vises samtalen. |
 | Settings | Bare tekststørrelse (Large, Larger, Largest) og **Advanced**, som krever PIN-koden. |
 
 Det er ingen kart, ruter, kanalvalg eller menyer i enkel modus.

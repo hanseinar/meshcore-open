@@ -12,7 +12,7 @@ Simple Mode uses the same radio connection as the rest of the app. It does not h
 | Messages | `simple_inbox_screen.dart` | One row per conversation Simple Mode shows (`SimpleModeService.conversations`), newest message first: the latest message, sent or received, and "N new". A tap opens the conversation |
 | Write, step 1 | `simple_pick_recipient_screen.dart` | Allowed people and group chats as tiles; **Find someone else** with free search on |
 | Find someone else | `simple_search_screen.dart` | People only (`advTypeChat`), ranked with `compareContactQueryRank` |
-| Write, step 2, and Reply | `simple_write_screen.dart` | Large text field with the byte limit of the target, **Send**. From Reply it returns to the conversation; from Write it opens the conversation over the start screen |
+| Write, step 2, and Reply | `simple_write_screen.dart` | Large text field with the byte limit of the target, **Send** pinned at the bottom, right above the keyboard when it is open. From Reply it returns to the conversation; from Write it opens the conversation over the start screen |
 | Conversation | `simple_conversation_screen.dart` | The last 40 messages in order, scrolled to the newest, status in words, a folded legend, **Reply** and **Done**. Opening it marks the conversation read |
 | Settings | `simple_settings_screen.dart` | Text size (1.0, 1.2, 1.4 × the system scale) and **Advanced** |
 | PIN | `simple_pin_screen.dart` | Six-digit keypad; the right code switches to Advanced Mode and opens the Simple Mode page |

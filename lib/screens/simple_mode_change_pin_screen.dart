@@ -115,12 +115,18 @@ class _SimpleModeChangePinScreenState extends State<SimpleModeChangePinScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: FilledButton(
-          onPressed: _valid ? _save : null,
-          child: Text(l10n.common_save),
+      // The Scaffold leaves this bar behind the keyboard; lift it above.
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: SafeArea(
+          top: false,
+          minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          child: FilledButton(
+            onPressed: _valid ? _save : null,
+            child: Text(l10n.common_save),
+          ),
         ),
       ),
     );
