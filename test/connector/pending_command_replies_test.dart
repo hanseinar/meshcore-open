@@ -142,6 +142,21 @@ void main() {
       expect(queue.takeErr(2), same(second));
     });
 
+    test('nothing is forgotten when every command is answered', () {
+      final queue = clockedQueue()..everyCommandIsAnswered = true;
+      final question = queue.track(buildGetStatsFrame(1));
+      now = now.add(const Duration(seconds: 13));
+      final scope = queue.track(
+        buildSetFloodScopeFrame('eu'),
+        waitForReply: true,
+      );
+      now = now.add(const Duration(seconds: 2));
+
+      expect(queue.takeErr(1), same(question));
+      expect(queue.lastErrWait, const Duration(seconds: 15));
+      expect(queue.takeOk(), same(scope));
+    });
+
     test('a timed-out entry expires after its lifetime', () {
       final queue = clockedQueue();
       final first = queue.track(buildSetDeviceTimeFrame(1), waitForReply: true);

@@ -44,6 +44,11 @@ Future<bool> confirmRadioReboot(
   if (!ensureRadioConnected(context)) return false;
   try {
     await connector.rebootDevice();
+  } on RadioSilentException {
+    if (context.mounted) {
+      showDismissibleSnackBar(context, content: Text(l10n.radios_noAnswer));
+    }
+    return false;
   } catch (e) {
     if (context.mounted) {
       showDismissibleSnackBar(

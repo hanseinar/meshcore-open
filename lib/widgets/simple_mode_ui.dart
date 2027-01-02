@@ -295,8 +295,9 @@ class SimpleConnectionBanner extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final connector = context.watch<MeshCoreConnector>();
     final connected = connector.isConnected;
+    final silent = connector.isRadioSilent;
     final name = connector.selfName ?? connector.lastRadioName;
-    final accent = connected
+    final accent = connected && !silent
         ? readableAccent(MeshPalette.signal, scheme.surfaceContainerLow)
         : scheme.tertiary;
     return Semantics(
@@ -310,7 +311,9 @@ class SimpleConnectionBanner extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           children: [
-            if (connected)
+            if (silent)
+              Icon(Icons.warning_amber_rounded, size: 32, color: accent)
+            else if (connected)
               Icon(Icons.check_circle_outline, size: 32, color: accent)
             else
               SizedBox.square(
@@ -323,7 +326,9 @@ class SimpleConnectionBanner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    connected
+                    silent
+                        ? l10n.radios_noAnswer
+                        : connected
                         ? l10n.simpleMode_connected
                         : l10n.simpleMode_connecting,
                     style: SimpleText.label(context),

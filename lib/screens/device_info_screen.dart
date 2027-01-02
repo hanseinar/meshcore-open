@@ -225,7 +225,12 @@ class _DeviceSummary extends StatelessWidget {
     final connected = connector.isConnected;
     final savedAt = connected ? null : connector.lastRadio?.savedAt;
     final link = _link(l10n, connector);
-    final chipColor = connected ? scheme.primary : scheme.onSurfaceVariant;
+    final silent = connector.isRadioSilent;
+    final chipColor = silent
+        ? MeshPalette.warn
+        : connected
+        ? scheme.primary
+        : scheme.onSurfaceVariant;
     return Column(
       crossAxisAlignment: header
           ? CrossAxisAlignment.center
@@ -261,11 +266,13 @@ class _DeviceSummary extends StatelessWidget {
           runSpacing: 6,
           children: [
             StatusChip(
-              label: connected
+              label: silent
+                  ? l10n.radios_noAnswer
+                  : connected
                   ? l10n.common_connected
                   : l10n.common_disconnected,
               color: chipColor,
-              pulse: connected,
+              pulse: connected && !silent,
             ),
             if (link != null)
               StatusChip(icon: link.$1, label: link.$2, color: chipColor),

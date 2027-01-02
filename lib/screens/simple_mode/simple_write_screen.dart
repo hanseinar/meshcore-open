@@ -61,7 +61,11 @@ class _SimpleWriteScreenState extends State<SimpleWriteScreen> {
     if (contact != null) {
       await connector.sendMessage(contact, text);
     } else if (channel != null) {
-      await connector.sendChannelMessage(channel, text);
+      try {
+        await connector.sendChannelMessage(channel, text);
+      } catch (_) {
+        // The conversation shows it as not sent, with a way to try again.
+      }
     }
     if (!mounted) return;
     final navigator = Navigator.of(context);

@@ -141,6 +141,12 @@ class PendingCommandReplies {
   final DateTime Function() _clock;
   final List<PendingCommandReply> _queue = [];
 
+  /// LA8DKA fork: MeshCore Fjernradio answers every command, with an ERR after
+  /// 15 s when the radio did not. Forgetting one before that would give its
+  /// ERR to the next command, and waiting out the limits above loses nothing.
+  bool everyCommandIsAnswered = false;
+  static const Duration _answeredLifetime = Duration(seconds: 60);
+
   int get length => _queue.length;
 
   /// The command the last [completeReply] call completed, or null when it
@@ -153,6 +159,11 @@ class PendingCommandReplies {
   /// completed, or null.
   SentTextKey? get lastCompletedTextKey => _lastCompletedTextKey;
   SentTextKey? _lastCompletedTextKey;
+
+  /// How long the command the last [takeErr] call answered had waited, or
+  /// null when it answered none.
+  Duration? get lastErrWait => _lastErrWait;
+  Duration? _lastErrWait;
 
   PendingCommandReply? track(
     Uint8List data, {
@@ -247,9 +258,11 @@ class PendingCommandReplies {
   /// Attributes RESP_CODE_ERR to the oldest pending command.
   /// Returns null when nothing is pending or a timed-out entry absorbed it.
   PendingCommandReply? takeErr(int errCode) {
+    _lastErrWait = null;
     _pruneStale();
     if (_queue.isEmpty) return null;
     final pending = _queue.removeAt(0);
+    _lastErrWait = _clock().difference(pending.createdAt);
     if (pending.isTombstone) return null;
     pending.completer?.completeError(FirmwareCommandException(errCode));
     return pending;
@@ -257,8 +270,12 @@ class PendingCommandReplies {
 
   void _pruneStale() {
     final now = _clock();
-    final cutoff = now.subtract(staleAfter);
-    final tombstoneCutoff = now.subtract(tombstoneLifetime);
+    final cutoff = now.subtract(
+      everyCommandIsAnswered ? _answeredLifetime : staleAfter,
+    );
+    final tombstoneCutoff = now.subtract(
+      everyCommandIsAnswered ? _answeredLifetime : tombstoneLifetime,
+    );
     _queue.removeWhere(
       (p) =>
           p.createdAt.isBefore(cutoff) ||

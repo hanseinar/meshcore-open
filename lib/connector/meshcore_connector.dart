@@ -185,6 +185,15 @@ class RadioNotConnectedException implements Exception {
   String toString() => 'Exception: Not connected to a MeshCore device';
 }
 
+/// LA8DKA fork: the app is connected through MeshCore Fjernradio, but the
+/// radio at the other end does not answer.
+class RadioSilentException implements Exception {
+  const RadioSilentException();
+
+  @override
+  String toString() => 'Exception: The radio does not answer';
+}
+
 /// A failed Web Bluetooth connect with a known cause, so the scanner can say
 /// what to do.
 enum WebBluetoothFailure { noAnswer, pairing, forgotten }
@@ -514,6 +523,15 @@ class MeshCoreConnector extends ChangeNotifier {
   // overlap or a message may inherit another channel's region.
   Future<void> _channelScopedSendLock = Future.value();
   static const Duration _commandAckTimeout = Duration(seconds: 5);
+
+  // LA8DKA fork: MeshCore Fjernradio sends one command at a time and gives the
+  // radio 15 s for each, so a command may wait behind another that long. An
+  // ERR after this long is its own, for a radio that did not answer.
+  static const Duration _remoteAckTimeout = Duration(seconds: 20);
+  static const Duration _remoteErrAfter = Duration(seconds: 10);
+  static const int _errCodeRemoteTimeout = 1;
+  bool _isRemoteRadio = false;
+  bool _radioSilent = false;
   Map<String, String>? _currentCustomVars;
 
   /// The connected radio sent its custom variables on this link. Until then
@@ -771,6 +789,22 @@ class MeshCoreConnector extends ChangeNotifier {
 
   List<Channel> get channels => List.unmodifiable(_channels);
   bool get isConnected => _state == MeshCoreConnectionState.connected;
+
+  /// LA8DKA fork: connected to the computer at home, but its radio does not
+  /// answer. MeshCore Fjernradio answers much from memory, so the link alone
+  /// says nothing about the radio.
+  bool get isRadioSilent => isConnected && _radioSilent;
+
+  void _setRadioSilent(bool silent) {
+    if (_radioSilent == silent) return;
+    _radioSilent = silent;
+    _appDebugLogService?.warn(
+      silent ? 'The radio does not answer' : 'The radio answers again',
+      tag: 'Connector',
+    );
+    notifyListeners();
+  }
+
   bool get isLoadingContacts => _isLoadingContacts;
   bool get hasLoadedContacts => _hasLoadedContacts;
   bool get isLoadingChannels => _isLoadingChannels;
@@ -3500,6 +3534,8 @@ class MeshCoreConnector extends ChangeNotifier {
     }
     _manualDisconnect = false;
     _resetConnectionHandshakeState();
+    _isRemoteRadio = remotePcIdOf(host.trim()) != null;
+    _pendingGenericAckQueue.everyCommandIsAnswered = _isRemoteRadio;
     _activeTransport = MeshCoreTransportType.tcp;
     final tcpGeneration = ++_tcpConnectGeneration;
     _setState(MeshCoreConnectionState.connecting);
@@ -4478,6 +4514,9 @@ class MeshCoreConnector extends ChangeNotifier {
   }
 
   void _resetConnectionHandshakeState() {
+    _isRemoteRadio = false;
+    _radioSilent = false;
+    _pendingGenericAckQueue.everyCommandIsAnswered = false;
     _selfPublicKey = null;
     _customVarsReceivedThisLink = false;
     // Partially received images belong to the previous session's sender prefix.
@@ -4906,7 +4945,9 @@ class MeshCoreConnector extends ChangeNotifier {
 
     if (pendingAck?.completer != null) {
       try {
-        await pendingAck!.completer!.future.timeout(const Duration(seconds: 5));
+        await pendingAck!.completer!.future.timeout(
+          _isRemoteRadio ? _remoteAckTimeout : _commandAckTimeout,
+        );
       } on TimeoutException {
         // Keep a tombstone: the firmware still answers this command later,
         // and that reply must not be credited to the next pending command.
@@ -6475,17 +6516,28 @@ class MeshCoreConnector extends ChangeNotifier {
         await action();
         return;
       }
-      await _sendFrameAndWaitForCommandAck(
-        forceUnscoped
-            ? buildSetFloodScopeUnscopedFrame()
-            : buildSetFloodScopeFrame(region),
-      );
       try {
+        await _sendFrameAndWaitForCommandAck(
+          forceUnscoped
+              ? buildSetFloodScopeUnscopedFrame()
+              : buildSetFloodScopeFrame(region),
+        );
         await action();
-      } finally {
+      } catch (_) {
+        // A command that was not confirmed may still reach the radio, so the
+        // scope is reset here too. Sent after it, so it takes effect after it;
+        // the failure need not wait for the reply.
         if (isConnected) {
-          await _sendFrameAndWaitForCommandAck(buildSetFloodScopeFrame(''));
+          unawaited(
+            sendFrame(
+              buildSetFloodScopeFrame(''),
+            ).catchError(_logTimerSendError),
+          );
         }
+        rethrow;
+      }
+      if (isConnected) {
+        await _sendFrameAndWaitForCommandAck(buildSetFloodScopeFrame(''));
       }
     } finally {
       completer.complete();
@@ -6986,7 +7038,24 @@ class MeshCoreConnector extends ChangeNotifier {
 
   Future<void> rebootDevice() async {
     if (!isConnected) return;
+    if (_isRemoteRadio) await _ensureRadioAnswers();
     await sendFrame(buildRebootFrame());
+  }
+
+  /// LA8DKA fork: REBOOT has no reply, so a radio behind MeshCore Fjernradio is
+  /// asked for something only it can answer first.
+  Future<void> _ensureRadioAnswers() async {
+    try {
+      await sendFrame(
+        buildGetBattAndStorageFrame(),
+        waitForGenericAck: true,
+      ).timeout(_commandAckTimeout);
+    } on RadioNotConnectedException {
+      rethrow;
+    } catch (_) {
+      _setRadioSilent(true);
+      throw const RadioSilentException();
+    }
   }
 
   /// Run a command on the connected companion radio's local CLI.
@@ -7546,6 +7615,13 @@ class MeshCoreConnector extends ChangeNotifier {
     final repliedTextKey = completedPendingReply
         ? _pendingGenericAckQueue.lastCompletedTextKey
         : null;
+    // Replies MeshCore Fjernradio never gives from memory.
+    if (code == respCodeOk ||
+        code == respCodeSent ||
+        code == respCodeStats ||
+        code == respCodeBattAndStorage) {
+      _setRadioSilent(false);
+    }
 
     switch (code) {
       case respCodeOk:
@@ -7766,6 +7842,13 @@ class MeshCoreConnector extends ChangeNotifier {
     );
 
     final failedAck = _pendingGenericAckQueue.takeErr(errCode);
+    final errWait = _pendingGenericAckQueue.lastErrWait;
+    if (_isRemoteRadio &&
+        errCode == _errCodeRemoteTimeout &&
+        errWait != null &&
+        errWait >= _remoteErrAfter) {
+      _setRadioSilent(true);
+    }
     if (failedAck != null &&
         failedAck.commandCode == cmdGetChannel &&
         errCode == _errCodeNotFound &&
@@ -10287,9 +10370,11 @@ class MeshCoreConnector extends ChangeNotifier {
         mergedPathBytes.length ~/ hashWidth,
       );
       final newRepeatCount = existing.repeatCount + 1;
-      final promotedFromPending =
-          newRepeatCount == 1 &&
-          existing.status == ChannelMessageStatus.pending;
+      // Heard back from a repeater, so it was sent, whatever the radio replied.
+      final heardUnsent =
+          existing.status == ChannelMessageStatus.failed ||
+          (newRepeatCount == 1 &&
+              existing.status == ChannelMessageStatus.pending);
       messages[existingIndex] = existing.copyWith(
         repeatCount: newRepeatCount,
         isSmazCompressed:
@@ -10301,11 +10386,9 @@ class MeshCoreConnector extends ChangeNotifier {
         region: existing.region ?? processedMessage.region,
         packetHash: existing.packetHash ?? processedMessage.packetHash,
         // Mark as sent when first repeat is heard
-        status: promotedFromPending
-            ? ChannelMessageStatus.sent
-            : existing.status,
+        status: heardUnsent ? ChannelMessageStatus.sent : existing.status,
       );
-      if (promotedFromPending) {
+      if (heardUnsent) {
         _pendingChannelSentQueue.remove(existing.messageId);
       }
     } else {

@@ -30,6 +30,7 @@ class _Connector extends MeshCoreConnector {
   MeshCoreConnectionState now = MeshCoreConnectionState.disconnected;
   LastRadio? last;
   int disconnects = 0;
+  bool silent = false;
 
   /// The PC answers for these, but the connection fails all the same.
   final Set<String> failing = {};
@@ -39,6 +40,9 @@ class _Connector extends MeshCoreConnector {
 
   @override
   bool get isConnected => now == MeshCoreConnectionState.connected;
+
+  @override
+  bool get isRadioSilent => isConnected && silent;
 
   @override
   LastRadio? get lastRadio => last;
@@ -167,6 +171,20 @@ void main() {
     expect(find.text('The radio does not answer'), findsOneWidget);
     expect(connector.isConnected, isTrue);
     expect(connector.last!.tcpHost, remoteHostFor('pc', 'a'));
+    await end(tester);
+  });
+
+  testWidgets('says when the radio in use has gone silent', (tester) async {
+    await connector.connectTcp(host: remoteHostFor('pc', 'a'), port: 1);
+    await open(tester);
+    expect(find.text('The radio does not answer'), findsNothing);
+    connector.silent = true;
+    connector.notifyListeners();
+    await settle(tester);
+    expect(find.text('The radio does not answer'), findsOneWidget);
+    await openList(tester);
+    expect(find.text('The radio does not answer'), findsOneWidget);
+    expect(find.text('Connected'), findsNothing);
     await end(tester);
   });
 

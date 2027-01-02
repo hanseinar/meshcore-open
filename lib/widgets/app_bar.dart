@@ -44,6 +44,8 @@ class AppBarTitle extends StatelessWidget {
         final offlineName = connector.lastRadioName;
         final subtitleText = !subtitle || compact
             ? null
+            : connector.isRadioSilent
+            ? context.l10n.radios_noAnswer
             : connected
             ? selfName
             : offlineName != null && offlineName.isNotEmpty

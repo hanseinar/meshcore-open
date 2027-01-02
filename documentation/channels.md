@@ -109,7 +109,7 @@ The top-right menu has the same Compression item as [direct chats](chat-and-mess
 
 - Reverse-scrolling list (newest at bottom)
 - **Incoming messages**: Colored avatar with sender's initial (or first emoji if name starts with one; color is deterministic from sender name hash), sender name in primary color, message bubble
-- **Outgoing messages**: Primary container color bubble with a small status icon: pending (clock), sent (checkmark), or failed (red error circle)
+- **Outgoing messages**: Primary container color bubble with a small status icon: pending (clock), sent (checkmark), or failed (red error circle). A failed message that is heard back from a repeater changes to sent
 - Automatic older-message loading on scroll-to-top
 - Long-press a message and choose **Bookmark** (or choose **Select messages** and tap the bookmark button in the selection bar to bookmark several messages at once) to mark it with a yellow icon; removing a bookmark prompts for confirmation. Bookmarks are stored separately from channel history and remain available after a channel is deleted.
 - Jump-to-bottom button when scrolled up

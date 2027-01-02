@@ -68,6 +68,9 @@ Alle innstillingene er beskrevet på engelsk i [Settings](../settings.md).
 **Appen kobler fra når den ligger i bakgrunnen, eller jeg får ikke meldinger.**
 Sett batteribruk for appen til **Ubegrenset**: **Innstillinger → Apper → MeshCore Open LA8DKA → Batteri**. LA8DKA-utgaven er en egen app for Android og arver ikke unntakene du har gitt andre MeshCore-apper.
 
+**Det står «The radio does not answer» øverst i stedet for navnet på radioen.**
+*LA8DKA-tillegg.* Gjelder radioer hjemme gjennom MeshCore Fjernradio. Appen når datamaskinen, men radioen svarer den ikke. Sjekk strøm og WiFi på radioen, og start den på nytt der den står. Navnet kommer tilbake av seg selv når radioen svarer igjen. Meldinger du sender imens, venter opptil 20 sekunder på radioen før de blir røde. **Reboot** i appen sendes bare hvis radioen svarer.
+
 **Kartet er grått, eller laster sakte.**
 Bytt karttype med kartknappen. Svarer en kartserver ikke, venter appen opptil 15 sekunder per flis før den gir opp. Bilder som er lastet, lagres på telefonen.
 

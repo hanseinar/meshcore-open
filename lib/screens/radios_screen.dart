@@ -375,7 +375,8 @@ class _RadiosScreenState extends State<RadiosScreen> {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final connecting = _connecting == key;
-    final problem = _problems[key];
+    final silent = connected && context.read<MeshCoreConnector>().isRadioSilent;
+    final problem = silent ? l10n.radios_noAnswer : _problems[key];
     return ListTile(
       key: ValueKey('radio_$key'),
       minTileHeight: 60,
@@ -549,11 +550,14 @@ class RadioTitle extends StatelessWidget {
       final pc = RemoteRadioStore().pc(remotePcIdOf(host) ?? '');
       final name = shownRadioName(connector);
       final connected = connector.isConnected;
+      final silent = connector.isRadioSilent;
       final trying =
           connector.state == MeshCoreConnectionState.connecting ||
           connector.isAutoReconnectScheduled;
       final text = name == null || name.isEmpty
           ? l10n.connectSheet_chooseRadio
+          : silent
+          ? l10n.radios_noAnswer
           : connected
           ? name
           : trying && pc != null && problem != null
@@ -561,9 +565,9 @@ class RadioTitle extends StatelessWidget {
           : trying
           ? l10n.appBar_reconnecting
           : l10n.appBar_offlineSubtitle(name);
-      final color = connected
+      final color = connected && !silent
           ? MeshPalette.signal
-          : trying
+          : silent || trying
           ? MeshPalette.warn
           : Theme.of(context).colorScheme.onSurfaceVariant;
       return Semantics(

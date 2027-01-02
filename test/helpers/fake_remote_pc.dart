@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:meshcore_open/services/remote_radio/remote_links.dart';
 import 'package:meshcore_open/services/remote_radio/remote_pipe.dart';
+import 'package:meshcore_open/services/usb_serial_frame_codec.dart';
 
 /// A PC with MeshCore Fjernradio, in memory. Answers as src/remote.rs there.
 class FakeRemotePc implements RemoteDialer {
@@ -17,6 +18,9 @@ class FakeRemotePc implements RemoteDialer {
   /// Name and whether it answers, by ID.
   final Map<String, (String, bool)> radios = {};
   final List<Map<String, Object?>> found = [];
+
+  /// What the radio does with a command; without it, data is echoed.
+  void Function(Uint8List command, void Function(Uint8List) reply)? onCommand;
 
   bool reachable = true;
   int dials = 0;
@@ -115,6 +119,7 @@ class _Stream implements RemotePipe {
 
   final FakeConnection connection;
   final List<int> _toPhone = [];
+  final UsbSerialFrameDecoder _commands = UsbSerialFrameDecoder();
   Completer<void> _news = Completer<void>();
   bool _ended = false;
   bool _greeted = false;
@@ -145,6 +150,16 @@ class _Stream implements RemotePipe {
   Future<void> write(Uint8List data) async {
     if (_ended) throw StateError('closed');
     if (connection.dead) return;
+    final onCommand = _pc.onCommand;
+    if (_greeted && onCommand != null) {
+      for (final packet in _commands.ingest(data)) {
+        onCommand(packet.payload, (reply) {
+          if (_ended) return;
+          _send([0x3e, reply.length & 0xff, reply.length >> 8, ...reply]);
+        });
+      }
+      return;
+    }
     // Radio data comes back as it was sent, from the radio.
     if (_greeted) return _send([0x3e, ...data.skip(1)]);
     _greeted = true;
